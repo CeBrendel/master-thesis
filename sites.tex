@@ -1,0 +1,25 @@
+
+\section{Sites}
+
+\label{Section: Sites}
+
+A site is a generalization of the notion of open sets and covers of a topological space.
+
+
+
+\begin{definition}[Coverages \& Sites]
+	Let $\category C$ be a category. A \emph{coverage} on $\category C$ assigns to each $U \in \category C$ a collection $\Coverings U$ of families $(f_i:U_i \to U)_{i\in I}$ over $U$, called \emph{coverings}, such that:
+	\begin{enumerate}
+		\item
+		Every isomorphism $U\to U$ gives a covering of $U$,
+		
+		\item
+		if $(U_i \to U)_{i\in I}$ and $(V_j \to U_i)_{j \in J_i}$ for each $i\in I$ are covers, then $(V_j \to U_i \to U)_{i \in I, j \in J_i}$ is a covering as well,
+		
+		\item
+		pullback of coverings are coverings as well
+	\end{enumerate}
+	
+	A category equipped with a coverage is called a \emph{site}.
+\end{definition}
+

@@ -1,0 +1,352 @@
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\documentclass[a4paper, 12pt, egregdoesnotlikesansseriftitles]{scrartcl}
+\documentclass[a4paper, 12pt]{scrartcl}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% LANGAUGE PACKAGES
+
+\usepackage[utf8]{inputenc}  % encoding
+\usepackage[english]{babel}  % english grammar
+
+%\usepackage[shortlabels]{enumitem} % letters in enumerate environment
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% OTHER PACKAGES
+\usepackage{amsthm}  % for theorem/proof/... styling
+\usepackage{amsmath}
+
+%\usepackage{tikz-cd}
+%\usepackage{quiver}
+%
+%\usepackage{amsmath, amsfonts, amssymb, amsthm}
+%\usepackage{mathtools} % \coloneqq
+%\usepackage{mathrsfs} % \mathscr
+
+% REFERENCES AND LINKS
+%\usepackage{hyperref}
+%\hypersetup{
+%	colorlinks = true,
+%	citecolor  = blue,
+%	linkcolor  = blue,
+%	filecolor  = blue,      
+%	urlcolor   = blue,
+%}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% TEXT BLOCKS
+\newtheoremstyle
+{normal}        % name
+{3pt}           % Space above
+{5pt}           % Space below
+{\normalfont}   % Body font
+{}              % Indent amount
+{\bfseries}     % Theorem head font
+{}              % Punctuation after theorem head
+{\newline}      % Space after theorem head
+{}              % Theorem head spec (can be left empty, meaning ‘normal’)
+
+\newtheoremstyle
+{proof}         % name
+{3pt}           % Space above
+{5pt}           % Space below
+{\normalfont}   % Body font
+{}              % Indent amount
+{\itshape}      % Theorem head font
+{:}             % Punctuation after theorem head
+{\newline}      % Space after theorem head
+{}              % Theorem head spec (can be left empty, meaning ‘normal’)
+
+
+\theoremstyle{normal}
+\newtheorem{theorem}{Theorem}[section]
+
+\theoremstyle{normal}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{normal}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{normal}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{normal}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{proof}
+\newtheorem*{myproof}{Proof}
+\renewenvironment{proof}{\myproof}{\qed \endmyproof} % add QED symbol
+
+%\theoremstyle{proof}
+%\newtheorem*{myproofsketch}{Proof sketch}
+%\newenvironment{proofsketch}{\myproofsketch}{
+%	\hfill $\blacksquare$ \endmyproofsketch  % add blacked QED symbol
+%}
+
+\theoremstyle{normal}
+\newtheorem{notation}[theorem]{Notation/Convention}
+
+%\theoremstyle{normal}
+%\newtheorem{convention}[theorem]{Convention}
+%\newenvironment{indconvention}
+%{
+%	\quote
+%	\vspace{-1.75\baselineskip}
+%	\convention
+%}
+%{
+%	\endconvention
+%	\vspace{0.5\baselineskip}
+%	\endquote
+%}
+
+\theoremstyle{normal}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{normal}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{normal}
+\newtheorem{construction}[theorem]{Construction}
+
+\theoremstyle{normal}
+\newtheorem{construction-sketch}[theorem]{Sketch of construction}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% TEXT FORMATTING
+\newcommand{\ie}{i.\,e.\ }
+\newcommand{\eg}{e.\,g.\ }
+%\newcommand{\coolquotes}[1]{{\frqq #1\flqq\,}} % french quotes
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\renewcommand{\phi}{\varphi}
+%\renewcommand{\epsilon}{\varepsilon}
+
+%\newcommand{\ldef}{ \coloneqq }
+%\newcommand{\rdef}{ =: }
+
+%\newcommand{\resclass}[1]{{ \overline{#1} }}
+
+%\newcommand{\powerset}[1]{{ \mathcal P(#1) }}
+%\newcommand{\yoneda}{\mathcal{Y}}
+
+%\newcommand{\A}{ \mathbb{A} }
+%\renewcommand{\P}{ \mathbb{P} }
+%\newcommand{\F}{ \mathbb{F} }
+%\newcommand{\N}{ \mathbb{N} }
+%\newcommand{\Z}{ \mathbb{Z} }
+%\newcommand{\Q}{ \mathbb{Q} }
+%\newcommand{\R}{ \mathbb{R} }
+%\newcommand{\C}{ \mathbb{C} }
+
+
+%\DeclareMathOperator{\Kern}{Ker}
+%\DeclareMathOperator{\KernMap}{ker}
+%\DeclareMathOperator{\KoKern}{CoKer}
+%\DeclareMathOperator{\KoKernMap}{coker}
+%\DeclareMathOperator{\Bild}{Img}
+%\DeclareMathOperator{\Kobild}{CoImg}
+
+%\newcommand{\homotopic}{\simeq}
+%\newcommand{\Chomotopic}{\simeq}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% CATEGORIES
+%\newcommand{\Ob}{ \operatorname{Ob} }
+%\newcommand{\Mor}{ \operatorname{Mor} }
+%\newcommand{\Hom}{ \operatorname{Hom} }
+%\newcommand{\End}{ \operatorname{End} }
+%\newcommand{\Aut}{ \operatorname{Aut} }
+%\newcommand{\id}{\operatorname{id}}
+%\newcommand{\ladj}{ \dashv }
+%\newcommand{\radj}{ \vdash }
+
+%\newcommand{\catname}[1]{{ \normalfont{\textbf{#1}} }}
+
+\DeclareMathAlphabet\mathbfcal{OMS}{cmsy}{b}{n}
+\newcommand{\category}[1]{ \mathbfcal{#1} }
+
+%\newcommand{\CatEquiv}{\simeq}
+
+% sites and site specific commands
+%\newcommand{\Open}[1]{ {\category{Ouv}(#1)} }
+\newcommand{\Coverings}[1]{ {\operatorname{Cov}(#1)} }
+
+% SPECIAL CATEGORIES
+%\newcommand{\Set}{\catname{Set}}
+%\newcommand{\set}{\catname{set}}
+%\newcommand{\Grp}{\catname{Grp}}
+%\newcommand{\Ab}{\catname{Ab}}
+%\newcommand{\Top}{\catname{Top}}
+%\newcommand{\rng}{\catname{Rng}}
+%\newcommand{\cring}{\catname{CR1ng}}
+%\newcommand{\AffSchemes}{\catname{AffSchemes}}
+
+%\newcommand{\Cat}{\catname{Cat}}
+%\newcommand{\CAT}{\catname{CAT}}
+%\newcommand{\Func}{\catname{Func}}
+
+%\newcommand{\opp}[1]{{ {#1}^{\text{op}} }}
+%\newcommand{\lmod}[1]{ {\prescript{}{#1}{\catname{Mod}}} }
+%\newcommand{\rmod}[1]{ {\catname{Mod}_{#1}} }
+%\renewcommand{\Vec}[1]{ {\catname{Vec}(#1)} }
+%\newcommand{\PreSh}[1]{ \catname{PreSh}(#1) }
+%\newcommand{\Sh}[1]{ {\catname{Sh}}(#1) }
+%\newcommand{\Shmod}[1]{ {\catname{Mod}(#1)} }
+%\newcommand{\CohSh}[1]{ {\catname{Coh}(#1)} }
+%\newcommand{\QCohSh}[1]{ {\catname{QCoh}(#1)} }
+%\newcommand{\AffSchemesOver}[1]{ {\catname{AffSchemes}_{#1}} }
+
+
+%\newcommand{\Complex}[1]{ {\catname{Kom}(#1)} }
+%\newcommand{\ComplexP}[1]{ {\catname{Kom}^+(#1)} }
+%\newcommand{\ComplexM}[1]{ {\catname{Kom}^-(#1)} }
+%\newcommand{\ComplexB}[1]{ {\catname{Kom}^b(#1)} }
+%\newcommand{\HTC}[1]{ {\catname{HoTo}(#1)} }
+%\newcommand{\HTCP}[1]{ {\catname{HoTo}^+(#1)} }
+%\newcommand{\HTCM}[1]{ {\catname{HoTo}^-(#1)} }
+%\newcommand{\HTCB}[1]{ {\catname{HoTo}^b(#1)} }
+%\newcommand{\Derived}[1]{ {\catname{D}(#1)} }
+%\newcommand{\DerivedP}[1]{ {\catname{D}^+(#1)} }
+%\newcommand{\DerivedM}[1]{ {\catname{D}^-(#1)} }
+%\newcommand{\DerivedB}[1]{ {\catname{D}^b(#1)} }
+
+% SPECIAL MORPHISMS
+%\newcommand{\Diag}{\Delta}
+%\newcommand{\CoDiag}{\nabla}
+
+% LIMITS
+%\newcommand{\Limit}{ \varprojlim }
+%\newcommand{\Colimit}{ \varinjlim }
+%\DeclareMathOperator{\Eq}{Eq}
+%\DeclareMathOperator{\EqMap}{eq}
+%\DeclareMathOperator{\CoEq}{CoEq}
+%\DeclareMathOperator{\CoEqMap}{coeq}
+
+% SPECIAL FUNCTORS
+%\newcommand{\shvar}[1]{ \mathcal{#1} }
+%\DeclareMathOperator{\Spec}{Spec}
+
+% DERIVED ALGEBRA
+%\newcommand{\Dloc}{ j }
+%\newcommand{\HTCloc}{ {j'} }
+%\newcommand{\Injectives}{ \mathcal{I} }
+%\newcommand{\Projectives}{ \mathcal{P} }
+%\newcommand{\RightD}{ \mathcal{R} }
+%\newcommand{\LeftD}{ \mathcal{L} }
+%\newcommand{\LAN}{ \operatorname{Lan} }
+%\newcommand{\RAN}{ \operatorname{Ran} }
+
+%\newcommand{\ShHom}{ \operatorname{\mathscr{H}om} }
+%\newcommand{\Ext}[4]{{\operatorname{Ext}_{#1}^{#2}\left(#3, #4\right)}}
+%\newcommand{\ShExt}[4]{{\operatorname{\mathscr{E}xt}_{#1}^{#2}\left(#3, #4\right)}}
+%\newcommand{\Dotimes}{ \otimes^\LeftD }
+
+% DUALITY
+%\newcommand{\PolyRing}[3]{ {#1[{#2}_0,\dots, {#2}_{#3}]} }
+%\newcommand{\dual}{\vee}
+%\newcommand{\Exterior}{ \bigwedge\nolimits }
+%\newcommand{\Cotangent}{ \Omega }
+%\newcommand{\Canonical}{ \omega }
+%\newcommand{\Dualizing}{ \omega^\circ }
+%\newcommand{\Trace}{ \int }
+%\newcommand{\codim}{ \operatorname{codim} }
+%\newcommand{\projdim}{ \operatorname{pd} }
+%\newcommand{\depth}{ \operatorname{depth} }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% SHEAVES
+%\newcommand{\struct}[1]{ {\mathcal{O}_{#1}} }
+%\newcommand{\Op}{{ \operatorname{Op} }}
+%\newcommand{\op}{{ \operatorname{op} }}
+%\newcommand{\resto}[1]{ {\vert_{#1}} }
+%\newcommand{\res}[2]{{ \vert^{#1}_{#2} }}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%\newcommand{\idgen}[1]{{ \left(#1\right) }}
+
+%\newcommand{\ab}[1]{{{#1}^{\operatorname{\,ab}}}}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% PAGE LAYOUT
+
+%\usepackage{fancyhdr}
+%\usepackage{lastpage}
+%\pagestyle{fancy}
+%\lhead{Cedric Brendel}
+%\chead{}
+%\rhead{\thepage/\pageref{LastPage}} % set the page number to the head line
+%
+%%clean the foot line
+%\lfoot{}
+%\cfoot{}
+%\rfoot{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% PARAGRAPH FORMATTING
+\parindent0mm
+\parskip0mm
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% TITLE, DATE AND AUTHOR
+\title{
+	Condensed Mathematics
+	
+	\&
+	
+	Coherent Duality
+}
+\date{Mai 25, 2024}
+\author{Cedric Brendel}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+	
+	\maketitle
+	
+	\thispagestyle{empty} % remove page number generated by \maketitle
+	
+	\begin{center}
+		
+		\vfill
+		
+		A thesis presented for the degree of\\
+		M. Sc. Mathematics\\
+		under supervision of Prof. Dr. Ulrich Thiel
+		
+		\vspace{0.8cm}
+		
+		% \includegraphics[width=0.4\textwidth]{TUK_LOGO_RGB.png}
+		
+		\vspace{0.8cm}
+		
+		Fachbereich Mathematik\\
+		Rheinland-Pfälzische Technische Universität Kaiserslautern Landau\\
+		
+	\end{center}
+	
+	\newpage
+	\include{sites.tex}
+	
+\end{document}
