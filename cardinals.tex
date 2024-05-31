@@ -1,0 +1,39 @@
+\section{Cardinals}
+
+\label{Cardinals}
+
+% TODO: 1. Citations, 2. Introduction, 3. Embelishments
+
+\begin{convention}
+	We will use the \emph{Von Neumann cardinal assignment}. That is we choose for each class of equicardinal sets a specific representative, namely the smallest (recall the the class of all ordinals is well-ordered) ordinal in this equivalence class. Denoting by $\Ordinals$ the class of all ordinals, we thus define for any set $S$
+		$$\vert S\vert \ldef \inf\{\alpha \in \Ordinals \setseparator \alpha \sim S\}$$
+	where $S\sim S'$ if and only if there exists a bijection between $S$ and $S'$. We define the class of cardinal numbers to be the class of these representatives. Hence
+		$$\Cardinals \ldef \{\vert S\vert \setseparator S \in \Set \}.$$
+	In particular every cardinal is an ordinal and the class $\Cardinals$ of cardinals is well ordered itself.
+\end{convention}
+
+\begin{definition}[Cardinal arithmetic]
+	For a cardinal $\kappa$ define its \emph{successor cardinal} as the cardinal
+		$$\kappa^+ \ldef \inf\{\kappa' \in \Cardinals \setseparator \kappa' > \kappa\}.$$
+	For a second cardinal $\kappa'$ write
+		$$\kappa + \kappa' \ldef \vert \kappa \sqcup \kappa' \vert$$
+	where $\sqcup$ denotes the coproduct in $\Set$, as well as
+		$$\kappa \cdot \kappa' \ldef \vert \kappa \times \kappa'\vert.$$
+	For the cardinality of the powerset write
+		$$2^\kappa \ldef \vert \powerset \kappa\vert.$$
+\end{definition}
+
+\begin{definition}[Weak \& strong limit cardinals]
+	A cardinal $\kappa$ is a \emph{weak limit cardinal} if it is neither $0$ nor a successor cardinal. If in addition for every $\kappa' < \kappa$ also $2^{\kappa'} < \kappa$ then $\kappa$ is called a \emph{strong limit cardinal}. 
+\end{definition}
+
+\begin{construction}[$\beth$-numbers \& strong limit cardinals]
+	Define recursively
+		$$\beth_0 \ldef 0$$
+	for every ordinal $\alpha$
+		$$\beth_{\alpha + 1} \ldef 2^{\beth_\alpha}$$
+	and for $\alpha$ a limit ordinal
+		$$\beth_\alpha \ldef \bigcup_{\alpha' < \alpha} \beth_{\alpha'}.$$
+	Denoting by $\omega$ the order-type of $\N$, we obtain arbitrarily large strong limit cardinals
+		$$\beth_{\omega + \alpha} = \beth_{\alpha + \omega} = \bigcup_{n < \omega} \beth_{\alpha + n}.$$
+\end{construction}
