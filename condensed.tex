@@ -1,0 +1,35 @@
+
+\section{Condensed}
+\label{Section: Condensed}
+
+% TODO:
+%- Introduction:
+%	- TopAb or TopRMod dont form abelian categories
+%	- We would need the tools provided by abelian categories to obtain for example long exact sequences (and hence arguments like dimensional shifting). E. g. (Tate's) continuous group cohomology. "Derived categories dont mix well with topology on the underlying algebraic objects"
+%	- Base changes (of e. g. topological modules over topological algebras over some topological field) fail to admit easy constructions
+
+\begin{definition}[Bounded Condensed Categories]
+	\label{Definition: Bounded Condensed Categories}
+	
+	% TODO: Define $\kappa$-completeness. Is this what I want here?
+	
+	Let $\kappa$ be an uncountable strong limit cardinal. For any $\kappa$-complete $\category C$, the topos
+		$$\boundedCondensed{\kappa}{\category C}\ldef \Sheaves {\boundedProFiniteSpaces\kappa}{\category C}$$
+	of $\category C$-valued sheaves on the site of $\kappa$-small profinite spaces is called the \emph{category of condensed objects} of $\category C$.
+\end{definition}
+
+\begin{remark}
+	The defining site $\boundedProFiniteSpaces\kappa$ of $\boundedCondensed{\kappa}{\category C}$ in definition \ref{Definition: Bounded Condensed Categories} can be replaced by either $\boundedCHaus \kappa$, the site of $\kappa$-small compact Hausdorff spaces or $\boundedExtremallyDisconnectedSets{\kappa}$, the site of $\kappa$-small extremally disconnected compact Hausdorff spaces. They all yields equivalent topoi.
+	
+	% TODO: Show/reference this!
+\end{remark}
+
+\begin{theorem}
+	For uncountable strong limit cardinals $\kappa<\kappa'$ the restriction $\boundedCondensed{\kappa'}{\category C} \to \boundedCondensed{\kappa}{\category C}$ given by the inclusion $\boundedProFiniteSpaces{\kappa} \to \boundedProFiniteSpaces{\kappa'}$ admits a left adjoint $(-)_{\kappa'}$ such that for any condensed object $T$,
+		$$T_{\kappa'} = \sheafification{\left(\tilde S \mapsto \Colimit_{\tilde S\to S} T(S)\right)},$$
+	where the (filtered) colimit is taken over all $\kappa$-small profinite spaces $S$ admitting a map from $\tilde S$.
+	
+	% TODO: should I make clear what kind of filterdness this colimit is?
+	
+	% TODO: 1. Fully faithful, 2. Commutes with all colimits, 3. commutes with cofinality-small limits if \category C is nice (look at categories with forgetful functor + left adjoints to Sets? Conservative functor!)
+\end{theorem}

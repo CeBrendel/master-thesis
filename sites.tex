@@ -34,20 +34,22 @@ A site is a generalization of the notion of open sets and covers of a topologica
 		
 		\item
 		The \emph{(small) Étale site} $\etalesite X$ of a scheme $X$:
-		% TODO: How to newline
-		As a category $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A cover of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective.
 		
-		% TODO: 1. Define jointly surjective, 2. More examples, 3. check the three proeprties for covers
+		As a category, $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A cover of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective.
+		
+		% TODO: 1. Define jointly surjective, 2. More examples, 3. check the three proeprties for covers, 4. Is this even correct? Does everything has to be étale?
+		
+		% TODO: 1. CHaus, ProFinSpaces, Extremally disconnected spaces, 2. bounded versions of these categories
 	\end{enumerate}
 \end{example}
 
-\begin{definition}[Presheaves and sheaves on a site]
+\begin{definition}{Presheaves and sheaves on a site}
 	Consider a site $\category C$ and a category $\category D$ closed under limits.
 	
 	A \emph{$\category D$-valued presheaf} on $\category C$ is a functor $\op{\category C} \to \category D$. If in addition for each $U \in \category C$ and each cover $(f_i \colon U_i \to U)_i$ of $U$ the natural morphism
-	$$\sheaf F(U) \longrightarrow \Eq\left(\prod_i \sheaf F(U_i) \to\to \prod_{i, j} \sheaf F(U_i \times_U U_j)\right)$$
+	$$\begin{tikzcd}
+		\sheaf F(U) \ar[r] &\Eq\Bigg(\prod_i \sheaf F(U_i) \ar[r, shift left=1.1] \ar[r, shift right=1.1] &\prod_{i, j} \sheaf F(U_i \times_U U_j)\Bigg)
+	\end{tikzcd}$$
 	is an isomorphism, then $\sheaf F$ is called a \emph{$\category D$-valued sheaf} on $\category C$.
-		
-	% TODO: Doublerightarrows. Tikz?
 \end{definition}
 

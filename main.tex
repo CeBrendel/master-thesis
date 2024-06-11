@@ -183,8 +183,11 @@
 %\newcommand{\categoryname}[1]{ {\normalfont{\textbf{#1}}} }
 \newcommand{\categoryname}[1]{ {\mathbf{#1}} }
 
+% CATEGORY SCHEMAS
 \newcommand{\op}[1]{ {{#1}^{\text{op}}} }
 \newcommand{\Overcategory}[2]{ {#1\categoryname{/}#2} }
+\newcommand{\Presheaves}[2]{ {\categoryname{PSh}(#1, #2)} }
+\newcommand{\Sheaves}[2]{ {\categoryname{Sh}(#1, #2)} }
 
 \newcommand{\ladj}{ \dashv }
 %\newcommand{\radj}{ \vdash }
@@ -194,11 +197,10 @@
 \newcommand{\set}{ {\categoryname{\underline{s}et}} }
 \newcommand{\Top}{ {\categoryname{Top}} }
 \newcommand{\Schemes}{ {\categoryname{Schemes}} }
-\newcommand{\CHaus}{ {\categoryname{CHaus}} }
 
 % LIMITS & COLIMITS
 \newcommand{\Limit}{ \varprojlim }
-%\newcommand{\Colimit}{ \varinjlim }
+\newcommand{\Colimit}{ \varinjlim }
 \DeclareMathOperator{\Eq}{Eq}
 %\DeclareMathOperator{\EqMap}{eq}
 %\DeclareMathOperator{\CoEq}{CoEq}
@@ -209,9 +211,25 @@
 
 \newcommand{\Open}[1]{ {\categoryname{Ouv}(#1)} }
 \newcommand{\etalesite}[1]{ {{#1}_{\text{ét}}} }
+\newcommand{\proetalesite}[1]{ {{#1}_{\text{pro-ét}}} }
+
+\newcommand{\CHaus}{ {\categoryname{CHaus}} }
+\newcommand{\boundedCHaus}[1]{ {\CHaus_{#1}} }
+
+\newcommand{\ProFiniteSpaces}{ {\categoryname{ProFin}} }
+\newcommand{\boundedProFiniteSpaces}[1]{  {\ProFiniteSpaces_{#1}} }
+
+\newcommand{\ExtremallyDisconnectedSets}{ {\stonecechsymbol \categoryname{Disc}} }
+\newcommand{\boundedExtremallyDisconnectedSets}[1]{ {\ExtremallyDisconnectedSets_{#1}} }
+
+% CONDENSED
+\newcommand{\CondensedSymbol}{ {\categoryname{Cond}} }
+\newcommand{\boundedCondensed}[2]{ {\CondensedSymbol_{#1}(#2)} }
+\newcommand{\Condensed}[1]{ {\CondensedSymbol(#1)} }
 
 % SHEAF SPECIFIC COMMANDS
 \newcommand{\sheaf}[1]{ {\mathcal{#1}} }
+\newcommand{\sheafification}[1]{ {#1^\sharp} }
 
 % CARDINALS & ORDINALS
 \newcommand{\Ordinals}{ {\categoryname{Ord}} }
@@ -222,23 +240,9 @@
 \newcommand{\stonecech}[1]{ {\stonecechsymbol #1} }
 \newcommand{\filterkernel}{ {\text{ker}} }
 
-
-% SPECIAL CATEGORIES
-%\newcommand{\Grp}{\catname{Grp}}
-%\newcommand{\Ab}{\catname{Ab}}
-%\newcommand{\rng}{\catname{Rng}}
-%\newcommand{\cring}{\catname{CR1ng}}
-%\newcommand{\AffSchemes}{\catname{AffSchemes}}
-
-%\newcommand{\Cat}{\catname{Cat}}
-%\newcommand{\CAT}{\catname{CAT}}
-%\newcommand{\Func}{\catname{Func}}
-
 %\newcommand{\lmod}[1]{ {\prescript{}{#1}{\catname{Mod}}} }
 %\newcommand{\rmod}[1]{ {\catname{Mod}_{#1}} }
 %\renewcommand{\Vec}[1]{ {\catname{Vec}(#1)} }
-%\newcommand{\PreSh}[1]{ \catname{PreSh}(#1) }
-%\newcommand{\Sh}[1]{ {\catname{Sh}}(#1) }
 %\newcommand{\Shmod}[1]{ {\catname{Mod}(#1)} }
 %\newcommand{\CohSh}[1]{ {\catname{Coh}(#1)} }
 %\newcommand{\QCohSh}[1]{ {\catname{QCoh}(#1)} }
@@ -261,10 +265,6 @@
 % SPECIAL MORPHISMS
 %\newcommand{\Diag}{\Delta}
 %\newcommand{\CoDiag}{\nabla}
-
-% SPECIAL FUNCTORS
-%\newcommand{\shvar}[1]{ \mathcal{#1} }
-%\DeclareMathOperator{\Spec}{Spec}
 
 % DERIVED ALGEBRA
 %\newcommand{\Dloc}{ j }
@@ -370,6 +370,9 @@
 	
 	\newpage
 	\include{sites.tex}
+	
+	\newpage
+	\include{condensed.tex}
 	
 	% APPENDIX
 	\newpage
