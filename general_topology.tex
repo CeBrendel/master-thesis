@@ -2,8 +2,7 @@
 
 \subsection{Stone-\v Cech-compactification}
 
-% TODO:
-%- Extremally disconnected sets
+% TODO: Extremally disconnected sets
 
 \begin{definition}[Stone-\v Cech-compactification]
 	Let $\CHaus$ be the full subcategory of $\Top$ of all compact Hausdorff spaces. The \emph{Stone-\v Cech-compactification} $\stonecechsymbol\colon \Top \to \CHaus$ is the left adjoint of the natural inclusion $\CHaus \to \Top$. Explicitly, the Stone-\v Cech compactification of a topological space $X$ yields a compact Hausdorff space $\stonecech X$ together with a morphism $X \to \stonecech X$ such that 
@@ -58,23 +57,29 @@
 	
 \end{proof}
 
-\subsection{Profinite spaces}
+\subsection{Profinite sets}
 
-\begin{definition}[Stone spaces]
-	A totally disconnected, compact Hausdorff space is called a \emph{Stone} space.
+\begin{definition}[Profinite sets]
+	% TODO: Define totally disconnected?
+	A totally disconnected, compact Hausdorff space is called a \emph{Stone space}, a \emph{profinite space} or a \emph{profinite set}.
 \end{definition}
 
+\begin{remark}
+	Technically Stone spaces, profinite spaces and profinite sets are all different:
+	% TODO
+\end{remark}
+
 \begin{lemma}
-	If $X\colon \category I \to \Top$ is a diagram of compact Hausdorff spaces, then $\Limit X$ is compact.
+	If $X\colon \category I \to \Top$ is a diagram of compact Hausdorff spaces, then $\limit X$ is compact.
 \end{lemma}
 
 \begin{proof}
-	Embed $\Limit X \subseteq \prod_{i\in \category I} X_i$. Since all $X_i$ are compact, so is their product. It remains to show that $\Limit X$ is a closed subset of the product, hence compact.
+	Embed $\limit X \subseteq \prod_{i\in \category I} X_i$. Since all $X_i$ are compact, so is their product. It remains to show that $\limit X$ is a closed subset of the product, hence compact.
 	
 	For each $f\colon i\to j$ in $\category I$ denote by $\Gamma_f \subseteq X_i \times X_j$ the graph of $X(f)$. Since $\Gamma_f$ is the inverse image of the diagonal under the natural map $X_i \times X_j \to X_j \times X_j$ and the diagonal is closed since $X_j$ is Hausdorff we find $\Gamma_f$ to be closed.
 	
 	% TODO: double use of index $i$ here
 	Now
-		$$\Limit X = \{(x_i)_{i\in\category I}\setseparator\forall i\to j\colon X(i\to j)(x_i) = x_j \}=\bigcap_{f\colon i\to j}\{(x_i)_{i\in\category I}\setseparator (x_i, x_j) \in \Gamma_f\}$$
-	is the intersection of the Cartesian products $\Gamma_f$ times all other $X_k$ with $k\ne i, j$. These products are closed and hence so is $\Limit X$ itself.
+		$$\limit X = \{(x_i)_{i\in\category I}\setseparator\forall i\to j\colon X(i\to j)(x_i) = x_j \}=\bigcap_{f\colon i\to j}\{(x_i)_{i\in\category I}\setseparator (x_i, x_j) \in \Gamma_f\}$$
+	is the intersection of the Cartesian products of the $\Gamma_f$ with all other $X_k$ for $k\ne i, j$. These products are closed and hence so is $\limit X$ itself.
 \end{proof}

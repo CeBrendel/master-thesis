@@ -14,6 +14,7 @@
 \usepackage[english]{babel}  % english grammar
 
 %\usepackage[shortlabels]{enumitem} % letters in enumerate environment
+\usepackage{enumitem}  % resume for enumerate environment
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -164,10 +165,13 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% UNSORTED COMMANDS
+\newcommand{\yoneda}{ {\mathcal Y} }
+\newcommand{\isomorphic}{\cong}
+
 % CATEGORIES
 %\newcommand{\Ob}{ \operatorname{Ob} }
 %\newcommand{\Mor}{ \operatorname{Mor} }
-%\newcommand{\Hom}{ \operatorname{Hom} }
 %\newcommand{\End}{ \operatorname{End} }
 %\newcommand{\Aut}{ \operatorname{Aut} }
 %\newcommand{\id}{\operatorname{id}}
@@ -183,11 +187,15 @@
 %\newcommand{\categoryname}[1]{ {\normalfont{\textbf{#1}}} }
 \newcommand{\categoryname}[1]{ {\mathbf{#1}} }
 
+\newcommand{\Hom}{ {\operatorname{Hom}} }
+
 % CATEGORY SCHEMAS
 \newcommand{\op}[1]{ {{#1}^{\text{op}}} }
 \newcommand{\Overcategory}[2]{ {#1\categoryname{/}#2} }
+\newcommand{\FunctorCategory}[2]{ {\categoryname{Func}\left(#1, #2\right)} }
 \newcommand{\Presheaves}[2]{ {\categoryname{PSh}(#1, #2)} }
 \newcommand{\Sheaves}[2]{ {\categoryname{Sh}(#1, #2)} }
+\newcommand{\ProCategory}[1]{ {\categoryname{Pro}\left(#1\right)} }
 
 \newcommand{\ladj}{ \dashv }
 %\newcommand{\radj}{ \vdash }
@@ -199,8 +207,8 @@
 \newcommand{\Schemes}{ {\categoryname{Schemes}} }
 
 % LIMITS & COLIMITS
-\newcommand{\Limit}{ \varprojlim }
-\newcommand{\Colimit}{ \varinjlim }
+\newcommand{\limit}{ \varprojlim }
+\newcommand{\colimit}{ \varinjlim }
 \DeclareMathOperator{\Eq}{Eq}
 %\DeclareMathOperator{\EqMap}{eq}
 %\DeclareMathOperator{\CoEq}{CoEq}
@@ -219,6 +227,7 @@
 \newcommand{\ProFiniteSpaces}{ {\categoryname{ProFin}} }
 \newcommand{\boundedProFiniteSpaces}[1]{  {\ProFiniteSpaces_{#1}} }
 
+% TODO: Are extremally disconnected sets precisely Stone-Cech compactifications of discrete sets?
 \newcommand{\ExtremallyDisconnectedSets}{ {\stonecechsymbol \categoryname{Disc}} }
 \newcommand{\boundedExtremallyDisconnectedSets}[1]{ {\ExtremallyDisconnectedSets_{#1}} }
 
@@ -364,7 +373,8 @@
 		\vspace{0.8cm}
 		
 		Fachbereich Mathematik\\
-		Rheinland-Pfälzische Technische Universität Kaiserslautern Landau\\
+		Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau\\ \vspace{1cm}
+		I would like to thank Felix.
 		
 	\end{center}
 	
@@ -377,6 +387,9 @@
 	% APPENDIX
 	\newpage
 	\include{cardinals.tex}
+	
+	\newpage
+	\include{general_category_theory.tex}
 	
 	\newpage
 	\include{general_topology.tex}

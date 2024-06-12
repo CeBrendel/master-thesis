@@ -1,7 +1,7 @@
 
-\section{Sites}
+\section{Sites \& Topoi}
 
-\label{Section: Sites}
+\label{Section: Sites and Topoi}
 
 A site is a generalization of the notion of open sets and covers of a topological space.
 
@@ -24,26 +24,47 @@ A site is a generalization of the notion of open sets and covers of a topologica
 	A category equipped with a coverage is called a \emph{site}.
 \end{definition}
 
-\begin{example}
-	Common examples of sites are:
+\begin{example}[Examples of Sites]
+	Some common examples are
+	% TODO: Define jointly surjective,
+	% TODO: Check the three properties for coverings?
 	\begin{enumerate}
 		\item
 		Every topological space $X$ with its associated category $\Open X$ of open sets naturally admits the structure of a site. Indeed for every open $U \in \Open X$ call a family $(U_i \to U)_{i \in I}$ a covering of $U$ if and only if $U = \bigcup_{i \in I} U_i$. 
 		
-		% TODO: Check properties 1 to 3?
-		
-		\item
+		\item	
+		% TODO: Is this definition correct?
 		The \emph{(small) Étale site} $\etalesite X$ of a scheme $X$:
 		
 		As a category, $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A cover of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective.
 		
-		% TODO: 1. Define jointly surjective, 2. More examples, 3. check the three proeprties for covers, 4. Is this even correct? Does everything has to be étale?
+		\item
+		% TODO: Definition
+		% TODO: fpqc ~ fidèlement plat quasi-compacte, faithfully flat and quasi-compact.
+		The \emph{pro-Étale site} $\proetalesite{X}$ of a scheme $X$:
+	\end{enumerate}
+	and in particular we will need
+	\begin{enumerate}[resume]
+		% TODO: Bounded versions of these cateogories
 		
-		% TODO: 1. CHaus, ProFinSpaces, Extremally disconnected spaces, 2. bounded versions of these categories
+		\item
+		% TODO: Coverings definition correct?
+		The site $\CHaus$ of compact Hausdorff spaces, where coverings are jointly surjective families of continuous maps.
+		
+		\item
+		% TODO: explicit equivalence ProEtale(ast) ~ ProfiniteSets/Spaces
+		The site $\ProFiniteSpaces$ of \emph{profinite spaces}, where coverings are jointly surjective families of continuous maps.
+		
+		Note that this site is equivalent to the pro-étale site $\proetalesite{\ast}$ of a point. % TODO: Correct?
+		% TODO: https://ncatlab.org/nlab/show/pro-%C3%A9tale+site, Example 4
+		
+		\item
+		% TODO: Definition of coverings correct?
+		The site $\ExtremallyDisconnectedSets$ of extremely disconnected compact Hausdorff spaces, where coverings again are jointly surjective families of continuous maps
 	\end{enumerate}
 \end{example}
 
-\begin{definition}{Presheaves and sheaves on a site}
+\begin{definition}[Presheaves and sheaves on a site]
 	Consider a site $\category C$ and a category $\category D$ closed under limits.
 	
 	A \emph{$\category D$-valued presheaf} on $\category C$ is a functor $\op{\category C} \to \category D$. If in addition for each $U \in \category C$ and each cover $(f_i \colon U_i \to U)_i$ of $U$ the natural morphism

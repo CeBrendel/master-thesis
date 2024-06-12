@@ -1,0 +1,48 @@
+
+\section{General Category Theory}
+\label{Section: General Category Theory}
+
+\begin{definition}[Diagrams]
+	% TODO
+	...
+\end{definition}
+
+\begin{definition}[(Co-)filtered (Co-)limits]
+	% TODO
+	...
+\end{definition}
+
+\begin{construction}[Pro-categories]
+	\label{Construction: Pro-categories}
+	
+	For a category $\category C$ the category $\ProCategory {\category C}$ of \emph{pro-objects} of $\category C$ essentially arises from formally adjoining all cofiltered limits missing in $\category C$.
+	
+	More precisely, consider the fully faithful \emph{Yoneda embedding}
+	\begin{align*}
+		\yoneda\colon \op{\category C} &\to \FunctorCategory {\category C} {\Set},\\
+		X&\mapsto \Hom_{\op{\category C}}(-, X) = \Hom_\category C(X, -),\\
+		Y\xrightarrow{\op f} X &\mapsto (\op f)_\ast = f^\ast \colon \Hom_\category C(Y, -)\to \Hom_\category C(X, -)
+	\end{align*}
+	of $\op{\category C}$. Consider its opposite $\op\yoneda\colon \category C \to \op{\FunctorCategory{\category C}{\Set}}$. Now $\ProCategory{\category C}$ is the full subcategory of $\op{\FunctorCategory{\category C}{\Set}}$ of cofiltered limits of representable functors, \ie
+		$$\ProCategory{\category C} \ldef \left\{\limit \Hom_\category C(X, -)\setseparator X\colon \category I\to\category C\text{ cofiltered diagram}\right\}\subseteq_\text{full} \op{\FunctorCategory{\category C}{\Set}}$$
+	where $\Hom_\category C(X, -)$ is to be understood as $\op\yoneda \circ X$.
+\end{construction}
+
+\begin{remark}
+	% TODO: Walk through these Isomorphisms?
+	In the setting of \ref{Construction: Pro-categories}, let $F = \limit_{i\in\category I} \Hom_\category C(X_i, -)$ and $F'=\limit_{j \in \category J} \Hom_\category C(X_j', -)$ be pro-objects of $\category C$, such that $X$ and $X'$ are cofiltered. Then for any $Y\in\category C$ we have a natural isomorphism
+		$$F(Y) \cong  \limit_{i\in \category I} \Hom_\category C(X_i, Y).$$
+	Similarly there is a natural isomorphism
+		$$\Hom_\ProCategory{\category C}(F, F') \cong \limit_{j\in \category J}\colimit_{i\in \category I} \Hom_\category C(X_i, X_j').$$
+\end{remark}
+
+\begin{lemma}
+	% TODO: Define cocompact
+	Let $\category C\subseteq_\text{full} \category C'$ be a full subcategory and assume that $\category C'$ has all cofiltered limits and that each $X\in \category C$ is cocompact in $\category C'$. Then there is a natural full and faithful functor $\ProCategory{\category C} \hookrightarrow \category C'$.
+\end{lemma}
+
+\begin{proof}
+	content...
+\end{proof}
+
+% TODO: https://ncatlab.org/nlab/show/pro-object, 3.1
