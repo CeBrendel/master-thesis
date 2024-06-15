@@ -1,15 +1,54 @@
 
+
 \section{General Category Theory}
 \label{Section: General Category Theory}
 
 \begin{definition}[Diagrams]
-	% TODO
-	...
+	Let $\category I$ and $\category C$ be categories. A \emph{$\category I$-shaped diagram} in the category $\category C$ is a functor $\category I \to \category C$.
 \end{definition}
 
-\begin{definition}[(Co-)filtered (Co-)limits]
+\begin{definition}[Constant Diagrams]
+	Let $\category I$ and $\category C$ be categories. For $X \in \category C$ the \emph{constant diagram} at $X$ is the constant functor $\ConstantFunctor X\colon \category I\to\category C$ given by $i\mapsto X$ and $(i\to j)\mapsto \id_X$.
+\end{definition}
+
+% TODO: Remark about (kappa-)small, commutative, ... diagrams?
+
+\begin{definition}[Cones]
+	Let $F\colon \category I\to \category C$ be a diagram and $X\in\category C$.
+
+	A \emph{cone over} $F$ with \emph{tip} $X$ is a natural transformation $\ConstantFunctor X \Rightarrow F$.
+	
+	Dually, a \emph{cocone under $F$} with \emph{tip} $X$ is a natural transformation $F\Rightarrow \ConstantFunctor X$.
+\end{definition}
+
+\begin{definition}[Universality]
+	% TODO: Write down cones explicitly? I don't like this definition. Its horribly inexplicit what a limit should be.
+	Let $F\colon \category I\to\category C$ be a diagram.
+	
+	A cone $c\colon\ConstantFunctor{L} \Rightarrow F$ is called \emph{universal} if for any cone $c'\colon\ConstantFunctor{L'} \Rightarrow F$ there is a unique morphism $u\colon L'\to L$ such that $c\circ \hat u = c'$ where $\hat u\colon \ConstantFunctor{L'} \Rightarrow \ConstantFunctor{L}$ is such that $\hat u_i = u$ for all $i\in \category I$.
+	
+	Dually, a cocone $c\colon F\Rightarrow \ConstantFunctor{C}$ is called \emph{universal} if for any cocone $c'\colon F\Rightarrow \ConstantFunctor{C'}$ there is a unique morphism $u\colon C \to C'$ such that $\hat u \circ c = c'$ where again $\hat u\colon \ConstantFunctor{L'} \Rightarrow \ConstantFunctor{L}$ is such that $\hat u_i = u$ for all $i\in \category I$.
+\end{definition}
+
+\begin{definition}[Limits]
+	Let $D\colon \category I\to\category C$ be a diagram. A universal cone $\ConstantFunctor{L}\Rightarrow D$ is called a \emph{limit} of $D$. A universal cocone $D\Rightarrow \ConstantFunctor{C}$ is called a \emph{colimit} of $D$. We write 
+		$$\limit D \ldef \limit_{i\in\category I} D(i) \ldef L\text{ and } \colimit D \ldef \colimit_{i\in \category I} D(i) \ldef C$$
+	for the tips of the (co-)cones.
+\end{definition}
+
+\begin{definition}[Cofilteredness]
+	% TODO: Motivation, "filteredness" as in neighborhood filter!
+	% TODO: Remark: Commute with finite limits
+	% TODO: Higher filteredness in an extra remark?
+	Let $\category I$ be a category and $\kappa$ be an infinite regular cardinal.
+	
+	$\category I$ is called \emph{$\kappa$-cofiltered} if any $\kappa$-small diagram in $\category I$ admits a cone. In the case of $\kappa=\N$, the conditions says that every finite diagram should admit a cone. In this case we simply call $\category I$ \emph{cofiltered}.
+	
+	Dually, $\category I$ is called \emph{$\kappa$-filtered} or \emph{filtered} if $\op{\category I}$ is $\kappa$-cofiltered or cofiltered respectively.
+\end{definition}
+
+\begin{definition}[(Co-)compact Objects]
 	% TODO
-	...
 \end{definition}
 
 \begin{construction}[Pro-categories]
@@ -30,19 +69,24 @@
 
 \begin{remark}
 	% TODO: Walk through these Isomorphisms?
-	In the setting of \ref{Construction: Pro-categories}, let $F = \limit_{i\in\category I} \Hom_\category C(X_i, -)$ and $F'=\limit_{j \in \category J} \Hom_\category C(X_j', -)$ be pro-objects of $\category C$, such that $X$ and $X'$ are cofiltered. Then for any $Y\in\category C$ we have a natural isomorphism
+	In the setting of construction \ref{Construction: Pro-categories}, let $F = \limit_{i\in\category I} \Hom_\category C(X_i, -)$ and $F'=\limit_{j \in \category J} \Hom_\category C(X_j', -)$ be pro-objects of $\category C$, such that $X$ and $X'$ are cofiltered. Then for any $Y\in\category C$ we have a natural isomorphism
 		$$F(Y) \cong  \limit_{i\in \category I} \Hom_\category C(X_i, Y).$$
 	Similarly there is a natural isomorphism
 		$$\Hom_\ProCategory{\category C}(F, F') \cong \limit_{j\in \category J}\colimit_{i\in \category I} \Hom_\category C(X_i, X_j').$$
 \end{remark}
 
-\begin{lemma}
+\begin{lemma}[Pro-categories as subcategories]
 	% TODO: Define cocompact
-	Let $\category C\subseteq_\text{full} \category C'$ be a full subcategory and assume that $\category C'$ has all cofiltered limits and that each $X\in \category C$ is cocompact in $\category C'$. Then there is a natural full and faithful functor $\ProCategory{\category C} \hookrightarrow \category C'$.
+	% TODO: Should I use \subseteq_full, should I define it, or should I leave it out completely?
+	Let $\category C\subseteq_\text{full} \category C'$ be a full subcategory and assume that $\category C'$ has all cofiltered limits and that each $X\in \category C$ is cocompact in $\category C'$. Then there is a natural full and faithful functor
+	\begin{align*}
+		\ProCategory{\category C} &\hookrightarrow \category C',\\
+		\limit \Hom_\category C(X, -) &\mapsto \limit X
+	\end{align*}
 \end{lemma}
 
 \begin{proof}
-	content...
+	% TODO
 \end{proof}
 
 % TODO: https://ncatlab.org/nlab/show/pro-object, 3.1
