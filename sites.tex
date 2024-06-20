@@ -45,22 +45,25 @@ A site is a generalization of the notion of open sets and covers of a topologica
 	\end{enumerate}
 	and in particular we will need
 	\begin{enumerate}[resume]
-		% TODO: Bounded versions of these cateogories
+		% TODO: Are these corverings really supposed to be finite?
 		
 		\item
-		% TODO: Coverings definition correct?
-		The site $\CHaus$ of compact Hausdorff spaces, where coverings are jointly surjective families of continuous maps.
+		The site $\CHaus$ of compact Hausdorff spaces, where coverings are finite, jointly surjective families of continuous maps.
 		
 		\item
 		% TODO: explicit equivalence ProEtale(ast) ~ ProfiniteSets/Spaces
-		The site $\ProFiniteSpaces$ of \emph{profinite spaces}, where coverings are jointly surjective families of continuous maps.
+		The site $\ProFiniteSpaces$ of profinite spaces, where coverings are finite, jointly surjective families of continuous maps.
 		
 		Note that this site is equivalent to the pro-étale site $\proetalesite{\ast}$ of a point. % TODO: Correct?
 		% TODO: https://ncatlab.org/nlab/show/pro-%C3%A9tale+site, Example 4
 		
 		\item
-		% TODO: Definition of coverings correct?
-		The site $\ExtremallyDisconnectedSets$ of extremely disconnected compact Hausdorff spaces, where coverings again are jointly surjective families of continuous maps
+		% TODO: Are these precisely the Stone-Cechs of discrete spaces? Np! But every extremally disconnected space is a rectract of such a space
+		The site $\ExtremallyDisconnectedSets$ of extremely disconnected compact Hausdorff spaces, where coverings are finite, jointly surjective families of continuous maps.
+		
+		\item 
+		% TODO: This "definition" os ugly
+		Consider any uncountable strong limit cardinal $\kappa$. We will also need versions $\boundedCHaus{\kappa}$, $\boundedProFiniteSpaces{\kappa}$ and $\boundedExtremallyDisconnectedSets{\kappa}$ of the above sites, where we only consider $\kappa$-small spaces for the underlying categories.
 	\end{enumerate}
 \end{example}
 
