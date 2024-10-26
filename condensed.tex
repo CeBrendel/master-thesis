@@ -7,27 +7,98 @@
 %	- We would need the tools provided by abelian categories to obtain for example long exact sequences (and hence arguments like dimensional shifting). E. g. (Tate's) continuous group cohomology. "Derived categories dont mix well with topology on the underlying algebraic objects"
 %	- Base changes (of e. g. topological modules over topological algebras over some topological field) fail to admit easy constructions
 
-\begin{definition}[Bounded Condensed Categories]
-	\label{Definition: Bounded Condensed Categories}
+% TODO: Define pro-étale site of a point here? Maybe also CHaus and extremally disconnected as sites. It's more natural here. They are maybe not the most principaled sites, so bad examples for where we introduce sites.
+
+% TODO: Fix \kappa an uncountable strong limit cardinal for the whole chapter (? maybe the whole text.)
+
+
+% TODO: More introduction
+
+% TODO: Coverings vs Covers, revêtements et recouverements
+
+% TODO: Pyknotic sets vs condesned sets, in particular set theoretical issues and \kappa constraints.
+
+The goal of this chapter is to introduce the notion of condensed objects. That is to construct a larger and extremely well behaved abelian category $\Condensed{\category C}$ of so called \emph{condensed objects of $\category C$}, for any sufficiently well behaved pair of a $\category C$ with a forgetful functor to topological spaces, which in itself need not be abelian.
+
+% TODO: We only need the forgetful functor when we want to show that X\to \underline X is e. g. faithful
+
+%\begin{definition}[Pro-étale sites]
+%	A morphism $f\colon X\to Y$ of schemes is called \emph{weakly étale} if both $f$ and the diagonal $X \to X\times_Y X$ induced by $f$ are flat.
+%	Let $X$ be a scheme. The \emph{pro-étale site} associated to $X$ is the full subcategory of $\Schemes/X$ of weakly étale morphisms to $X$ whose coverage is given by fpqc (fidèlement plat et quasi-compacte) coverings. 
+%\end{definition}
+
+Initially Clausen and Scholze introduce condensed objects of a category $\category C$ as $\category C$-valued sheaves on $\proetalesite{\ast}$, the \emph{pro-étale site} of a point. This site is a variant of the well known étale site on a scheme, where loosely speaking the étale condition on affine morphisms is relaxed to a pro-étale condition, that is we consider cofiltered limits of pro-étale morphisms instead (\confer construction \ref{Construction: Pro-categories} for a formalization of pro-categories).
+
+The pro-étale site was originally introduced by Bhatt and Scholze in \cite{bhatt2014proetaletopologyschemes} to give a new definition of the derived category of constructible $\ell$-adic sheaves. In this text however, only the pro-étale site of a point will be of interest and as it turns out, this site can equivalently given by the site of profinite sets with finite, jointly surjective families of continuous maps as coverings.
+
+Additionally, to avoid the set theoretic issue of considering a category of functors on a large site (or rather a site with large skeleton), we will require to impose size restrictions on these profinite sets using suitably chosen cardinals. The so obtained categories of $\kappa$-condensed objects can then be glued suitably to obtain the desired category. To this end:
+
+\begin{convention}
+	% TODO: Maybe use this convention throughout the text?
+	Throughout this chapter let $\kappa$ denote an uncountable strong limit cardinal. That is $\kappa$ is uncountable and for any $\lambda < \kappa$ also $2^\lambda < \kappa$. By construction \ref{construction: Beth-numbers and existence of strong limit cardinals} they are ubiquitous.
+\end{convention}
+
+The defining site of $\kappa$-condensed objects is now given by the following definition.
+
+\begin{definition}[The site of $\kappa$-small profinite spaces]
+	The site $\boundedProFiniteSpaces{\kappa}$ is the full subcategory of $\Top$ consists of all $\kappa$-small profinite spaces with coverings given by finite, jointly surjective families of continuous maps. That is families $(f_i\colon S_i \to S)_{i\in I}$ where $I$ is finite and $\bigcup_{i\in I} f_i(S_i) = S$.
+\end{definition}
+
+We can now define the category of $\kappa$-condensed objects.
+
+\begin{definition}[The category of $\kappa$-condensed objects]
+	\label{Definition: categories of kappa-condensed objects}
 	
-	% TODO: Define $\kappa$-completeness. Is this what I want here?
+	% TODO: Define $\kappa$-completeness.
 	
-	Let $\kappa$ be an uncountable strong limit cardinal. For any $\kappa$-complete $\category C$, the topos
+	For any $\kappa$-complete category $\category C$, a $\category C$-valued sheaf on $\boundedProFiniteSpaces{\kappa}$ is called a \emph{$\kappa$-condensed object of $\category C$}. The sheaf category
 		$$\boundedCondensed{\kappa}{\category C}\ldef \Sheaves {\boundedProFiniteSpaces\kappa}{\category C}$$
-	of $\category C$-valued sheaves on the site of $\kappa$-small profinite spaces is called the \emph{category of condensed objects} of $\category C$.
+	is called the \emph{category of $\kappa$-condensed objects} of $\category C$.
 \end{definition}
 
 \begin{remark}
-	% TODO: This should be a proper theorem (see Propositions 2.3 and 2.7)
-	The defining site $\boundedProFiniteSpaces\kappa$ of $\boundedCondensed{\kappa}{\category C}$ in definition \ref{Definition: Bounded Condensed Categories} can be replaced by either $\boundedCHaus \kappa$, the site of $\kappa$-small compact Hausdorff spaces or $\boundedExtremallyDisconnectedSets{\kappa}$, the site of $\kappa$-small extremally disconnected compact Hausdorff spaces. They all yield equivalent topoi.
+	The defining site $\boundedProFiniteSpaces\kappa$ of $\boundedCondensed{\kappa}{\category C}$ in definition \ref{Definition: categories of kappa-condensed objects} can be replaced by either $\boundedCHaus \kappa$, the site of $\kappa$-small compact Hausdorff spaces or $\boundedExtremallyDisconnectedSets{\kappa}$, the site of $\kappa$-small extremally disconnected compact Hausdorff spaces. They all yield equivalent topoi. This is made precise in the following proposition \ref{Proposition: Independence of defining site}.
 \end{remark}
+
+
+% TODO:
+\begin{proposition}
+	\label{Proposition: Independence of defining site}
+	
+	For an uncountable strong limit cardinal $\kappa$, the inclusions of sites
+		$$\boundedExtremallyDisconnectedSets{\kappa} \hookrightarrow \boundedProFiniteSpaces{\kappa}\hookrightarrow \boundedCHaus{\kappa}$$
+	induce for any $\kappa$-complete category $\category C$ equivalences of topoi
+		$$\Sheaves{\boundedCHaus{\kappa}}{\category C} \to \Sheaves{\boundedProFiniteSpaces{\kappa}}{\category C}\to \Sheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\category C}$$
+	by restriction of the sheaves to the smaller site.
+\end{proposition}
 
 \begin{theorem}
 	For uncountable strong limit cardinals $\kappa<\kappa'$ the restriction $\boundedCondensed{\kappa'}{\category C} \to \boundedCondensed{\kappa}{\category C}$ given by the inclusion $\boundedProFiniteSpaces{\kappa} \to \boundedProFiniteSpaces{\kappa'}$ admits a left adjoint $(-)_{\kappa'}$ such that for any condensed object $T$,
 		$$T_{\kappa'} = \sheafification{\left(\tilde S \mapsto \colimit_{\tilde S\to S} T(S)\right)},$$
 	where the (filtered) colimit is taken over all $\kappa$-small profinite spaces $S$ admitting a map from $\tilde S$.
 	
+	% TODO: Define sheafification somewhere
+	
 	% TODO: should I make clear what kind of filterdness this colimit is?
 	
 	% TODO: 1. Fully faithful, 2. Commutes with all colimits, 3. commutes with cofinality-small limits if \category C is nice (look at categories with forgetful functor + left adjoints to Sets? Conservative functor!)
+\end{theorem}
+
+
+\begin{theorem}
+	% TODO: Factor out Grothendiecks Axioms as newcommands
+	The category $\boundedCondensed{\kappa}{\Ab}$ of $\kappa$-condensed abelian groups satisfies Grothendieck's axioms 3, 3*, 4, 4*, 5, and 6. That is:
+	\begin{enumerate}
+		\item[3] all colimits
+		\item[3*] all limits
+		\item[4] arbitrary direct sums
+		\item[4*] arbitrary products
+		\item[5] filtered colimits are exact
+		\item[6] for any set $J$, filtered categories $I_j$ for $j\in J$ and diagrams $i\mapsto M_i$ in $\boundedCondensed{\kappa}{\Ab}$ the natural map
+			$$\colimit_{i\in\prod_{j\in J} I_j} \prod_{j\in J} M_{i_j} \to \prod_{j\in J} \colimit_{i_j \in I_j} M_{i_j}$$
+		is an isomorphism.
+	\end{enumerate}
+	Furthermore, $\boundedCondensed{\kappa}{\Ab}$ admits a collection of compact projective generators.
+	% TODO: Define projective objects
+	% TODO: Define compact objects
 \end{theorem}

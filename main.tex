@@ -32,14 +32,14 @@
 %\usepackage{mathrsfs} % \mathscr
 
 % REFERENCES AND LINKS
-%\usepackage{hyperref}
-%\hypersetup{
-%	colorlinks = true,
-%	citecolor  = blue,
-%	linkcolor  = blue,
-%	filecolor  = blue,      
-%	urlcolor   = blue,
-%}
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks = true,
+	citecolor  = blue,
+	linkcolor  = green, 
+	filecolor  = blue,      
+	urlcolor   = blue,
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -126,6 +126,7 @@
 % TEXT FORMATTING
 \newcommand{\ie}{i.\,e.\ }
 \newcommand{\eg}{e.\,g.\ }
+\newcommand{\confer}{cf.\ }
 %\newcommand{\coolquotes}[1]{{\frqq #1\flqq\,}} % french quotes
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -148,9 +149,10 @@
 %\renewcommand{\P}{ \mathbb{P} }
 %\newcommand{\F}{ \mathbb{F} }
 %\newcommand{\Z}{ \mathbb{Z} }
-%\newcommand{\Q}{ \mathbb{Q} }
-%\newcommand{\R}{ \mathbb{R} }
+\newcommand{\Q}{ \mathbb{Q} }
+\newcommand{\R}{ \mathbb{R} }
 %\newcommand{\C}{ \mathbb{C} }
+\newcommand{\adicsQ}[1]{ {\Q_{#1}} }
 
 
 %\DeclareMathOperator{\Kern}{Ker}
@@ -206,6 +208,8 @@
 \newcommand{\set}{ {\categoryname{\underline{s}et}} }
 \newcommand{\Top}{ {\categoryname{Top}} }
 \newcommand{\Schemes}{ {\categoryname{Schemes}} }
+\newcommand{\Ab}{ {\categoryname{Ab}} }
+\newcommand{\TopAb}{ {\categoryname{TopAb}} }
 
 % LIMITS & COLIMITS
 \newcommand{\ConstantFunctor}[1]{ {{\mathbf 1}_{#1}} }
@@ -229,7 +233,7 @@
 \newcommand{\ProFiniteSpaces}{ {\categoryname{ProFin}} }
 \newcommand{\boundedProFiniteSpaces}[1]{  {\ProFiniteSpaces_{#1}} }
 
-% TODO: Are extremally disconnected sets precisely Stone-Cech compactifications of discrete sets?
+% TODO: Are extremally disconnected sets precisely Stone-Cech compactifications of discrete sets? No! But each such space is a retract of a Stone Cech compactification
 \newcommand{\ExtremallyDisconnectedSets}{ {\stonecechsymbol \categoryname{Disc}} }
 \newcommand{\boundedExtremallyDisconnectedSets}[1]{ {\ExtremallyDisconnectedSets_{#1}} }
 
@@ -380,13 +384,27 @@
 		
 	\end{center}
 	
+	% INTRODUCTION
 	\newpage
-	\include{sites.tex}
+	\include{introduction.tex}
+	
+	% TABLE OF CONTENTS
+	\newpage
+	\tableofcontents
 	
 	\newpage
 	\include{condensed.tex}
 	
+	% BIBLIOGRAPHY
+	\bibliographystyle{plain}
+	\bibliography{refs.bib}
+	
 	% APPENDIX
+	\appendix
+	
+	\newpage
+	\include{sites.tex}
+	
 	\newpage
 	\include{cardinals.tex}
 	

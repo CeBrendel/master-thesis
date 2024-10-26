@@ -31,12 +31,14 @@
 \end{definition}
 
 \begin{construction}[$\beth$-numbers \& strong limit cardinals]
+	\label{construction: Beth-numbers and existence of strong limit cardinals}	
 	Define recursively
 		$$\beth_0 \ldef 0,$$
 	for every ordinal $\alpha$
 		$$\beth_{\alpha + 1} \ldef 2^{\beth_\alpha}$$
 	and finally for $\alpha$ a limit ordinal
 		$$\beth_\alpha \ldef \bigcup_{\alpha' < \alpha} \beth_{\alpha'}.$$
-	Denoting by $\omega$ the order-type of $\N$, we obtain arbitrarily large strong limit cardinals
-		$$\beth_{\omega + \alpha} = \beth_{\alpha + \omega} = \bigcup_{n < \omega} \beth_{\alpha + n}.$$
+	Denoting by $\omega$ the order-type of $\N$, we obtain for each ordinal $\alpha$ then a large strong limit cardinal
+		$$\beth_{\omega + \alpha} = \beth_{\alpha + \omega} = \bigcup_{n < \omega} \beth_{\alpha + n},$$
+	in particular we can construct arbitrarily large uncountable strong limit cardinals.
 \end{construction}

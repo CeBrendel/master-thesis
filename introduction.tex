@@ -1,0 +1,52 @@
+ 
+\section*{Introduction: Why work with condensed mathematics?}
+ 
+We will follow the notes \cite{condenseddotpdf} of Clausen \& Scholze closely and cite them only where it is strictly necessary.
+% TODO: Question for the end: Was it ever necessary? If not, remove this paragraph.
+ 
+The basic question motivating condensed mathematics is:
+\begin{center}
+\glqq{}How to do algebra when the algebraic objects carry a topology?\grqq{}
+\end{center}
+ 
+This question often arises naturally. We list a few scenarios given by Scholze, where the underlying topology of objects is an integral part of the theory.
+\begin{enumerate}
+	\item
+	The Representation theory of topological groups, \eg matrix groups over $\R$ or $\adicsQ p$, where we might be interested in representations given by a continuous action on a Banach space or more generally a topological vector space.
+	
+	\item 
+	Algebraic/analytic geometry over topological fields such as again $\R$ or $\adicsQ p$.
+	
+	\item
+	Constructing cohomological theories explicitly incorporating and respecting the underlying topology, \eg Tate's continuous group cohomology:
+	
+	For a topological group $G$ acting continuously on a topological abelian group $M$, one can construct a complex $C^\bullet(G, M)$ given by $\Hom_\Top(G^n, M)$ in degree $n\ge 0$, yielding cohomology groups $H^n(G, M) \ldef H^n(C^\bullet(G, M))$.
+\end{enumerate}
+ 
+While in many cases solutions have been found to work with this extra structure, in general some problems arise that make life hard. Here are a few examples and why we might care about them:
+\begin{enumerate}
+	\item
+	A frequent problem is that categories of such objects are ill-behaved. A common (and important) example is \eg the category $\TopAb$ of topological abelian groups. While abelian groups on their own of course form an abelian category, this is no longer the case when the groups carry a topology. Indeed consider the natural morphism of topological abelian groups
+	$$(\R, \text{discrete topology}) \to  (\R, \text{natural topology}).$$
+	This is certainly not an isomorphism, yet its kernel and cokernel in $\TopAb$ are trivial -- this is impossible in an abelian category. Hence if we wish to have an ambient abelian category, we would need to alter kernel and cokernel in such a way to explain the failure of being an isomorphism.
+	
+	\item
+	Base changes and tensor products do not generalize well to the topological setting. If $A\to B$ is a morphism of topological $R$ algebras it is in general not clear how to construct a good base change $M\otimes_A^\text{top} B$ of a topological $A$-module $M$. The implications are manifold, \eg in the context of geometry over topological fields, a theory of (quasi)coherent sheaves lacks a base change. Similarly in representation theory if one would like to consider some topological analogue of a $p$-modular system $(F, \mathcal O, k)$, the associated functor of $p$-modular reduction (sending topological modules in characteristic $0$ to topological modules in characteristic $p$) should be a base change along $\mathcal O \twoheadrightarrow \mathcal O/\mathfrak m = k$.
+	
+	\item 
+	Very natural definitions of (co)homology fail to produce satisfactory theories, \ie topological structure does not mix well with the standard theory of derived categories. In \eg Tate's continuous group cohomology a short exact sequence of topological modules fails to produce a long exact sequence in cohomology. Hence the theory does not produce a $\delta$-functor in the sense of Grothendieck and many important homological tools expected from such a theory fail (for example dimensional shifting arguments).
+\end{enumerate}
+ 
+% TODO: Reference algebraic structures https://stacks.math.columbia.edu/tag/007L for algebraic structures and forgetful functors thereof!
+ 
+Suppose we are in the setting where we have a category $\category T$ with a faithful functor $\category T\to\Top$ which reflects isomorphisms. This is supposed to model some algebraic structure on topological spaces, \eg topological abelian rings or groups for which morphisms behave nicely. That is two morphisms can be distinguished by their underlying continuous map and a morphism is an isomorphism if the underlying map is a homeomorphism.
+ 
+Recall that we have the Yoneda embedding
+\begin{align*}
+	\yoneda\colon \Top &\to \Presheaves{\Top}{\Set},\\ X &\mapsto \Hom_\Top(-, X)
+\end{align*}
+which realizes $\Top$ as a certain full subcategory of a presheaf category. Now $\Top$ carries a natural Grothendieck topology given by finite families of jointly surjective continuous maps. That is families $(f_i\colon U_i \to U)_{i\in I}$ where $I$ is finite and $\bigcup_{i\in I} f_i(U_i) = U$. Hence one can ask if $\Hom_\Top(-, X)$ already is a sheaf with respect to that topology.
+$$\yoneda\colon \category T \to \Sheaves{\category T}{\Set}.$$
+% TODO: Don't use subcanonical but rather that we are really dealing with continuous functions, hence everything is sheafy. THen say "in general this is the property of being subcanonical, here is a reference".
+This is the case precisely if the topology on $\category T$ is subcanonical. Hence such a site can be realized as a full subcategory of a sheaf category.
+ 
