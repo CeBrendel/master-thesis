@@ -5,17 +5,21 @@
 
 A site is a generalization of the notion of open sets and covers of a topological space.
 
+% TODO: Explain why large sites are unfavorable and why we are doing the \colim Cond_k(C) stuff.
+
 
 
 \begin{definition}[Coverages \& Sites]
-	% TODO: cover vs covering, recouvrement vs revêtement?
+	% TODO: cover vs covering, recouvrement vs revêtement? Recouvrement is what we want, how does this translate?
+	
+	% TODO: This is technically the definition of a Grothendieck pre-topology.
 	Let $\category C$ be a category. A \emph{coverage} on $\category C$ assigns to each $U \in \category C$ a collection $\Coverings U$ of families $(f_i:U_i \to U)_{i\in I}$ over $U$, called \emph{coverings}, such that:
 	\begin{enumerate}
 		\item
 		Every isomorphism $U\to U$ gives a covering of $U$.
 		
 		\item
-		If $(U_i \to U)_{i\in I}$ and $(V_j \to U_i)_{j \in J_i}$ for each $i\in I$ are covers, then $(V_j \to U_i \to U)_{i \in I, j \in J_i}$ is a covering as well.
+		If $(U_i \to U)_{i\in I}$ and $(V_j \to U_i)_{j \in J_i}$ for each $i\in I$ are coverings, then $(V_j \to U_i \to U)_{i \in I, j \in J_i}$ is a covering as well.
 		
 		\item
 		If $g: U \to V$ is a morphism and $(V_i\to V)_{i\in I}$ a covering of $V$, then the family $(g_i^\ast:U\times_V V_i \to U)_{i \in I}$, induced by pullback along $g$, is a covering of $U$.
@@ -36,41 +40,27 @@ A site is a generalization of the notion of open sets and covers of a topologica
 		% TODO: Is this definition correct?
 		The \emph{(small) Étale site} $\etalesite X$ of a scheme $X$:
 		
-		As a category, $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A cover of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective.
-		
-		\item
-		% TODO: Definition
-		% TODO: fpqc ~ fidèlement plat quasi-compacte, faithfully flat and quasi-compact.
-		The \emph{pro-Étale site} $\proetalesite{X}$ of a scheme $X$:
+		As a category, $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A covering of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective.
 	\end{enumerate}
 	and in particular we will need
 	\begin{enumerate}[resume]
-		% TODO: Are these corverings really supposed to be finite?
-		
-		\item
-		The site $\CHaus$ of compact Hausdorff spaces, where coverings are finite, jointly surjective families of continuous maps.
-		
-		\item
-		% TODO: explicit equivalence ProEtale(ast) ~ ProfiniteSets/Spaces
-		The site $\ProFiniteSpaces$ of profinite spaces, where coverings are finite, jointly surjective families of continuous maps.
-		
-		Note that this site is equivalent to the pro-étale site $\proetalesite{\ast}$ of a point. % TODO: Correct?
-		% TODO: https://ncatlab.org/nlab/show/pro-%C3%A9tale+site, Example 4
-		
-		\item
-		% TODO: Are these precisely the Stone-Cechs of discrete spaces? No! But every extremally disconnected space is a rectract of such a space
-		The site $\ExtremallyDisconnectedSets$ of extremely disconnected compact Hausdorff spaces, where coverings are finite, jointly surjective families of continuous maps.
+		\item 
+		On each of the categories
+			$$\ExtremallyDisconnectedSets \subseteq \ProFiniteSpaces \subseteq \CHaus$$
+		of extremely disconnected spaces, profinite spaces and compact Hausdorff spaces, we can define compatible sites by declaring coverings to be finite, jointly surjective families of continuous maps. We will also need the following variants:
 		
 		\item 
 		% TODO: This "definition" is ugly
-		Consider any uncountable strong limit cardinal $\kappa$. We will also need versions $\boundedCHaus{\kappa}$, $\boundedProFiniteSpaces{\kappa}$ and $\boundedExtremallyDisconnectedSets{\kappa}$ of the above sites, where we only consider $\kappa$-small spaces for the underlying categories.
+		Consider any uncountable strong limit cardinal $\kappa$. The bounded categories
+			$$\boundedExtremallyDisconnectedSets{\kappa}\subseteq \boundedProFiniteSpaces{\kappa}\subseteq \boundedCHaus{\kappa}$$
+		where all spaces are $\kappa$-small admit coverages again by finite families of jointly surjective continuous maps as coverings.
 	\end{enumerate}
 \end{example}
 
 \begin{definition}[Presheaves and sheaves on a site]
 	Consider a site $\category C$ and a category $\category D$ closed under limits.
 	
-	A \emph{$\category D$-valued presheaf} on $\category C$ is a functor $\op{\category C} \to \category D$. If in addition for each $U \in \category C$ and each cover $(f_i \colon U_i \to U)_i$ of $U$ the natural morphism
+	A \emph{$\category D$-valued presheaf} on $\category C$ is a functor $\op{\category C} \to \category D$. If in addition for each $U \in \category C$ and each covering $(f_i \colon U_i \to U)_i$ of $U$ the natural morphism
 	$$\begin{tikzcd}
 		\sheaf F(U) \ar[r] &\Eq\Bigg(\prod_i \sheaf F(U_i) \ar[r, shift left=1.1] \ar[r, shift right=1.1] &\prod_{i, j} \sheaf F(U_i \times_U U_j)\Bigg)
 	\end{tikzcd}$$
