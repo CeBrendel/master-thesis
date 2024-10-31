@@ -27,18 +27,16 @@ The goal of this chapter is to introduce the notion of condensed objects. That i
 %	Let $X$ be a scheme. The \emph{pro-étale site} associated to $X$ is the full subcategory of $\Schemes/X$ of weakly étale morphisms to $X$ whose coverage is given by fpqc (fidèlement plat et quasi-compacte) coverings. 
 %\end{definition}
 
-Initially Clausen and Scholze introduce condensed objects of a category $\category C$ as $\category C$-valued sheaves on $\proetalesite{\ast}$, the \emph{pro-étale site} of a point. This site is a variant of the well known étale site on a scheme, where loosely speaking the étale condition on affine morphisms is relaxed to a pro-étale condition, that is we consider cofiltered limits of pro-étale morphisms instead (\confer construction \ref{Construction: Pro-categories} for a formalization of pro-categories).
+One would like to define condensed objects of a category $\category C$ simply as $\category C$-valued sheaves on the site $\ProFiniteSpaces$ of profinite sets. We know that $\ProFiniteSpaces$ is an (essentially) large category. Since it is in general a bad idea to consider categories of functors (in particular sheaves) defined on a large category, this should be avoided. % TODO: Why is it bad?
 
-The pro-étale site was originally introduced by Bhatt and Scholze in \cite{bhatt2014proetaletopologyschemes} to give a new definition of the derived category of constructible $\ell$-adic sheaves. In this text however, only the pro-étale site of a point will be of interest and as it turns out, this site can equivalently given by the site of profinite sets with finite, jointly surjective families of continuous maps as coverings.
-
-Additionally, to avoid the set theoretic issue of considering a category of functors on a large site (or rather a site with large skeleton), we will require to impose size restrictions on these profinite sets using suitably chosen cardinals. The so obtained categories of $\kappa$-condensed objects can then be glued suitably to obtain the desired category. To this end:
+Instead we will impose size restrictions on these profinite sets using suitably chosen cardinals. This results in the sites in question being essentially small. The so obtained (increasingly \glqq{}finer\frqq{}) categories of $\kappa$-condensed objects can then be glued suitably to obtain the desired category. To this end:
 
 \begin{convention}
 	% TODO: Maybe use this convention throughout the text?
 	Throughout this chapter let $\kappa$ denote an uncountable strong limit cardinal. That is $\kappa$ is uncountable and for any $\lambda < \kappa$ also $2^\lambda < \kappa$. By construction \ref{construction: Beth-numbers and existence of strong limit cardinals} they are ubiquitous.
 \end{convention}
 
-The defining site of $\kappa$-condensed objects is now given by the following definition.
+Using this convention we can now give a definition of the required sites.
 
 \begin{definition}[The site of $\kappa$-small profinite spaces]
 	The site $\boundedProFiniteSpaces{\kappa}$ is the full subcategory of $\Top$ consists of all $\kappa$-small profinite spaces with coverings given by finite, jointly surjective families of continuous maps. That is families $(f_i\colon S_i \to S)_{i\in I}$ where $I$ is finite and $\bigcup_{i\in I} f_i(S_i) = S$.
@@ -55,6 +53,17 @@ We can now define the category of $\kappa$-condensed objects.
 		$$\boundedCondensed{\kappa}{\category C}\ldef \Sheaves {\boundedProFiniteSpaces\kappa}{\category C}$$
 	is called the \emph{category of $\kappa$-condensed objects} of $\category C$.
 \end{definition}
+
+\begin{remark}[Functoriality in $\kappa$]
+	Suppose $\kappa'$ is another uncountable strong limit cardinal and that $\kappa' > \kappa$. Consider the map of sites $\iota\colon \ProFiniteSpaces{\kappa'} \to  \ProFiniteSpaces{\kappa}$ given by the natural inclusion $\iota^\top\colon \ProFiniteSpaces{\kappa} \hookrightarrow \ProFiniteSpaces{\kappa'}$ of the underlying categories. Restriction to the smaller site gives the direct image functor
+		$$\iota_\ast\colon\boundedCondensed{\kappa'}{\category C} \to \boundedCondensed{\kappa}{\category C}.$$
+	Its left adjoint $\iota^\ast$, the inverse image is given by
+	\begin{align*}
+		\boundedCondensed{\kappa}{\category C} &\to \boundedCondensed{\kappa'}{\category C},\\
+		T &\mapsto \sheafification{\left(\tilde S \to \colimit_{\tilde S \to S} T(S)\right)}
+	\end{align*}
+	where the colimit is filtered and taken over all $\kappa$-small profinite set with a map from $\tilde S$. The inverse image is fully faithful and commutes with all colimits. Additionally it commutes with all $\lambda$-small limits, where $\lambda$ is the cofinality of $\kappa$.
+\end{remark}
 
 \begin{remark}
 	The defining site $\boundedProFiniteSpaces\kappa$ of $\boundedCondensed{\kappa}{\category C}$ in definition \ref{Definition: categories of kappa-condensed objects} can be replaced by either $\boundedCHaus \kappa$, the site of $\kappa$-small compact Hausdorff spaces or $\boundedExtremallyDisconnectedSets{\kappa}$, the site of $\kappa$-small extremally disconnected compact Hausdorff spaces. They all yield equivalent topoi. This is made precise in the following proposition \ref{Proposition: Independence of defining site}.
