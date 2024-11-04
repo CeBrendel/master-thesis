@@ -7,6 +7,7 @@ A site is a generalization of the notion of open sets and covers of a topologica
 
 % TODO: Explain why large sites are unfavorable and why we are doing the \colim Cond_k(C) stuff.
 
+% TODO: Reference everything (maybe Categories & Sheaves, Shapiro?). Fact check everything. There are some subtleties in the definitions.
 
 
 \begin{definition}[Coverages \& Sites]
@@ -42,28 +43,42 @@ A site is a generalization of the notion of open sets and covers of a topologica
 		
 		As a category, $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A covering of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective.
 	\end{enumerate}
-	and in particular we will need
-	\begin{enumerate}[resume]
-		\item 
-		On each of the categories
-			$$\ExtremallyDisconnectedSets \subseteq \ProFiniteSpaces \subseteq \CHaus$$
-		of extremely disconnected spaces, profinite spaces and compact Hausdorff spaces, we can define compatible sites by declaring coverings to be finite, jointly surjective families of continuous maps. We will also need the following variants:
-		
-		\item 
-		% TODO: This "definition" is ugly
-		Consider any uncountable strong limit cardinal $\kappa$. The bounded categories
-			$$\boundedExtremallyDisconnectedSets{\kappa}\subseteq \boundedProFiniteSpaces{\kappa}\subseteq \boundedCHaus{\kappa}$$
-		where all spaces are $\kappa$-small admit coverages again by finite families of jointly surjective continuous maps as coverings.
-	\end{enumerate}
+%	and in particular we will need
+%	\begin{enumerate}[resume]
+%		\item 
+%		On each of the categories
+%			$$\ExtremallyDisconnectedSets \subseteq \ProFiniteSpaces \subseteq \CHaus$$
+%		of extremely disconnected spaces, profinite spaces and compact Hausdorff spaces respectively, we can define compatible sites by declaring coverings to be finite, jointly surjective families of continuous maps. We will also need the following variants:
+%		
+%		\item 
+%		% TODO: This "definition" is ugly
+%		Consider any uncountable strong limit cardinal $\kappa$. The categories
+%			$$\boundedExtremallyDisconnectedSets{\kappa}\subseteq \boundedProFiniteSpaces{\kappa}\subseteq \boundedCHaus{\kappa}$$
+%		where all spaces are $\kappa$-small admit coverages again by finite families of jointly surjective continuous maps as coverings.
+%	\end{enumerate}
 \end{example}
 
 \begin{definition}[Presheaves and sheaves on a site]
-	Consider a site $\category C$ and a category $\category D$ closed under limits.
+	Consider a site $\category C$ and a complete category $\category D$.
 	
-	A \emph{$\category D$-valued presheaf} on $\category C$ is a functor $\op{\category C} \to \category D$. If in addition for each $U \in \category C$ and each covering $(f_i \colon U_i \to U)_i$ of $U$ the natural morphism
+	A \emph{$\category D$-valued presheaf on $\category C$} is a functor $\op{\category C} \to \category D$. Morphisms of presheaves are natural transformations. Hence we obtain the category $\Presheaves{\category C}{\category D}$ of $\category D$-valued presheaves on $\category C$ by means of the functor category $\FunctorCategory{\op{\category C}}{\category D}$.
+	
+	Consider a such a presheaf $\sheaf F$. If for each $U \in \category C$ and each covering $(f_i \colon U_i \to U)_i$ of $U$ the natural morphism
 	$$\begin{tikzcd}
 		\sheaf F(U) \ar[r] &\Eq\Bigg(\prod_i \sheaf F(U_i) \ar[r, shift left=1.1] \ar[r, shift right=1.1] &\prod_{i, j} \sheaf F(U_i \times_U U_j)\Bigg)
 	\end{tikzcd}$$
-	is an isomorphism, then $\sheaf F$ is called a \emph{$\category D$-valued sheaf} on $\category C$.
+	is an isomorphism, then $\sheaf F$ is called a $\category D$-valued \emph{sheaf} on $\category C$. We obtain the full subcategory
+		$$\Sheaves{\category C}{\category D} \subseteq \Presheaves{\category C}{\category D}$$
+	of $\category D$-valued sheaves on $\category C$.
 \end{definition}
 
+\begin{definition}[Sheafification]
+	For a site $\category C$ and a complete category $\category D$ the inclusion $\Sheaves{\category C}{\category D} \to \Presheaves{\category C}{\category D}$ of sheaves into presheaves has a left adjoint
+		$$\sheafification{-}\colon \Presheaves{\category C}{\category D} \to \Sheaves{\category C}{\category D}$$
+	called \emph{sheafification}.
+\end{definition}
+
+If $f\colon X \to Y$ is a map of topological spaces, then by taking preimages under $f$ we obtain a functor $f^{-1}\colon \Open Y \to \Open X$ mapping unions to unions and covers to covers. This inspires the following definition:
+\begin{definition}[Maps of sites]
+	A map $f\colon \category C \to \category D$ of sites is a functor $f^{-1}\colon \category D \to \category C$ commuting with finite limits and mapping covers to covers.
+\end{definition}
