@@ -3,7 +3,7 @@
 
 \label{Section: Sites and Topoi}
 
-A site is a generalization of the notion of open sets and covers of a topological space.
+A site is a generalization of the notion of open sets and their covers in topological space. A site provides the minimal amount of structure needed to construct a theory of sheaves. Open sets and their inclusions are modeled by a category, while covers are specified as extra datum associated to this category.
 
 % TODO: Explain why large sites are unfavorable and why we are doing the \colim Cond_k(C) stuff.
 
@@ -14,49 +14,39 @@ A site is a generalization of the notion of open sets and covers of a topologica
 	% TODO: cover vs covering, recouvrement vs revêtement? Recouvrement is what we want, how does this translate?
 	
 	% TODO: This is technically the definition of a Grothendieck pre-topology.
-	Let $\category C$ be a category. A \emph{coverage} on $\category C$ assigns to each $U \in \category C$ a collection $\Coverings U$ of families $(f_i:U_i \to U)_{i\in I}$ over $U$, called \emph{coverings}, such that:
+	Let $\category C$ be a category. A \emph{coverage} on $\category C$ assigns to each $U \in \category C$ a collection $\Covers U$ of families $(f_i:U_i \to U)_{i\in I}$ over $U$, called \emph{covers}, such that:
 	\begin{enumerate}
 		\item
-		Every isomorphism $U\to U$ gives a covering of $U$.
+		Every isomorphism $U\to U$ gives a cover of $U$.
 		
 		\item
-		If $(U_i \to U)_{i\in I}$ and $(V_j \to U_i)_{j \in J_i}$ for each $i\in I$ are coverings, then $(V_j \to U_i \to U)_{i \in I, j \in J_i}$ is a covering as well.
+		If $(U_i \to U)_{i\in I}$ and $(V_j \to U_i)_{j \in J_i}$ for each $i\in I$ are covers, then $(V_j \to U_i \to U)_{i \in I, j \in J_i}$ is a cover as well.
 		
 		\item
-		If $g: U \to V$ is a morphism and $(V_i\to V)_{i\in I}$ a covering of $V$, then the family $(g_i^\ast:U\times_V V_i \to U)_{i \in I}$, induced by pullback along $g$, is a covering of $U$.
+		If $g: U \to V$ is a morphism and $(V_i\to V)_{i\in I}$ a cover of $V$, then the family $(g_i^\ast\colon U\times_V V_i \to U)_{i \in I}$, induced by pullback along $g$, is a cover of $U$.
 	\end{enumerate}
 	
 	A category equipped with a coverage is called a \emph{site}.
 \end{definition}
 
-\begin{example}[Examples of Sites]
-	Some common examples are
-	% TODO: Define jointly surjective,
-	% TODO: Check the three properties for coverings?
+\begin{example}[Examples of sites]
+	We now give two important (classes of) examples of sites.
+	% TODO: Check the three properties for covers?
 	\begin{enumerate}
 		\item
-		Every topological space $X$ with its associated category $\Open X$ of open sets naturally admits the structure of a site. Indeed for every open $U \in \Open X$ call a family $(U_i \to U)_{i \in I}$ a covering of $U$ if and only if $U = \bigcup_{i \in I} U_i$. 
+		Every topological space $X$ with its associated category $\Open X$ of open sets naturally admits the structure of a site. Indeed for every open $U \in \Open X$ call a family $(U_i \to U)_{i \in I}$ a cover of $U$ if and only if $U = \bigcup_{i \in I} U_i$. 
 		
 		\item	
 		% TODO: Is this definition correct?
 		The \emph{(small) Étale site} $\etalesite X$ of a scheme $X$:
 		
-		As a category, $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A covering of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective.
+		As a category, $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A cover of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective.
 	\end{enumerate}
-%	and in particular we will need
-%	\begin{enumerate}[resume]
-%		\item 
-%		On each of the categories
-%			$$\ExtremallyDisconnectedSets \subseteq \ProFiniteSpaces \subseteq \CHaus$$
-%		of extremely disconnected spaces, profinite spaces and compact Hausdorff spaces respectively, we can define compatible sites by declaring coverings to be finite, jointly surjective families of continuous maps. We will also need the following variants:
-%		
-%		\item 
-%		% TODO: This "definition" is ugly
-%		Consider any uncountable strong limit cardinal $\kappa$. The categories
-%			$$\boundedExtremallyDisconnectedSets{\kappa}\subseteq \boundedProFiniteSpaces{\kappa}\subseteq \boundedCHaus{\kappa}$$
-%		where all spaces are $\kappa$-small admit coverages again by finite families of jointly surjective continuous maps as coverings.
-%	\end{enumerate}
 \end{example}
+
+We can now define presheaves and sheaves on a site. Inspired by the example of a topological space and its category of open sets, a presheaf should map each object of the underlying site (\ie open sets) to an object of a certain category (\eg $\Set$) while morphisms (\ie inclusions of open sets) should be mapped to morphisms in a contravariant manner (\ie to \emph{restriction maps} between these associated objects). Hence presheaves should be contravariant functors on the site.
+
+A presheaf is now called a sheaf if it respects covers. In essence if $U_i\to U$ is a cover then the values of the (pre)sheaf on $U$ should be precisely determined by (glueable -- that is they agree on intersections) values on each of the $U_i$. The analogue of the intersection of $U_i$ and $U_j$ inside of $U$ is now modeled by the fiber product $U_i \times_U U_j$.
 
 \begin{definition}[Presheaves and sheaves on a site]
 	Consider a site $\category C$ and a complete category $\category D$.
@@ -72,16 +62,20 @@ A site is a generalization of the notion of open sets and covers of a topologica
 	of $\category D$-valued sheaves on $\category C$.
 \end{definition}
 
+As we are used to there exists a well behaved notion of turning a presheaf into a sheaf.
+
 \begin{definition}[Sheafification]
 	For a site $\category C$ and a complete category $\category D$ the inclusion $\Sheaves{\category C}{\category D} \to \Presheaves{\category C}{\category D}$ of sheaves into presheaves has a left adjoint
 		$$\sheafification{-}\colon \Presheaves{\category C}{\category D} \to \Sheaves{\category C}{\category D}$$
 	called \emph{sheafification}.
 \end{definition}
 
-If $f\colon X \to Y$ is a map of topological spaces, then by taking preimages under $f$ we obtain a functor $f^{-1}\colon \Open Y \to \Open X$ mapping unions to unions and covers to covers. This inspires the following definition:
+If $f\colon X \to Y$ is a map of topological spaces, then by taking preimages under $f$ we obtain a functor $f^{-1}\colon \Open Y \to \Open X$ mapping unions to unions and covers to covers. Since we are dealing with the sites associated to $X$ and $Y$ only have access to open sets, not elements thereof. Hence this map $f^{-1}$ should determine a map of sites (albeit in the wrong direction). This inspires the following definition:
 \begin{definition}[Maps of sites]
 	A map $f\colon \category C \to \category D$ of sites is a functor $f^t\colon \category D \to \category C$ commuting with finite limits and mapping covers to covers.
 \end{definition}
+
+Now having introduced maps of sites we can of course ask to transport sheaves along them. As with topological spaces, if $f\colon X\to Y$ is a continuous map and $\sheaf F$ is a sheaf on $X$, we easily obtain a sheaf on $Y$ by simply setting $f_\ast\sheaf F(V) \coloneqq F(f^{-1}(V))$. This works since taking preimages maps open sets to open sets and preserves inclusions. Since in the general case taking preimages is modeled by the functor $f^t$, we obtain the following analogue.
 
 \begin{definition}[Direct images]
 	Let $f\colon \category C\to \category C'$ be a map of sites and $\category D$ a complete category. The functor
@@ -92,17 +86,21 @@ If $f\colon X \to Y$ is a map of topological spaces, then by taking preimages un
 	is called the \emph{direct image}.
 \end{definition}
 
+Similarly one can ask to transport sheaves in the other direction. As for topological spaces, this provides problems. If one tries to mimic the definition of the direct image by setting $f^{-1}\sheaf F(U) \coloneqq \sheaf F(f(U))$ one immediately runs into the problem that $f$ need not be open, \ie map open sets to open sets. Hence $f(U)$ might not be open an $\sheaf F(f(U))$ is ill-defined. Abstractly the solution comes from simply requesting a functor $f^{-1} \ladj f_\ast$ left adjoined to the direct image. More concretely, one can try to approximate $f(U)$ by open sets. More precisely one approximates $f(U)$ from above by taking open sets $V$ such that $f(U)\subseteq V\cap \Image f \subseteq V$ and glues the values $\sheaf F(V)$ suitably. In the general case this is described by a kind of cofiltered colimit given by a comma-category.
+
 \begin{proposition}[Inverse images]
 	\label{Proposition: Existence of inverse image}
 	Let $f\colon \category C\to \category C'$ be a map of sites and $\category D$ a complete category. There exists a functor $f^{-1} \ladj f_\ast$ left adjoined to the direct image, called the \emph{inverse image}. 
 	
-	For $U \in \category C$ define the category $I_U$ with objects $\{(V, \phi)\setseparator V\in\category C', \phi\colon U \to f^t(V)\}$ and morphism $\Hom_{I_U}((V, \phi), (V', \phi')) = \{g\colon V\to V'\setseparator g\circ \phi = \phi'\}$. Let $\sheaf F$ be a sheaf on $\category C'$, we obtain the inverse image as the sheafification
+	More precisely for each $U \in \category C$ define the category $I_U$ with objects $\{(V, \phi)\setseparator V\in\category C', \phi\colon U \to f^t(V)\}$ and morphism $\Hom_{I_U}((V, \phi), (V', \phi')) = \{g\colon V\to V'\setseparator g\circ \phi = \phi'\}$. Let $\sheaf F$ be a sheaf on $\category C'$, we obtain the inverse image as the sheafification
 		$$f^{-1}\sheaf F = \sheafification{U\mapsto \colimit_{(V, \phi) \in I_U} \sheaf F(V)}.$$
-	Notice how each $g\colon U\to U'$ in $\category C$ functorially induces a morphism $I_U \to I_{U'}, (V, \phi)\mapsto (V, \phi\circ g)$, so the rule above similarly extends to morphisms.
+	Notice how each morphism $g\colon U\to U'$ in $\category C$ functorially induces a morphism $I_U \to I_{U'}, (V, \phi)\mapsto (V, \phi\circ g)$, so the rule above similarly extends to morphisms, hence prior to sheafification we really obtain a presheaf.
 \end{proposition}
 
+In the special case where one site is a full subsite of the other the situation is a bit more straightforward. For topological spaces this corresponds to pulling back from a coarser topology along the identity. In this case we cover $f(U)=U$ by open sets $V$ in the coarser topology.
+
 \begin{remark}[Inverse images for inclusions]
-	If $f\colon\category C \to \category C'$ is the map corresponding to a inclusion $\category C'\subseteq \category C$ then the categories $I_U$ considered in proposition \ref{Proposition: Existence of inverse image} drastically simplify and we are justified in writing
+	If $f\colon\category C \to \category C'$ is the map of sites corresponding to a inclusion $\category C'\subseteq \category C$ then the categories $I_U$ considered in proposition \ref{Proposition: Existence of inverse image} drastically simplify and we are justified in writing
 		$$f^{-1}\sheaf F = \sheafification{U\mapsto \colimit_{\substack{U\to V\\V\in \category C'}} \sheaf F(V)}$$
 	for any sheaf $\sheaf F$.
 \end{remark}
