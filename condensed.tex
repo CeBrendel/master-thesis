@@ -2,34 +2,19 @@
 \section{Condensed}
 \label{Section: Condensed}
 
-% TODO: Introduction:
-%	- TopAb or TopRMod dont form abelian categories
-%	- We would need the tools provided by abelian categories to obtain for example long exact sequences (and hence arguments like dimensional shifting). E. g. (Tate's) continuous group cohomology. "Derived categories dont mix well with topology on the underlying algebraic objects"
-%	- Base changes (of e. g. topological modules over topological algebras over some topological field) fail to admit easy constructions
-
 % TODO: Define pro-étale site of a point here? Maybe also CHaus and extremally disconnected as sites. It's more natural here. They are maybe not the most principaled sites, so bad examples for where we introduce sites.
 
-% TODO: Fix \kappa an uncountable strong limit cardinal for the whole chapter (? maybe the whole text.)
-
-
-% TODO: More introduction
-
-% TODO: Coverings vs Covers, revêtements et recouverements
+% TODO: Fix \kappa an uncountable strong limit cardinal for the whole text?
 
 % TODO: Pyknotic sets vs condesned sets, in particular set theoretical issues and \kappa constraints.
 
-The goal of this chapter is to introduce the notion of condensed objects. That is to construct a larger and extremely well behaved abelian category $\Condensed{\category C}$ of so called \emph{condensed objects of $\category C$}, for any sufficiently well behaved pair of a $\category C$ with a forgetful functor to topological spaces, which in itself need not be abelian.
+%The goal of this chapter is to introduce the notion of condensed objects. That is to construct a larger and extremely well behaved abelian category $\Condensed{\category C}$ of so called \emph{condensed objects of $\category C$}, for any sufficiently well behaved pair of a $\category C$ with a forgetful functor to topological spaces, which in itself need not be abelian.
 
 % TODO: We only need the forgetful functor when we want to show that X\to \underline X is e. g. faithful
 
-%\begin{definition}[Pro-étale sites]
-%	A morphism $f\colon X\to Y$ of schemes is called \emph{weakly étale} if both $f$ and the diagonal $X \to X\times_Y X$ induced by $f$ are flat.
-%	Let $X$ be a scheme. The \emph{pro-étale site} associated to $X$ is the full subcategory of $\Schemes/X$ of weakly étale morphisms to $X$ whose coverage is given by fpqc (fidèlement plat et quasi-compacte) coverings. 
-%\end{definition}
+One would like to define condensed objects of a category $\category C$ simply as $\category C$-valued sheaves on the site $\ProFiniteSpaces$ of profinite sets. We know that $\ProFiniteSpaces$ is an (essentially) large category. Since it is in general a bad idea to consider categories of functors (in particular sheaves) defined on a large category (cf \ref{blabla}), this should be avoided. % TODO: Why is it bad?
 
-One would like to define condensed objects of a category $\category C$ simply as $\category C$-valued sheaves on the site $\ProFiniteSpaces$ of profinite sets. We know that $\ProFiniteSpaces$ is an (essentially) large category. Since it is in general a bad idea to consider categories of functors (in particular sheaves) defined on a large category, this should be avoided. % TODO: Why is it bad?
-
-Instead we will impose size restrictions on these profinite sets using suitably chosen cardinals. This results in the sites in question being essentially small. The so obtained (increasingly \glqq{}finer\frqq{}) categories of $\kappa$-condensed objects can then be glued suitably to obtain the desired category. To this end:
+Instead we will impose size restrictions on these profinite sets using suitably chosen cardinals. This results in the sites in question being essentially small. The so obtained (increasingly \glqq{}finer\grqq{}) categories of $\kappa$-condensed objects can then be glued suitably to obtain the desired category. To this end:
 
 \begin{convention}
 	% TODO: Maybe use this convention throughout the text?
@@ -54,23 +39,27 @@ We can now define the category of $\kappa$-condensed objects.
 	is called the \emph{category of $\kappa$-condensed objects} of $\category C$.
 \end{definition}
 
-\begin{remark}[Functoriality in $\kappa$]
-	Suppose $\kappa'$ is another uncountable strong limit cardinal and that $\kappa' > \kappa$. Consider the map of sites $\iota\colon \ProFiniteSpaces{\kappa'} \to  \ProFiniteSpaces{\kappa}$ given by the natural inclusion $\iota^\top\colon \ProFiniteSpaces{\kappa} \hookrightarrow \ProFiniteSpaces{\kappa'}$ of the underlying categories. Restriction to the smaller site gives the direct image functor
-		$$\iota_\ast\colon\boundedCondensed{\kappa'}{\category C} \to \boundedCondensed{\kappa}{\category C}.$$
-	Its left adjoint $\iota^\ast$, the inverse image is given by
-	\begin{align*}
-		\boundedCondensed{\kappa}{\category C} &\to \boundedCondensed{\kappa'}{\category C},\\
-		T &\mapsto \sheafification{\left(\tilde S \to \colimit_{\tilde S \to S} T(S)\right)}
-	\end{align*}
-	where the colimit is filtered and taken over all $\kappa$-small profinite set with a map from $\tilde S$. The inverse image is fully faithful and commutes with all colimits. Additionally it commutes with all $\lambda$-small limits, where $\lambda$ is the cofinality of $\kappa$.
-\end{remark}
+\begin{proposition}[Functoriality in $\kappa$]
+	Suppose $\kappa'$ is another uncountable strong limit cardinal and that $\kappa' > \kappa$. Consider the map of sites $i\colon \ProFiniteSpaces{\kappa'} \to  \ProFiniteSpaces{\kappa}$ given by the natural inclusion $\ProFiniteSpaces{\kappa} \hookrightarrow \ProFiniteSpaces{\kappa'}$ of the underlying categories. The inverse image $\iota^{-1}\colon \boundedCondensed{\kappa}{\Set} \to \boundedCondensed{\kappa'}{\Set}$ is fully faithful and commutes with all colimits. Additionally it commutes with all $\lambda$-small limits, where $\lambda$ is the cofinality of $\kappa$. By proposition \ref{Proposition: Existence of inverse image} and remark \ref{Remark: Inverse images for inclusions} we obtain the representation
+		$$i^{-1}T = \sheafification{\tilde S \to \colimit_{\tilde S \to S} T(S)}$$
+	for any $\kappa$-condensed set $T$, where the colimit is filtered and runs along all $\kappa$-small $S$ with a map $\tilde S\to S$.
+	
+	% TODO: Theorem applies verbatim (except the cofinality-continuity) to any category with filtered colimits. If one wants this continuity as well one has to be careful. If there is a conservatve forgetful functor to sets that is continuous and commutes with filtered colimits then it works (eg rings, groups, modules, ...)
+\end{proposition}
+
+\begin{proof}
+	% TODO: Fill gaps!
+	1. As a left adjoint, $i^{-1}$ commutes with all colimits.
+	
+	2. Since a left adjoint $i^{-1}\ladj i_\ast$ is fully faithful if and only if its unit $\id \Rightarrow i_\ast\circ i^{-1}$ is an isomorphism, we will check that.
+	
+	3. Show $\lambda$-continuity.
+\end{proof}
 
 \begin{remark}
 	The defining site $\boundedProFiniteSpaces\kappa$ of $\boundedCondensed{\kappa}{\category C}$ in definition \ref{Definition: categories of kappa-condensed objects} can be replaced by either $\boundedCHaus \kappa$, the site of $\kappa$-small compact Hausdorff spaces or $\boundedExtremallyDisconnectedSets{\kappa}$, the site of $\kappa$-small extremally disconnected compact Hausdorff spaces. They all yield equivalent topoi. This is made precise in the following proposition \ref{Proposition: Independence of defining site}.
 \end{remark}
 
-
-% TODO:
 \begin{proposition}
 	\label{Proposition: Independence of defining site}
 	
@@ -79,20 +68,9 @@ We can now define the category of $\kappa$-condensed objects.
 	induce for any $\kappa$-complete category $\category C$ equivalences of topoi
 		$$\Sheaves{\boundedCHaus{\kappa}}{\category C} \to \Sheaves{\boundedProFiniteSpaces{\kappa}}{\category C}\to \Sheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\category C}$$
 	by restriction of the sheaves to the smaller site.
+	
+	%TODO: Give the simplifications of the sheaf conditions here
 \end{proposition}
-
-\begin{theorem}
-	For uncountable strong limit cardinals $\kappa<\kappa'$ the restriction $\boundedCondensed{\kappa'}{\category C} \to \boundedCondensed{\kappa}{\category C}$ given by the inclusion $\boundedProFiniteSpaces{\kappa} \to \boundedProFiniteSpaces{\kappa'}$ admits a left adjoint $(-)_{\kappa'}$ such that for any condensed object $T$,
-		$$T_{\kappa'} = \sheafification{\left(\tilde S \mapsto \colimit_{\tilde S\to S} T(S)\right)},$$
-	where the (filtered) colimit is taken over all $\kappa$-small profinite spaces $S$ admitting a map from $\tilde S$.
-	
-	% TODO: Define sheafification somewhere
-	
-	% TODO: should I make clear what kind of filterdness this colimit is?
-	
-	% TODO: 1. Fully faithful, 2. Commutes with all colimits, 3. commutes with cofinality-small limits if \category C is nice (look at categories with forgetful functor + left adjoints to Sets? Conservative functor!)
-\end{theorem}
-
 
 \begin{theorem}
 	% TODO: Factor out Grothendiecks Axioms as newcommands
