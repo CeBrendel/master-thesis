@@ -1,10 +1,60 @@
 \section{General topology}
 
-\subsection{Stone-\v Cech-compactification}
-
 % TODO: Extremally disconnected sets, and that they are projective
 
+\subsection{Profinite sets}
+
+\begin{definition}[Total disconnectedness]
+	A topological space $X$ is called \emph{totally disconnected} if every connected component of $X$ is a point.
+\end{definition}
+
+\begin{definition}[Profinite sets]
+	A totally disconnected, compact Hausdorff space is called a \emph{Stone space}, a \emph{profinite space} or a \emph{profinite set}. In this text we will call them profinite sets.
+\end{definition}
+
+\begin{remark}
+	Technically Stone spaces, profinite spaces and profinite sets all form different (but equivalent) categories. As the name hints at, profinite sets are projective limits of finite sets, so the objects of the pro-category $\ProCategory{\set}$ (\confer construction \ref{Construction: Pro-categories}). Similarly profinite spaces are given by the pro-category on the full subcategory of $\Top$ of all finite discrete spaces (which is of course equivalent to $\set$). As any totally disconnected compact Hausdorff space can be written as a limit over finite discrete spaces, and any such limit is totally disconnected and compact Hausdorff, these categories ate all equivalent. % TODO: Get reference for last statement
+\end{remark}
+
+\begin{definition}[Extremal disconnectedness]
+	A topological space $X$ is called \emph{extremally disconnected} if the closure of any open set in $X$ is again open.
+\end{definition}
+
+\begin{theorem}[Gleason '58; extremally disconnected spaces are projective]
+	% TODO: Give reference. See here: https://en.wikipedia.org/wiki/Extremally_disconnected_space
+	The projective objects of $\CHaus$ are precisely the extremally disconnected compact Hausdorff spaces.
+\end{theorem}
+
+\begin{corollary}
+	Let $\kappa$ be a cardinal. Recall that the categories $\ProFiniteSpaces$, $\boundedCHaus{\kappa}$ and $\boundedProFiniteSpaces{\kappa}$ are full subcategories of $\CHaus$. Thus any extremally disconnected space in one of these categories is projective.
+\end{corollary}
+
+
+\subsection{Compactly generated spaces}
+
+\begin{definition}[Final topologies]
+	Let $X$ be a set and $(f_i\colon X_i \to X)_{i\in I}$ a family of functions into $X$. The finest topology on $X$ such that all maps $f_i$ are continuous is called the \emph{final topology}. Equivalently the final topology is the collection of sets $U\subseteq X$ such that $f_i^{-1}(U)$ is open in $X_i$ for any $i\in I$. That is a subset of $X$ is open if and only if its preimage under any $f_i$ is open.
+\end{definition}
+
+\begin{definition}[Compactly generated spaces]
+	Let $\kappa$ be a cardinal. A topological space $(X, \mathcal T)$ is called \emph{$\kappa$-compactly generated}, if $\mathcal T$ is the final topology induced by all continuous maps $S \to X$ from $\kappa$-small compact Hausdorff spaces $S$. That is a $U\subseteq X$ is open if and only if $f^{-1}(U)$ is open in $S$ for any such $f\colon S\to X$.
+	Equivalently the surjective map
+		$$\smashoperator{\coprod_{\substack{S\to X\\S\in \boundedCHaus{\kappa}}}} S \to X$$
+	is a quotient map.
+	
+%	A space $X$ is called \emph{compactly generated} if it is $\kappa$-compactly generated for each $\kappa$.
+
+%	This should be interpreted as a disjoint union indexed over isomorphism classes of objects, hence as
+%		$$\smashoperator{\coprod_{\substack{S\to X\\ [S]\in \boundedCHaus{\kappa}/\cong}}} S \to X$$
+\end{definition}
+
+\begin{remark}
+	% TODO: Turn this into a proposition and give reference
+	The inclusion $i$ of $\kappa$-compactly generated spaces into $\Top$ has a right adjoined $X\mapsto X^{\kificationsymbol \kappa}$ where $X^{\kificationsymbol \kappa}$ has the same underlying set as $X$ and carries the final topology induced by all continuous maps $S\to X$ from a $\kappa$-small compact Hausdorff space $S$. The unit and counit of the adjunction $i\ladj (-)^{\kificationsymbol{\kappa}}$ are both induced by the identities of the underlying sets. 
+\end{remark}
+
 \begin{definition}[Stone-\v Cech-compactification]
+	% TODO: Turn this into a proposition and give reference. Also omit the whole construction for discrete topological spaces.
 	Let $\CHaus$ be the full subcategory of $\Top$ of all compact Hausdorff spaces. The \emph{Stone-\v Cech-compactification} $\stonecechsymbol\colon \Top \to \CHaus$ is the left adjoint of the natural inclusion $\CHaus \to \Top$. Explicitly, the Stone-\v Cech compactification of a topological space $X$ yields a compact Hausdorff space $\stonecech X$ together with a morphism $X \to \stonecech X$ such that 
 	$$\begin{tikzcd}
 		X 	&\stonecech X\\
@@ -34,52 +84,73 @@
 \end{definition}
 
 \begin{proposition}[Stone-\v Cech compactification of discrete spaces]
-	If $X$ is a discrete topological space, then the Stone-\v Cech compactification of $X$ is given by the set of all ultrafilters on $X$ together with the Stone topology. The map $X\to\stonecech X$ is given by mapping each $x\in X$ to the principal ultrafilter at $x$.
+	\label{proposition: Stone-Cech of discrete spaces}
+	If $X$ is a discrete topological space, then the Stone-\v Cech compactification of $X$ is an extremally disconnected profinite set and is given by the set of all ultrafilters on $X$ together with the Stone topology. The map $X\to\stonecech X$ is given by mapping each $x\in X$ to the principal ultrafilter at $x$.
 \end{proposition}
 
 \begin{proof}
-	We verify the universal property. To that end let $K$ be a compact Hausdorff space and $f\colon X \to K$ a continuous map. We construct a map $\stonecech f\colon \stonecech X\to K$.
-	
-	We need the following result:
-	Consider any ultrafilter $F'$ on $K$. Suppose we have distinct points $k, k' \in \filterkernel F'$. As $K$ is Hausdorff we have neighborhoods $U$ of $k$ and $V$ of $k'$ such that $U\cap V=\emptyset$. As $F'$ is an ultrafilter either $U \in F'$ or $K\setminus U \in F'$. Suppose $K\setminus U \in F'$, then $x \in \filterkernel F' \subseteq \bigcap_{V \in F'} V \subseteq K\setminus U$, but $x\in U$. As this is not possible, we have $U \in F'$. Similarly $V \in F'$ and hence $\emptyset = U\cap V \in F'$. A contradiction.
-	
-	Now consider some ultrafilter $F \in \stonecech X$ and set
-	$$\{(\stonecech f)(F)\} \ldef \bigcap_{U \in F} f(U).$$
-	Indeed this is well-defined, since
-	$$\bigcap_{U \in F} f(U) = \bigcap_{V \in f(F)} V = \filterkernel (f(F)^\uparrow)$$
-	where $f(F) = \{f(U) \setseparator U \in F\}$ and $(-)^\uparrow$ denotes upward closure, making $f(F)$ into an ultrafilter on $K$. Hence $\bigcap_{U \in F} f(U) = \filterkernel f(F)^\uparrow$ is a singleton.
-	
-	% TODO: define upward closure
-	
-	Now if $i\colon X \to \stonecech X$ denotes the inclusion that sends each $x\in X$ to the principal ultrafilter $F_x = \{U \setseparator x\in U\}$ at $x$, then $f(x) \in \filterkernel f(F_x)^\uparrow$, as any set of the form $f(U)$ with $x\in U$ contains $f(x)$. Hence $(\stonecech f)(F_x) = f(x)$ for all $x \in X$, so $\stonecech f \circ i = f$ and the triangle commutes.
-	
-	It remains to show that $\stonecech f$ is continuous.  % TODO
-	
+	% TODO: Give reference
+%	We verify the universal property. To that end let $K$ be a compact Hausdorff space and $f\colon X \to K$ a continuous map. We construct a map $\stonecech f\colon \stonecech X\to K$.
+%	
+%	We need the following result:
+%	Consider any ultrafilter $F'$ on $K$. Suppose we have distinct points $k, k' \in \filterkernel F'$. As $K$ is Hausdorff we have neighborhoods $U$ of $k$ and $V$ of $k'$ such that $U\cap V=\emptyset$. As $F'$ is an ultrafilter either $U \in F'$ or $K\setminus U \in F'$. Suppose $K\setminus U \in F'$, then $x \in \filterkernel F' \subseteq \bigcap_{V \in F'} V \subseteq K\setminus U$, but $x\in U$. As this is not possible, we have $U \in F'$. Similarly $V \in F'$ and hence $\emptyset = U\cap V \in F'$. A contradiction.
+%	
+%	Now consider some ultrafilter $F \in \stonecech X$ and set
+%	$$\{(\stonecech f)(F)\} \ldef \bigcap_{U \in F} f(U).$$
+%	Indeed this is well-defined, since
+%	$$\bigcap_{U \in F} f(U) = \bigcap_{V \in f(F)} V = \filterkernel (f(F)^\uparrow)$$
+%	where $f(F) = \{f(U) \setseparator U \in F\}$ and $(-)^\uparrow$ denotes upward closure, making $f(F)$ into an ultrafilter on $K$. Hence $\bigcap_{U \in F} f(U) = \filterkernel f(F)^\uparrow$ is a singleton.
+%	
+%	% TODO: define upward closure
+%	
+%	Now if $i\colon X \to \stonecech X$ denotes the inclusion that sends each $x\in X$ to the principal ultrafilter $F_x = \{U \setseparator x\in U\}$ at $x$, then $f(x) \in \filterkernel f(F_x)^\uparrow$, as any set of the form $f(U)$ with $x\in U$ contains $f(x)$. Hence $(\stonecech f)(F_x) = f(x)$ for all $x \in X$, so $\stonecech f \circ i = f$ and the triangle commutes.
+%	
+%	It remains to show that $\stonecech f$ is continuous.  % TODO
+%	
 \end{proof}
 
-\subsection{Profinite sets}
-
-\begin{definition}[Profinite sets]
-	% TODO: Define totally disconnected?
-	A totally disconnected, compact Hausdorff space is called a \emph{Stone space}, a \emph{profinite space} or a \emph{profinite set}.
-\end{definition}
-
-\begin{remark}
-	Technically Stone spaces, profinite spaces and profinite sets are all different:
-	% TODO
-\end{remark}
-
 \begin{lemma}
-	If $X\colon \category I \to \Top$ is a diagram of compact Hausdorff spaces, then $\limit X$ is compact.
+	\label{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces}
+	Any compact Hausdorff space $X$ is a quotient of an extremally disconnected profinite set of cardinality $2^{2^{\vert X\vert}}$.
 \end{lemma}
 
 \begin{proof}
-	Embed $\limit X \subseteq \prod_{i\in \category I} X_i$. Since all $X_i$ are compact, so is their product. It remains to show that $\limit X$ is a closed subset of the product, hence compact.
+	Consider the discrete space $S$ with underlying set $X$. The universal property of the Stone-\v Cech compactification $S'\coloneqq \stonecech S$ applied to the map $\id_S\colon S\to X$ yields a surjective map $S' \to X$ of compact Hausdorff spaces. By proposition \ref{proposition: Stone-Cech of discrete spaces} $S'$ is an extremally disconnected profinite set and can be constructed as the space of all ultrafilters on $S$, hence $\vert S'\vert = 2^{2^{\vert X\vert}}$.
 	
-	For each $f\colon i\to j$ in $\category I$ denote by $\Gamma_f \subseteq X_i \times X_j$ the graph of $X(f)$. Since $\Gamma_f$ is the inverse image of the diagonal under the natural map $X_i \times X_j \to X_j \times X_j$ and the diagonal is closed since $X_j$ is Hausdorff we find $\Gamma_f$ to be closed.
-	
-	% TODO: double use of index $i$ here
-	Now
-		$$\limit X = \{(x_i)_{i\in\category I}\setseparator\forall i\to j\colon X(i\to j)(x_i) = x_j \}=\bigcap_{f\colon i\to j}\{(x_i)_{i\in\category I}\setseparator (x_i, x_j) \in \Gamma_f\}$$
-	is the intersection of the Cartesian products of the $\Gamma_f$ with all other $X_k$ for $k\ne i, j$. These products are closed and hence so is $\limit X$ itself.
+	It remains to show that $\pi\colon S' \to X$ is a quotient map. Consider the relation $\sim$ on $S'$ given by $s\sim s'$ if and only if $\pi(s)=\pi(s')$. The induced map $S'/{\sim} \to X$ is clearly bijective. As a continuous image of the compact set $S'$, the quotient $S'/{\sim}$ is still a compact space. Thus the induced map is a bijective map from a compact space into a Hausdorff space, so even a homeomorphism. Hence $\pi$ was a quotient map.
+\end{proof}
+
+
+%\begin{lemma}
+%	If $X\colon \category I \to \Top$ is a diagram of compact Hausdorff spaces, then $\limit X$ is compact.
+%\end{lemma}
+%
+%\begin{proof}
+%	Embed $\limit X \subseteq \prod_{i\in \category I} X_i$. Since all $X_i$ are compact, so is their product. It remains to show that $\limit X$ is a closed subset of the product, hence compact.
+%	
+%	For each $f\colon i\to j$ in $\category I$ denote by $\Gamma_f \subseteq X_i \times X_j$ the graph of $X(f)$. Since $\Gamma_f$ is the inverse image of the diagonal under the natural map $X_i \times X_j \to X_j \times X_j$ and the diagonal is closed since $X_j$ is Hausdorff we find $\Gamma_f$ to be closed.
+%	
+%	% TODO: double use of index $i$ here
+%	Now
+%		$$\limit X = \{(x_i)_{i\in\category I}\setseparator\forall i\to j\colon X(i\to j)(x_i) = x_j \}=\bigcap_{f\colon i\to j}\{(x_i)_{i\in\category I}\setseparator (x_i, x_j) \in \Gamma_f\}$$
+%	is the intersection of the Cartesian products of the $\Gamma_f$ with all other $X_k$ for $k\ne i, j$. These products are closed and hence so is $\limit X$ itself.
+%\end{proof}
+
+\begin{proposition}[Equivalent characterizations of compact generation]
+	\label{proposition: Equivalent characterizations of compact generation}
+	Let $\kappa$ be a limit cardinal. For a topological space $(X, \mathcal T)$ the following are all equivalent:
+	\begin{enumerate}
+		\item
+		$X$ is $\kappa$-compactly generated, \ie $\mathcal T$ is the final topology induced by all maps $S\to X$ where $S$ is $\kappa$-small compact Hausdorff,
+		
+		\item
+		$\mathcal T$ is the final topology induced by all maps $S\to X$ where $S$ is $\kappa$-small totally disconnected compact Hausdorff,
+		
+		\item
+		$\mathcal T$ is the final topology induced by all maps $S\to X$ where $S$ is $\kappa$-small extremally disconnected compact Hausdorff.
+	\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+	Let $\mathcal T_1$, $\mathcal T_2$ and $\mathcal T_3$ be the three final topologies. Clearly $\mathcal T_1\subseteq \mathcal T_2 \subseteq \mathcal T_3$ as the families of maps get increasingly small. It remains to show that $\mathcal T_3 \subseteq \mathcal T_1$. To this end let $U\in \mathcal T_3$. Consider any $f\colon S\to X$ where $S$ is a $\kappa$-small compact Hausdorff space. By lemma \ref{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces} there is a quotient map $\pi\colon S'\to S$ where $S'$ is an extremally disconnected compact Hausdorff space. By definition of $U$ we know that the preimage $\pi^{-1}(f^{-1}(U))$ under the function $f\circ\pi\colon S'\to X$ is open. Hence also $f^{-1}(U)$ is open as $\pi$ is a quotient map. Thus $U\in \mathcal T_1$.
 \end{proof}
