@@ -50,7 +50,7 @@
 
 \begin{remark}
 	% TODO: Turn this into a proposition and give reference
-	The inclusion $i$ of $\kappa$-compactly generated spaces into $\Top$ has a right adjoined $X\mapsto X^{\kificationsymbol \kappa}$ where $X^{\kificationsymbol \kappa}$ has the same underlying set as $X$ and carries the final topology induced by all continuous maps $S\to X$ from a $\kappa$-small compact Hausdorff space $S$. The unit and counit of the adjunction $i\ladj (-)^{\kificationsymbol{\kappa}}$ are both induced by the identities of the underlying sets. 
+	The inclusion $i$ of $\kappa$-compactly generated spaces into $\Top$ has a right adjoint $X\mapsto X^{\kificationsymbol \kappa}$ where $X^{\kificationsymbol \kappa}$ has the same underlying set as $X$ and carries the final topology induced by all continuous maps $S\to X$ from a $\kappa$-small compact Hausdorff space $S$. The unit and counit of the adjunction $i\ladj (-)^{\kificationsymbol{\kappa}}$ are both induced by the identities of the underlying sets. 
 \end{remark}
 
 \begin{definition}[Stone-\v Cech-compactification]
@@ -111,11 +111,11 @@
 
 \begin{lemma}
 	\label{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces}
-	Any compact Hausdorff space $X$ is a quotient of an extremally disconnected profinite set of cardinality $2^{2^{\vert X\vert}}$.
+	Any compact Hausdorff space $X$ is a quotient of an extremally disconnected compact Hausdorff space of cardinality $2^{2^{\vert X\vert}}$.
 \end{lemma}
 
 \begin{proof}
-	Consider the discrete space $S$ with underlying set $X$. The universal property of the Stone-\v Cech compactification $S'\coloneqq \stonecech S$ applied to the map $\id_S\colon S\to X$ yields a surjective map $S' \to X$ of compact Hausdorff spaces. By proposition \ref{proposition: Stone-Cech of discrete spaces} $S'$ is an extremally disconnected profinite set and can be constructed as the space of all ultrafilters on $S$, hence $\vert S'\vert = 2^{2^{\vert X\vert}}$.
+	Consider the discrete space $S$ with underlying set $X$. The universal property of the Stone-\v Cech compactification $S'\coloneqq \stonecech S$ applied to the map $\id_S\colon S\to X$ yields a surjective map $S' \to X$ of compact Hausdorff spaces. By proposition \ref{proposition: Stone-Cech of discrete spaces} $S'$ is extremally disconnected compact Hausdorff and can be constructed as the space of all ultrafilters on $S$, hence $\vert S'\vert = 2^{2^{\vert X\vert}}$.
 	
 	It remains to show that $\pi\colon S' \to X$ is a quotient map. Consider the relation $\sim$ on $S'$ given by $s\sim s'$ if and only if $\pi(s)=\pi(s')$. The induced map $S'/{\sim} \to X$ is clearly bijective. As a continuous image of the compact set $S'$, the quotient $S'/{\sim}$ is still a compact space. Thus the induced map is a bijective map from a compact space into a Hausdorff space, so even a homeomorphism. Hence $\pi$ was a quotient map.
 \end{proof}
@@ -138,7 +138,7 @@
 
 \begin{proposition}[Equivalent characterizations of compact generation]
 	\label{proposition: Equivalent characterizations of compact generation}
-	Let $\kappa$ be a limit cardinal. For a topological space $(X, \mathcal T)$ the following are all equivalent:
+	Let $\kappa$ be a strong limit cardinal. For a topological space $(X, \mathcal T)$ the following are all equivalent:
 	\begin{enumerate}
 		\item
 		$X$ is $\kappa$-compactly generated, \ie $\mathcal T$ is the final topology induced by all maps $S\to X$ where $S$ is $\kappa$-small compact Hausdorff,

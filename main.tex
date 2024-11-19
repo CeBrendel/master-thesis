@@ -154,14 +154,6 @@
 %\newcommand{\C}{ \mathbb{C} }
 \newcommand{\adicsQ}[1]{ {\Q_{#1}} }
 
-
-%\DeclareMathOperator{\Kern}{Ker}
-%\DeclareMathOperator{\KernMap}{ker}
-%\DeclareMathOperator{\KoKern}{CoKer}
-%\DeclareMathOperator{\KoKernMap}{coker}
-\DeclareMathOperator{\Image}{Img}
-%\DeclareMathOperator{\Kobild}{CoImg}
-
 %\newcommand{\homotopic}{\simeq}
 %\newcommand{\Chomotopic}{\simeq}
 
@@ -196,10 +188,10 @@
 % CATEGORY SCHEMAS
 \newcommand{\op}[1]{ {{#1}^{\text{op}}} }
 \newcommand{\Overcategory}[2]{ {#1\categoryname{/}#2} }
-\newcommand{\FunctorCategory}[2]{ {\categoryname{Func}\left(#1, #2\right)} }
-\newcommand{\Presheaves}[2]{ {\categoryname{PSh}(#1, #2)} }
-\newcommand{\Sheaves}[2]{ {\categoryname{Sh}(#1, #2)} }
-\newcommand{\ProCategory}[1]{ {\categoryname{Pro}\left(#1\right)} }
+\newcommand{\FunctorCategory}[2]{ {\categoryname{Func}{\left(#1, #2\right)}} }
+\newcommand{\Presheaves}[2]{ {\categoryname{PSh}{\left(#1, #2\right)}} }
+\newcommand{\Sheaves}[2]{ {\categoryname{Sh}{\left(#1, #2\right)}} }
+\newcommand{\ProCategory}[1]{ {\categoryname{Pro}{\left(#1\right)}} }
 
 \newcommand{\ladj}{ \dashv }
 %\newcommand{\radj}{ \vdash }
@@ -220,6 +212,12 @@
 %\DeclareMathOperator{\EqMap}{eq}
 %\DeclareMathOperator{\CoEq}{CoEq}
 %\DeclareMathOperator{\CoEqMap}{coeq}
+%\DeclareMathOperator{\Kern}{Ker}
+%\DeclareMathOperator{\KernMap}{ker}
+%\DeclareMathOperator{\KoKern}{CoKer}
+%\DeclareMathOperator{\KoKernMap}{coker}
+\DeclareMathOperator{\Image}{Img}
+%\DeclareMathOperator{\CoImage}{CoImg}
 
 % SITES AND SITE SPECIFIC COMMANDS
 \newcommand{\Covers}[1]{ {\operatorname{Cov}(#1)} }
