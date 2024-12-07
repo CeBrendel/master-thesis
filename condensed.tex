@@ -2,77 +2,103 @@
 \section{Condensed}
 \label{Section: Condensed}
 
-% TODO: Define pro-étale site of a point here? Maybe also CHaus and extremally disconnected as sites. It's more natural here. They are maybe not the most principaled sites, so bad examples for where we introduce sites.
-
-% TODO: Fix \kappa an uncountable strong limit cardinal for the whole text?
-
 % TODO: Pyknotic sets vs condesned sets, in particular set theoretical issues and \kappa constraints.
 
-%The goal of this chapter is to introduce the notion of condensed objects. That is to construct a larger and extremely well behaved abelian category $\Condensed{\category C}$ of so called \emph{condensed objects of $\category C$}, for any sufficiently well behaved pair of a $\category C$ with a forgetful functor to topological spaces, which in itself need not be abelian.
+One would like to define condensed sets simply as $\Set$-valued sheaves on the site $\ProFiniteSpaces$ of profinite sets. We know that $\ProFiniteSpaces$ is an (essentially) large category. Since it is in general a bad idea to consider categories of functors (in particular sheaves) defined on a large category (cf \ref{blabla}), this should be avoided. % TODO: Why is it bad?
 
-% TODO: We only need the forgetful functor when we want to show that X\to \underline X is e. g. faithful
-
-One would like to define condensed objects of a category $\category C$ simply as $\category C$-valued sheaves on the site $\ProFiniteSpaces$ of profinite sets. We know that $\ProFiniteSpaces$ is an (essentially) large category. Since it is in general a bad idea to consider categories of functors (in particular sheaves) defined on a large category (cf \ref{blabla}), this should be avoided. % TODO: Why is it bad?
-
-Instead we will impose size restrictions on these profinite sets using suitably chosen cardinals. This results in the sites in question being essentially small. The so obtained (increasingly \glqq{}finer\grqq{}) categories of $\kappa$-condensed objects can then be glued suitably to obtain the desired category. To this end:
-
+Instead we will impose size restrictions on these profinite sets using suitably chosen cardinals. This results in the sites in question being essentially small. The so obtained (increasingly \glqq{}finer\grqq{}) categories of $\kappa$-condensed sets can then be glued suitably to obtain the desired category. To this end we make the following
 \begin{convention}
 	% TODO: Maybe use this convention throughout the text?
 	Throughout this chapter let $\kappa$ denote an uncountable strong limit cardinal. That is $\kappa$ is uncountable and for any $\lambda < \kappa$ also $2^\lambda < \kappa$. By construction \ref{construction: Beth-numbers and existence of strong limit cardinals} they are ubiquitous.
 \end{convention}
 
-Using this convention we can now give a definition of the required sites.
-
+Using such a cardinal as an upper bound we make the
 \begin{definition}[The site of $\kappa$-small profinite spaces]
-	The site $\boundedProFiniteSpaces{\kappa}$ is the full subcategory of $\Top$ consists of all $\kappa$-small profinite spaces with coverings given by finite, jointly surjective families of continuous maps. That is families $(f_i\colon S_i \to S)_{i\in I}$ where $I$ is finite and $\bigcup_{i\in I} f_i(S_i) = S$.
+	The site $\boundedProFiniteSpaces{\kappa}$ is the full subcategory of $\Top$ consisting of all $\kappa$-small profinite spaces with coverings given by finite, jointly surjective families of continuous maps. That is families $(f_i\colon S_i \to S)_{i\in I}$ where $I$ is finite and $\bigcup_{i\in I} f_i(S_i) = S$.
 \end{definition}
 
-We can now define the category of $\kappa$-condensed objects.
-
-\begin{definition}[The category of $\kappa$-condensed objects]
-	\label{Definition: categories of kappa-condensed objects}
-	
-	% TODO: Define $\kappa$-completeness.
-	
-	For any $\kappa$-complete category $\category C$, a $\category C$-valued sheaf on $\boundedProFiniteSpaces{\kappa}$ is called a \emph{$\kappa$-condensed object of $\category C$}. The sheaf category
-		$$\boundedCondensed{\kappa}{\category C}\ldef \Sheaves {\boundedProFiniteSpaces\kappa}{\category C}$$
-	is called the \emph{category of $\kappa$-condensed objects} of $\category C$.
+Using this restricted site we can now make the
+\begin{definition}[The category of $\kappa$-condensed sets]
+	\label{definition: categories of kappa-condensed sets}
+	A $\Set$-valued sheaf on $\boundedProFiniteSpaces{\kappa}$ is called a \emph{$\kappa$-condensed set}. The sheaf category
+		$$\boundedCondensed{\kappa}{\category C}\ldef \Sheaves {\boundedProFiniteSpaces\kappa}{\Set}$$
+	is called the \emph{category of $\kappa$-condensed sets}.
 \end{definition}
+
+As already hinted at before, the site of $\kappa$-small profinite spaces is only one of several different sites that can be used to define $\kappa$-condensed sets. More precisely, the site $\boundedProFiniteSpaces{\kappa}$ in definition \ref{definition: categories of kappa-condensed sets} can be replaced by either the site $\boundedCHaus{\kappa}$ of compact Hausdorff spaces or by the site $\boundedExtremallyDisconnectedSets{\kappa}$ of extremely disconnected compact Hausdorff spaces, where in both cases all spaces are $\kappa$-small and covers are given again by finite, jointly surjective families of maps. These equivalences are the content of the following
+\begin{proposition}[Independence to the defining site]
+	\label{proposition: independence to the defining site}
+	The full inclusions of sites
+	$$\boundedExtremallyDisconnectedSets{\kappa}\subseteq \boundedProFiniteSpaces{\kappa}\subseteq \boundedCHaus{\kappa}$$
+	induce equivalences of topoi
+	$$\Sheaves{\boundedCHaus{\kappa}}{\Set} \to \Sheaves{\boundedProFiniteSpaces{\kappa}}{\Set}\to \Sheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\Set}$$
+	by restriction of the domain of the sheaves.
+\end{proposition}
+\begin{proof}
+	
+\end{proof}
+
+For the proof of this proposition we can make the observation that for both $\boundedProFiniteSpaces{\kappa}$ and $\boundedExtremallyDisconnectedSets{\kappa}$ the conditions for \emph{being a sheaf} can be drastically simplified, compared to $\boundedCHaus{\kappa}$. This leads to the
+\begin{corollary}[Simplified sheaf conditions]
+	\label{corollary: simplified sheaf conditions}
+	A presheaf
+		$$T\colon \boundedProFiniteSpaces{\kappa}^\op \to \Set$$
+	is a sheaf if and only if $T(\emptyset) = \{\ast\}$, $T$ commutes with finite disjoint unions and $T$ commutes with coequalizers of the form $S'\times_S S'\rightrightarrows S'\to S$.
+	
+%	\begin{enumerate}[(i)]
+%		\item
+%		$T(\emptyset) = \{\ast\}$,
+%		
+%		\item
+%		For all $S, S' \in \boundedProFiniteSpaces{\kappa}$ the natural map
+%			$$T(S\sqcup S') \to T(S)\times T(S')$$
+%		is an isomorphism.
+%		
+%		\item
+%		For any surjection $S'\to S$ in $\boundedProFiniteSpaces{\kappa}$ with fiber product $S'\times_S S'$ and projections $p_1$, $p_2$, the natural map
+%			$$T(S) \to \Eq(p_1^\ast, p_2^\ast)=\{x\in T(S')\setseparator p_1^\ast(x)=p_2^\ast(x) \in T(S'\times_S S')\}$$
+%		is an isomorphism.
+%	\end{enumerate}
+	A presheaf
+		$$T\colon \boundedExtremallyDisconnectedSets{\kappa}^\op \to \Set$$
+	is a sheaf if and only if $T(\emptyset) = \{\ast\}$ and $T$ commutes with finite disjoint unions.
+	
+%	\begin{enumerate}[(i)]
+%		\item
+%		$T(\emptyset)=\{\ast\}$
+%		
+%		\item
+%		For all $S, S'\in\boundedExtremallyDisconnectedSets{\kappa}$ the natural map
+%			$$T(S\sqcup S') \to T(S)\times T(S')$$
+%		is an isomorphism.
+%	\end{enumerate}
+\end{corollary}
+
+Consider again the chain of inclusions
+$$\boundedExtremallyDisconnectedSets{\kappa}\subseteq \boundedProFiniteSpaces{\kappa}\subseteq \boundedCHaus{\kappa}$$
+and recall corollary \ref{corollary: simplified sheaf conditions}. While $\boundedCHaus{\kappa}$ leads to a very good geometric interpretation of $\kappa$-condensed sets, making clear that we obtain a good embedding of compactly generated spaces into $\kappa$-condensed sets, it is in general rather hard to check the sheaf conditions for this site. At the other extreme, the spaces of $\boundedExtremallyDisconnectedSets{\kappa}$ are utterly ingeometric (all converging sequences are eventually constant; without the axiom of choice it is essentially impossible to pin down points) but they have the added benefit, that the sheaf condition is almost trivial and that by theorem \ref{theorem: extremally disconnected spaces are projective} due to Gleason, extremally disconnected spaces are projective in $\CHaus$. In between sits the site $\boundedProFiniteSpaces{\kappa}$ of profinite spaces. While they still enjoy some of the good properties of extremally disconnected spaces (\eg an easier sheaf condition compared to compact Hausdorff spaces) they are also still somewhat familiar in their geometry. Additionally, profinite spaces by virtue of their definition allow to break arguments down to finite sets. In general we see that there is a trade-off between these sites and depending on the problem we can choose the one that fits best.
 
 \begin{proposition}[Functoriality in $\kappa$]
-	Suppose $\kappa'$ is another uncountable strong limit cardinal and that $\kappa' > \kappa$. Consider the map of sites $i\colon \ProFiniteSpaces{\kappa'} \to  \ProFiniteSpaces{\kappa}$ given by the natural inclusion $\ProFiniteSpaces{\kappa} \hookrightarrow \ProFiniteSpaces{\kappa'}$ of the underlying categories. The inverse image $\iota^{-1}\colon \boundedCondensed{\kappa}{\Set} \to \boundedCondensed{\kappa'}{\Set}$ is fully faithful and commutes with all colimits. Additionally it commutes with all $\lambda$-small limits, where $\lambda$ is the cofinality of $\kappa$. By proposition \ref{Proposition: Existence of inverse image} and remark \ref{Remark: Inverse images for inclusions} we obtain the representation
-		$$i^{-1}T = \sheafification{\tilde S \to \colimit_{\tilde S \to S} T(S)}$$
-	for any $\kappa$-condensed set $T$, where the colimit is filtered and runs along all $\kappa$-small $S$ with a map $\tilde S\to S$.
+	Suppose $\kappa'$ is another uncountable strong limit cardinal and that $\kappa' > \kappa$. There is a functor $(-)^\enlargementsymbol{\kappa}{\kappa'}\colon \boundedCondensed{\kappa}{\Set} \to \boundedCondensed{\kappa'}{\Set}$ given by
+		$$T \mapsto \sheafification{\tilde S\mapsto \colimit_{\tilde S\to S} T(S)},$$
+	where the colimit is $\cofinality\kappa$-filtered and is taken over all $\kappa$-small profinite sets $S$ with a map $\tilde S\to S$. This functor $(-)^\enlargementsymbol{\kappa}{\kappa'}$ is fully faithful, commutes with all colimits and with all $\cofinality{\kappa}$-small limits.
 	
 	% TODO: Theorem applies verbatim (except the cofinality-continuity) to any category with filtered colimits. If one wants this continuity as well one has to be careful. If there is a conservatve forgetful functor to sets that is continuous and commutes with filtered colimits then it works (eg rings, groups, modules, ...)
 \end{proposition}
 
 \begin{proof}
-	% TODO: Fill gaps!
-	1. As a left adjoint, $i^{-1}$ commutes with all colimits.
+	%TODO
+	Consider the map of sites $i\colon \boundedProFiniteSpaces{\kappa'}\to  \boundedProFiniteSpaces{\kappa}$ given by the natural inclusion $\boundedProFiniteSpaces{\kappa} \hookrightarrow \boundedProFiniteSpaces{\kappa'}$ of the underlying categories. Then by remark \ref{remark: inverse images for inclusions}, $(-)^\enlargementsymbol\kappa{\kappa'}$ is the inverse image functor associated to $i$. In particular $(-)^\enlargementsymbol{\kappa}{\kappa'}$ is a left adjoint and hence commutes with all colimits.
+	
+	Now fix $T$ a $\kappa$-condensed set and $\tilde S$ a $\kappa'$-small profinite set. The index category of the above colimit is $\tilde S/\boundedProFiniteSpaces{\kappa}$ and want to show that this colimit is $\cofinality{\kappa}$-filtered. Since a $T$ is contravariant functor, we thus have to show that the index category is $\cofinality{\kappa}$-cofiltered. So suppose we have a $\cofinality{\kappa}$-small index category $I$ and a diagram $D\colon I\to \tilde S/\boundedProFiniteSpaces{\kappa}$ composed of compatible maps $\tilde S\to S_i$. Since $\CHaus$ is complete, the limit $L = \lim D$ in $\tilde S/\CHaus$ exists and by lemma \ref{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces} $L$ admits a surjection $S\to L$ from a profinite set $S$ of cardinality $2^{2^{\vert L\vert}}$. Hence if $L$ is $\kappa$-small, so is $S$ (as $\kappa$ is strong limit) and precomposing the limiting cone of $L$ with this surjection yields a cone of $D$ in $\tilde S/\boundedProFiniteSpaces{\kappa}$. So it remains to show that $L$ indeed is $\kappa$-small. Let $\lambda \coloneqq \vert I\vert$, so $\lambda < \kappa$. By the definition of cofinality, the category $\boundedSet{\kappa}$ is $\lambda$-cocomplete. In particular $\mu\coloneqq \sup_{i\in I} \vert S_i\vert = \vert \coprod_{i\in I} S_i\vert < \kappa$ and $\mu\cdot \lambda < \kappa$. Finally
+		$$\vert L\vert \le \left\vert \prod_{i\in I} S_i\right\vert \le \prod_{i\in I} \mu = \mu^\lambda \le 2^{\mu \cdot \lambda} < \kappa$$
+	where the last inequality follows since $\kappa$ is a strong limit cardinal. This shows the desired filteredness.
 	
 	2. Since a left adjoint $i^{-1}\ladj i_\ast$ is fully faithful if and only if its unit $\id \Rightarrow i_\ast\circ i^{-1}$ is an isomorphism, we will check that.
 	
-	3. Show $\lambda$-continuity.
+	3. Show $\lambda$-continuity.\\
+	Now since cofinalities are always regular by lemma \ref{lemma: cofinalities are regular}, $(-)^\enlargementsymbol{\kappa}{\kappa'}$ will commute with all $\cofinality\kappa$-small limits by remark \ref{remark: interaction of filitered colimits and limits}, assuming that the index category is $\cofinality{\kappa}$-cofiltered (recalling that $T$ is contravariant, so the colimit is equivalently a colimit of the covariant functor $T^\op{}$ over the opposite index category). 
 \end{proof}
-
-% TODO: Motivate this: Interested in CHaus, but ProFin or ExDisc are nicer/easier theoretically. Trade-off between conception and ease of use.
-
-\begin{remark}
-	The defining site $\boundedProFiniteSpaces\kappa$ of $\boundedCondensed{\kappa}{\category C}$ in definition \ref{Definition: categories of kappa-condensed objects} can be replaced by either $\boundedCHaus \kappa$, the site of $\kappa$-small compact Hausdorff spaces or $\boundedExtremallyDisconnectedSets{\kappa}$, the site of $\kappa$-small extremally disconnected compact Hausdorff spaces. They all yield equivalent topoi. This is made precise in the following proposition \ref{Proposition: Independence of defining site}.
-\end{remark}
-
-\begin{proposition}
-	\label{Proposition: Independence of defining site}
-	
-	For an uncountable strong limit cardinal $\kappa$, the inclusions of sites
-		$$\boundedExtremallyDisconnectedSets{\kappa} \hookrightarrow \boundedProFiniteSpaces{\kappa}\hookrightarrow \boundedCHaus{\kappa}$$
-	induce for any $\kappa$-complete category $\category C$ equivalences of topoi
-		$$\Sheaves{\boundedCHaus{\kappa}}{\category C} \to \Sheaves{\boundedProFiniteSpaces{\kappa}}{\category C}\to \Sheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\category C}$$
-	by restriction of the sheaves to the smaller site.
-	
-	%TODO: Give the simplifications of the sheaf conditions here
-\end{proposition}
 
 \begin{theorem}
 	% TODO: Factor out Grothendiecks Axioms as newcommands

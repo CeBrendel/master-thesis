@@ -14,7 +14,8 @@
 \usepackage[english]{babel}  % english grammar
 
 %\usepackage[shortlabels]{enumitem} % letters in enumerate environment
-\usepackage{enumitem}  % resume for enumerate environment
+%\usepackage{enumitem}  % resume for enumerate environment
+\usepackage{enumerate}  % for roman numerals in enumerate
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -184,7 +185,7 @@
 
 
 % CATEGORY SCHEMAS
-\newcommand{\op}[1]{ {{#1}^{\text{op}}} }
+\newcommand{\op}{\text{op}}
 \newcommand{\Overcategory}[2]{ {#1\categoryname{/}#2} }
 \newcommand{\FunctorCategory}[2]{ {\categoryname{Func}{\left(#1, #2\right)}} }
 \newcommand{\Presheaves}[2]{ {\categoryname{PSh}{\left(#1, #2\right)}} }
@@ -230,17 +231,18 @@
 \newcommand{\CHaus}{ {\categoryname{CHaus}} }
 \newcommand{\boundedCHaus}[1]{ {\CHaus_{#1}} }
 
-\newcommand{\ProFiniteSpaces}{ {\categoryname{ProFin}} }
-\newcommand{\boundedProFiniteSpaces}[1]{  {\ProFiniteSpaces_{#1}} }
+\newcommand{\ProFiniteSpaces}{\categoryname{ProFin}}
+\newcommand{\boundedProFiniteSpaces}[1]{\ProFiniteSpaces_{#1}}
 
 % TODO: Are extremally disconnected sets precisely Stone-Cech compactifications of discrete sets? No! But each such space is a retract of a Stone Cech compactification
-\newcommand{\ExtremallyDisconnectedSets}{ {\categoryname{ExDisc}} }
-\newcommand{\boundedExtremallyDisconnectedSets}[1]{ {\ExtremallyDisconnectedSets_{#1}} }
+\newcommand{\ExtremallyDisconnectedSets}{\categoryname{ExDisc}}
+\newcommand{\boundedExtremallyDisconnectedSets}[1]{\ExtremallyDisconnectedSets_{#1}}
 
 % CONDENSED
 \newcommand{\CondensedSymbol}{ {\categoryname{Cond}} }
 \newcommand{\boundedCondensed}[2]{ {\CondensedSymbol_{#1}(#2)} }
 \newcommand{\Condensed}[1]{ {\CondensedSymbol(#1)} }
+\newcommand{\enlargementsymbol}[2]{ {#1\rightsquigarrow #2} }
 
 % SHEAF SPECIFIC COMMANDS
 \newcommand{\sheaf}[1]{ {\mathcal{#1}} }
