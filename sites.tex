@@ -5,6 +5,8 @@
 
 \label{Section: Sites and Topoi}
 
+\subsection{Sites}
+
 A site is a generalization of the notion of open sets and their covers in a topological space. A site provides the minimal amount of data needed to construct a theory of sheaves. Open sets and their inclusions are modeled by a category, while covers are specified as extra datum associated to this category.
 
 % TODO: Explain why large sites are unfavorable and why we are doing the \colim Cond_k(C) stuff.
@@ -92,7 +94,7 @@ Similarly one can ask to transport sheaves in the other direction. Similar to to
 
 \begin{proposition}[Inverse images]
 	\label{Proposition: Existence of inverse image}
-	Let $f\colon \category C\to \category C'$ be a map of sites and $\category D$ a complete category. There exists a functor $f^{-1}\colon \Sheaves{\category C'}{\category D'}\to \Sheaves{\category C}{\category D} \ladj f_\ast$ left adjoined to the direct image, called the \emph{inverse image}. 
+	Let $f\colon \category C\to \category C'$ be a map of sites and $\category D$ a complete category. There exists a functor $f^{-1}\colon \Sheaves{\category C'}{\category D'}\to \Sheaves{\category C}{\category D}$ left adjoint to the direct image $f_\ast$, called the \emph{inverse image}. 
 	
 	More precisely for each $U \in \category C$ define the category $I_U$ with objects $\{(V, \phi)\setseparator V\in\category C', \phi\colon U \to f^t(V)\}$ and morphism $\Hom_{I_U}((V, \phi), (V', \phi')) = \{g\colon V\to V'\setseparator g\circ \phi = \phi'\}$. For a sheaf $\sheaf F$ on $\category C'$, we obtain the inverse image as the sheafification
 		$$f^{-1}\sheaf F = \sheafification{U\mapsto \colimit_{(V, \phi) \in I_U} \sheaf F(V)}.$$
@@ -109,3 +111,52 @@ In the special case where one site is a full subsite of the other the situation 
 \end{remark}
 
 
+\subsection{Topoi}
+
+% TODO: Some explaining text around here
+
+\begin{definition}[Grothendieck Topoi]
+	A \emph{(Grothendieck) topoi} is a category $\category T$ equivalent to the category of sheaves $\Sheaves{\category C}{\Set}$ of some site $\category C$.
+\end{definition}
+
+\begin{remark}[Giraud's theorem]
+	A theorem by Giraud \ref{blabla} characterizes a topos $\category T$ by certain axioms internal to the category $\category T$. Hence \emph{being a topos} is a property of a category, not extra structure. In particular the precise equivalence to some sheaf category is seldomly important.  % TODO: Is this maybe too strong of a statement?
+\end{remark}
+
+% TODO: Define continuity of functors
+
+\begin{definition}[Morphisms of topoi]
+	\label{definition: Morphisms of topoi}
+	A morphism of topoi $\category T'\to \category T$ is a pair $f^{-1} \ladj f_\ast$ of adjoint functors
+		$$\category T \xleftrightarrows{f^{-1}}{f_\ast} \category T$$
+	such that $f^{-1}$ is finitely continuous, \ie commutes with finite limits.
+\end{definition}
+
+\begin{remark}
+	As $f^{-1} \ladj f_\ast$ in definition \ref{definition: Morphisms of topoi} we additionally know that $f^{-1}$ and $f_\ast$ commutes with all colimits and all limits respectively. Hence $f^{-1}$ is cocontinuous and finitely continuous while $f_\ast$ is continuous.
+\end{remark}
+
+Consider a topological space $X$ and some point $x\in X$. The inclusion $\ast \to X$ of the point induces a morphism of sites $i\colon\Open{\ast} \to \Open{X}$ which in turn induces a morphism of topoi $$\Set \iso \Sheaves{\ast}{\Set} \xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{X}{\Set}.$$
+Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ determines the stalk of $\sheaf F$ at $x$. Recall that a morphism of sheaves $f\colon \sheaf F\to\sheaf F'$ is an isomorphism if and only if it is on all stalks. Hence sheaves are wholly determined by their stalks at points. This leads to the following
+\begin{definition}[(Having enough) points in a topos]
+	Let $\category T$ be a topos. A \emph{point} of $\category T$ is a morphism
+		$$\Set\iso \Sheaves \ast \Set \xleftrightarrows{i^{-1}}{i_\ast}\category T.$$
+	For a $\sheaf F\in \category T$ the object $i^{-1}\sheaf F$ is called the \emph{stalk of $\sheaf F$} at the point. The topos $\category T$ is said to \emph{have enough points} if any morphism $f\colon \sheaf F\to \sheaf F'$ in $\category T$ is an isomorphism if and only if the morphism $i^{-1}f$ of stalks is an isomorphism for each point $(i^{-1}, i_\ast)$ of $\category T$.
+	% TODO: Scholze defines enough points using parallel morphisms.
+\end{definition}
+
+% TODO: Remark somewhere that we might not always have enough points and even if we do they might be horrific. Eg in ProFin_K we have enough points but they are never used in practice.
+
+\begin{definition}[Projectivity]
+	Let $\category T$ be a topos and $X\in \category T$. Then $X$ is called
+	\begin{itemize}
+		\item
+		\emph{projective} if $\Hom_\category T(X, -)$ commutes with reflexive coequalizers,
+		
+		\item 
+		\emph{compact} if $\Hom_\category T(X, -)$ commutes with filtered colimits.
+		
+		\item 
+		\emph{compact projective} if it is both compact and projective. In particular $X$ is compact projective if and only if $\Hom_\category T(X, -)$ commutes with sifted colimits
+	\end{itemize}
+\end{definition}

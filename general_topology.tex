@@ -33,7 +33,7 @@
 \subsection{Compactly generated spaces}
 
 \begin{definition}[Final topologies]
-	Let $X$ be a set and $(f_i\colon X_i \to X)_{i\in I}$ a family of functions into $X$. The finest topology on $X$ such that all maps $f_i$ are continuous is called the \emph{final topology}. Equivalently the final topology is the collection of sets $U\subseteq X$ such that $f_i^{-1}(U)$ is open in $X_i$ for any $i\in I$. That is a subset of $X$ is open if and only if its preimage under any $f_i$ is open.
+	Let $X$ be a set and $(f_i\colon X_i \to X)_{i\in I}$ a family of functions from topological spaces $X_i$ into $X$. The finest topology on $X$ such that all maps $f_i$ are continuous is called the \emph{final topology}. Equivalently the final topology is the collection of sets $U\subseteq X$ such that $f_i^{-1}(U)$ is open in $X_i$ for any $i\in I$. That is a subset of $X$ is open if and only if its preimage under any $f_i$ is open.
 \end{definition}
 
 \begin{definition}[Compactly generated spaces]
@@ -42,8 +42,10 @@
 		$$\smashoperator{\coprod_{\substack{S\to X\\S\in \boundedCHaus{\kappa}}}} S \to X$$
 	is a quotient map.
 	
+% TODO: Do we need this
 %	A space $X$ is called \emph{compactly generated} if it is $\kappa$-compactly generated for each $\kappa$.
 
+% TODO: This fixes a set theoretic issue
 %	This should be interpreted as a disjoint union indexed over isomorphism classes of objects, hence as
 %		$$\smashoperator{\coprod_{\substack{S\to X\\ [S]\in \boundedCHaus{\kappa}/\cong}}} S \to X$$
 \end{definition}
@@ -54,8 +56,8 @@
 \end{remark}
 
 \begin{definition}[Stone-\v Cech-compactification]
-	% TODO: Turn this into a proposition and give reference. Also omit the whole construction for discrete topological spaces.
-	Let $\CHaus$ be the full subcategory of $\Top$ of all compact Hausdorff spaces. The \emph{Stone-\v Cech-compactification} $\stonecechsymbol\colon \Top \to \CHaus$ is the left adjoint of the natural inclusion $\CHaus \to \Top$. Explicitly, the Stone-\v Cech compactification of a topological space $X$ yields a compact Hausdorff space $\stonecech X$ together with a morphism $X \to \stonecech X$ such that 
+	% TODO: Turn this into a proposition and give reference.
+	The \emph{Stone-\v Cech-compactification} $\stonecechsymbol\colon \Top \to \CHaus$ is the left adjoint of the natural inclusion $\CHaus \to \Top$. Explicitly, the Stone-\v Cech compactification of a topological space $X$ yields a compact Hausdorff space $\stonecech X$ together with a morphism $X \to \stonecech X$ such that 
 	$$\begin{tikzcd}
 		X 	&\stonecech X\\
 			&K		

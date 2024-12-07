@@ -14,43 +14,46 @@
 % TODO: Remark about (kappa-)small, commutative, ... diagrams?
 
 \begin{definition}[Cones]
-	Let $F\colon \category I\to \category C$ be a diagram and $X\in\category C$.
-
-	A \emph{cone over} $F$ with \emph{tip} $X$ is a natural transformation $\ConstantFunctor X \Rightarrow F$.
-	
-	Dually, a \emph{cocone under $F$} with \emph{tip} $X$ is a natural transformation $F\Rightarrow \ConstantFunctor X$.
+	Let $F\colon \category I\to \category C$ be a diagram and $X\in\category C$. A \emph{cone over} $F$ with \emph{tip} $X$ is a natural transformation $\ConstantFunctor X \Rightarrow F$. Dually, a \emph{cocone under $F$} with \emph{tip} $X$ is a natural transformation $F\Rightarrow \ConstantFunctor X$.
 \end{definition}
 
 \begin{definition}[Universality]
 	% TODO: Write down cones explicitly? I don't like this definition. Its horribly inexplicit what a limit should be.
-	Let $F\colon \category I\to\category C$ be a diagram.
-	
-	A cone $c\colon\ConstantFunctor{L} \Rightarrow F$ is called \emph{universal} if for any cone $c'\colon\ConstantFunctor{L'} \Rightarrow F$ there is a unique morphism $u\colon L'\to L$ such that $c\circ \hat u = c'$ where $\hat u\colon \ConstantFunctor{L'} \Rightarrow \ConstantFunctor{L}$ is such that $\hat u_i = u$ for all $i\in \category I$.
-	
-	Dually, a cocone $c\colon F\Rightarrow \ConstantFunctor{C}$ is called \emph{universal} if for any cocone $c'\colon F\Rightarrow \ConstantFunctor{C'}$ there is a unique morphism $u\colon C \to C'$ such that $\hat u \circ c = c'$ where again $\hat u\colon \ConstantFunctor{L'} \Rightarrow \ConstantFunctor{L}$ is such that $\hat u_i = u$ for all $i\in \category I$.
+	Let $F\colon \category I\to\category C$ be a diagram. A cone $c\colon\ConstantFunctor{L} \Rightarrow F$ is called \emph{universal} if for any cone $c'\colon\ConstantFunctor{L'} \Rightarrow F$ there is a unique morphism $u\colon L'\to L$ such that $c\circ \hat u = c'$ where $\hat u\colon \ConstantFunctor{L'} \Rightarrow \ConstantFunctor{L}$ is such that $\hat u_i = u$ for all $i\in \category I$. Dually, a cocone $c\colon F\Rightarrow \ConstantFunctor{C}$ is called \emph{universal} if for any cocone $c'\colon F\Rightarrow \ConstantFunctor{C'}$ there is a unique morphism $u\colon C \to C'$ such that $\hat u \circ c = c'$ where again $\hat u\colon \ConstantFunctor{L'} \Rightarrow \ConstantFunctor{L}$ is such that $\hat u_i = u$ for all $i\in \category I$.
 \end{definition}
 
 \begin{definition}[Limits]
-	Let $D\colon \category I\to\category C$ be a diagram. A universal cone $\ConstantFunctor{L}\Rightarrow D$ is called a \emph{limit} of $D$. A universal cocone $D\Rightarrow \ConstantFunctor{C}$ is called a \emph{colimit} of $D$. We write 
-		$$\limit D \ldef \limit_{i\in\category I} D(i) \ldef L\text{ and } \colimit D \ldef \colimit_{i\in \category I} D(i) \ldef C$$
-	for the tips of the (co-)cones.
+	Let $D\colon \category I\to\category C$ be a diagram. A universal (co)cone with tip $T$ is called a \emph{(co)limit} of $D$. We write 
+		$$\limit D \ldef \limit_\category I D\ldef \limit_{i\in\category I} D(i) \ldef T\text{ and } \colimit D \ldef \colimit_\category I D\ldef \colimit_{i\in \category I} D(i) \ldef T$$
+	for the tip of the limit and colimit respectively.
 \end{definition}
 
-\begin{definition}[Cofilteredness]
+\begin{definition}[Reflexive pairs and reflexive (co)equalizers]
+	A parallel pair of morphisms $X\rightrightarrows Y$ with a common section $Y\to X$ is called a \emph{reflexive pair}. A (co)limit of a diagram with underlying shape a reflexive pair is called a \emph{reflexive (co)equalizer}.
+\end{definition}
+
+\begin{definition}[Filteredness]
 	% TODO: Motivation, "filteredness" as in neighborhood filter!
 	% TODO: Remark: Commute with finite limits
 	% TODO: Higher filteredness in an extra remark?
-	Let $\category I$ be a category and $\kappa$ be an infinite regular cardinal.
-	
-	$\category I$ is called \emph{$\kappa$-cofiltered} if any $\kappa$-small diagram in $\category I$ admits a cone. In the case of $\kappa=\N$, the conditions says that every finite diagram should admit a cone. In this case we simply call $\category I$ \emph{cofiltered}.
-	
-	Dually, $\category I$ is called \emph{$\kappa$-filtered} or \emph{filtered} if $\op{\category I}$ is $\kappa$-cofiltered or cofiltered respectively.
+	Let $\kappa$ be an infinite regular cardinal. A category $\category I$ is called \emph{$\kappa$-filtered} if any $\kappa$-small diagram in $\category I$ admits a cocone. In the case of $\kappa=\N$, we simply call $\category I$ \emph{filtered}. Dually, $\category I$ is called \emph{$\kappa$-cofiltered} or \emph{cofiltered} if $\op{\category I}$ is $\kappa$-filtered or filtered respectively.
 \end{definition}
 
-\begin{definition}[(Co-)compact Objects]
-	% TODO
+\begin{remark}[Interaction of filtered colimits and limits]
+	Let $\kappa$ be a infinite regular cardinal. Then $\kappa$-filtered colimits of sets commute with $\kappa$-small limits. Explicitly if $\category I$ is $\kappa$-filtered, $\category J$ is $\kappa$-small and $D\colon \category I\times\category J \to \Set$ is a diagram, then the canonical morphism
+		$$\colimit_\category I \limit_\category J D \to \limit_\category J \colimit_\category I D$$
+	is an isomorphism.
+	
+	% TODO: Is this an if and only if even for large \kappa?
+\end{remark}
+
+\begin{definition}[Siftedness]
+	A category $\category I$ is called \emph{sifted} if colimits of $\Set$-valued diagrams of shape $\category I$ commute with finite products. Explicitly for every diagram $D\colon \category I \times \category S \to \Set$ where $\category S$ is finite and discrete (\ie the only morphisms are the various identities), the canonical morphism
+		$$\limit_{\category I} \prod_{\category S} D \to \prod_{\category S} \lim_{\category I} D$$
+	is an isomorphism.
 \end{definition}
 
+% TODO: Do we need this? Plays a very minor role. We only deal with ProFin as spaces anyways.
 \begin{construction}[Pro-categories]
 	\label{Construction: Pro-categories}
 	

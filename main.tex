@@ -161,16 +161,14 @@
 
 % UNSORTED COMMANDS
 \newcommand{\yoneda}{ {\mathcal Y} }
-\newcommand{\isomorphic}{\cong}
+\newcommand{\iso}{\cong}
+\renewcommand{\equiv}{\simeq}
 
 % CATEGORIES
 %\newcommand{\Ob}{ \operatorname{Ob} }
 %\newcommand{\Mor}{ \operatorname{Mor} }
 %\newcommand{\End}{ \operatorname{End} }
 %\newcommand{\Aut}{ \operatorname{Aut} }
-
-
-%\newcommand{\CatEquiv}{\simeq}
 
 
 % general commands regarding category theory
@@ -196,8 +194,11 @@
 \newcommand{\ladj}{ \dashv }
 %\newcommand{\radj}{ \vdash }
 
+\newcommand{\xleftrightarrows}[2]{\xleftrightharpoons[\;#2\;]{\;#1\;}}
+
 % SPECIFIC CATEGORIES
 \newcommand{\Set}{ {\categoryname{\underline{S}et}} }
+\newcommand{\boundedSet}[1]{ {\Set_{#1}} }
 \newcommand{\set}{ {\categoryname{\underline{s}et}} }
 \newcommand{\Top}{ {\categoryname{Top}} }
 \newcommand{\Schemes}{ {\categoryname{Schemes}} }
@@ -233,7 +234,7 @@
 \newcommand{\boundedProFiniteSpaces}[1]{  {\ProFiniteSpaces_{#1}} }
 
 % TODO: Are extremally disconnected sets precisely Stone-Cech compactifications of discrete sets? No! But each such space is a retract of a Stone Cech compactification
-\newcommand{\ExtremallyDisconnectedSets}{ {\stonecechsymbol \categoryname{Disc}} }
+\newcommand{\ExtremallyDisconnectedSets}{ {\categoryname{ExDisc}} }
 \newcommand{\boundedExtremallyDisconnectedSets}[1]{ {\ExtremallyDisconnectedSets_{#1}} }
 
 % CONDENSED
@@ -248,6 +249,7 @@
 % CARDINALS & ORDINALS
 \newcommand{\Ordinals}{ {\categoryname{Ord}} }
 \newcommand{\Cardinals}{ {\categoryname{Card}} }
+\newcommand{\cofinality}[1]{ {\operatorname{cof}(#1)} }
 
 % GENERAL TOPOLOGY
 \newcommand{\kificationsymbol}[1]{ {#1\text{-cg}} }
@@ -408,9 +410,6 @@
 	\appendix
 	
 	\newpage
-	\include{sites.tex}
-	
-	\newpage
 	\include{cardinals.tex}
 	
 	\newpage
@@ -418,5 +417,8 @@
 	
 	\newpage
 	\include{general_topology.tex}
+	
+	\newpage
+	\include{sites.tex}
 	
 \end{document}

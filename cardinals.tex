@@ -35,10 +35,41 @@
 	Define recursively
 		$$\beth_0 \ldef 0,$$
 	for every ordinal $\alpha$
-		$$\beth_{\alpha + 1} \ldef 2^{\beth_\alpha}$$
+		$$\beth_{\alpha^+} \ldef 2^{\beth_\alpha}$$
 	and finally for $\alpha$ a limit ordinal
 		$$\beth_\alpha \ldef \bigcup_{\alpha' < \alpha} \beth_{\alpha'}.$$
-	Denoting by $\omega$ the order-type of $\N$, we obtain for each ordinal $\alpha$ then a large strong limit cardinal
+	Denoting by $\omega$ the order-type of $\N$, we obtain for each ordinal $\alpha$ then an uncountable large strong limit cardinal
 		$$\beth_{\omega + \alpha} = \beth_{\alpha + \omega} = \bigcup_{n < \omega} \beth_{\alpha + n},$$
 	in particular we can construct arbitrarily large uncountable strong limit cardinals.
 \end{construction}
+
+\begin{definition}[Cofinality for category theorists]
+	Let $\kappa$ be a cardinal. The \emph{cofinality} $\cofinality\kappa$ of $\kappa$ is the smallest cardinal $\alpha$ such that $\boundedSet \kappa$ is not $\alpha$-cocomplete. Hence for every cardinal $\lambda$ we have that $\lambda < \cofinality{\kappa}$ if and only if $\boundedSet \kappa$ is $\lambda$-cocomplete.
+\end{definition}
+
+\begin{remark}
+	% TODO: Should maybe be a lemma
+	Let $\kappa$ be a cardinal. Then $\kappa$ is a colimit of a diagram of size $\kappa$, indeed $\kappa$ is in bijection with the disjoint union of its elements. Thus as $\kappa$ is not $\kappa$-small, the category $\boundedSet \kappa$ is not $\kappa$-cocomplete. Hence $\cofinality{\kappa} \le \kappa$.
+\end{remark}
+
+\begin{definition}[Regular and singular cardinals]
+	A cardinal $\kappa$ is called \emph{regular} if $\cofinality{\kappa} = \kappa$. Hence $\kappa$ is regular if and only if the category $\boundedSet \kappa$ is $\lambda$-complete for all $\lambda < \kappa$. If $\kappa$ is not regular it is called \emph{singular}.
+\end{definition}
+
+\begin{example}[Regular and singular cardinals]
+	Certainly the category $\set$ of finite sets is closed under finite colimits. Hence $\N$ is regular. To construct a singular cardinal is more work. Consider the $\aleph$-sequence by constructing recursively
+		$$\aleph_0\ldef\N$$
+	then
+		$$\aleph_{\alpha^+} \ldef \inf\{\kappa \in \Cardinals\setseparator\kappa > \aleph_\alpha\}$$
+	for every ordinal $\alpha$, recalling that cardinals are well ordered and finally
+		$$\aleph_\alpha \ldef \bigcup_{\lambda < \alpha}\aleph_\lambda$$
+	for a limit ordinal $\alpha$. Then $\aleph_\omega$ is the union of the sequence $(\aleph_n)_{n\in\N}$ (which is the colimit of the diagram $n \to \aleph_n$ with $\N$ as a poset category). Hence $\boundedSet{\aleph_\omega}$ is not even $\N$-cocomplete. In particular $\cofinality{\aleph_\omega}\le \N \ll \aleph_\omega$ and thus $\aleph_\omega$ is singular.
+\end{example}
+
+\begin{lemma}[Cofinalities are regular]
+	For any cardinal $\kappa$ the cofinality $\cofinality{\kappa}$ is a regular cardinal.
+\end{lemma}
+
+\begin{proof}
+	% TODO:
+\end{proof}

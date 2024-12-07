@@ -91,3 +91,25 @@ We can now define the category of $\kappa$-condensed objects.
 	% TODO: Define projective objects
 	% TODO: Define compact objects
 \end{theorem}
+
+% We have all limits, this is a good example:
+
+I am currently working through Clausen and Scholzes *condensed.pdf* (in parallel to watching the recorded master class on the topic). We would like to simply define condensed sets as $\text{Set}$ valued sheaves on the site $\text{CHaus}$ of compact Hausdorff spaces with a certain Grothendieck topology. Now the category/site $\text{CHaus}$ is (essentially) large so defining functors (and hence sheaves) on this site is set-theoretically troublesome.
+
+To avoid this we introduce for each uncountable strong limit cardinal $\kappa$ a version $\text{CHaus}_\kappa$ of the above site, consisting of all spaces which are additionally $\kappa$-small. We define now the category $\text{CondSet}_\kappa = \text{Sh}(\text{CHaus}_\kappa)$ of *$\kappa$-condensed sets* as sheaves on this smaller site. This site is (at least essentially) small, so considering sheaves is not a problem. Now any bigger uncountable strong limit cardinal $\kappa'$ gives us a functor
+$$(-)^{\kappa \rightsquigarrow\kappa'}\colon \text{CondSet}_\kappa \to \text{CondSet}_{\kappa'}$$
+where for any $X$ the extension is given as the sheafification of the presheaf
+$$T \mapsto\lim_{\substack{\longrightarrow\\T\to T'\\T'\text{ $\kappa$-small}}}X(T')$$
+for all $T \in\text{CHaus}_{\kappa'}$. If these functors are nice enough, this would allows us to identify a given $\kappa$-condensed set to its "enlarged" $\kappa'$-condensed one, giving us the definition
+$$\text{CondSet} = \lim_\rightarrow \text{CondSet}_\kappa$$
+of condensed sets as a gluing along these functors. In the class, Clausen now argues why $\text{CondSet}$ has all limits. This involves a few steps:
+
+- Fix a limit to investigate.
+
+- We can choose $\kappa$ large enough so that all condensed sets in the diagram have representative in $\kappa$-condensed sets. As $\kappa$-condensed sets form a topos, the limit thus exists in $\text{CondSet}_\kappa$.
+
+- The colimit in the definition of $(-)^{\kappa\rightsquigarrow \kappa'}$ is $\text{cof}(\kappa')$-filtered hence commutes with $\text{cof}(\kappa')$-small limits.
+
+- We can choose $\kappa'$ large enough so that the defining diagram of the limit  is $\text{cof}(\kappa')$-small.
+
+Hence *eventually* all of the $(-)^{\kappa\rightsquigarrow\kappa'}$ commute with this given limit, so the "enlargements" of this limit stabilize. Hence $\text{CondSet}$ has this limit (in particular any) and it can be computed in $\kappa'$-condensed sets.
