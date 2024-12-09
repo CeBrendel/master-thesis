@@ -35,7 +35,19 @@ As already hinted at before, the site of $\kappa$-small profinite spaces is only
 	by restriction of the domain of the sheaves.
 \end{proposition}
 \begin{proof}
+	Suppose $T\colon \boundedCHaus{\kappa} \to \Set$ is a sheaf and $S\in\boundedCHaus{\kappa}$. By lemma \ref{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces} there is a surjection $S'\to S$ from a $\kappa$-small profinite set $S'$. Then $S'\to S$ is a cover in $\boundedCHaus{\kappa}$ and since $T$ is a sheaf, the natural map $T(S) \to \Eq(T(S')\rightrightarrows T(S'\times_S S'))$ must be an isomorphism. Since this surjection was constructed functorially, we obtain a functor
+		$$\Sheaves{\boundedProFiniteSpaces{\kappa}}{\Set}\to \Sheaves{\boundedCHaus{\kappa}}{\Set}$$
+	mapping some $T'$ to the sheaf $S\mapsto\Eq(T'(S')\rightrightarrows T'(S'\times_S S'))$. By the above argument this is an inverse to
+		$$\Sheaves{\boundedCHaus{\kappa}}{\Set}\to \Sheaves{\boundedProFiniteSpaces{\kappa}}{\Set}$$
+	which shows the first equivalence.
 	
+	Now suppose that $T\colon \boundedProFiniteSpaces{\kappa} \to \Set$ is a sheaf. Again by lemma \ref{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces} there is a surjection $S'\to S$ from a $\kappa$-small extremally disconnected space $S'$. As $S'\times_S S'$ is again compact Hausdorff, it itself admits a surjection $S''\to S'\times_S S'$ from another $\kappa$-small extremally disconnected space $S''$. As above the natural map $T(S)\to \Eq(T(S')\rightrightarrows T(S'\times_S S'))$ must be an isomorphism. But since $S''\to S$ is a surjection, the natural map
+		$$\Eq(T(S')\rightrightarrows T(S'\times_S S')) \to \Eq(T(S')\rightrightarrows T(S''))$$
+	must be an isomorphism as well. Together (again employing the functoriality) we obtain an inverse
+		$$\Sheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\Set}\to \Sheaves{\boundedProFiniteSpaces{\kappa}}{\Set}$$
+	to
+		$$\Sheaves{\boundedProFiniteSpaces{\kappa}}{\Set}\to \Sheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\Set}$$
+	which proves the claim.
 \end{proof}
 
 For the proof of this proposition we can make the observation that for both $\boundedProFiniteSpaces{\kappa}$ and $\boundedExtremallyDisconnectedSets{\kappa}$ the conditions for \emph{being a sheaf} can be drastically simplified, compared to $\boundedCHaus{\kappa}$. This leads to the
@@ -43,36 +55,16 @@ For the proof of this proposition we can make the observation that for both $\bo
 	\label{corollary: simplified sheaf conditions}
 	A presheaf
 		$$T\colon \boundedProFiniteSpaces{\kappa}^\op \to \Set$$
-	is a sheaf if and only if $T(\emptyset) = \{\ast\}$, $T$ commutes with finite disjoint unions and $T$ commutes with coequalizers of the form $S'\times_S S'\rightrightarrows S'\to S$.
+	is a sheaf if and only if $T(\emptyset) = \{\ast\}$, $T$ commutes with finite disjoint unions and $T$ commutes with coequalizers of the form $S'\times_S S'\rightrightarrows S'\to S$ for some surjection $S'\to S$.
 	
-%	\begin{enumerate}[(i)]
-%		\item
-%		$T(\emptyset) = \{\ast\}$,
-%		
-%		\item
-%		For all $S, S' \in \boundedProFiniteSpaces{\kappa}$ the natural map
-%			$$T(S\sqcup S') \to T(S)\times T(S')$$
-%		is an isomorphism.
-%		
-%		\item
-%		For any surjection $S'\to S$ in $\boundedProFiniteSpaces{\kappa}$ with fiber product $S'\times_S S'$ and projections $p_1$, $p_2$, the natural map
-%			$$T(S) \to \Eq(p_1^\ast, p_2^\ast)=\{x\in T(S')\setseparator p_1^\ast(x)=p_2^\ast(x) \in T(S'\times_S S')\}$$
-%		is an isomorphism.
-%	\end{enumerate}
 	A presheaf
 		$$T\colon \boundedExtremallyDisconnectedSets{\kappa}^\op \to \Set$$
 	is a sheaf if and only if $T(\emptyset) = \{\ast\}$ and $T$ commutes with finite disjoint unions.
-	
-%	\begin{enumerate}[(i)]
-%		\item
-%		$T(\emptyset)=\{\ast\}$
-%		
-%		\item
-%		For all $S, S'\in\boundedExtremallyDisconnectedSets{\kappa}$ the natural map
-%			$$T(S\sqcup S') \to T(S)\times T(S')$$
-%		is an isomorphism.
-%	\end{enumerate}
 \end{corollary}
+
+\begin{proof}
+	%TODO
+\end{proof}
 
 Consider again the chain of inclusions
 $$\boundedExtremallyDisconnectedSets{\kappa}\subseteq \boundedProFiniteSpaces{\kappa}\subseteq \boundedCHaus{\kappa}$$
@@ -97,7 +89,7 @@ and recall corollary \ref{corollary: simplified sheaf conditions}. While $\bound
 	2. Since a left adjoint $i^{-1}\ladj i_\ast$ is fully faithful if and only if its unit $\id \Rightarrow i_\ast\circ i^{-1}$ is an isomorphism, we will check that.
 	
 	3. Show $\lambda$-continuity.\\
-	Now since cofinalities are always regular by lemma \ref{lemma: cofinalities are regular}, $(-)^\enlargementsymbol{\kappa}{\kappa'}$ will commute with all $\cofinality\kappa$-small limits by remark \ref{remark: interaction of filitered colimits and limits}, assuming that the index category is $\cofinality{\kappa}$-cofiltered (recalling that $T$ is contravariant, so the colimit is equivalently a colimit of the covariant functor $T^\op{}$ over the opposite index category). 
+	Now since cofinalities are always regular by lemma \ref{lemma: cofinalities are regular}, $(-)^\enlargementsymbol{\kappa}{\kappa'}$ will commute with all $\cofinality\kappa$-small limits by remark \ref{remark: interaction of filtered colimits and limits}, assuming that the index category is $\cofinality{\kappa}$-cofiltered (recalling that $T$ is contravariant, so the colimit is equivalently a colimit of the covariant functor $T^\op$ over the opposite index category). 
 \end{proof}
 
 \begin{theorem}

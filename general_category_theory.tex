@@ -36,7 +36,7 @@
 	% TODO: Motivation, "filteredness" as in neighborhood filter!
 	% TODO: Remark: Commute with finite limits
 	% TODO: Higher filteredness in an extra remark?
-	Let $\kappa$ be an infinite regular cardinal. A category $\category I$ is called \emph{$\kappa$-filtered} if any $\kappa$-small diagram in $\category I$ admits a cocone. In the case of $\kappa=\N$, we simply call $\category I$ \emph{filtered}. Dually, $\category I$ is called \emph{$\kappa$-cofiltered} or \emph{cofiltered} if $\op{\category I}$ is $\kappa$-filtered or filtered respectively.
+	Let $\kappa$ be an infinite regular cardinal. A category $\category I$ is called \emph{$\kappa$-filtered} if any $\kappa$-small diagram in $\category I$ admits a cocone. In the case of $\kappa=\N$, we simply call $\category I$ \emph{filtered}. Dually, $\category I$ is called \emph{$\kappa$-cofiltered} or \emph{cofiltered} if $\category I^\op$ is $\kappa$-filtered or filtered respectively.
 \end{definition}
 
 \begin{remark}[Interaction of filtered colimits and limits]
@@ -62,13 +62,13 @@
 	
 	More precisely, consider the fully faithful \emph{Yoneda embedding}
 	\begin{align*}
-		\yoneda\colon \op{\category C} &\to \FunctorCategory {\category C} {\Set},\\
-		X&\mapsto \Hom_{\op{\category C}}(-, X) = \Hom_\category C(X, -),\\
-		Y\xrightarrow{\op f} X &\mapsto (\op f)_\ast = f^\ast \colon \Hom_\category C(Y, -)\to \Hom_\category C(X, -)
+		\yoneda\colon \category C^\op &\to \FunctorCategory {\category C} {\Set},\\
+		X&\mapsto \Hom_{\category C^\op}(-, X) = \Hom_\category C(X, -),\\
+		Y\xrightarrow{f^\op} X &\mapsto (f^\op)_\ast = f^\ast \colon \Hom_\category C(Y, -)\to \Hom_\category C(X, -)
 	\end{align*}
-	of $\op{\category C}$. Consider its opposite $\op\yoneda\colon \category C \to \op{\FunctorCategory{\category C}{\Set}}$. Now $\ProCategory{\category C}$ is the full subcategory of $\op{\FunctorCategory{\category C}{\Set}}$ of cofiltered limits of representable functors, \ie
-		$$\ProCategory{\category C} \ldef \left\{\limit \Hom_\category C(X, -)\setseparator X\colon \category I\to\category C\text{ cofiltered diagram}\right\}\subseteq_\text{full} \op{\FunctorCategory{\category C}{\Set}}$$
-	where $\Hom_\category C(X, -)$ is to be understood as $\op\yoneda \circ X$.
+	of $\category C^\op$. Consider its opposite $\yoneda^\op\colon \category C \to \FunctorCategory{\category C}{\Set}^\op$. Now $\ProCategory{\category C}$ is the full subcategory of $\FunctorCategory{\category C}{\Set}^\op$ of cofiltered limits of representable functors, \ie
+		$$\ProCategory{\category C} \ldef \left\{\limit \Hom_\category C(X, -)\setseparator X\colon \category I\to\category C\text{ cofiltered diagram}\right\}\subseteq_\text{full} \FunctorCategory{\category C}{\Set}^\op$$
+	where $\Hom_\category C(X, -)$ is to be understood as $\yoneda^\op \circ X$.
 \end{construction}
 
 \begin{remark}

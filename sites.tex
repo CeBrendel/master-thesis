@@ -55,7 +55,7 @@ A presheaf is now called a sheaf if it respects covers. In essence if $(U_i\to U
 \begin{definition}[Presheaves and sheaves on a site]
 	Consider a site $\category C$ and a complete category $\category D$.
 	
-	A \emph{$\category D$-valued presheaf on $\category C$} is a functor $\op{\category C} \to \category D$. Morphisms of presheaves are natural transformations. Hence we obtain the category $\Presheaves{\category C}{\category D}$ of $\category D$-valued presheaves on $\category C$ by means of the functor category $\FunctorCategory{\op{\category C}}{\category D}$.
+	A \emph{$\category D$-valued presheaf on $\category C$} is a functor $\category C^\op \to \category D$. Morphisms of presheaves are natural transformations. Hence we obtain the category $\Presheaves{\category C}{\category D}$ of $\category D$-valued presheaves on $\category C$ by means of the functor category $\FunctorCategory{\category C^\op}{\category D}$.
 	
 	Consider a such a presheaf $\sheaf F$. If for each $U \in \category C$ and each covering $(f_i \colon U_i \to U)_i$ of $U$ the natural morphism
 	$$\begin{tikzcd}
@@ -85,7 +85,7 @@ Now having introduced maps of sites we can of course ask to transport sheaves al
 	Let $f\colon \category C\to \category C'$ be a map of sites and $\category D$ a complete category. The functor
 	\begin{align*}
 		f_\ast \colon \Sheaves{\category C}{\category D} &\to \Sheaves{\category C'}{\category D},\\
-		\sheaf F &\mapsto \left(\category C' \xrightarrow{f^t}\category C \to\op{\category C}\xrightarrow{\sheaf F} \category D\right)
+		\sheaf F &\mapsto \left(\category C' \xrightarrow{f^t}\category C \to\category C^\op\xrightarrow{\sheaf F} \category D\right)
 	\end{align*}
 	is called the \emph{direct image}.
 \end{definition}

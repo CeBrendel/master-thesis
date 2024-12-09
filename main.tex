@@ -181,11 +181,11 @@
 
 \newcommand{\Hom}{ {\operatorname{Hom}} }
 \newcommand{\eHom}{ {\underline{\operatorname{Hom}}} }
-\newcommand{\id}{\operatorname{id}}
+\newcommand{\id}{\mathrm{id}}
 
 
 % CATEGORY SCHEMAS
-\newcommand{\op}{\text{op}}
+\newcommand{\op}{{\mathrm{op}}}
 \newcommand{\Overcategory}[2]{ {#1\categoryname{/}#2} }
 \newcommand{\FunctorCategory}[2]{ {\categoryname{Func}{\left(#1, #2\right)}} }
 \newcommand{\Presheaves}[2]{ {\categoryname{PSh}{\left(#1, #2\right)}} }
@@ -234,7 +234,6 @@
 \newcommand{\ProFiniteSpaces}{\categoryname{ProFin}}
 \newcommand{\boundedProFiniteSpaces}[1]{\ProFiniteSpaces_{#1}}
 
-% TODO: Are extremally disconnected sets precisely Stone-Cech compactifications of discrete sets? No! But each such space is a retract of a Stone Cech compactification
 \newcommand{\ExtremallyDisconnectedSets}{\categoryname{ExDisc}}
 \newcommand{\boundedExtremallyDisconnectedSets}[1]{\ExtremallyDisconnectedSets_{#1}}
 
@@ -254,10 +253,10 @@
 \newcommand{\cofinality}[1]{ {\operatorname{cof}(#1)} }
 
 % GENERAL TOPOLOGY
-\newcommand{\kificationsymbol}[1]{ {#1\text{-cg}} }
+\newcommand{\kificationsymbol}[1]{ {#1\mathrm{-cg}} }
 \newcommand{\stonecechsymbol}{ {\beta} }
 \newcommand{\stonecech}[1]{ {\stonecechsymbol #1} }
-\newcommand{\filterkernel}{ {\text{ker}} }
+\newcommand{\filterkernel}{ {\operatorname{ker}} }
 
 %\newcommand{\lmod}[1]{ {\prescript{}{#1}{\catname{Mod}}} }
 %\newcommand{\rmod}[1]{ {\catname{Mod}_{#1}} }
