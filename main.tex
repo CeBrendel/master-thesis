@@ -47,7 +47,8 @@
 % TEXT BLOCKS
 \newtheoremstyle
 {normal}        % name
-{3pt}           % Space above
+% {3pt}           % Space above
+{-2pt}          % Space above
 {5pt}           % Space below
 {\normalfont}   % Body font
 {}              % Indent amount
@@ -240,6 +241,7 @@
 % CONDENSED
 \newcommand{\CondensedSymbol}{ {\categoryname{Cond}} }
 \newcommand{\boundedCondensed}[2]{ {\CondensedSymbol_{#1}(#2)} }
+\newcommand{\associated}[1]{\underline{#1}}
 \newcommand{\Condensed}[1]{ {\CondensedSymbol(#1)} }
 \newcommand{\enlargementsymbol}[2]{ {#1\rightsquigarrow #2} }
 
@@ -388,6 +390,7 @@
 		
 		Fachbereich Mathematik\\
 		Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau\\ \vspace{1cm}
+		
 		I would like to thank Felix.
 		
 	\end{center}
@@ -403,10 +406,6 @@
 	\newpage
 	\include{condensed.tex}
 	
-	% BIBLIOGRAPHY
-	\bibliographystyle{plain}
-	\bibliography{refs.bib}
-	
 	% APPENDIX
 	\appendix
 	
@@ -421,5 +420,9 @@
 	
 	\newpage
 	\include{sites.tex}
+	
+	% BIBLIOGRAPHY
+	\bibliographystyle{plain}
+	\bibliography{refs.bib}
 	
 \end{document}

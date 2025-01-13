@@ -48,6 +48,11 @@ A site is a generalization of the notion of open sets and their covers in a topo
 	\end{enumerate}
 \end{example}
 
+It is often important to consider sub-sites, that is subcategories of the underlying category equipped with a suitable coverage. This is the content of the following
+\begin{definition}[Sub-sites]
+	Let $\category C$ be a site and $\category C'$ be a subcategory. Declare a family $(U_i\to U)_{i\in I}$ in $\category C'$ to be a cover if it is one in $\category C$. Then $\category C'$ equipped with this coverage is called a \emph{sub-site of $\category C$}.
+\end{definition}
+
 We can now define presheaves and sheaves on a site. Inspired by the example of a topological space and its category of open sets, a presheaf should map each object of the underlying site (\ie an open set) to an object of a certain category (\eg $\Set$) while morphisms (\ie inclusions of open sets) should be mapped to morphisms in a contravariant manner (\ie to \emph{restrictions} between these associated objects). Hence presheaves should be contravariant functors on the site.
 
 A presheaf is now called a sheaf if it respects covers. In essence if $(U_i\to U)_i$ is a cover then the values of the (pre)sheaf on $U$ should be precisely determined by (glueable -- that is they agree on intersections) values on each of the $U_i$. The analogue of the intersection of $U_i$ and $U_j$ inside of $U$ is now modeled by the fiber product $U_i \times_U U_j$ and for each cover we can write down an equalizer-condition that a sheaf should satisfy.
@@ -101,7 +106,7 @@ Similarly one can ask to transport sheaves in the other direction. Similar to to
 	Notice how each morphism $g\colon U\to U'$ in $\category C$ functorially induces a morphism $I_U \to I_{U'}, (V, \phi)\mapsto (V, \phi\circ g)$, so the rule above similarly extends to morphisms, hence prior to sheafification we really obtain a presheaf.
 \end{proposition}
 
-In the special case where one site is a full subsite of the other the situation is a bit more straightforward. For topological spaces this corresponds to pulling back from a coarser topology to a finer one along the identity. In this case we cover $f(U)=U$ by open sets $V$ in the coarser topology.
+In the special case where one site is a full sub-site of the other the situation is a bit more straightforward. For topological spaces this corresponds to pulling back from a coarser topology to a finer one along the identity. In this case we cover $f(U)=U$ by open sets $V$ in the coarser topology.
 
 \begin{remark}[Inverse images for inclusions]
 	\label{remark: inverse images for inclusions}
@@ -109,7 +114,6 @@ In the special case where one site is a full subsite of the other the situation 
 		$$f^{-1}\sheaf F = \sheafification{U\mapsto \colimit_{\substack{U\to V\\V\in \category C'}} \sheaf F(V)}$$
 	for any sheaf $\sheaf F$.
 \end{remark}
-
 
 \subsection{Topoi}
 
@@ -127,16 +131,32 @@ In the special case where one site is a full subsite of the other the situation 
 
 \begin{definition}[Morphisms of topoi]
 	\label{definition: Morphisms of topoi}
-	A morphism of topoi $\category T'\to \category T$ is a pair $f^{-1} \ladj f_\ast$ of adjoint functors
+	A (geometric) morphism of topoi $\category T'\to \category T$ is a pair $f^{-1} \ladj f_\ast$ of adjoint functors
 		$$\category T \xleftrightarrows{f^{-1}}{f_\ast} \category T$$
-	such that $f^{-1}$ is finitely continuous, \ie commutes with finite limits.
+	such that $f^{-1}$ is finitely continuous, \ie commutes with finite limits. In particular an isomorphisms of topoi are precisely adjoint equivalences.
 \end{definition}
 
 \begin{remark}
 	As $f^{-1} \ladj f_\ast$ in definition \ref{definition: Morphisms of topoi} we additionally know that $f^{-1}$ and $f_\ast$ commutes with all colimits and all limits respectively. Hence $f^{-1}$ is cocontinuous and finitely continuous while $f_\ast$ is continuous.
 \end{remark}
 
-Consider a topological space $X$ and some point $x\in X$. The inclusion $\ast \to X$ of the point induces a morphism of sites $i\colon\Open{\ast} \to \Open{X}$ which in turn induces a morphism of topoi $$\Set \iso \Sheaves{\ast}{\Set} \xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{X}{\Set}.$$
+Now one can ask when a given sub-site is enough to recover the topos associated to the original site -- if it forms a basis of the topology so to say. We will restrict out attention to full sub-sites to simplify the matter. The right notion for this then turns out to be the following
+\begin{definition}[Dense sub-site]
+	Let $\category C$ be a site. A full sub-site $\category B$ of $\category C$ is said to be \emph{dense}, if every $U\in \category C$ admits a cover $(f_i\colon U_i\to U)_{i\in I}$ where $U_i\in \category B$.
+\end{definition}
+
+We now obtain the desired result which formalizes the idea, that giving a sheaf is the same as giving a sheaf on a base of that topology. This is stated in the
+\begin{lemma}[Comparison lemma]
+	\label{lemma: comparison lemma}
+	Let $\category B$ be a dense sub-site of a site $\category C$. The map $\category C\to\category B$ of sites (given by the inclusion of the underlying categories) gives rise to an adjoint equivalence
+	$$\Sheaves{\category C}{\Set}\xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{\category B}{\Set}$$
+	of topoi.
+\end{lemma}
+\begin{proof}
+	This is proven in the \cite[Sketches of an Elephant, Vol. 2, Thm. 2.2.3]{elephant2}
+\end{proof}
+
+Similarly one might be interested in recovering a sheaf from stalks. Consider a topological space $X$ and some point $x\in X$. The inclusion $\ast \to X$ of the point induces a morphism of sites $i\colon\Open{\ast} \to \Open{X}$ which in turn induces a morphism of topoi $$\Set \iso \Sheaves{\ast}{\Set} \xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{X}{\Set}.$$
 Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ determines the stalk of $\sheaf F$ at $x$. Recall that a morphism of sheaves $f\colon \sheaf F\to\sheaf F'$ is an isomorphism if and only if it is on all stalks. Hence sheaves are wholly determined by their stalks at points. This leads to the following
 \begin{definition}[(Having enough) points in a topos]
 	Let $\category T$ be a topos. A \emph{point} of $\category T$ is a morphism
