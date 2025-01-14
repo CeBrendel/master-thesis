@@ -141,20 +141,14 @@ This now allows us to define condensed sets. We can glue the various categories 
 	Consider the category
 		$$\Condensed{\Set} \coloneqq \colimit_\kappa \boundedCondensed{\kappa}{\Set}.$$
 	where the colimit is over the (full) poset of all uncountable strong limit cardinals. Its objects are called \emph{condensed sets}.
-	
-	% TODO
-	TODO: Das geht so nicht, darüber müssen wir reden! $\kappa\mapsto \boundedCondensed{\kappa}{\Set}$ kein Funktor!
 \end{definition}
 
-Now formally condensed sets are (set theoretically large!) equivalence classes of compatible sheaves for various $\kappa$. This is of course rather abstract and unwieldy. One can wonder if one can recast this definition so something more recognizable. Recall the na\"{i}ve definition of condensed sets by means of the sheaf category $\Sheaves{\ProFiniteSpaces}{\Set}$, that we tried to avoid due to set theoretic issues. Indeed, now condensed sets embed fully faithful into this category in such a way that its image is indeed locally small! This is formalized in the following
+Now formally condensed sets are (set theoretically large!) equivalence classes of compatible sheaves for various $\kappa$. This is of course rather abstract and unwieldy. One can wonder if one can recast this definition so something more recognizable. Recall the \naive definition of condensed sets by means of the sheaf category $\Sheaves{\ProFiniteSpaces}{\Set}$, that we tried to avoid due to set theoretic issues. Indeed, now condensed sets embed fully faithful into this category in such a way that its image is indeed locally small! This is formalized in the following
 \begin{remark}[Condensed sets as sheaves]
-	TODO: Das ist auch so technisch n bissl falsch, weil auch Def 1.7 wonky ist.
-	
 	For each uncountable strong limit cardinal $\kappa$ there is a functor $$(-)^\enlargementsymbol{\kappa}{\infty}\colon \boundedCondensed{\kappa}{\Set} \to \Sheaves{\ProFiniteSpaces}{\Set}$$
 	given by the inverse image of the map of sites $\ProFiniteSpaces\to\boundedProFiniteSpaces{\kappa}$ induced by the inclusion of underlying categories. This functor shares the same properties of $(-)^\enlargementsymbol{\kappa}{\kappa'}$ proven in proposition \ref{proposition: functoriality in kappa}. Now we have a functor
 		$$\Condensed{\Set}\to \Sheaves{\ProFiniteSpaces}{\Set}$$
 	given by mapping a class $[T]$ with $T\in\boundedCondensed{\kappa}{\Set}$ to $T^\enlargementsymbol{\kappa}{\infty}$. This is an equivalence and identifies $\Condensed{\Set}$ with the full subcategory of sheaves $T$ on $\ProFiniteSpaces$ which are induced from some $\kappa$-condensed set. Since this induction $(-)^\enlargementsymbol{\kappa}{\infty}$ is fully faithful, we can thus calculate each $\Hom$-set of this full subcategory in some $\boundedCondensed{\kappa}{\Set}$ and this (a priori not locally small) full subcategory is a posteriori locally small.
-	
 \end{remark}
 
 
@@ -175,21 +169,47 @@ Now formally condensed sets are (set theoretically large!) equivalence classes o
 	Hence *eventually* all of the $(-)^{\kappa\rightsquigarrow\kappa'}$ commute with this given limit, so the "enlargements" of this limit stabilize. The limit is given by $(\limit D)^\enlargementsymbol{\kappa}{\infty}$, hence $\Condensed{\Set}$ has this limit (in particular any) and it can be computed in some $\kappa$-condensed sets.
 \end{remark}
 
+\section{Condensed Algebraic structures \& cohomology}
+
+We can now start to investigate how condensed sets synergize with algebraic structures. If $X$ is a topological group/ring/..., \ie an internal group/ring/... in the category $\Top$, then $\underline X$ naturally is an internal group/ring/... in $\Condensed{\Set}$, as the functor $\underline{(-)}$ has a left adjoint, hence commutes with all limits (and internal objects are most commonly given by certain maps from limits). Now as $\Condensed{\Set}$ essentially is a category of sheaves, internal groups/rings/... precisely correspond to sheaves of groups/rings/... on the same site, that is: each $\underline{X}(S)$ for suitable $S$ is a group/ring/... as well. This leads us to make the following
+\begin{definition}[Condensed groups/rings/...]
+	For $\category C$ the category of groups/rings/..., the category of \emph{condensed groups/rings/...} $\Condensed{\category C}$ is the category of internal group/ring/... objects of $\Condensed{\Set}$ where the morphism are those of the underlying condensed sets, that are compatible with the internal structures. Equivalently this is the full subcategory of (the \naive) sheaf category $\Sheaves{\ProFiniteSpaces}{\category C}$ consisting of those sheaves $T\colon \ProFiniteSpaces^\op\to \category C$ for which there is some uncountable strong limit cardinal $\kappa$, such that the counit $( T\vert_{\boundedProFiniteSpaces{\kappa}})^\enlargementsymbol{\kappa}{\infty}\to T$ induced by the inclusion of sites $\boundedProFiniteSpaces{\kappa} \subseteq \ProFiniteSpaces$ is an isomorphism.
+\end{definition}
+
+
+\begin{lemma}
+	The natural forgetful functor $\Condensed{\Ab} \to \Condensed{\Set}$ admits a left-adjoint
+		$$\Z[-]\colon \Condensed{\Set} \to \Condensed{\Ab}.$$
+	Concretely, for any $T\in\Condensed{\Set}$ we have
+		$$\Z[T] = \sheafification{S\mapsto \Z[T(S)]}$$
+	where $\Z[T(S)]$ is the free abelian group generated by the set $T(S)$.
+\end{lemma}
+
+\begin{proof}
+	Restricting to $\kappa$-condensed abelian groups, this follows from the adjoint functor theorem, since the forgetful functor then is a functor between true topoi. The general case follows since $\Z[-]$ commutes (up to natural isomorphism) with $(-)^\enlargementsymbol{\kappa}{\infty}$ (which is a certain pointwise colimit) and $\Hom$s in $\Condensed{\Ab}$ can be computed instead for this $\kappa$.
+\end{proof}
+
 
 \begin{theorem}
-	% TODO: Factor out Grothendiecks Axioms as newcommands
-	The category $\boundedCondensed{\kappa}{\Ab}$ of $\kappa$-condensed abelian groups satisfies Grothendieck's axioms 3, 3*, 4, 4*, 5, and 6. That is:
-	\begin{enumerate}
-		\item[3] all colimits
-		\item[3*] all limits
-		\item[4] arbitrary direct sums
-		\item[4*] arbitrary products
-		\item[5] filtered colimits are exact
-		\item[6] for any set $J$, filtered categories $I_j$ for $j\in J$ and diagrams $i\mapsto M_i$ in $\boundedCondensed{\kappa}{\Ab}$ the natural map
-			$$\colimit_{i\in\prod_{j\in J} I_j} \prod_{j\in J} M_{i_j} \to \prod_{j\in J} \colimit_{i_j \in I_j} M_{i_j}$$
+	The category $\boundedCondensed{\kappa}{\Ab}$ of $\kappa$-condensed abelian groups satisfies Grothendieck's axioms \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$}, \grothendieckaxiom{$4$} \grothendieckaxiom{$4^\ast$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$6$}. That is, in order:
+	\begin{itemize}
+		\item all colimits
+		\item all limits
+		\item arbitrary direct sums
+		\item arbitrary products
+		\item filtered colimits are exact
+		\item for any set $J$, filtered categories $I_j$ for $j\in J$ and diagrams $i\mapsto M_i$ in $\boundedCondensed{\kappa}{\Ab}$ the natural map
+		$$\colimit_{i\in\prod_{j\in J} I_j} \prod_{j\in J} M_{i_j} \to \prod_{j\in J} \colimit_{i_j \in I_j} M_{i_j}$$
 		is an isomorphism.
-	\end{enumerate}
+	\end{itemize}
 	Furthermore, $\boundedCondensed{\kappa}{\Ab}$ admits a collection of compact projective generators.
 	% TODO: Define projective objects
 	% TODO: Define compact objects
 \end{theorem}
+
+\begin{proof}
+	Via restriction we can identify $\boundedCondensed{\kappa}{\Ab}$ with the full subcategory of \naive sheaves $T\colon \boundedExtremallyDisconnectedSets{\kappa}\to\Ab$ for which the counit $(T\vert_{\boundedExtremallyDisconnectedSets{\kappa}})^\enlargementsymbol{\kappa}{\infty}$ is an isomorphism of abelian groups. Limits and colimits of such sheaves are then computed pointwise and all but the last statement follow at once from the corresponding statements in $\Ab$. 
+	
+	Hence it remains to show the existence of compact projective generators.
+	% TODO
+\end{proof}
