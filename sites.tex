@@ -124,7 +124,7 @@ In the special case where one site is a full sub-site of the other the situation
 \end{definition}
 
 \begin{remark}[Giraud's theorem]
-	A theorem by Giraud \ref{blabla} characterizes a topos $\category T$ by certain axioms internal to the category $\category T$. Hence \emph{being a topos} is a property of a category, not extra structure. In particular the precise equivalence to some sheaf category is seldomly important.  % TODO: Is this maybe too strong of a statement?
+	A theorem by Giraud \ref{blabla} characterizes a topos $\category T$ by certain axioms internal to the category $\category T$. Hence \emph{being a topos} is a property of a category, not extra structure. In particular the precise equivalence to some sheaf category is seldomly important.
 \end{remark}
 
 % TODO: Define continuity of functors
@@ -132,7 +132,7 @@ In the special case where one site is a full sub-site of the other the situation
 \begin{definition}[Morphisms of topoi]
 	\label{definition: Morphisms of topoi}
 	A (geometric) morphism of topoi $\category T'\to \category T$ is a pair $f^{-1} \ladj f_\ast$ of adjoint functors
-		$$\category T \xleftrightarrows{f^{-1}}{f_\ast} \category T$$
+		$$\category T' \xleftrightarrows{f^{-1}}{f_\ast} \category T$$
 	such that $f^{-1}$ is finitely continuous, \ie commutes with finite limits. In particular an isomorphisms of topoi are precisely adjoint equivalences.
 \end{definition}
 
@@ -167,16 +167,49 @@ Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ determines the stalk
 
 % TODO: Remark somewhere that we might not always have enough points and even if we do they might be horrific. Eg in ProFin_K we have enough points but they are never used in practice.
 
-\begin{definition}[Projectivity]
-	Let $\category T$ be a topos and $X\in \category T$. Then $X$ is called
+\begin{definition}[Regular projectivity \& compactness]
+	\label{def:regular projectivity and compactness}
+	Let $\category T$ be a cocomplete category and $P\in \category T$. Then $P$ is called
 	\begin{itemize}
 		\item
-		\emph{projective} if $\Hom_\category T(X, -)$ commutes with reflexive coequalizers,
+		\emph{(reflexive) projective} if $\Hom_\category T(P, -)$ commutes with reflexive coequalizers,
 		
 		\item 
-		\emph{compact} if $\Hom_\category T(X, -)$ commutes with filtered colimits.
+		\emph{compact} if $\Hom_\category T(P, -)$ commutes with filtered colimits.
 		
 		\item 
-		\emph{compact projective} if it is both compact and projective. In particular $X$ is compact projective if and only if $\Hom_\category T(X, -)$ commutes with sifted colimits
+		\emph{compact projective} if it is both compact and projective. In particular $P$ is compact projective if and only if $\Hom_\category T(P, -)$ commutes with sifted colimits
 	\end{itemize}
 \end{definition}
+
+\begin{remark}[Comparison of reflexive projectivity to normal projectivity]
+	The definition of reflexive projectivity in definition \ref{def:regular projectivty and compactness} is closely related to the usual notion of projectivity and provides a relaxation to it. Instead of requiring the lifting against all epimorphisms, being a reflexive projective requires only the lifting against reflexive epimorphisms, that is morphisms that arise as coequalizers of reflexive pairs! Any congruence $\sim$ on an object $X$ (\ie an equivalence relation on $X$ internal to the ambient category) gives rise to such a pair, and the corresponding map is simply the gluing map $X\to X/{\sim}$. In particular a reflexive projective object allows lifting against such gluing maps.
+\end{remark}
+
+\begin{definition}[Generation]
+	% This is from: Compare to https://mathoverflow.net/questions/377324/compact-object-and-compact-generator-in-a-category
+	Let $\category T$ be a category with finite direct sums. A collection $\mathcal G$ of objects of $\category T$ is called \emph{generating}, if any object $X\in \category T$ admits an epimorphism $\bigoplus_{i\in I} G_i \twoheadrightarrow X$ from a finite direct sum of objects $G_i\in \mathcal G$.
+	% TODO: Cite this
+	
+	If $\category T$ is cocomplete and abelian, then equivalently
+	\begin{itemize}
+		\item
+		Every object $X$ admits a non-zero map from an object of $\mathcal G$.
+		
+		\item
+		Every object $X$ can be realized as a coequalizer of a pair of morphisms between direct sums of objects in $\mathcal G$.
+	\end{itemize}
+\end{definition}
+
+\begin{remark}[(Infinitary) pretopoi \& compact projectives]
+	Recall that by Giraud's theorem, that \emph{being a topos} for a category $\category T$ is characterized by axioms internal to $\category T$. One of these axioms is that $\category T$ admits a \emph{small} collection of compact projective generators. If we relax this axiom to allow for a proper class of compact projective generators instead, we call $\category T$ an \emph{(infinitary) pretopos}.
+	
+	% This is from:
+	% 	- commutes with all coequalizers: https://ncatlab.org/nlab/show/compact+projective+object
+	%	- every morphism is a coequalizer: https://ncatlab.org/nlab/show/epimorphism -- know as the AoC for that pretopos
+	% TODO: Cite this!
+	If $\category T$ is a pretopos then for a compact projective object $P$, the functor $\Hom(P,-)$ commutes with all coequalizers and additionally every epimorphism actually arises as such a coequalizer. In particular $P$ exhibits lifting against all epimorphism. Hence, in a pretopos, every compact projective is actually projective.
+\end{remark}
+
+
+
