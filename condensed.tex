@@ -126,31 +126,52 @@ Now compared to $\boundedCHaus\kappa$, both for $\boundedProFiniteSpaces{\kappa}
 \end{proof}
 
 
-Having now introduced $\kappa$-condensed sets and their associated transition maps to avoid set theoretic issues, we can now try to define what an unrestricted condensed set should be. A very natural choice seems to be to just glue these categories $\boundedCondensed{\kappa}{\Set}$ indexed by uncountable strong limits cardinals $\kappa$, along the (fully faithful) transition maps $(-)^{\enlargementsymbol{\kappa}{\kappa'}}$. Indeed Scholze defines in his lecture notes \cite{TODO} the category of condensed sets to be
+Having now introduced $\kappa$-condensed sets and their associated transition maps to avoid set theoretic issues, we can now try to define what an unrestricted condensed set should be. A very natural choice seems to be to just glue these categories $\boundedCondensed{\kappa}{\Set}$ indexed by uncountable strong limits cardinals $\kappa$, along the (fully faithful) transition maps $(-)^{\enlargementsymbol{\kappa}{\kappa'}}$. Indeed Scholze defines in his lecture notes \cite[Def. 2.11]{condenseddotpdf} the category of condensed sets to be
 	$$\colimit_{\kappa} \boundedCondensed{\kappa}{\Set}$$
-where the colimit runs over the poset of all uncountable strong limit cardinals $\kappa$. This definition however has a hidden complication unaddressed by Scholze in his lecture notes. Notice that this colimit is supposed to be taking over a diagram (\ie functor) $D$ following the assignment rules $\kappa \mapsto \boundedCondensed{\kappa}{\Set}$ and $\kappa<\kappa' \mapsto (-)^{\enlargementsymbol{\kappa}{\kappa'}}$. This assignment however fails to be functorial, that is $D$ is not a functor! Indeed for a composable pair $\kappa < \kappa'$ and $\kappa'<\kappa''$ we in general only have a natural isomorphism
+where the colimit runs over the poset of all uncountable strong limit cardinals $\kappa$. This definition however has a hidden complication unaddressed by Scholze in his lecture notes. Notice that this colimit is supposed to be taken over a diagram (\ie functor) $D$ following the assignment rules $\kappa \mapsto \boundedCondensed{\kappa}{\Set}$ and $\kappa<\kappa' \mapsto (-)^{\enlargementsymbol{\kappa}{\kappa'}}$. This assignment however fails to be functorial, that is $D$ is not a functor! Indeed for a composable pair $\kappa < \kappa'$ and $\kappa'<\kappa''$ we in general only have a natural isomorphism
 	$$D(\kappa <\kappa'') = (-)^{\enlargementsymbol{\kappa}{\kappa''}} \cong (-)^{\enlargementsymbol{\kappa'}{\kappa''}}\circ (-)^{\enlargementsymbol{\kappa}{\kappa'}}=D(\kappa'<\kappa'')\circ D(\kappa<\kappa'),$$
-not true equality, so $D$ is not compatible with composition. Hence a priori taking a colimit over the assignment $D$ is ill-defined. A remedy seems to be to pass to a suitable $\infty$-categorical framework. Indeed $D$ preserves composition up to 2-equivalence (\ie natural isomorphism) in the $\infty$-category of categories. Thus $D$ naturally can be viewed as an $\infty$-functor from uncountable strong limit cardinals to the $\infty$-category of categories. Then indeed one can define
-	$$\Condensed{\Set}\coloneqq \operatorname{hocolim} \boundedCondensed{\kappa}{\Set}$$
+not true equality, so $D$ is not compatible with composition. Hence a priori taking a colimit over the assignment $D$ is ill-defined. A remedy seems to be to pass to a suitable $(\infty, 1)$-categorical framework. Indeed $D$ preserves composition up to 2-equivalence (\ie natural isomorphism) in the $\infty$-category of categories. Thus $D$ naturally can be viewed as an $(\infty, 1)$-functor from (the nerve of) uncountable strong limit cardinals to the $(\infty, 1)$-category of categories. Then indeed one can define
+	$$\Condensed{\Set}\coloneqq \hocolim_\kappa \boundedCondensed{\kappa}{\Set}$$
 via a homotopy colimit. This however is quite cumbersome and somewhat inexplicit. It turns out there is a way to describe condensed sets in a much more straightforward manner. To this end we make the following 
 \begin{definition}[Condensed sets]
+	\label{definition: condensed sets}
 	For each uncountable strong limit cardinal $\kappa$ there is a functor
 		$$(-)^\enlargementsymbol{\kappa}{\infty}\colon \boundedCondensed{\kappa}{\Set} \to \Sheaves{\ProFiniteSpaces}{\Set}$$
-	given by the inverse image of the map of sites $\ProFiniteSpaces\to\boundedProFiniteSpaces{\kappa}$ induced by the inclusion of the underlying categories. This functor shares the same properties of the functor $(-)^\enlargementsymbol{\kappa}{\kappa'}$ proven in proposition \ref{proposition: functoriality in kappa} and the proof is verbatim. In particular it is left adjoined to the functor restricting a sheaf to $\kappa$-small profinite sets. A \emph{condensed set} is a \naive sheaf
+	given by the inverse image of the map of sites $\ProFiniteSpaces\to\boundedProFiniteSpaces{\kappa}$ induced by the inclusion of the underlying categories. This functor shares the same properties proven for the functor $(-)^\enlargementsymbol{\kappa}{\kappa'}$ in proposition \ref{proposition: functoriality in kappa} and the proof is verbatim. In particular it is left adjoined to the functor restricting a sheaf to $\kappa$-small profinite sets. A \emph{condensed set} is a sheaf
 		$$T\colon \ProFiniteSpaces^\op \to \Set$$
-	such that there exists some uncountable strong limit cardinal $\kappa$ for which the counit
+	such that there exists some uncountable strong limit cardinal $\kappa$ for which at $T$ the counit
 		$$(T\vert_{\boundedProFiniteSpaces{\kappa}^\op})^{\enlargementsymbol{\kappa}{\infty}} \to T$$
-	is an isomorphism. The category $\Condensed{\Set}$ then is the full subcategory of $\Sheaves{\ProFiniteSpaces}{\Set}$ comprised of condensed sets.
+	is an isomorphism. The category $\Condensed{\Set}$ then is the full subcategory of the \naive category of sheaves $\Sheaves{\ProFiniteSpaces}{\Set}$ with objects condensed sets.
 \end{definition}
 
 \begin{remark}[Local smallness]
-	We have now used precisely what we tried to avoid! The category $\Sheaves{\ProFiniteSpaces}{\Set}$ for which we can not guarantee that it is locally small! Indeed we defined $\Condensed{\Set}$ to be a full(!) subcategory of this category, hence we can a priori not guarantee that $\Condensed{\Set}$ is locally small. However all transition maps $(-)^\enlargementsymbol{\kappa}{\kappa'}$ and $(-)^\enlargementsymbol{\kappa}{\infty}$ are fully faithful, so $\Hom$-set can always be calculated in some $\boundedCondensed{\kappa}{\Set}$, since by definition any condensed set is (up to isomorphism) induced from some $\kappa$-small set! But all $\boundedCondensed{\kappa}{\Set}$ are locally small and $\Hom$-sets in $\Condensed{\Set}$ must be small as well. Hence we can guarantee that $\Condensed{\Set}$ is locally small a posteriori and the effort of approximating $\ProFiniteSpaces$ from below was not in vain!
+	We have now used precisely what we tried to avoid! The category $\Sheaves{\ProFiniteSpaces}{\Set}$ for which we can not guarantee that it is locally small! Indeed we defined $\Condensed{\Set}$ to be a full(!) subcategory of this category, hence we can a priori not guarantee that $\Condensed{\Set}$ is locally small. However all transition maps $(-)^\enlargementsymbol{\kappa}{\kappa'}$ and $(-)^\enlargementsymbol{\kappa}{\infty}$ are fully faithful, so $\Hom$-sets can always be calculated in some $\boundedCondensed{\kappa}{\Set}$, since by definition any condensed set is (up to isomorphism) induced from some $\kappa$-small set! But all $\boundedCondensed{\kappa}{\Set}$ are locally small and $\Hom$-sets in $\Condensed{\Set}$ must be small as well. Hence we can guarantee that $\Condensed{\Set}$ is locally small a posteriori and the effort of approximating $\ProFiniteSpaces$ from below was not in vain!
 \end{remark}
+
+\begin{remark}[Independence of the defining site \& simplified sheaf conditions]
+	Similar to the $\kappa$-small setting, both $\ExtremallyDisconnectedSets$ and $\CHaus$ can be used to define categories of sheaves analogous to definition \ref{definition: condensed sets} by restricting to those sheaves for which the analogous counit map is an isomorphism at that sheaf. Then the inclusions
+		$$\ExtremallyDisconnectedSets\subseteq \ProFiniteSpaces\subseteq \CHaus$$
+	of categories induce (by restriction) equivalences of these categories (in fact these restrictions are each part of an adjoint equivalence akin to the definition of a geometric morphism of topoi). 
+	
+	In accordance with lemma \ref{lemma: simplified sheaf conditions} we are also able to give simplified sheaf conditions for these (essentially large) sites, that apply verbatim. Thus when viewing condensed sets as \eg sheaves on the site of extremally disconnected spaces, to check whether a presheaf $T\colon \ExtremallyDisconnectedSets^\op \to \Set$ is a condensed sets, amounts to two things. Firstly show that $T$ is a sheaf (\ie in the \naive category) -- this can now (by the simplified sheaf conditions) be achieved by asserting that $T$ commutes with finite disjoint unions. Then in a second step (since we now know $T$ is a sheaf) check whether there is a $\kappa$ such that at $T$ the counit map $(T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}$ is an isomorphism.
+\end{remark}
+
+We now want to associated to any topological space $X$ naturally a condensed set $\Hom_{\Top}(-, X)$ by virtue of the Yoneda embedding. Using the simplified sheaf conditions from lemma \ref{lemma: simplified sheaf conditions} we can now easily verify that this is actually a sheaf. It is also sensible to investigate which spaces are well represented.
+\begin{proposition}[TODO]  % TODO
+	There is a faithful functor $\Top \to \boundedCondensed{\kappa}{\Set}$ given by $X\mapsto \associated X\coloneqq \Hom_\Top(-, X)$
+	which is fully faithful when restricted to the full subcategory of $\kappa$-compactly generated spaces. This functor admits a left adjoint $T \mapsto T(\ast)$ where the topology on the set $T(\ast)$ is the final topology of the maps $S\to T(\ast)$ given by the bijection $S\to \associated{S}(\ast)$ and morphisms $\associated S\to T$ where $S$ is a $\kappa$-small profinite set. Then the set (respectively space) $T(\ast)$ is called the \emph{underlying set (respectively space) of $T$}. The counit $\associated{X}(\ast)\to X$ of the adjunction agrees with the counit $X^\kificationsymbol{\kappa}\to X$ of the adjunction between $\kappa$-compactly generated and all topological spaces. In particular there is a natural isomorphism $\associated{X}(\ast) \cong X^\kificationsymbol{\kappa}$.
+\end{proposition}
+
+\begin{proof}
+	Clearly $X\mapsto \associated{X}$ gives rise to a functor $\Top \to \Presheaves{\boundedProFiniteSpaces{\kappa}}{\Set}$ by pointwise restriction of the Yoneda embedding. Now suppose $X$ is a topological space, we will verify that $\associated{X}$ is a sheaf using lemma \ref{lemma: simplified sheaf conditions}. Clearly $\Hom_\Top(-, X)$ commutes with finite colimits. Now suppose $S'\to S$ is a surjective map of profinite spaces, hence already a quotient map. Thus a function $S\to X$ is continuous if and only if $S'\to S\to X$ is continuous.
+\end{proof}
+
+
 
 
 
 \begin{remark}[Categorical properties of $\Condensed{\Set}$]
-	The category $\Condensed{\Set}$ of condensed sets is 
+	While the categories $\boundedCondensed{\kappa}{\Set}$ are all topoi, the category $\Condensed{\Set}$ of condensed sets is not. It is however very close to being one. By Giraud's theorem \ref{remark: giraud's theorem} \emph{being a topos} is characterized by certain axioms internal to the category of interest. In fact $\Condensed{\Set}$ satisfies all except one of these axioms, it does not admit a \emph{small} collection of compact-projective generators. However it admits a class of such objects, namely the condensed sets $\underline S$ where $S$ is an extremally disconnected and compact. Such a category is called a \emph{pretopos} and satisfies virtually all the same properties as a topos.
 \end{remark}
 
 \begin{remark}
@@ -169,19 +190,6 @@ via a homotopy colimit. This however is quite cumbersome and somewhat inexplicit
 % TODO: How does Top relate to CondSet?
 % TODO: What does CHaus relate to: qcqs CondSet
 % TODO: Set theoretic problem mean: Only get T1 spaces.
-
-
-As mentioned before, we want to associated to any topological space $X$ naturally a $\kappa$-condensed set $\Hom_{\Top}(-, X)$ by virtue of the Yoneda embedding. Using the simplified sheaf conditions from lemma \ref{lemma: simplified sheaf conditions} we can now easily verify that this is actually a sheaf. It is also sensible to investigate which spaces are well represented.
-\begin{proposition}[TODO]  % TODO
-	There is a faithful functor $\Top \to \boundedCondensed{\kappa}{\Set}$ given by $X\mapsto \associated X\coloneqq \Hom_\Top(-, X)$
-	which is fully faithful when restricted to the full subcategory of $\kappa$-compactly generated spaces. This functor admits a left adjoint $T \mapsto T(\ast)$ where the topology on the set $T(\ast)$ is the final topology of the maps $S\to T(\ast)$ given by the bijection $S\to \associated{S}(\ast)$ and morphisms $\associated S\to T$ where $S$ is a $\kappa$-small profinite set. Then the set (respectively space) $T(\ast)$ is called the \emph{underlying set (respectively space) of $T$}. The counit $\associated{X}(\ast)\to X$ of the adjunction agrees with the counit $X^\kificationsymbol{\kappa}\to X$ of the adjunction between $\kappa$-compactly generated and all topological spaces. In particular there is a natural isomorphism $\associated{X}(\ast) \cong X^\kificationsymbol{\kappa}$.
-\end{proposition}
-
-\begin{proof}
-	Clearly $X\mapsto \associated{X}$ gives rise to a functor $\Top \to \Presheaves{\boundedProFiniteSpaces{\kappa}}{\Set}$ by pointwise restriction of the Yoneda embedding. Now suppose $X$ is a topological space, we will verify that $\associated{X}$ is a sheaf using lemma \ref{lemma: simplified sheaf conditions}. Clearly $\Hom_\Top(-, X)$ commutes with finite colimits. Now suppose $S'\to S$ is a surjective map of profinite spaces, hence already a quotient map. Thus a function $S\to X$ is continuous if and only if $S'\to S\to X$ is continuous.
-\end{proof}
-
-
 
 
 
@@ -211,7 +219,7 @@ As mentioned before, we want to associated to any topological space $X$ naturall
 
 We can now start to investigate how condensed sets synergize with algebraic structures. If $X$ is a topological group/ring/..., \ie an internal group/ring/... in the category $\Top$, then $\underline X$ naturally is an internal group/ring/... in $\Condensed{\Set}$, as the functor $\underline{(-)}$ has a left adjoint, hence commutes with all limits (and internal objects are most commonly given by certain maps from limits). Now as $\Condensed{\Set}$ essentially is a category of sheaves, internal groups/rings/... precisely correspond to sheaves of groups/rings/... on the same site, that is: each $\underline{X}(S)$ for suitable $S$ is a group/ring/... as well. This leads us to make the following
 \begin{definition}[Condensed groups/rings/...]
-	For $\category C$ the category of groups/rings/..., the category of \emph{condensed groups/rings/...} $\Condensed{\category C}$ is the category of internal group/ring/... objects of $\Condensed{\Set}$ where the morphism are those of the underlying condensed sets, that are compatible with the internal structures. Equivalently this is the full subcategory of the \naive sheaf category $\Sheaves{\ProFiniteSpaces}{\category C}$ consisting of those sheaves $T\colon \ProFiniteSpaces^\op\to \category C$ for which there is some uncountable strong limit cardinal $\kappa$, such that the counit $( T\vert_{\boundedProFiniteSpaces{\kappa}})^\enlargementsymbol{\kappa}{\infty}\to T$ induced by the inclusion of sites $\boundedProFiniteSpaces{\kappa} \subseteq \ProFiniteSpaces$ is an isomorphism.
+	For $\category C$ the category of groups/rings/..., the category of \emph{condensed groups/rings/...} $\Condensed{\category C}$ is the category of internal group/ring/... objects of $\Condensed{\Set}$ where the morphism are those of the underlying condensed sets, that are compatible with the internal structures. Equivalently this is the full subcategory of the \naive sheaf category $\Sheaves{\ProFiniteSpaces}{\category C}$ consisting of those sheaves $T\colon \ProFiniteSpaces^\op\to \category C$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the counit $( T\vert_{\boundedProFiniteSpaces{\kappa}})^\enlargementsymbol{\kappa}{\infty}\to T$ induced by the inclusion of sites $\boundedProFiniteSpaces{\kappa} \subseteq \ProFiniteSpaces$ is an isomorphism.
 \end{definition}
 
 
@@ -245,7 +253,7 @@ We can now start to investigate how condensed sets synergize with algebraic stru
 \end{theorem}
 
 \begin{proof}
-	Via restriction we can identify $\Condensed{\Ab}$ with the full subcategory of \naive sheaves $T\colon \ExtremallyDisconnectedSets^\op\to\Ab$ for which there is some uncountable strong limit cardinal $\kappa$, such that the counit $(T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}$ is an isomorphism of abelian groups. Limits and colimits of such sheaves are then computed pointwise (that is to say as presheaves) as follows from the simplified sheaf conditions of lemma \ref{lemma: simplified sheaf conditions}. Hence all but the last statement follow at once from the corresponding statements in $\Ab$. 
+	Via restriction we can identify $\Condensed{\Ab}$ with the full subcategory of \naive sheaves $T\colon \ExtremallyDisconnectedSets^\op\to\Ab$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the counit $(T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}$ is an isomorphism of abelian groups. Limits and colimits of such sheaves are then computed pointwise (that is to say as presheaves) as follows from the simplified sheaf conditions of lemma \ref{lemma: simplified sheaf conditions}. Hence all but the last statement follow at once from the corresponding statements in $\Ab$. 
 	
 	Thus it remains to show the existence of compact projective generators. We claim that the collection of free condensed abelian groups $\Z[\underline S]$ for extremally disconnected sets $S$ forms such a collection. Indeed, let $M$ be any condensed abelian group. By adjointness and the Yoneda lemma we obtain natural isomorphisms
 	$$\Hom_\Condensed{\Ab}(\Z[\underline S], M)\cong \Hom_\Condensed{\Set}(\underline S, M) \cong M(S).$$

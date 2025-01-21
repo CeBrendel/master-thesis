@@ -124,6 +124,8 @@ In the special case where one site is a full sub-site of the other the situation
 \end{definition}
 
 \begin{remark}[Giraud's theorem]
+	\label{remark: giraud's theorem}
+	% TODO: Look at this and maybe write some of it: https://ncatlab.org/nlab/show/Giraud%27s+theorem
 	A theorem by Giraud \ref{blabla} characterizes a topos $\category T$ by certain axioms internal to the category $\category T$. Hence \emph{being a topos} is a property of a category, not extra structure. In particular the precise equivalence to some sheaf category is seldomly important.
 \end{remark}
 
@@ -131,6 +133,7 @@ In the special case where one site is a full sub-site of the other the situation
 
 \begin{definition}[Morphisms of topoi]
 	\label{definition: Morphisms of topoi}
+	% TODO: Maybe shuffle around this subsection so that we can define also geometric morphisms of pre(!)topoi
 	A (geometric) morphism of topoi $\category T'\to \category T$ is a pair $f^{-1} \ladj f_\ast$ of adjoint functors
 		$$\category T' \xleftrightarrows{f^{-1}}{f_\ast} \category T$$
 	such that $f^{-1}$ is finitely continuous, \ie commutes with finite limits. In particular an isomorphisms of topoi are precisely adjoint equivalences.
@@ -168,7 +171,7 @@ Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ determines the stalk
 % TODO: Remark somewhere that we might not always have enough points and even if we do they might be horrific. Eg in ProFin_K we have enough points but they are never used in practice.
 
 \begin{definition}[Regular projectivity \& compactness]
-	\label{def:regular projectivity and compactness}
+	\label{definition: regular projectivity and compactness}
 	Let $\category T$ be a cocomplete category and $P\in \category T$. Then $P$ is called
 	\begin{itemize}
 		\item
@@ -183,7 +186,7 @@ Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ determines the stalk
 \end{definition}
 
 \begin{remark}[Comparison of reflexive projectivity to normal projectivity]
-	The definition of reflexive projectivity in definition \ref{def:regular projectivty and compactness} is closely related to the usual notion of projectivity and provides a relaxation to it. Instead of requiring the lifting against all epimorphisms, being a reflexive projective requires only the lifting against reflexive epimorphisms, that is morphisms that arise as coequalizers of reflexive pairs! Any congruence $\sim$ on an object $X$ (\ie an equivalence relation on $X$ internal to the ambient category) gives rise to such a pair, and the corresponding map is simply the gluing map $X\to X/{\sim}$. In particular a reflexive projective object allows lifting against such gluing maps.
+	The definition of reflexive projectivity in definition \ref{definition: regular projectivity and compactness} is closely related to the usual notion of projectivity and provides a relaxation to it. Instead of requiring the lifting against all epimorphisms, being a reflexive projective requires only the lifting against reflexive epimorphisms, that is morphisms that arise as coequalizers of reflexive pairs! Any congruence $\sim$ on an object $X$ (\ie an equivalence relation on $X$ internal to the ambient category) gives rise to such a pair, and the corresponding map is simply the gluing map $X\to X/{\sim}$. In particular a reflexive projective object allows lifting against such gluing maps.
 \end{remark}
 
 \begin{definition}[Generation]
