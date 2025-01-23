@@ -4,9 +4,9 @@
 
 % TODO: Pyknotic sets vs condesned sets, in particular set theoretical issues and \kappa constraints.
 
-One would like to define condensed sets simply as $\Set$-valued sheaves on the site $\ProFiniteSpaces$ of profinite sets. We know that $\ProFiniteSpaces$ is an (essentially) large category. Since it is in general a bad idea to consider categories of functors (in particular sheaves) defined on a large category (cf \ref{blabla}), this should be avoided. % TODO: Why is it bad?
+One would like to define condensed sets simply as $\Set$-valued sheaves on the site $\ProFiniteSpaces$ of profinite sets. However since the site $\ProFiniteSpaces$ is (essentially) large, we can not guarantee that the resulting category of sheaves is locally small. This is of course rather undesirable as for example very fundamental results like the Yoneda lemma no longer would apply.
 
-Instead we will impose size restrictions on these profinite sets using suitably chosen cardinals. This results in the sites in question being essentially small. The so obtained (increasingly \glqq{}finer\grqq{}) categories of $\kappa$-condensed sets can then be glued suitably to obtain the desired category. To this end we make the following
+Instead we will impose size restrictions on these profinite sets using suitably chosen cardinals, resulting in sites that are indeed (essentially) small. The so obtained (increasingly \glqq{}finer\grqq{}) categories of so-called $\kappa$-condensed sets can then be glued suitably to obtain the desired category that is independent of any single chosen cardinal. To this end we make the following
 \begin{convention}
 	% TODO: Maybe use this convention throughout the text?
 	Throughout this chapter let $\kappa$ denote an uncountable strong limit cardinal. That is $\kappa$ is uncountable and for any $\lambda < \kappa$ also $2^\lambda < \kappa$. By construction \ref{construction: Beth-numbers and existence of strong limit cardinals} they are ubiquitous.
@@ -29,9 +29,9 @@ As already hinted at before, the site of $\kappa$-small profinite spaces is only
 \begin{proposition}[Independence to the defining site]
 	\label{proposition: independence to the defining site}
 	The full inclusions of sites
-	$$\boundedExtremallyDisconnectedSets{\kappa}\subseteq \boundedProFiniteSpaces{\kappa}\subseteq \boundedCHaus{\kappa}$$
-	induce equivalences of topoi
-	$$\Sheaves{\boundedCHaus{\kappa}}{\Set} \to \Sheaves{\boundedProFiniteSpaces{\kappa}}{\Set}\to \Sheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\Set}$$
+		$$\boundedExtremallyDisconnectedSets{\kappa}\subseteq \boundedProFiniteSpaces{\kappa}\subseteq \boundedCHaus{\kappa}$$
+	induce equivalences (which are each part of the datum of a geometric equivalence) of topoi
+		$$\Sheaves{\boundedCHaus{\kappa}}{\Set} \to \Sheaves{\boundedProFiniteSpaces{\kappa}}{\Set}\to \Sheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\Set}$$
 	by restriction of the domain of the sheaves.
 \end{proposition}
 \begin{proof}
@@ -296,7 +296,7 @@ We can now start to investigate how condensed sets synergize with algebraic stru
 \end{proof}
 
 \begin{lemma}[Enough projectives \& the derived category]
-	The category of condensed abelian groups has enough projectives, hence one can form the derived category $D(\Condensed{\Ab})$. Using projective resolutions we obtain the (left) derived tensor product $-\otimes^\LeftD -$ and the (right) derived internal Hom $\RightD\eHom$ on $D(\Condensed{\Ab})$ and we still have an isomorphism
+	The category of condensed abelian groups has enough projectives, hence one can form the derived category $D(\Condensed{\Ab})$. Using projective resolutions we obtain the (left) derived tensor product $-\Dotimes -$ and the (right) derived internal Hom $\RightD\eHom$ on $D(\Condensed{\Ab})$ and we still have an isomorphism
 		$$\Hom(L \otimes^\LeftD M, N) \cong \Hom(L,\RightD\eHom(M, N))$$
 	natural in complexes $L$, $M$ and $N$ of condensed abelian groups.
 \end{lemma}
@@ -304,4 +304,25 @@ We can now start to investigate how condensed sets synergize with algebraic stru
 \begin{proof}
 	% TODO: Proof
 	% TODO: As stable infinity categories, or traditional?
+\end{proof}
+
+
+\begin{definition}[Cohomology internal to a pretopos \& condensed cohomology]
+	Let $\category T$ be a pretopos, such that $\Ab(\category T)$ is an abelian categories where $\Ext$s exist and such that $\Ab(\category T)\to \category T$ admits a left-adjoint $\Z[-]$. For an object $X\in\category T$ and an abelian group objects $M\in\Ab(\category T)$, define
+		$$H_\category T^\bullet(X, M) \ldef \Ext^\bullet_{\Ab(\category T)}(\Z[X], M),$$
+	the \emph{cohomology of $X$ with coefficients in $M$}. This applies verbatim to condensed sets. Thus for a condensed set $X$ and a condensed abelian group $M$, define
+		$$H_\text{cond}^\bullet(X, M)\ldef H_\Condensed{\Set}^\bullet(X, M),$$
+	the \emph{condensed cohomology of $X$ with coefficients in $M$}.
+\end{definition}
+
+\begin{theorem}[Sheaf and condensed cohomology agree for compact Hausdorff spaces]
+	Let $M$ be a discrete topological abelian group. There is a isomorphism
+		$$H_\text{sheaf}^\bullet(S, M) \cong H_\text{cond}^\bullet(\underline S, \underline M)$$
+	natural in $S\in\CHaus$. After the theorem we will drop suffixes and simply write $H^\bullet(-, -)$ for condensed cohomology.
+\end{theorem}
+
+\begin{proof}
+	
+	Consider the functor
+		$$\alpha_\ast\colon \Sheaves{\CHaus/S}{\Ab} \to \Sheaves{S}{\Ab}$$
 \end{proof}

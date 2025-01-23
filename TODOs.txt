@@ -1,0 +1,7 @@
+- section for derived stuff
+
+- show that in AB5, F commuting with filtered colimits, thn LF commutes with filtered colimits iff filtered colimits of projectives are F-acyclic?
+
+- Derived stalk as colimit of derived sections (deriving commutes with filtered colimits -- ie global Lan(-) exists and commutes with all colimits as a left-adjoint)
+
+- Comparison lemma does not apply to large sites! Can be argued locally?
