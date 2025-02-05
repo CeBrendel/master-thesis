@@ -35,7 +35,7 @@ As already hinted at before, the site of $\kappa$-small profinite spaces is only
 	by restriction of the domain of the sheaves.
 \end{proposition}
 \begin{proof}
-	This is a straightforward application of the comparison lemma \ref{lemma: comparison lemma}, since $\boundedProFiniteSpaces{\kappa}$ and $\boundedExtremallyDisconnectedSets{\kappa}$ are dense sub-sites of $\boundedCHaus{\kappa}$ and $\boundedProFiniteSpaces{\kappa}$ respectively. Indeed these the coverages on all three sites are compatible and their inclusion of the underlying categories are full, so we really have full sub-sites. It remains to show density. Let $S\in\boundedCHaus{\kappa}$ be arbitrary. By lemma \ref{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces} there exists a surjection $S'\to S$ from some $S' \in \boundedExtremallyDisconnectedSets{\kappa}$. Hence the singleton family given by $S'\to S$ constitutes a cover in $\boundedCHaus{\kappa}$. This shows density for both inclusions.
+	This is a straightforward application of the comparison lemma \ref{lemma: comparison lemma}, since all sites involved are (essentially) small and the two sites $\boundedProFiniteSpaces{\kappa}$ and $\boundedExtremallyDisconnectedSets{\kappa}$ are dense sub-sites of $\boundedCHaus{\kappa}$ and $\boundedProFiniteSpaces{\kappa}$ respectively. Indeed the coverages on all three sites are compatible and their inclusion of the underlying categories are full, so we really have full sub-sites. It remains to show density. Let $S\in\boundedCHaus{\kappa}$ be arbitrary. By lemma \ref{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces} there exists a surjection $S'\to S$ from some $S' \in \boundedExtremallyDisconnectedSets{\kappa}$. Hence the singleton family given by $S'\to S$ constitutes a cover in $\boundedCHaus{\kappa}$. This shows density for both inclusions.
 %	Indeed, let 
 %	Suppose $T\colon \boundedCHaus{\kappa} \to \Set$ is a sheaf and $S\in\boundedCHaus{\kappa}$. By lemma \ref{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces} there is a surjection $S'\to S$ from a $\kappa$-small profinite set $S'$. Then $S'\to S$ is a cover in $\boundedCHaus{\kappa}$ and since $T$ is a sheaf, the natural map $T(S) \to \Eq(T(S')\rightrightarrows T(S'\times_S S'))$ must be an isomorphism.
 %	Since this surjection was constructed functorially, we obtain a functor
@@ -68,14 +68,15 @@ Now compared to $\boundedCHaus\kappa$, both for $\boundedProFiniteSpaces{\kappa}
 \begin{proof}
 	Clearly if $T$ is a sheaf, then in both cases $T$ commutes with the posited colimits. Indeed the colimits can be constructed from suitable covers which are then preserved under $T$ by the sheaf condition. It remains to show that any presheaf $T$ commuting with such colimits must be a sheaf.
 	
-	Now $\boundedProFiniteSpaces{\kappa}$ is finitely cocomplete and for any cover $(S_i \to S)_i$ we obtain the coequalizer $\coprod_{i,j}S_i\times_S S_j \rightrightarrows \coprod_{i} S_i \to S$. Now for natural map $S'\coloneqq \coprod_i S_i \to S$ induced by the cover, this coequalizer is isomorphic to the coequalizer $S'\times_S S'\rightrightarrows S'\to S$. In particular a presheaf $T$ commuting with this second coequalizer must also commute with the first one. Hence the induced $T(S)\to \prod_{i\in I}T(S_i)\rightrightarrows\prod_{i, j \in I} T(S_i\times_S S_j)$	is an equalizer and $T$ is a sheaf. This shows the profinite case.
+	For the site $\boundedProFiniteSpaces{\kappa}$ we will use the equalizer condition from lemma \ref{lemma: being a sheaf is an equalizer condition} to show that $T$ is a sheaf. Now $\boundedProFiniteSpaces{\kappa}$ is finitely cocomplete and for any cover $(S_i \to S)_i$ we obtain the coequalizer $\coprod_{i,j}S_i\times_S S_j \rightrightarrows \coprod_{i} S_i \to S$. Now for natural map $S'\coloneqq \coprod_i S_i \to S$ induced by the cover, this coequalizer is isomorphic to the coequalizer $S'\times_S S'\rightrightarrows S'\to S$. In particular a presheaf $T$ commuting with this second coequalizer must also commute with the first one. Hence the induced $T(S)\to \prod_{i\in I}T(S_i)\rightrightarrows\prod_{i, j \in I} T(S_i\times_S S_j)$	is an equalizer and $T$ is a sheaf. This shows the profinite case.
 	
-	Now consider a cover $(S_i\to S)_i$ in $\boundedExtremallyDisconnectedSets{\kappa}$. Although $\boundedExtremallyDisconnectedSets{\kappa}$ is not cocomplete, we still obtain such a coequalizer $S'\times_S S'\rightrightarrows S'\to S$ in the larger category $\boundedProFiniteSpaces{\kappa}$. By lemma \ref{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces} there is a surjection $S''\to S'\times_S S'$ where $S'' \in \boundedExtremallyDisconnectedSets{\kappa}$. We thus obtain a map $S''\to S$ from a compact Hausdorff space $S''$ to the extremally disconnected space $S$. By theorem \ref{theorem: extremally disconnected spaces are projective} extremally disconnected spaces are projective, so this surjection admits a section $r\colon S\to S''$. Using this section one easily verifies that
-		$$T(S)\to T(S')\rightrightarrows T(S'\times_S S')$$
-	is an equalizer.
+	Since the site $\boundedExtremallyDisconnectedSets{\kappa}$ does not admit fiber product, we need to argue in terms of compatible families to show that $T$ is a sheaf. Consider a cover $(S_i\to S)_{i \in I}$ in $\boundedExtremallyDisconnectedSets{\kappa}$ with the induced $S'\ldef \coprod_{i \in I} S_i \to S$ as well as a compatible family of sections $(s_i)_{i\in I} \in \prod_{i \in I} T(S_i) \cong T(S')$ where the last equality is due to the assumptions on $T$. 
 	
-	% TODO: Recast sheaf condition
-	TODO: Sheaf condition is not applicable for extremally disconnected sets
+	Although $\boundedExtremallyDisconnectedSets{\kappa}$ does not admit fiber products, we still obtain the coequalizer $S'\times_S S'\rightrightarrows S'\to S$ in the larger category $\boundedProFiniteSpaces{\kappa}$. By lemma \ref{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces} there is a surjection $S''\to S'\times_S S'$ where $S'' \in \boundedExtremallyDisconnectedSets{\kappa}$, inducing maps $S''\rightrightarrows S'$ of extremally disconnected sets. By theorem \ref{theorem: extremally disconnected spaces are projective} extremally disconnected spaces are projective, so these surjections admits a sections $S'\rightrightarrows S''$. Using this section one easily verifies that
+		$$T(S)\to T(S')\rightrightarrows T(S'')$$
+	is an equalizer as well.
+	
+	% TODO: Extremally disconnecteds still fishy
 \end{proof}
 
 \begin{remark}[The trade-off]
@@ -130,13 +131,14 @@ Having now introduced $\kappa$-condensed sets and their associated transition ma
 	$$\colimit_{\kappa} \boundedCondensed{\kappa}{\Set}$$
 where the colimit runs over the poset of all uncountable strong limit cardinals $\kappa$. This definition however has a hidden complication unaddressed by Scholze in his lecture notes. Notice that this colimit is supposed to be taken over a diagram (\ie functor) $D$ following the assignment rules $\kappa \mapsto \boundedCondensed{\kappa}{\Set}$ and $\kappa<\kappa' \mapsto (-)^{\enlargementsymbol{\kappa}{\kappa'}}$. This assignment however fails to be functorial, that is $D$ is not a functor! Indeed for a composable pair $\kappa < \kappa'$ and $\kappa'<\kappa''$ we in general only have a natural isomorphism
 	$$D(\kappa <\kappa'') = (-)^{\enlargementsymbol{\kappa}{\kappa''}} \cong (-)^{\enlargementsymbol{\kappa'}{\kappa''}}\circ (-)^{\enlargementsymbol{\kappa}{\kappa'}}=D(\kappa'<\kappa'')\circ D(\kappa<\kappa'),$$
-not true equality, so $D$ is not compatible with composition. Hence a priori taking a colimit over the assignment $D$ is ill-defined. A remedy seems to be to pass to a suitable $(\infty, 1)$-categorical framework. Indeed $D$ preserves composition up to 2-equivalence (\ie natural isomorphism) in the $\infty$-category of categories. Thus $D$ naturally can be viewed as an $(\infty, 1)$-functor from (the nerve of) uncountable strong limit cardinals to the $(\infty, 1)$-category of categories. Then indeed one can define
+not true equality, so $D$ is not compatible with composition. Hence a priori taking a colimit over the assignment $D$ is ill-defined. A remedy seems to be to pass to a suitable $(\infty, 1)$-categorical framework. Indeed $D$ preserves composition up to 2-equivalence in the $\infty$-category of categories (\ie up to a natural isomorphism of functors). Thus $D$ naturally can be viewed as an $(\infty, 1)$-functor from uncountable strong limit cardinals to the $(\infty, 1)$-category of categories. Then indeed one can define
 	$$\Condensed{\Set}\coloneqq \hocolim_\kappa \boundedCondensed{\kappa}{\Set}$$
 via a homotopy colimit. This however is quite cumbersome and somewhat inexplicit. It turns out there is a way to describe condensed sets in a much more straightforward manner. To this end we make the following 
 \begin{definition}[Condensed sets]
+	% TODO: Need to restrict to small sheaves over a non small site!
 	\label{definition: condensed sets}
 	For each uncountable strong limit cardinal $\kappa$ there is a functor
-		$$(-)^\enlargementsymbol{\kappa}{\infty}\colon \boundedCondensed{\kappa}{\Set} \to \Sheaves{\ProFiniteSpaces}{\Set}$$
+		$$(-)^\enlargementsymbol{\kappa}{\infty}\colon \boundedCondensed{\kappa}{\Set} \to \smallSheaves{\ProFiniteSpaces}{\Set}$$
 	given by the inverse image of the map of sites $\ProFiniteSpaces\to\boundedProFiniteSpaces{\kappa}$ induced by the inclusion of the underlying categories. This functor shares the same properties proven for the functor $(-)^\enlargementsymbol{\kappa}{\kappa'}$ in proposition \ref{proposition: functoriality in kappa} and the proof is verbatim. In particular it is left adjoined to the functor restricting a sheaf to $\kappa$-small profinite sets. A \emph{condensed set} is a sheaf
 		$$T\colon \ProFiniteSpaces^\op \to \Set$$
 	such that there exists some uncountable strong limit cardinal $\kappa$ for which at $T$ the counit
@@ -171,7 +173,7 @@ We now want to associated to any topological space $X$ naturally a condensed set
 
 
 \begin{remark}[Categorical properties of $\Condensed{\Set}$]
-	While the categories $\boundedCondensed{\kappa}{\Set}$ are all topoi, the category $\Condensed{\Set}$ of condensed sets is not. It is however very close to being one. By Giraud's theorem \ref{remark: giraud's theorem} \emph{being a topos} is characterized by certain axioms internal to the category of interest. In fact $\Condensed{\Set}$ satisfies all except one of these axioms, it does not admit a \emph{small} collection of compact-projective generators. However it admits a class of such objects, namely the condensed sets $\underline S$ where $S$ is an extremally disconnected and compact. Such a category is called a \emph{pretopos} and satisfies virtually all the same properties as a topos.
+	While the categories $\boundedCondensed{\kappa}{\Set}$ are all topoi, the category $\Condensed{\Set}$ of condensed sets is not. It is however very close to being one. By Giraud's theorem \ref{remark: giraud's theorem} \emph{being a topos} is characterized by certain axioms internal to the category of interest. In fact $\Condensed{\Set}$ satisfies all except one of these axioms, it does not admit a \emph{small} collection of compact-projective generators. However it admits a class of such objects, namely the condensed sets $\associated S$ where $S$ is an extremally disconnected and compact. Such a category is called a \emph{pretopos} and satisfies virtually all the same properties as a topos.
 \end{remark}
 
 \begin{remark}
@@ -224,7 +226,7 @@ We now want to associated to any topological space $X$ naturally a condensed set
 
 \section{Condensed Algebraic structures \& cohomology}
 
-We can now start to investigate how condensed sets synergize with algebraic structures. If $X$ is a topological group/ring/..., \ie an internal group/ring/... in the category $\Top$, then $\underline X$ naturally is an internal group/ring/... in $\Condensed{\Set}$, as the functor $\underline{(-)}$ has a left adjoint, hence commutes with all limits (and internal objects are most commonly given by certain maps from limits). Now as $\Condensed{\Set}$ essentially is a category of sheaves, internal groups/rings/... precisely correspond to sheaves of groups/rings/... on the same site, that is: each $\underline{X}(S)$ for suitable $S$ is a group/ring/... as well. This leads us to make the following
+We can now start to investigate how condensed sets synergize with algebraic structures. If $X$ is a topological group/ring/..., \ie an internal group/ring/... in the category $\Top$, then $\associated X$ naturally is an internal group/ring/... in $\Condensed{\Set}$, as the functor $\associated{(-)}$ has a left adjoint, hence commutes with all limits (and internal objects are most commonly given by certain maps from limits). Now as $\Condensed{\Set}$ essentially is a category of sheaves, internal groups/rings/... precisely correspond to sheaves of groups/rings/... on the same site, that is: each $\associated{X}(S)$ for suitable $S$ is a group/ring/... as well. This leads us to make the following
 \begin{definition}[Condensed groups/rings/...]
 	For $\category C$ the category of groups/rings/..., the category of \emph{condensed groups/rings/...} $\Condensed{\category C}$ is the category of internal group/ring/... objects of $\Condensed{\Set}$ where the morphism are those of the underlying condensed sets, that are compatible with the internal structures. Equivalently this is the full subcategory of the \naive sheaf category $\Sheaves{\ProFiniteSpaces}{\category C}$ consisting of those sheaves $T\colon \ProFiniteSpaces^\op\to \category C$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the counit $( T\vert_{\boundedProFiniteSpaces{\kappa}})^\enlargementsymbol{\kappa}{\infty}\to T$ induced by the inclusion of sites $\boundedProFiniteSpaces{\kappa} \subseteq \ProFiniteSpaces$ is an isomorphism.
 \end{definition}
@@ -244,7 +246,7 @@ We can now start to investigate how condensed sets synergize with algebraic stru
 \end{proof}
 
 
-\begin{theorem}
+\begin{theorem}[Condensed abelian groups form a pretopos]
 	The category $\Condensed{\Ab}$ of condensed abelian groups satisfies Grothendieck's axioms \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$}, \grothendieckaxiom{$4$} \grothendieckaxiom{$4^\ast$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$6$}. That is, in order:
 	\begin{itemize}
 		\item all colimits exist,
@@ -252,29 +254,29 @@ We can now start to investigate how condensed sets synergize with algebraic stru
 		\item arbitrary direct sums exist,
 		\item arbitrary products exist,
 		\item filtered colimits are exact,
-		\item and for any set $J$, filtered categories $I_j$ for $j\in J$ and diagrams $i\mapsto M_i$ in $\boundedCondensed{\kappa}{\Ab}$ the natural map
+		\item and for any set $J$, filtered categories $I_j$ for $j\in J$ and diagrams $i\mapsto M_i$ in $\Condensed{\Ab}$ the natural map
 		$$\colimit_{i\in\prod_{j\in J} I_j} \prod_{j\in J} M_{i_j} \to \prod_{j\in J} \colimit_{i_j \in I_j} M_{i_j}$$
 		is an isomorphism.
 	\end{itemize}
-	Furthermore, $\Condensed{\Ab}$ admits a collection of compact projective generators, \ie is a pretopos.
+	Furthermore, $\Condensed{\Ab}$ admits a collection of compact projective generators.
 \end{theorem}
 
 \begin{proof}
 	Via restriction we can identify $\Condensed{\Ab}$ with the full subcategory of \naive sheaves $T\colon \ExtremallyDisconnectedSets^\op\to\Ab$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the counit $(T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}$ is an isomorphism of abelian groups. Limits and colimits of such sheaves are then computed pointwise (that is to say as presheaves) as follows from the simplified sheaf conditions of lemma \ref{lemma: simplified sheaf conditions}. Hence all but the last statement follow at once from the corresponding statements in $\Ab$. 
 	
-	Thus it remains to show the existence of compact projective generators. We claim that the collection of free condensed abelian groups $\Z[\underline S]$ for extremally disconnected sets $S$ forms such a collection. Indeed, let $M$ be any condensed abelian group. By adjointness and the Yoneda lemma we obtain natural isomorphisms
-	$$\Hom_\Condensed{\Ab}(\Z[\underline S], M)\cong \Hom_\Condensed{\Set}(\underline S, M) \cong M(S).$$
-	Consider the functor $M\mapsto M(S)$. As previously mentioned, limits and colimit of such sheaves can be computed pointwise, which results in the functor $M\mapsto M(S)$ commuting with all limits and colimits -- in particular the objects $\Z[\underline S]$ are compact projective. It remains to show that they generate. Equivalently we will show that any non-zero condensed abelian group $M$ admits a non-zero map from a $\Z[\underline S]$. Let $M'$ be a maximal sub-object of $M$ admitting such a map and assume $M/M'\ne 0$. Then certainly there is some extremally disconnected set $S$ with a non-zero map $\Z[\underline S]\to M/M'$ as otherwise all $(M/M')(S)\cong \Hom(Z[\underline S], M/M')$ (and hence $M/M'$) would be trivial. Using the projectivity of $\Z[\underline S]$ produce a commutative diagram
+	Thus it remains to show the existence of compact projective generators. We claim that the collection of free condensed abelian groups $\Z[\associated S]$ for extremally disconnected sets $S$ forms such a collection. Indeed, let $M$ be any condensed abelian group. By adjointness and the Yoneda lemma we obtain natural isomorphisms
+	$$\Hom_\Condensed{\Ab}(\Z[\associated S], M)\cong \Hom_\Condensed{\Set}(\associated S, M) \cong M(S).$$
+	Consider the functor $M\mapsto M(S)$. As previously mentioned, limits and colimit of such sheaves can be computed pointwise, which results in the functor $M\mapsto M(S)$ commuting with all limits and colimits -- in particular the objects $\Z[\associated S]$ are compact projective. It remains to show that they generate. Equivalently we will show that any non-zero condensed abelian group $M$ admits a non-zero map from a $\Z[\associated S]$. Let $M'$ be a maximal sub-object of $M$ admitting such a map and assume $M/M'\ne 0$. Then certainly there is some extremally disconnected set $S$ with a non-zero map $\Z[\associated S]\to M/M'$ as otherwise all $(M/M')(S)\cong \Hom(Z[\associated S], M/M')$ (and hence $M/M'$) would be trivial. Using the projectivity of $\Z[\associated S]$ produce a commutative diagram
 	\begin{center}
 		\begin{tikzcd}[column sep=15]
 			&M\\
-			\Z[\underline S]	&M/M'
+			\Z[\associated S]	&M/M'
 			\ar[from=2-1, to=2-2]
 			\ar[from=1-2, to=2-2, two heads]
 			\ar[from=2-1, to=1-2, dashed]
 		\end{tikzcd}
 	\end{center}
-	where the map $\Z[\underline S]\to M$ cannot be zero as otherwise the map $\Z[\underline S]\to M/M'$ must be zero as well. This contradicts the maximality of $M'$, finally yielding $M=M'$ which finalizes the proof.
+	where the map $\Z[\associated S]\to M$ cannot be zero as otherwise the map $\Z[\associated S]\to M/M'$ must be zero as well. This contradicts the maximality of $M'$, finally yielding $M=M'$ which finalizes the proof.
 \end{proof}
 
 \begin{lemma}[The tensor product, the internal $\Hom$ and their adjunction]
@@ -283,7 +285,7 @@ We can now start to investigate how condensed sets synergize with algebraic stru
 	and $\eHom$ is determined up to unique isomorphism, by enforcing that for any third condensed abelian group $L$ there is natural isomorphism
 		$$\Hom(L\otimes M, N) \cong \Hom(L, \eHom(M, N))$$
 	natural in $L$ and $N$. Using Yoneda's lemma this requires
-		$$\eHom(M, N)(S) \iso \Hom(\Z[\underline S]\otimes M, N)$$
+		$$\eHom(M, N)(S) \iso \Hom(\Z[\associated S]\otimes M, N)$$
 	and in particular the underlying set of $\eHom(M, N)$ is $\eHom(M, N)(\ast)\cong \Hom(M, N)$.
 \end{lemma}
 
@@ -317,12 +319,30 @@ We can now start to investigate how condensed sets synergize with algebraic stru
 
 \begin{theorem}[Sheaf and condensed cohomology agree for compact Hausdorff spaces]
 	Let $M$ be a discrete topological abelian group. There is a isomorphism
-		$$H_\text{sheaf}^\bullet(S, M) \cong H_\text{cond}^\bullet(\underline S, \underline M)$$
+		$$H_\text{sheaf}^\bullet(S, M) \cong H_\text{cond}^\bullet(\associated S, \associated M)$$
 	natural in $S\in\CHaus$. After the theorem we will drop suffixes and simply write $H^\bullet(-, -)$ for condensed cohomology.
 \end{theorem}
 
 \begin{proof}
 	
-	Consider the functor
-		$$\alpha_\ast\colon \Sheaves{\CHaus/S}{\Ab} \to \Sheaves{S}{\Ab}$$
+	For $S\in\CHaus$, consider the commuting triangle of functors
+	\begin{center}
+		\begin{tikzcd}
+			\smallSheaves{\CHaus/S}{\Ab} &&\Sheaves S \Ab\\
+			&\Ab
+			\ar[from=1-1, to=1-3, "\alpha_\ast"]
+			\ar[from=1-1, to=2-2, "\Gamma_\text{cond}(S{,}\, -)", swap]
+			\ar[from=1-3, to=2-2, "\Gamma(S{,}\ -)"]
+		\end{tikzcd}
+	\end{center}
+	where $\alpha_\ast\sheaf F$ is the sheaf mapping $U\in \Open{S}$ to $\sheaf F(U\to S)$ and $\Gamma_\text{cond}(S, \sheaf F)=\Gamma(S\to S,\sheaf F)$. Notice how $\alpha_\ast$ is part of a geometric morphism $(\alpha_\ast, \alpha^{-1})$ induced by inclusion of categories $\Open{S}\to\CHaus/S$, hence is left-exact. As global sections, also $\Gamma_\text{cond}(S, -)$ and $\Gamma(S, -)$ are left exact. Hence we can form right derived functors and there is a natural morphism
+		$$\RightD \Gamma_\text{cond}(S, -) \longrightarrow \RightD \Gamma(S, -) \circ \RightD \alpha_\ast$$
+	% TODO: This argument is wrong. Stacks assumes enough injectives. We have none.
+	by the general theory surrounding the Grothendieck spectral sequence \cite[\href{https://stacks.math.columbia.edu/tag/015L}{Tag 015L}]{stacks-project}.	Since $\alpha^{-1}\ladj \alpha_\ast$ is an adjunction between abelian categories, where the left adjoint is exact, the right adjoint preserves injective objects, by \cite[\href{https://stacks.math.columbia.edu/tag/015Z}{Tag 015Z}]{stacks-project}. In particular $\alpha_\ast$ sends injective sheaves to injective (hence $\Gamma(S, -)$-acyclic) sheaves and the above morphism is a natural isomorphism, again by the general theory.
+	
+	Now both $\smallSheaves{\CHaus/S}{\Ab}$ and $\Sheaves S \Ab$ admit a constant sheaf $\Z$ by means of the assignments $\Z(X\to S)\ldef\Hom_\Top(X, \Z)$ and $\Z(U)\ldef\Hom_\Top(U, \Z)$ respectively. By definition $\RightD \Gamma(S, \Z)$ gives rise to sheaf cohomology $H_\text{sheaf}^\bullet(S, \Z)$, while $\RightD\Gamma_\text{cond}(S, \Z)$ (is quasi-isomorphic to the complex that) gives rise to the condensed cohomology $H^\bullet_\text{cond}(\associated{S}, \associated{\Z})$ by virtue of the natural isomorphisms
+		$$\Gamma_\text{cond}(S, -)\ldef\Hom_\Top(S, -) \cong \Gamma(S, -) \cong  \Hom_\Condensed{\Set}(\associated{S}, -) \cong \Hom_\Condensed{\Ab}(\Z[\associated{S}], -)$$
+	of abelian groups (where the abelian group structure in each case is pointwise on the domain). If we can show that $(\RightD \alpha_\ast)(\Z) \cong \Z$ in $D(\Ab)$, then
+		$$\RightD \Gamma_\text{cond}(S, \Z) \isorightarrow \RightD \Gamma(S, (\RightD \alpha_\ast)(\Z)) \cong \RightD \Gamma(S, \Z)$$
+	which proves the claim.
 \end{proof}
