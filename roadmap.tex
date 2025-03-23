@@ -2,34 +2,39 @@
 \section*{Roadmap}
 
 \subsection{Title}
-\flqq Coherent duality via condensed mathematics\frqq
 
-\subsection*{Condensed sets \& set-theoretic issues}
+\begin{center}
+\frqq Coherent Duality and Condensed Mathematics\flqq
+\end{center}
+
+\subsection{Endgoal}
+Define and prove coherent duality for smooth (for now!) separated schemes $X$ of finite type over some ring $R$, by means of the techniques developed by Clausen and Scholze, coined \frqq Condensed Mathematics\flqq. I will follow the lecture notes \cite{condenseddotpdf} and introduce any additional material that is needed to understand these notes. I will also try to tie it into the traditional theory and show some connections. Clausen and Scholze only prove the theorem in the smooth setting, but mention that their techniques can equally well be applied to the non-smooth case. If time permits I will try to obtain this as well. A rough sketch of the chapters and their content is the following:
+
+\subsection*{Condensed sets \& resolving set-theoretic issues}
 	
 \subsection*{Condensed abelian groups \& Cohomology}
-Sheaf cohomology on a compact Hausdorff spaces with coefficients in some abelian group $M$ can be recovered from the cohomology interval to the (pre)topoi $\Condensed{\Set}$ and $\Condensed{\Ab}$.
+Sheaf cohomology of compact Hausdorff spaces with coefficients in some abelian group $M$ can be recovered from the cohomology interval to the (pre)topoi $\Condensed{\Set}$ and $\Condensed{\Ab}$.
 
 \subsection*{Completeness \& (Pre)analytic rings}
 We will introduce analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$ with associated categories $D(A_\blacksquare)$ and $D((A, R)_\blacksquare)$ for finitely generated $\Z$-algebras $A$ and $R$ and a morphism $R\to A$.
 
-\subsection*{local Serre duality and a view towards local finiteness of coherent cohomology}
+\subsection*{Local Serre duality and a view towards local finiteness of coherent cohomology}
 Let $A$ be a finitely generated $\Z$-algebra and denote by $f\colon \Spec A \to \Spec \Z$ the projection. There exists a functor $f_!\colon D(A_\blacksquare) \to D(\Z_\blacksquare)$ which admits a right-adjoint $f^!\colon D(\Z_\blacksquare) \to D(A_\blacksquare)$. The object $f^!\Z \in D(A_\blacksquare)$ is a bounded complex of finitely generated discrete $A$-modules. For any $M\in D(A_\blacksquare)$ we now have
-	$$(\RightD f_! M)^\dual = \RightD \eHom_\Z(f_! M, \Z) \iso \RightD \eHom_A(M, f^! \Z),$$
+	$$(\RightD f_! M)^\dual \iso \RightD \eHom_\Z(f_! M, \Z) \iso \RightD \eHom_A(M, f^! \Z),$$
 where
 	$$\RightD^k f_!(M) = \sheafification{U \mapsto H^k_c(f^{-1}(U), M)}$$
 and
 	$$\RightD \eHom_A(M, f^!\Z) = \eExt_A(M, f^!\Z).$$
-If $f$ is a complete intersection then $f^!\Z\in D(A)$ is an invertible object, \ie locally a line bundle concentrated in some degree. In this case if $P$ is projective (or a perfect complex) then we obtain a perfect pairing
+If $f$ is a complete intersection then $f^!\Z\in D(A_\blacksquare)$ is an invertible object, \ie locally a line bundle concentrated in some degree. In this case if $P$ is projective (or a perfect complex) then we obtain a perfect pairing
 	$$f_!(P^\dual \otimes_A f^!\Z) \otimes_\Z P \to \Z.$$
-Also $f^!\Z = \RightD \eHom_\Z(f_!A, \Z)$ is a new formula for the dualizing complex.
-Also we will remark how to obtain finiteness of coherent cohomology once we have globalized this result.
+Also $f^!\Z = \RightD \eHom_\Z(f_!A, \Z)$ is a new formula for the dualizing complex. Additionally we will remark how to obtain finiteness of coherent cohomology once we have globalized this result.
 
 We can do something very similar for the relative setting $f\colon \Spec A \to \Spec R$, giving a good functor $f^!\colon D(R_\blacksquare) \to D(A_\blacksquare)$.
 
 The definition of $f^!$ in both cases makes critical use of condensed mathematics!
 
 \subsection*{Globalization}
-We will relate the analytic rings $(A, R)_\blacksquare$ that turn up in the local setting naturally to Huber pairs $(A, A^+)$, leading us to investigate the globalization in the language of adic spaces. For schemes $X$ there are two natural inclusions into discrete adic spaces, called $X^\text{ad}$ and $X^{\text{ad}/\Z}$ sending some $\Spec A$ to either $\Spa(A, A)$ or $\Spa(A, \operatorname{IntCls}_A(\Z))$. Similarly one obtains $X^{\text{ad}/R}$ for schemes $X$ over $\Spec R$. There is a comparison map $X^\text{ad} \to X^{\text{ad}/R}$ that is an open immersion if $X$ is separated and of finite type over $\Spec R$ and is an isomorphism if $X$ is proper over $\Spec R$.
+We will relate the analytic rings $(A, R)_\blacksquare$ that turn up in the local setting naturally to Huber pairs $(A, A^+)$, leading us to investigate the globalization in the language of adic spaces. For a scheme $X$ there are two natural inclusions into discrete adic spaces, called $X^\text{ad}$ and $X^{\text{ad}/\Z}$ given by sending some affine $\Spec A$ to either $\Spa(A, A)$ or $\Spa(A, \operatorname{IntCls}_A(\Z))$. Similarly one obtains $X^{\text{ad}/R}$ for schemes $X$ over $\Spec R$. There is a comparison map $X^\text{ad} \to X^{\text{ad}/R}$ that is an open immersion if $X$ is separated and of finite type over $\Spec R$ and is an isomorphism if $X$ is proper over $\Spec R$.
 
 To achieve globalization we need to glue module categories $D((A, A^+)_\blacksquare)$ for affinoid opens $\Spa(A, A^+)$ of the adic space. We cannot do this on the abelian level since certain base-changes $-\otimes_{(A, A^+)_\blacksquare} (\structSheaf X(U), \structSheaf X(U)^+)_\blacksquare$ are not exact. Instead we have to glue on the level of derived categories leading to the following result:
 	
@@ -38,10 +43,10 @@ If $X$ is a discrete adic space then the association that maps an affinoid $\Spa
 	 
 \subsection*{Coherent duality}
 
-Suppose $X$ is a scheme, we can use $D(\structSheaf {X, \blacksquare}) \coloneqq D((\structSheaf{X^\text{ad}},\structSheaf{X^\text{ad}}^+))$. For a morphism of schemes $f\colon Y\to X$ (with some extra conditions) we have adjoint functors $f_!\colon D(\structSheaf{Y,\blacksquare})\to D(\structSheaf{X,\blacksquare})$ (the pushforward with compact support) and $f^!\colon D(\structSheaf{X,\blacksquare})\to D(\structSheaf{Y,\blacksquare})$, in fact a whole 6-functor formalism.
+Suppose $X$ is a scheme. We can use $D(\structSheaf {X, \blacksquare}) \coloneqq D((\structSheaf{X^\text{ad}},\structSheaf{X^\text{ad}}^+)_\blacksquare)$ to obtain for a morphism of schemes $f\colon Y\to X$ (with some extra conditions) adjoint functors $f_!\colon D(\structSheaf{Y,\blacksquare})\to D(\structSheaf{X,\blacksquare})$ (the pushforward with compact support) and $f^!\colon D(\structSheaf{X,\blacksquare})\to D(\structSheaf{Y,\blacksquare})$ (the exceptional inverse image). In fact we obtain a whole 6-functor formalism, I might expand on that in the thesis.
 
-We obtain coherent duality in the smooth setting. For $f\colon X\to \Spec R$ separated and smooth map of finite type with relative dimension $d$ let $\Canonical_{X/R}=\Exterior^d \Cotangent^1_{X/R}$. The functor $f_!\colon D(\structSheaf{X,\blacksquare})\to D(R_\blacksquare)$ agrees with $\RightD \Gamma(X, -)$ if $f$ is proper. There is a natural trace map $f_! \Canonical_{X/R}[d] \to R$ such that for all $C\in D(\structSheaf{X, \blacksquare})$ the natural map
+We now obtain coherent duality in the smooth setting. For $f\colon X\to \Spec R$ separated and smooth map of finite type with relative dimension $d$ let $\Canonical_{X/R}=\Exterior^d \Cotangent^1_{X/R}$. There is a natural trace map $f_! \Canonical_{X/R}[d] \to R$ such that for all $C\in D(\structSheaf{X, \blacksquare})$ the natural map
 	$$\RightD \Hom_{\structSheaf X}(C, \Canonical_{X/R})[d] \to \RightD \Hom_R(f_!C, R)$$
-is an isomorphism.
+is an isomorphism. The functor $f_!\colon D(\structSheaf{X,\blacksquare})\to D(R_\blacksquare)$ agrees with $\RightD \Gamma(X, -)$ if $f$ is proper.
 
-This can be adapted to the non-smooth setting, but this is more calculation.
+This can be adapted to the non-smooth setting, but this involves more calculation. Clausen and Scholze don't do it in their notes.
