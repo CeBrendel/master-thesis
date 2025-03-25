@@ -138,7 +138,7 @@
 
 % GENERAL MATH MODE FORUMALS
 \newcommand{\ldef}{ \coloneqq }
-%\newcommand{\rdef}{ =: }
+\newcommand{\rdef}{ \eqqcolon }
 \newcommand{\setseparator}{\,\vert\,}
 \newcommand{\powerset}[1]{ {\mathcal P(#1)} }
 
@@ -211,6 +211,8 @@
 \newcommand{\Schemes}{ {\categoryname{Schemes}} }
 \newcommand{\Ab}{ {\categoryname{Ab}} }
 \newcommand{\TopAb}{ {\categoryname{TopAb}} }
+\newcommand{\lmod}[1]{ {\prescript{}{#1}{\categoryname{Mod}}} }
+%\newcommand{\rmod}[1]{ {\catname{Mod}_{#1}} }
 
 % LIMITS & COLIMITS
 \newcommand{\ConstantFunctor}[1]{ {{\mathbf 1}_{#1}} }
@@ -222,7 +224,7 @@
 %\DeclareMathOperator{\EqMap}{eq}
 %\DeclareMathOperator{\CoEq}{CoEq}
 %\DeclareMathOperator{\CoEqMap}{coeq}
-%\DeclareMathOperator{\Kern}{Ker}
+\DeclareMathOperator{\kernel}{Ker}
 %\DeclareMathOperator{\KernMap}{ker}
 %\DeclareMathOperator{\KoKern}{CoKer}
 %\DeclareMathOperator{\KoKernMap}{coker}
@@ -254,7 +256,10 @@
 
 % SHEAF SPECIFIC COMMANDS
 \newcommand{\sheaf}[1]{ {\mathcal{#1}} }
-\newcommand{\sheafification}[1]{ {\left(#1\right)^\sharp} }
+\newcommand{\sheafificationsymbol}{\sharp}
+\newcommand{\sheafification}[1]{ {\left(#1\right)^\sheafificationsymbol} }
+\renewcommand{\restriction}{\vert}
+\newcommand{\shHom}{ \operatorname{\mathscr{H}om} }
 
 % CARDINALS & ORDINALS
 \newcommand{\Ordinals}{ {\categoryname{Ord}} }
@@ -268,16 +273,23 @@
 \newcommand{\filterkernel}{ {\operatorname{ker}} }
 
 % Schemes and adic spaces
-\newcommand{\struct}[1]{ {\mathcal{O}_{#1}} }
+\newcommand{\struct}[1]{ \mathcal{O}_{#1} }
+\newcommand{\stalkStruct}[2]{ {\mathcal{O}_{#1, #2}} }
+\newcommand{\structTensor}[1]{ \otimes_{\struct{#1}} }
+\newcommand{\structHom}[1]{ \Hom_{\struct{#1}} }
+\newcommand{\structPMod}[1]{ {\categoryname{PMod}(#1, \struct{#1})} }
+\newcommand{\structMod}[1]{ {\categoryname{Mod}(#1, \struct{#1})} }
+\newcommand{\qCoh}[1]{ {\categoryname{qCoh}(#1, \struct{#1})} }
+\newcommand{\Coh}[1]{ {\categoryname{Coh}(#1, \struct{#1})} }
+\newcommand{\associatedSheaf}[1]{ \widetilde{#1} }
 \newcommand{\Spec}{\operatorname{Spec}}
 \newcommand{\Spa}{\operatorname{Spa}}
-%\newcommand{\lmod}[1]{ {\prescript{}{#1}{\catname{Mod}}} }
-%\newcommand{\rmod}[1]{ {\catname{Mod}_{#1}} }
 %\renewcommand{\Vec}[1]{ {\catname{Vec}(#1)} }
 %\newcommand{\Shmod}[1]{ {\catname{Mod}(#1)} }
-%\newcommand{\CohSh}[1]{ {\catname{Coh}(#1)} }
-%\newcommand{\QCohSh}[1]{ {\catname{QCoh}(#1)} }
 %\newcommand{\AffSchemesOver}[1]{ {\catname{AffSchemes}_{#1}} }
+
+\newcommand{\ringedSpaces}{ {\categoryname{RingSp}} }
+\newcommand{\locallyRingedSpaces}{ {\categoryname{LocRingSp}} }
 
 
 %\newcommand{\Complex}[1]{ {\catname{Kom}(#1)} }
@@ -293,13 +305,7 @@
 %\newcommand{\DerivedM}[1]{ {\catname{D}^-(#1)} }
 %\newcommand{\DerivedB}[1]{ {\catname{D}^b(#1)} }
 
-% SPECIAL MORPHISMS
-%\newcommand{\Diag}{\Delta}
-%\newcommand{\CoDiag}{\nabla}
-
 % DERIVED ALGEBRA
-%\newcommand{\Dloc}{ j }
-%\newcommand{\HTCloc}{ {j'} }
 %\newcommand{\Injectives}{ \mathcal{I} }
 %\newcommand{\Projectives}{ \mathcal{P} }
 \newcommand{\RightD}{ \mathcal{R} }
@@ -307,15 +313,12 @@
 %\newcommand{\LAN}{ \operatorname{Lan} }
 %\newcommand{\RAN}{ \operatorname{Ran} }
 
-%\newcommand{\ShHom}{ \operatorname{\mathscr{H}om} }
 \newcommand{\Ext}{ {\operatorname{Ext}} }
 \newcommand{\eExt}{ {\operatorname{\underline{Ext}}} }
-%\newcommand{\Ext}[4]{{\operatorname{Ext}_{#1}^{#2}\left(#3, #4\right)}}
-%\newcommand{\ShExt}[4]{{\operatorname{\mathscr{E}xt}_{#1}^{#2}\left(#3, #4\right)}}
+\newcommand{\shExt}{ {\operatorname{\mathscr{E}xt}} }
 \newcommand{\Dotimes}{ \otimes^\LeftD }
 
 % DUALITY
-%\newcommand{\PolyRing}[3]{ {#1[{#2}_0,\dots, {#2}_{#3}]} }
 \newcommand{\dual}{\vee}
 \newcommand{\Exterior}{ \bigwedge\nolimits }
 \newcommand{\Cotangent}{ \Omega }
@@ -325,14 +328,6 @@
 %\newcommand{\codim}{ \operatorname{codim} }
 %\newcommand{\projdim}{ \operatorname{pd} }
 %\newcommand{\depth}{ \operatorname{depth} }
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% SHEAVES
-%\newcommand{\Op}{{ \operatorname{Op} }}
-%\newcommand{\op}{{ \operatorname{op} }}
-%\newcommand{\resto}[1]{ {\vert_{#1}} }
-%\newcommand{\res}[2]{{ \vert^{#1}_{#2} }}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -363,13 +358,11 @@
 
 % TITLE, DATE AND AUTHOR
 \title{
-	Condensed Mathematics
-	
-	\&
-	
-	Coherent Duality
+	A Proof of Coherent Duality\\
+	via Techniques\\
+	from Condensed Mathematics
 }
-\date{Mai 25, 2024}
+\date{\today}
 \author{Cedric Brendel}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -418,6 +411,9 @@
 %	% Roadmap
 %	\newpage
 %	\include{roadmap.tex}
+
+	\newpage
+	\include{schemes_and_duality.tex}
 	
 	\newpage
 	\include{condensed.tex}

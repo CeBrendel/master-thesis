@@ -1,0 +1,234 @@
+
+\section{Scheme Theory \& Duality}
+
+
+\begin{definition}[Ringed spaces, {
+		\cite[\href{https://stacks.math.columbia.edu/tag/01HA}{Tag 01HA}]{stacks-project}}]
+		
+	A \emph{ringed space} is a pair $(X, \struct X)$ where $X$ is a topological space and $\struct X$ is a sheaf of commutative unitary rings on $X$, called the \emph{structure sheaf}. If additionally $\stalkStruct X x$ is a local ring for any $x\in X$, then $(X, \struct X)$ is called a \emph{locally ringed space}.
+	
+	Let $(X,\struct X)$ and $(Y, \struct Y)$ be ringed spaces. A \emph{morphism of ringed spaces} $(X,\struct X) \to (Y, \struct Y)$ is a pair $(f, f^\sharp)$ where $f\colon X\to Y$ is continuous and $f^\sharp \colon \struct Y \to f_\ast \struct X$ is a morphism of sheaves of rings. If $(X, \struct X)$ and $(Y, \struct Y)$ are locally ringed spaces we call the pair $(f, f^\sharp)$ a \emph{morphism of locally ringed spaces} if additionally for any $x\in X$ the induced map
+		$$\stalkStruct Y {f(x)} \xrightarrow{f^\sharp_{f(x)}} (f_\ast \struct X)_{f(x)} \to \stalkStruct X x$$
+	on stalks is a \emph{local morphism}, \ie maps the maximal ideal to the maximal ideal.
+	
+	We denote by $\ringedSpaces$ and $\locallyRingedSpaces$ the categories of ringed and locally ringed spaces respectively.
+\end{definition}
+
+
+\begin{definition}[(Pre)sheaves of modules, {
+	\cite[\href{https://stacks.math.columbia.edu/tag/03CV}{Tag 03CV}]{stacks-project}
+	\&
+	\cite[\href{https://stacks.math.columbia.edu/tag/03CT}{Tag 03CT}]{stacks-project}}]
+	\label{definition: Sheaves of modules}
+	
+	Let $(X, \struct X)$ be a ringed space. A \emph{presheaf of $\struct X$-modules} $\sheaf F$ is a module object over the sheaf of rings $\struct X$ internal to the category $\Presheaves{X}{\Ab}$. A \emph{sheaf of $\struct X$-modules} is a presheaf of $\struct X$-modules whose underlying presheaf is a sheaf.
+	
+	A \emph{morphism of presheaves of $\struct X$-modules} $\sheaf F\to\sheaf G$ is a morphism of the underlying abelian presheaves, that is a morphism of the corresponding module objects internal to $\Presheaves{X}{\Ab}$. A \emph{morphism of sheaves of $\struct X$-modules} is a morphism of the the corresponding presheaves of $\struct X$-modules.
+	
+	We denote by $\structPMod{X}$ and $\structMod{X}$ the categories of presheaves and sheaves of $\struct X$-modules respectively. Sets of morphisms in $\structPMod{X}$ and $\structMod{X}$ are denoted by $\structHom{X}$.
+\end{definition}
+
+\begin{remark}[(Pre)sheaves of modules, more explicit]
+	The condition in definition \ref{definition: Sheaves of modules} to be a (pre)sheaf of $\struct X$-modules can be given more explicitly. Indeed we require, that for any open $U \subseteq X$ the sections $\sheaf F(U)$ carry the structure of an $\struct X(U)$ module and for any inclusion $V\subseteq U$ the restriction $\sheaf F(U)\to \sheaf F(V)$ is $\struct X(U)$-linear where $\sheaf F(V)$ is considered as an $\struct X(U)$-module via restriction along the morphism $\struct X(U)\to\struct X(V)$. Concretely, for any section $s\in \sheaf F(U)$ and any $r\in \struct X(U)$ we require $(r\cdot s)\restriction_V = r\restriction_V \cdot s\restriction_V$.
+	
+	Similarly the condition on being a morphism of (pre)sheaves of $\struct X$-modules can be given more explicitly: An additive morphism $f\colon \sheaf F\to \sheaf G$ between (pre)sheaves of $\struct X$-modules is a morphism of (pre)sheaves of $\struct X$-modules if
+	\begin{center}
+		\begin{tikzcd}
+			\struct X \times \sheaf F &\sheaf F\\
+			\struct X \times \sheaf G &\sheaf G
+			\ar[from=1-1, to=1-2]
+			\ar[from=2-1, to=2-2]
+			\ar[from=1-1, to=2-1, "\id \times f", swap]
+			\ar[from=1-2, to=2-2, "f"]
+		\end{tikzcd}
+	\end{center}
+	commutes, \ie for any $U\subseteq X$, $r\in \struct X(U)$ and $s\in \sheaf F(U)$ we require $f_U(r\cdot s) = r\cdot f_U(s)$.
+\end{remark}
+
+\begin{lemma}[Sheafification of presheaves of modules]
+	Let $(X, \struct X)$ be a ringed space. For each presheaf of $\struct X$-modules $\sheaf F$ there is a unique $\struct X$-module structure $\struct X\times \sheaf F^\sheafificationsymbol \to \sheaf F^\sheafificationsymbol$ on $\sheaf F^\sheafificationsymbol$ such that
+	\begin{center}
+		\begin{tikzcd}
+			\struct X \times \sheaf F &\sheaf F\\
+			\struct X \times \sheaf F^\sheafificationsymbol & \sheaf F^\sheafificationsymbol
+			\ar[from=1-1, to=1-2]
+			\ar[from=1-1, to=2-1]
+			\ar[from=1-2, to=2-2]
+			\ar[from=2-1, to=2-2]
+		\end{tikzcd}
+	\end{center}
+	commutes. Additionally if $\sheaf G$ is a sheaf of $\struct X$-modules, then any morphism $\sheaf F\to\sheaf G$ of presheaves of $\struct X$-modules factors uniquely as $\sheaf F\to \sheaf F^\sheafificationsymbol\to\sheaf G$ where $\sheaf F^\sheafificationsymbol \to \sheaf G$ is a morphism of sheaves of $\struct X$-modules. Hence sheafification of abelian sheaves gives rise to an adjunction
+		$$\structMod{X} \xleftrightarrows{\sheafification{-}}{} \structPMod{X}.$$
+\end{lemma}
+\begin{proof}
+	This follows from \cite[\href{https://stacks.math.columbia.edu/tag/03CY}{Tag 03CY}]{stacks-project} using that the unit $\struct X\to\mathcal O_X ^\sheafificationsymbol$ is an isomorphism.
+\end{proof}
+
+\begin{proposition}[The abelian category of sheaves of modules]
+	Let $(X, \struct X)$ be a ringed space. The category $\structMod{X}$ of sheaves of $\struct X$-modules is an abelian category with enough injectives, satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$}, that is, $\structMod X$ has all colimits, all limits and filtered colimits are exact. The forgetful functor $\structMod{X} \to \Sheaves{X}{\Ab}$ is exact, hence kernels, cokernels and exactness of sheaves of $\struct X$-modules agree with the corresponding notions of abelian sheaves. Moreover $\structMod{X}$ admits a symmetric monoidal tensor product and an internal Hom, given by
+		$$\sheaf F \structTensor{X} \sheaf G \ldef \sheafification{U\mapsto \sheaf F(U)\otimes_{\struct X(U)}\sheaf G(U)}$$
+	 and
+	 	$$\shHom_{\struct X}(\sheaf F, \sheaf G)\ldef \left(U\mapsto \Hom_{\struct{X}}(\sheaf F\restriction_U, \sheaf G\restriction_U)\right)$$
+	 for modules $\sheaf F, \sheaf G \in \structMod{X}$.
+\end{proposition}
+\begin{proof}
+	That $\structMod{X}$ is abelian and that the forgetful functor is exact is \cite[\href{https://stacks.math.columbia.edu/tag/03DA}{Tag 03DA}]{stacks-project}. That $\structMod{X}$ satisfies \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$} is \cite[\href{https://stacks.math.columbia.edu/tag/03DB}{Tag 03DB}]{stacks-project}.
+	The existence of enough injectives is \cite[\href{https://stacks.math.columbia.edu/tag/01DH}{Tag 01DH}]{stacks-project}.
+	The existence of the tensor product and the internal Hom (as well as their properties)
+	can be found at \cite[\href{https://stacks.math.columbia.edu/tag/03EK}{Tag 03EK}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/04TT}{Tag 04TT}]{stacks-project} respectively.
+\end{proof}
+
+
+% TODO: open subspaces U of ringed spaces and O_U
+% TODO: specs, schemes, properness
+% TODO: generated by global sections?
+
+\begin{definition}[Quasi-coherent sheaves, {
+	\cite[\href{https://stacks.math.columbia.edu/tag/01BE}{Tag 01BE}]{stacks-project}}]
+	
+	Let $(X, \struct X)$ be a ringed space. A sheaf $\sheaf F\in\structMod X$ is called \emph{quasi-coherent} if for every $x\in X$ there exists an open neighborhood $x\in U\subseteq X$ for which there is a presentation
+		$$\struct U^{\oplus \vert J\vert} \to \struct U^{\oplus \vert I\vert} \to \sheaf F\restriction_U \to 0$$
+	of $\sheaf F\restriction_U$, where $I$ and $J$ are possibly infinite sets, \ie if \emph{$\sheaf F$ is locally presentable}. We denote by $\qCoh X$ the full subcategory of quasi-coherent sheaves of $\structMod X$. If additionally finite $I$ and $J$ can be chosen, then $\sheaf F$ is called \emph{locally of finite presentation}.
+	
+	% TODO: Apparently people call "locally of finite presentation" just "of finite presentation". This seems a misnomer.
+\end{definition}
+
+\begin{definition}[Associated modules, {
+		\cite[\href{https://stacks.math.columbia.edu/tag/01BH}{Tag 01BH}]{stacks-project}}]
+		
+	Let $(X, \struct X)$ be a ringed space and $\alpha\colon R\to \Gamma(X, \struct X)$ be any ring morphism. There is a functor $\associatedSheaf{(-)} \colon \lmod R \to \structMod{X}$ left adjoint to $\Gamma(X, -)\colon \structMod{X} \to \lmod R$ where for some sheaf $\sheaf F$ the $R$-module structure on $\Gamma(X,\sheaf F)$ is induced by $\alpha$. For an $R$-module $M$ the sheaf $\associatedSheaf{M}$ is called the \emph{sheaf associated to $M$ and $\alpha$}. If $R=\Gamma(X, \struct X)$ and $\alpha = \id_R$, then $\associatedSheaf{M}$ is simply called the \emph{sheaf associated to $M$}.
+\end{definition}
+
+\begin{definition}[Fundamental systems of neighborhoods]
+	Let $X$ be a topological space and $x\in X$. A collection $\mathcal N\subseteq \mathcal N_x$ of neighborhoods of $x$ is called a \emph{fundamental system of neighborhoods of $x$}, if for every neighborhood $N$ of $x$ there exists some neighborhood $N' \in \mathcal N$ with $N'\subseteq N$. Hence if we define the partial order $\le$ by $N \le N' \Leftrightarrow N'\subseteq N$, then $\mathcal N$ is a fundamental system of neighborhoods for $x$ if and only if $\mathcal N$ is cofinal in $\mathcal N_x$.
+\end{definition}
+
+\begin{lemma}[Quasi-coherent sheaves are locally associated modules]
+	Let $(X,\struct X)$ be a ringed space and $x\in X$ a point with a fundamental system of quasi-compact neighborhoods. If $\sheaf F$ is a quasi-coherent $\struct X$-module, then there exists an open neighborhood $U$ of $x$ such that $\sheaf F\restriction_U$ is isomorphic to the sheaf $\associatedSheaf{M}$ associated to some $\Gamma(U, \struct X)$-module $M$.
+\end{lemma}
+\begin{proof}
+	This is \cite[\href{https://stacks.math.columbia.edu/tag/01BK}{Tag 01BK}]{stacks-project}.
+\end{proof}
+
+% TODO: Coherent iff locally a module?
+
+
+\begin{definition}[Sheaves of finite type, {
+	\cite[\href{https://stacks.math.columbia.edu/tag/01B5}{Tag 01B5}]{stacks-project}}]
+	
+	Let $(X, \struct X)$ be a ringed space. A sheaf $\sheaf F$ of $\struct X$-modules  is called \emph{of finite type} if for every $x\in X$ there is an open neighborhood $x\in U\subseteq X$ and a surjection
+		$$\struct U^{\oplus n} \to \sheaf F\restriction_U$$
+	for some $n\in \N$, \ie if $\sheaf F$ is locally generated by finitely many section.
+\end{definition}
+
+
+\begin{definition}[Coherent sheaves of modules, {
+	\cite[\href{https://stacks.math.columbia.edu/tag/01BV}{Tag 01BV}]{stacks-project}}]
+	
+	Let $(X, \struct X)$ be a ringed space. A sheaf of $\struct X$-modules $\sheaf F$ is called \emph{coherent} if it is of finite type and for any open $U\subseteq X$ and any finite collection $s_1,\dots,s_n\in \sheaf F(U)$ the kernel of the corresponding map $\struct U^{\oplus n} \to \sheaf F\restriction_U$ is of finite type. The full subcategory of coherent sheaves of $\struct X$-modules is denoted $\Coh X$.
+\end{definition}
+
+\begin{remark}[Coherent sheaves are quasi-coherent]
+	Any coherent sheaf $\sheaf F$ is locally of finite presentation and hence quasi-coherent. Indeed, since $\sheaf F$ is of finite type, choose for each $x\in X$ an open neighborhood $U$ and a surjection $\pi\colon\struct U^{\oplus n} \to \sheaf F\restriction_U$. By coherentness its kernel must be of finite type and thus itself admit a surjection $\struct V^{\oplus m} \to \kernel(\pi)\restriction_V$ for some $x\in V\subseteq U$. Hence we obtain a local presentation
+		$$\struct V^{\oplus m} \to \struct V^{\oplus n} \to \sheaf F\restriction_V\to 0$$
+	showing that $\sheaf F$ is quasi-coherent.
+\end{remark}
+
+\begin{lemma}[Coherentness vs being locally of finite presentation]
+	Let $(X, \struct X)$ be a ringed space for which the structure sheaf $\struct X$ is coherent and let $\sheaf F$ be a sheaf of $\struct X$-modules. Then $\sheaf F$ is coherent if and only if it is locally of finite presentation.
+\end{lemma}
+\begin{proof}
+	This is \cite[\href{https://stacks.math.columbia.edu/tag/01BZ}{Tag 01BZ}]{stacks-project}.
+\end{proof}
+
+% TODO: "Short-proof" environment, without linebreak?
+
+\newpage
+
+\begin{definition}[Direct and inverse images, {
+	\cite[\href{https://stacks.math.columbia.edu/tag/0095}{Tag 0095}]{stacks-project}
+	\&
+	\cite[\href{https://stacks.math.columbia.edu/tag/0096}{Tag 0096}]{stacks-project}}]
+	% TODO: Should these be called pushforward and pullback or is direct and inverse image fine?
+	
+	Let $f\colon X\to Y$ be a morphism of schemes. Consider the direct and inverse image functors
+		$$\Sheaves{X}{\Ab} \xleftrightarrows{f^{-1}}{f_\ast} \Sheaves{Y}{\Ab}$$
+	of abelian sheaves. Then $f_\ast$ restricts to a functor $\structMod{X} \to \structMod{Y}$ called the \emph{direct image (of sheaves of modules)} and is denoted by $f_\ast$ as well. Additionally, $f_\ast$ admits a left adjoint
+		$$f^\ast\colon \structMod Y \to \structMod X$$
+	given by $f^\ast \coloneqq \struct X \otimes_{f^{-1}\struct Y} f^{-1}\sheaf (-)$, called the \emph{inverse image}.
+\end{definition}
+
+\begin{remark}
+	If $f\colon \Spec B \to \Spec A$ corresponds to $\phi \colon A\to B$, then restricted to quasi-coherent modules, $f_\ast$ and $f^\ast$ correspond to scalar restriction and scalar extension along $\phi$.
+\end{remark}
+
+\begin{lemma}[Direct and inverse images of quasi-coherent sheaves are quasi-coherent]
+	Let $f\colon X\to Y$ be a morphism of schemes. If $\sheaf G \in \qCoh{Y}$, then also $f^\ast \sheaf G \in \qCoh X$. If $\sheaf F\in\qCoh X$ and additionally $f$ is qcqs, then also $f_\ast\sheaf F \in \qCoh Y$. Hence if $f$ is qcqs, direct and inverse image restrict to an adjoint pair
+		$$\qCoh X \xleftrightarrows{f^\ast}{f_\ast} \qCoh Y.$$
+\end{lemma}
+
+\begin{proof}
+	For inverse images this is \cite[\href{https://stacks.math.columbia.edu/tag/01BG}{Tag 01BG}]{stacks-project}, for direct images this is \cite[\href{https://stacks.math.columbia.edu/tag/01LC}{Tag 01LC}]{stacks-project}.
+\end{proof}
+
+\begin{theorem}[Serre Duality]
+	\label{theorem: Serre duality}
+	Let $X\to \Spec K$ be a proper, smooth variety over a field $K$ of (relative) dimension $n$. Denote by $\omega_X\ldef \Exterior^n T^\ast X$ the sheaf of $n$-forms on $X$. Then for any locally free sheaf $\sheaf F$ of finite rank we obtain
+		$$H^k(X, \sheaf F) \iso H^{n-k}(X, \sheaf F^\dual \structTensor{X} \omega_X)^\dual$$
+	for all $k\in \Z$.
+\end{theorem}
+
+\begin{lemma}
+	\label{lemma: sheaf hom for vector bundles}
+	Let $X$ be a scheme. If $\sheaf L$ is locally free of finite rank and $\sheaf G$ is any sheaf of $\struct X$-modules, then
+	$$\shHom_{\struct X}(\sheaf L, \sheaf G) \iso \sheaf L^\dual \structTensor{X} \sheaf G.$$
+	If $X$ is a scheme over $\Spec K$ for some field $K$, then this isomorphism is $K$-linear.
+\end{lemma}
+\begin{proof}
+	%TODO: proof, also explicitly checking the K-linearity
+	MyBA Prop 5.1
+\end{proof}
+
+
+\begin{corollary}
+	\label{corollary: Ext of vector bundle}
+	In the setting of lemma \ref{lemma: sheaf hom for vector bundles} we obtain that
+		$$\Ext^\bullet_{\struct X} (\sheaf L, -) \ldef \RightD\structHom{X}(\sheaf L, -) \iso \RightD \Gamma(X, \sheaf L^\dual \structTensor{X} -) \rdef H^\bullet(X, \sheaf L^\dual \structTensor{X} -)$$
+	in $D(\structMod{X})$. If $X$ is a scheme over $\Spec K$ for some field $K$ then this is an isomorphism in $D(\lmod K)$ as well.
+\end{corollary}
+\begin{proof}
+	% TODO: Mod(X, O_X) has enough injectives: \cite[\href{https://stacks.math.columbia.edu/tag/01DH}{Tag 01DH}]{stacks-project}
+	
+	% TODO: Check K-linearity
+	We have
+	\begin{align*}
+		\structHom{X}(\sheaf L, -)&\iso \structHom{X}(\sheaf L\structTensor{X} \struct X, -)\\
+		&\iso \structHom{X}(\struct X, \shHom_{\struct X}(\sheaf L, -))\\
+		& \iso \structHom{X}(\struct X, \sheaf L^\dual\structTensor{X} -)\\
+		&\iso \Gamma(X, \sheaf L^\dual \structTensor{X} -).
+	\end{align*}
+	hence also
+		$$\RightD \structHom{X}(\sheaf L, -) \iso \RightD \Gamma(X, \sheaf L^\dual\structTensor{X} -).$$
+\end{proof}
+
+\begin{remark}
+	By corollary \ref{corollary: Ext of vector bundle} we can thus rephrase Serre duality \ref{theorem: Serre Duality} as the existence of natural isomorphisms
+		$$\Ext_{\struct X}^k(\sheaf F, \omega_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
+	for all $k\in \Z$, where $\sheaf F$ is some locally free sheaf of finite rank. In fact one obtains such natural isomorphisms for any \emph{coherent} sheaf $\sheaf F$. One can also relax the smoothness assumption somewhat, this leads to theorem \ref{theorem: Serre duality for Cohen-Macaualay schemes}.
+\end{remark}
+
+% TODO: cohen-macaulay schemes, normal bundles, immersions, complete intersections
+
+\begin{theorem}[Serre Duality for Cohen-Macaulay schemes]
+	\label{theorem: Serre duality for Cohen-Macaualay schemes}
+	If $X$ is a proper Cohen-Macaulay scheme over some field $K$ of relative dimension $n$, then there exists a coherent sheaf $\omega_X$ such that there are natural isomorphisms
+		$$\Ext_{\struct X}^k(\sheaf F, \omega_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
+	for all $k\in \Z$, natural in the coherent sheaf $\sheaf F$. If $i\colon X\to Y$ is a closed immersion into some smooth scheme $Y$ proper over $K$ such that $X$ is of codimension $r$ in $Y$, then $\omega_X = i^\ast\shExt_{\struct Y}^r(i_\ast\struct X, \omega_Y)$. If additionally $X$ is a complete intersection then $\omega_X = \omega_Y\restriction_X \structTensor{X} \Exterior^r N_{X/Y}$ where $N_{X/Y}$ is the normal bundle of $X$ in $Y$, a locally free $\struct X$-module of rank $r$.
+\end{theorem}
+
+
+\begin{theorem}[Coherent duality]
+	If $X\to\Spec K$ is proper and of finite type over some field $K$, then there is an object $\omega_X^\bullet \in D^\flat(\Coh X)$ called the \emph{dualizing complex} such that for any $E^\bullet \in D^\flat(\Coh X)$ there is a natural isomorphism
+		$$\RightD\Hom(E^\bullet, \omega_X^\bullet)\iso \Hom(\struct X, E^\bullet)^\dual$$
+	of $K$-vector spaces.
+\end{theorem}
