@@ -14,6 +14,10 @@
 	We denote by $\ringedSpaces$ and $\locallyRingedSpaces$ the categories of ringed and locally ringed spaces respectively.
 \end{definition}
 
+\begin{remark}[Open subspaces are naturally ringed spaces]
+	Let $(X,\struct X)$ be a ringed space and $U\subseteq X$ open. Then $\struct U\ldef \struct X\restriction_U$ is a sheaf of rings on $U$ and hence $(U, \struct U)$ naturally is a ringed space. Even more, there is a natural map of ringed spaces $(i,i^\sharp)\colon (U, \struct U)\to (X, \struct X)$ where $i\colon U\to X$ is the inclusion and $i^\sharp_V \colon \struct X(V)\to (i_\ast\struct U)(V) = \struct X(U\cap V)$ is the restriction map for all $V$ open in $X$.
+\end{remark}
+
 
 \begin{definition}[(Pre)sheaves of modules, {
 	\cite[\href{https://stacks.math.columbia.edu/tag/03CV}{Tag 03CV}]{stacks-project}
@@ -29,7 +33,7 @@
 \end{definition}
 
 \begin{remark}[(Pre)sheaves of modules, more explicit]
-	The condition in definition \ref{definition: Sheaves of modules} to be a (pre)sheaf of $\struct X$-modules can be given more explicitly. Indeed we require, that for any open $U \subseteq X$ the sections $\sheaf F(U)$ carry the structure of an $\struct X(U)$ module and for any inclusion $V\subseteq U$ the restriction $\sheaf F(U)\to \sheaf F(V)$ is $\struct X(U)$-linear where $\sheaf F(V)$ is considered as an $\struct X(U)$-module via restriction along the morphism $\struct X(U)\to\struct X(V)$. Concretely, for any section $s\in \sheaf F(U)$ and any $r\in \struct X(U)$ we require $(r\cdot s)\restriction_V = r\restriction_V \cdot s\restriction_V$.
+	The condition in definition \ref{definition: Sheaves of modules} to be a (pre)sheaf of $\struct X$-modules can be given more explicitly. Indeed we require, that for any open $U \subseteq X$ the sections $\sheaf F(U)$ carry the structure of an $\struct X(U)$-module and for any inclusion $V\subseteq U$ the restriction $\sheaf F(U)\to \sheaf F(V)$ is $\struct X(U)$-linear where $\sheaf F(V)$ is considered as an $\struct X(U)$-module via restriction along the morphism $\struct X(U)\to\struct X(V)$. Concretely, for any section $s\in \sheaf F(U)$ and any $r\in \struct X(U)$ we require $(r\cdot s)\restriction_V = r\restriction_V \cdot s\restriction_V$.
 	
 	Similarly the condition on being a morphism of (pre)sheaves of $\struct X$-modules can be given more explicitly: An additive morphism $f\colon \sheaf F\to \sheaf G$ between (pre)sheaves of $\struct X$-modules is a morphism of (pre)sheaves of $\struct X$-modules if
 	\begin{center}
@@ -88,7 +92,7 @@
 	
 	Let $(X, \struct X)$ be a ringed space. A sheaf $\sheaf F\in\structMod X$ is called \emph{quasi-coherent} if for every $x\in X$ there exists an open neighborhood $x\in U\subseteq X$ for which there is a presentation
 		$$\struct U^{\oplus \vert J\vert} \to \struct U^{\oplus \vert I\vert} \to \sheaf F\restriction_U \to 0$$
-	of $\sheaf F\restriction_U$, where $I$ and $J$ are possibly infinite sets, \ie if \emph{$\sheaf F$ is locally presentable}. We denote by $\qCoh X$ the full subcategory of quasi-coherent sheaves of $\structMod X$. If additionally finite $I$ and $J$ can be chosen, then $\sheaf F$ is called \emph{locally of finite presentation}.
+	of $\sheaf F\restriction_U$, where $I$ and $J$ are possibly infinite sets, \ie if \emph{$\sheaf F$ is locally presentable}. We denote by $\qCoh X$ the full subcategory of quasi-coherent sheaves of $\structMod X$. If additionally finite $I$ and $J$ can be chosen finite, then $\sheaf F$ is called \emph{locally of finite presentation}.
 	
 	% TODO: Apparently people call "locally of finite presentation" just "of finite presentation". This seems a misnomer.
 \end{definition}
@@ -143,6 +147,37 @@
 
 % TODO: "Short-proof" environment, without linebreak?
 
+
+
+
+
+\newpage
+
+\begin{definition}[Affine spectra, {
+	\cite[\href{https://stacks.math.columbia.edu/tag/00DY}{Tag 00DY}]{stacks-project}
+	\&
+	\cite[\href{https://stacks.math.columbia.edu/tag/01HU}{Tag 01HU}]{stacks-project} \& }]
+	\label{definition: affine spectra}
+		
+	Let $R$ be a commutative unitary ring. The \emph{(affine) spectrum of $R$} is the ringed space with underlying set $\Spec(R)$, the of prime ideals of $R$. We endow this set with the Zariski topology, \ie the closed sets are precisely those of the form
+		$$V(I) \ldef \{P \in \Spec R \setseparator \forall f\in I\colon f\in P\}$$
+	for some $I\subseteq R$. For each $f\in R$ call $D(f)\ldef \Spec R\setminus V(f)$ \emph{distinguished open}. These sets $D(f)$ form a basis of the Zariski topology, hence we can use them to define a sheaf of rings on $\Spec R$ by giving compatible values on this basis. Indeed there is a sheaf of rings $\struct{\Spec R}$ on $\Spec R$ such that for any $f\in R$ there is a natural isomorphism
+		$$\struct {\Spec R}(D(f)) \cong R_f$$
+	where $R_f$ is the localization of $R$ at $f$.
+\end{definition}
+
+\begin{remark}[Interpretation of affine spectra]
+	Let $X=\Spec R$ be an affine spectrum. We think of $X$ as a geometric object which carries the added structure that we can specify on each open subset $U$ a collection $\struct X(U)$ of functions on $U$. By construction one obtains $R\cong\struct X(X)$, hence $R$ is the set of functions defined on all of $X$. We call $R$ the \emph{coordinate ring} of $X$. Indeed any $f\in R$ admits the interpretation of a function on $X$. Suppose $P\in X$ is a point (\ie a prime ideal in $R$), then there is a natural map $\pi\colon R\to R/P$. We define $f(P)\ldef \pi(f)$. Notice however, that the ambient space $R/P$ of values varies with each point $P\in X$! This already hints at the fact these $f\in R$ should only be thought of a functions, but themselves are somehow something \emph{more}. Indeed there are affine spectra (like $\Spec K[x]/(x^2)$)  Nevertheless one can talk about the vanishing locus $\{X\in P\setseparator \forall f\in I\colon f(P)=0\}$ for any collection $I\subseteq R$ of functions. Since $f(P)=0$ if and only if $f\in P$ this recovers precisely the notion $V(I)$ from definition \ref{definition: affine spectra}.
+\end{remark}
+
+
+
+
+
+
+
+
+
 \newpage
 
 \begin{definition}[Direct and inverse images, {
@@ -151,11 +186,11 @@
 	\cite[\href{https://stacks.math.columbia.edu/tag/0096}{Tag 0096}]{stacks-project}}]
 	% TODO: Should these be called pushforward and pullback or is direct and inverse image fine?
 	
-	Let $f\colon X\to Y$ be a morphism of schemes. Consider the direct and inverse image functors
+	Let $(f,f^\sharp)\colon (X, \struct X)\to (Y, \struct Y)$ be a morphism of ringed spaces. Consider the direct and inverse image functors
 		$$\Sheaves{X}{\Ab} \xleftrightarrows{f^{-1}}{f_\ast} \Sheaves{Y}{\Ab}$$
 	of abelian sheaves. Then $f_\ast$ restricts to a functor $\structMod{X} \to \structMod{Y}$ called the \emph{direct image (of sheaves of modules)} and is denoted by $f_\ast$ as well. Additionally, $f_\ast$ admits a left adjoint
 		$$f^\ast\colon \structMod Y \to \structMod X$$
-	given by $f^\ast \coloneqq \struct X \otimes_{f^{-1}\struct Y} f^{-1}\sheaf (-)$, called the \emph{inverse image}.
+	given by $f^\ast \coloneqq \struct X \otimes_{f^{-1}\struct Y} f^{-1}\sheaf (-)$, called the \emph{inverse image}. In both cases the module structure is given by $f^\sharp$.
 \end{definition}
 
 \begin{remark}
