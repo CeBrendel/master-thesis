@@ -161,14 +161,35 @@
 		
 	Let $R$ be a commutative unitary ring. The \emph{(affine) spectrum of $R$} is the ringed space with underlying set $\Spec(R)$, the of prime ideals of $R$. We endow this set with the Zariski topology, \ie the closed sets are precisely those of the form
 		$$V(I) \ldef \{P \in \Spec R \setseparator \forall f\in I\colon f\in P\}$$
-	for some $I\subseteq R$. For each $f\in R$ call $D(f)\ldef \Spec R\setminus V(f)$ \emph{distinguished open}. These sets $D(f)$ form a basis of the Zariski topology, hence we can use them to define a sheaf of rings on $\Spec R$ by giving compatible values on this basis. Indeed there is a sheaf of rings $\struct{\Spec R}$ on $\Spec R$ such that for any $f\in R$ there is a natural isomorphism
-		$$\struct {\Spec R}(D(f)) \cong R_f$$
-	where $R_f$ is the localization of $R$ at $f$.
+	for some $I\subseteq R$. For each $f\in R$ call $D(f)\ldef \Spec R\setminus V(f)$ \emph{distinguished open}. These sets $D(f)$ form a basis of the Zariski topology, and the assignment $D(f)\mapsto R_f$ where $R_f$ is the localization of $R$ at $f$, forms a sheaf of rings on this basis. Hence there is a sheaf of rings on $\Spec R$ denoted $\struct {\Spec R}$ extending this sheaf on the basis, \ie such that there are natural isomorphisms
+		$$R_f \to \struct {\Spec R}(D(f))$$
+	for any $f\in R$.
 \end{definition}
 
 \begin{remark}[Interpretation of affine spectra]
-	Let $X=\Spec R$ be an affine spectrum. We think of $X$ as a geometric object which carries the added structure that we can specify on each open subset $U$ a collection $\struct X(U)$ of functions on $U$. By construction one obtains $R\cong\struct X(X)$, hence $R$ is the set of functions defined on all of $X$. We call $R$ the \emph{coordinate ring} of $X$. Indeed any $f\in R$ admits the interpretation of a function on $X$. Suppose $P\in X$ is a point (\ie a prime ideal in $R$), then there is a natural map $\pi\colon R\to R/P$. We define $f(P)\ldef \pi(f)$. Notice however, that the ambient space $R/P$ of values varies with each point $P\in X$! This already hints at the fact these $f\in R$ should only be thought of a functions, but themselves are somehow something \emph{more}. Indeed there are affine spectra (like $\Spec K[x]/(x^2)$)  Nevertheless one can talk about the vanishing locus $\{X\in P\setseparator \forall f\in I\colon f(P)=0\}$ for any collection $I\subseteq R$ of functions. Since $f(P)=0$ if and only if $f\in P$ this recovers precisely the notion $V(I)$ from definition \ref{definition: affine spectra}.
+	Let $X=\Spec R$ be an affine spectrum. We think of $X$ as a geometric object which carries some additional structure, namely that we can specify on each open subset $U$ a collection $\struct X(U)$ of function-like objects on $U$. Since no prime ideal can contain a unit, we obtain $D(1)=X$ and hence $R\cong\struct X (D(1))=\struct X(X)$. So $R$ is the ring of \emph{functions} defined on all of $X$ and we call it the \emph{coordinate ring} of $X$. Compare this to the classical setting. Suppose we are given some affine complex variety $V$ with associated coordinate ring $\C[V] \ldef \{f\colon V\to \C\setseparator f\text{ is regular}\}$. As with affine schemes, the Zariski topology on $V$ admits a basis $D(f)=\{x\in V\setseparator f(x)\ne 0\}$ for the various $f\in \C[V]$ and the ring of regular functions on such a distinguished open is naturally isomorphic to the localization $\C[V]_f$ since expressions with denominator $f$ make sense on the non-vanishing set $D(f)$ of $f$. Hence the sheaf of regular functions $\struct V$ on $V$ will naturally identify with the structure sheaf $\struct {\Spec \C[V]}$ on $X$.
+	
+	Now since for a general affine scheme $X$ we should interpret elements $f\in \struct X(U)$ as regular functions on $U\subseteq X$, two questions arise: How do we evaluate such a function at a point $P\in U$ (which is by definition a prime ideal) and where should the values $f(P)$ live? To answer these we will restrict to the global case, which essentially corresponds to working with (globally defined) polynomials -- the general case follows formally similar but is a bit more contrived. Consider again an affine complex variety $V\subseteq \A^n$ and some polynomial function $f$ on $V$. Choose a point $p\in V$ with its corresponding maximal ideal $\mathfrak m < \C[V]$. There is a natural map of rings
+		$$\C[V] \to \C[V]/\mathfrak m \to \quot{\C[V]/\mathfrak m}\cong \C.$$
+	Under the isomorphism $\C[V] \cong \C[x_1,\dots, x_n]/I(V)$ the ideal $\mathfrak m$ corresponds to the ideal $(x_1-p_1,\dots, x_n - p_n)$ and the above map of rings corresponds to the evaluation $\C[x_1,\dots,x_n]/I(V)\to \C, f\mapsto f(p)$. Hence we can express the value $f(p)$ (which should correspond to $f(\mathfrak m)$ in the scheme theoretic case), by considering the image of $f$ along some suitable map of rings defined using the associated prime ideal!
+	
+	Indeed, coming back to the affine scheme $X=\Spec R$, with $f\in R$ and $P\in X$ a prime ideal, we define $f(P)$ to be the image of $f$ under the natural map
+		$$R\to R/P \to \quot{R/P}.$$
+	This answers both questions immediately, notice however that the ambient space of values obtained by evaluating at $P$, namely $\quot{R/P}$ varies with each point $P\in X$! This already hints at the fact these $f\in R$ should only be thought of a functions, but themselves are somehow something \emph{more}. For example such an $f$ might not even be determined by its values -- indeed for the affine spectrum $\Spec K[x]/(x^2)$ the global function $\overline x$ vanishes at every point, is however not the the same as the global function $\overline 0$ (simply by the fact that $\overline 0 \ne \overline x$ in the ring $K[x]/(x^2)$)! So some caution is needed. Nevertheless one can talk about the vanishing locus $\{X\in P\setseparator \forall f\in I\colon f(P)=0\}$ for any collection $I\subseteq R$ of functions. Since $f(P)=0$ if and only if $f\in P$ this recovers precisely the notion $V(I)$ from definition \ref{definition: affine spectra}.
 \end{remark}
+
+\begin{definition}[Affine schemes, {
+	\cite[\href{https://stacks.math.columbia.edu/tag/01HW}{Tag 01HW}]{stacks-project}}]
+	
+	A \emph{affine scheme} is a locally ringed space $(X, \struct X)$ isomorphic to an affine spectrum as a locally ringed space.
+\end{definition}
+
+\begin{definition}[Schemes and their morphisms, {
+	\cite[\href{https://stacks.math.columbia.edu/tag/01IJ}{Tag 01IJ}]{stacks-project}}]
+	
+	A \emph{scheme} is a locally ringed space $(X, \struct X)$ in which every point admits an open neighborhood $U$ such that $(U, \struct U)$ is an affine scheme. A morphism of schemes is a morphism of locally ringed spaces.
+\end{definition}
+
 
 
 
