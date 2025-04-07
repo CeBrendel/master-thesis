@@ -218,14 +218,18 @@
 	If $f\colon \Spec B \to \Spec A$ corresponds to $\phi \colon A\to B$, then restricted to quasi-coherent modules, $f_\ast$ and $f^\ast$ correspond to scalar restriction and scalar extension along $\phi$.
 \end{remark}
 
-\begin{lemma}[Direct and inverse images of quasi-coherent sheaves are quasi-coherent]
-	Let $f\colon X\to Y$ be a morphism of schemes. If $\sheaf G \in \qCoh{Y}$, then also $f^\ast \sheaf G \in \qCoh X$. If $\sheaf F\in\qCoh X$ and additionally $f$ is qcqs, then also $f_\ast\sheaf F \in \qCoh Y$. Hence if $f$ is qcqs, direct and inverse image restrict to an adjoint pair
+\begin{lemma}[Direct and inverse images of quasi-coherent sheaves]
+	Let $f\colon X\to Y$ be a morphism of ringed spaces. If $\sheaf G \in \qCoh{Y}$, then also $f^\ast \sheaf G \in \qCoh X$. If $f$ is a qcqs morphism of schemes and $\sheaf F\in\qCoh X$, then also $f_\ast\sheaf F \in \qCoh Y$. Hence if $f$ is qcqs morphism of schemes, direct and inverse image restrict to an adjoint pair
 		$$\qCoh X \xleftrightarrows{f^\ast}{f_\ast} \qCoh Y.$$
 \end{lemma}
 
 \begin{proof}
 	For inverse images this is \cite[\href{https://stacks.math.columbia.edu/tag/01BG}{Tag 01BG}]{stacks-project}, for direct images this is \cite[\href{https://stacks.math.columbia.edu/tag/01LC}{Tag 01LC}]{stacks-project}.
 \end{proof}
+
+
+\newpage
+% TODO: References
 
 \begin{theorem}[Serre Duality]
 	\label{theorem: Serre duality}

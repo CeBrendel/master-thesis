@@ -1,0 +1,20 @@
+
+\section{Analytic rings}
+
+\begin{definition}[Preanalytic rings]
+	A \emph{preanalytic ring} $\preAnaRing A$ is a pair $(\underlying A, \preAnaRing A[-])$, where $\underlying A$ is a (simplicial) condensed ring, called the \emph{underlying ring} and $\preAnaRing A[-]\colon \ExtremallyDisconnectedSets \to \lmod {\underlying A}$ is a functor.
+\end{definition}
+
+\begin{example}
+	We have the following list of examples
+	\begin{itemize}
+		\item
+		The preanalytic ring $\Z_\blacksquare$ with underlying ring $\Z$ and functor $S\mapsto \Z[S]^\blacksquare$.
+		
+		\item 
+		For some prime $p$ the preanalytic ring $\Z_{p, \blacksquare}$ with underlying ring $\Z_p$ and functor $S=\limit_i S_i \mapsto \Z_p[S]^\blacksquare \ldef \limit_i \Z_p[S_i] $.
+		
+		\item
+		For any (finitely generated) $\Z$-algebra $A$ the two preanalytic rings $A_\blacksquare$ and $(A, \Z)_\blacksquare$ with underlying rings $A$ and functors $S=\limit_i S_i \mapsto \limit_i A[S_i]$ and $S\mapsto \Z_\blacksquare [S]\otimes_\Z A$ respectively.
+	\end{itemize}
+\end{example}

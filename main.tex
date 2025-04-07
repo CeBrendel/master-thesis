@@ -254,6 +254,10 @@
 \newcommand{\Condensed}[1]{ {\CondensedSymbol(#1)} }
 \newcommand{\enlargementsymbol}[2]{ {#1\rightsquigarrow #2} }
 
+% ANALYTIC RINGS
+\newcommand{\preAnaRing}[1]{ {\mathcal{#1}} } 
+\newcommand{\underlying}[1]{ {\underline{\preAnaRing{#1}}} }
+
 % SHEAF SPECIFIC COMMANDS
 \newcommand{\sheaf}[1]{ {\mathcal{#1}} }
 \newcommand{\sheafificationsymbol}{\sharp}
@@ -418,6 +422,9 @@
 	
 	\newpage
 	\include{condensed.tex}
+	
+	\newpage
+	\include{analytic_rings.tex}
 	
 	% APPENDIX
 	\appendix
