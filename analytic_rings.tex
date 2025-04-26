@@ -1,20 +1,47 @@
 
+
 \section{Analytic rings}
 
 \begin{definition}[Preanalytic rings]
-	A \emph{preanalytic ring} $\preAnaRing A$ is a pair $(\underlying A, \preAnaRing A[-])$, where $\underlying A$ is a (simplicial) condensed ring, called the \emph{underlying ring} and $\preAnaRing A[-]\colon \ExtremallyDisconnectedSets \to \lmod {\underlying A}$ is a functor.
+	A \emph{preanalytic ring} $\preAnaRing A$ is a triple $(\underlying A, \pfree A -, \eta)$, where $\underlying A$ is a condensed ring, called the \emph{underlying ring}, $\pfree A - \colon \ExtremallyDisconnectedSets \to \lmod {\underlying A}$ is a functor preserving finite disjoint unions, called the \emph{free completion} and $\eta$ is a natural transformation with morphism $\eta_S\colon S\to \pfree A S$ of condensed sets for every $S\in \ExtremallyDisconnectedSets$.
 \end{definition}
 
 \begin{example}
 	We have the following list of examples
 	\begin{itemize}
 		\item
-		The preanalytic ring $\Z_\blacksquare$ with underlying ring $\Z$ and functor $S\mapsto \Z[S]^\blacksquare$.
+		The preanalytic ring $\Z_\blacksquare$ with underlying ring $\Z$ and free completion $S\mapsto \Z[S]^\blacksquare$ along with the natural map $S\to \Z[S]^\blacksquare$.
 		
 		\item 
-		For some prime $p$ the preanalytic ring $\Z_{p, \blacksquare}$ with underlying ring $\Z_p$ and functor $S=\limit_i S_i \mapsto \Z_p[S]^\blacksquare \ldef \limit_i \Z_p[S_i] $.
+		For some prime $p$ the preanalytic ring $\Z_{p, \blacksquare}$ with underlying ring $\Z_p$ and free completion $S=\limit_i S_i \mapsto \Z_p[S]^\blacksquare \ldef \limit_i \Z_p[S_i]$ along with the natural map $S\to \Z_p[S]^\blacksquare$.
 		
 		\item
-		For any (finitely generated) $\Z$-algebra $A$ the two preanalytic rings $A_\blacksquare$ and $(A, \Z)_\blacksquare$ with underlying rings $A$ and functors $S=\limit_i S_i \mapsto \limit_i A[S_i]$ and $S\mapsto \Z_\blacksquare [S]\otimes_\Z A$ respectively.
+		In general for any (finitely generated, discrete) $\Z$-algebra $A$ the preanalytic ring $A_\blacksquare$ with underlying ring $A$ and free completion $S=\limit_i S_i \mapsto \limit_i A[S_i]$ along with the natural map $S\mapsto A_\blacksquare[S]$. This can readily be generalized for a general discrete or condensed ring $A$, but we will only need the finitely generated case.
+		
+		\item
+		For any discrete ring $A$ the preanalytic ring $(A, \Z)_\blacksquare$ with underlying ring $A$ and free completion $S\mapsto \Z[S]_\blacksquare\otimes_\Z A$ and natural map $S\to \Z[S]_\blacksquare \otimes_\Z A$ induced by $S\to \Z[S]_\blacksquare$.
+		
 	\end{itemize}
 \end{example}
+
+\begin{definition}[Free and finitely free complete modules]
+	Let $\preAnaRing{A}$ be a preanalytic ring. An $\underlying{A}$-module $M$ is called \emph{finitely-$\preAnaRing{A}$-free} if there is an isomorphism $M\cong \pfree A S$, for some extremally disconnected set $S$. If $M$ is a direct sum of finitely-$\preAnaRing{A}$-free modules, then $M$ is called \emph{$\preAnaRing{A}$-free}.
+\end{definition}
+
+\begin{definition}[Presentable modules]
+	Let $\preAnaRing{A}$ be a preanalytic ring. An $\underlying{A}$-module $M$ is called \emph{$\preAnaRing{A}$-presentable} if there is an exact sequence
+		$$\bigoplus_{i\in I} \pfree A {S'_i} \to \bigoplus_{j\in J} \pfree A {S_j}\to M\to 0$$
+	presenting $M$ via $\preAnaRing{A}$-free modules in $\lmod{\underlying A}$.
+\end{definition}
+
+\begin{remark}
+	Let $\preAnaRing{A}=(\underlying{A}, \pfree A -, \eta)$ be a preanalytic ring. Since the functor $\ufree A -$ giving free $\underlying A$-modules is left adjoint to the forgetful functor $\lmod{\underlying{A}} \to \Condensed{\Set}$, the natural map $\eta$ gives rise to morphisms $\ufree A S\to \pfree A S$ of $\underlying{A}$-modules, natural in the extremally disconnected set $S$.
+\end{remark}
+
+\begin{definition}[Analytic rings]
+	A preanalytic ring $\preAnaRing{A}$ is called \emph{analytic} if for any complex
+		$$C^\bullet = \left(\dots \to C^{-2} \to C^{-1} \to C^0 \to 0\right)$$
+	of $\preAnaRing{A}$-free modules and any extremally disconnected $S$ the induced morphism
+		$$\RightD\eHom_\underlying{A}(\preAnaRing A[S], C^\bullet) \to \RightD\eHom_\underlying A(\underlying A[S], C^\bullet)$$
+	of condensed abelian groups is an isomorphism.
+\end{definition}

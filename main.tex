@@ -248,15 +248,21 @@
 \newcommand{\boundedExtremallyDisconnectedSets}[1]{\ExtremallyDisconnectedSets_{#1}}
 
 % CONDENSED
-\newcommand{\CondensedSymbol}{ {\categoryname{Cond}} }
-\newcommand{\boundedCondensed}[2]{ {\CondensedSymbol_{#1}(#2)} }
+\newcommand{\CondensedSymbol}{{\categoryname{Cond}}}
+\newcommand{\boundedCondensed}[2]{{\CondensedSymbol_{#1}(#2)}}
 \newcommand{\associated}[1]{\underline{#1}}
-\newcommand{\Condensed}[1]{ {\CondensedSymbol(#1)} }
-\newcommand{\enlargementsymbol}[2]{ {#1\rightsquigarrow #2} }
+\newcommand{\Condensed}[1]{{\CondensedSymbol(#1)}}
+\newcommand{\enlargementsymbol}[2]{{#1\rightsquigarrow #2}}
+
+% MODULES
+\newcommand{\mod}[1]{{\categoryname{Mod}\left(#1\right)}}
+\newcommand{\free}[2]{{#1\left[#2\right]}}
 
 % ANALYTIC RINGS
-\newcommand{\preAnaRing}[1]{ {\mathcal{#1}} } 
-\newcommand{\underlying}[1]{ {\underline{\preAnaRing{#1}}} }
+\newcommand{\preAnaRing}[1]{{\mathcal{#1}}}
+\newcommand{\underlying}[1]{{\underline{\preAnaRing{#1}}}}
+\newcommand{\ufree}[2]{\free {\underlying{#1}} {#2}}}
+\newcommand{\pfree}[2]{\free {\preAnaRing{#1}} {#2}}}
 
 % SHEAF SPECIFIC COMMANDS
 \newcommand{\sheaf}[1]{ {\mathcal{#1}} }
