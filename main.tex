@@ -144,19 +144,19 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % GENERAL MATH MODE FORUMALS
-\newcommand{\ldef}{ \coloneqq }
-\newcommand{\rdef}{ \eqqcolon }
+\newcommand{\ldef}{\coloneqq}
+\newcommand{\rdef}{\eqqcolon}
 \newcommand{\setseparator}{\,\vert\,}
-\newcommand{\powerset}[1]{ {\mathcal P(#1)} }
+\newcommand{\powerset}[1]{{\mathcal P(#1)}}
 
-\newcommand{\N}{ \mathbb{N} }
-\newcommand{\A}{ \mathbb{A} }
-%\renewcommand{\P}{ \mathbb{P} }
-%\newcommand{\F}{ \mathbb{F} }
-\newcommand{\Z}{ \mathbb{Z} }
-\newcommand{\Q}{ \mathbb{Q} }
-\newcommand{\R}{ \mathbb{R} }
-\newcommand{\C}{ \mathbb{C} }
+\newcommand{\N}{{\mathbb{N}}}
+\newcommand{\A}{{\mathbb{A}}}
+%\renewcommand{\P}{\mathbb{P}}
+%\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{{\mathbb{Z}}}
+\newcommand{\Q}{{\mathbb{Q}}}
+\newcommand{\R}{{\mathbb{R}}}
+\newcommand{\C}{{\mathbb{C}}}
 \newcommand{\adicsQ}[1]{{\Q_{#1}}}
 
 %\newcommand{\homotopic}{\simeq}
@@ -171,36 +171,41 @@
 \newcommand{\grothendieckaxiom}[1]{(AB#1)}
 
 % CATEGORIES
-%\newcommand{\Ob}{ \operatorname{Ob} }
-%\newcommand{\Mor}{ \operatorname{Mor} }
-%\newcommand{\End}{ \operatorname{End} }
-%\newcommand{\Aut}{ \operatorname{Aut} }
+%\newcommand{\Ob}{\operatorname{Ob}}
+%\newcommand{\Mor}{\operatorname{Mor}}
+%\newcommand{\End}{\operatorname{End}}
+%\newcommand{\Aut}{\operatorname{Aut}}
 
 
 % general commands regarding category theory
 \DeclareMathAlphabet\mathbfcal{OMS}{cmsy}{b}{n}
 
-\newcommand{\category}[1]{ {\mathbfcal{#1}} }
-%\newcommand{\categoryname}[1]{ {\normalfont{\textbf{#1}}} }
-\newcommand{\categoryname}[1]{ {\mathbf{#1}} }
+\newcommand{\category}[1]{{\mathbfcal{#1}}}
+%\newcommand{\categoryname}[1]{{\normalfont{\textbf{#1}}}}
+\newcommand{\categoryname}[1]{{\mathbf{#1}}}
 
-\newcommand{\Hom}{ {\operatorname{Hom}} }
-\newcommand{\eHom}{ {\underline{\operatorname{Hom}}} }
+\newcommand{\Hom}{{\operatorname{Hom}}}
+\newcommand{\eHom}{{\underline{\operatorname{Hom}}}}
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\isorightarrow}{\stackrel{\sim\;\;\;\;\;}{\smash{\longrightarrow}\rule{0pt}{0.2ex}}}
 
 % CATEGORY SCHEMAS
 \newcommand{\op}{{\mathrm{op}}}
-\newcommand{\Overcategory}[2]{ {#1\categoryname{/}#2} }
-\newcommand{\FunctorCategory}[2]{ {\categoryname{Func}{\left(#1, #2\right)}} }
-\newcommand{\Presheaves}[2]{ {\categoryname{PSh}{\left(#1, #2\right)}} }
-\newcommand{\smallPresheaves}[2]{ {\categoryname{P\underline{s}h}{\left(#1, #2\right)}} }
-\newcommand{\Sheaves}[2]{ {\categoryname{Sh}{\left(#1, #2\right)}} }
-\newcommand{\smallSheaves}[2]{ {\categoryname{\underline{s}h}{\left(#1, #2\right)}} }
-\newcommand{\ProCategory}[1]{ {\categoryname{Pro}{\left(#1\right)}} }
+\newcommand{\Overcategory}[2]{{#1\categoryname{/}#2}}
+\newcommand{\FunctorCategory}[2]{{\categoryname{Func}{\left(#1, #2\right)}}}
 
-\newcommand{\ladj}{ \dashv }
-%\newcommand{\radj}{ \vdash }
+\newcommand{\preSheavesSymbol}{{\categoryname{PSh}}}
+\newcommand{\sheavesSymbol}{{\categoryname{Sh}}}
+\newcommand{\Presheaves}[2]{{\preSheavesSymbol{\left(#1, #2\right)}}}
+\newcommand{\Sheaves}[2]{{\sheavesSymbol{\left(#1, #2\right)}}}
+
+\newcommand{\smallPresheaves}[2]{{\categoryname{P\underline{s}h}{\left(#1, #2\right)}}}
+\newcommand{\smallSheaves}[2]{{\categoryname{\underline{s}h}{\left(#1, #2\right)}}}
+
+\newcommand{\ProCategory}[1]{{\categoryname{Pro}{\left(#1\right)}}}
+
+\newcommand{\ladj}{\dashv}
+%\newcommand{\radj}{\vdash}
 
 \newcommand{\xleftrightarrows}[2]{\xleftrightharpoons[\;#2\;]{\;#1\;}}
 
@@ -213,12 +218,11 @@
 \newcommand{\Ab}{{\categoryname{Ab}}}
 \newcommand{\TopAb}{{\categoryname{TopAb}}}
 \newcommand{\lmod}[1]{{\prescript{}{#1}{\categoryname{Mod}}}}
-%\newcommand{\rmod}[1]{{\catname{Mod}_{#1}}}
 
 % LIMITS & COLIMITS
-\newcommand{\ConstantFunctor}[1]{ {{\mathbf 1}_{#1}} }
-\newcommand{\limit}{ \varprojlim }
-\newcommand{\colimit}{ \varinjlim }
+\newcommand{\ConstantFunctor}[1]{{{\mathbf 1}_{#1}}}
+\newcommand{\limit}{\varprojlim }
+\newcommand{\colimit}{\varinjlim }
 \DeclareMathOperator*{\hocolim}{hocolim}
 
 \DeclareMathOperator{\Eq}{Eq}
@@ -235,14 +239,14 @@
 % SITES AND SITE SPECIFIC COMMANDS
 \newcommand{\site}[1]{{\categoryname{#1}}}
 	
-\newcommand{\Covers}[1]{ {\operatorname{Cov}(#1)} }
+\newcommand{\Covers}[1]{{\operatorname{Cov}(#1)}}
 
-\newcommand{\Open}[1]{ {\categoryname{Ouv}(#1)} }
-\newcommand{\etalesite}[1]{ {{#1}_{\text{ét}}} }
-\newcommand{\proetalesite}[1]{ {{#1}_{\text{pro-ét}}} }
+\newcommand{\Open}[1]{{\categoryname{Ouv}(#1)}}
+\newcommand{\etalesite}[1]{{{#1}_{\text{ét}}}}
+\newcommand{\proetalesite}[1]{{{#1}_{\text{pro-ét}}}}
 
-\newcommand{\CHaus}{ {\categoryname{CHaus}} }
-\newcommand{\boundedCHaus}[1]{ {\CHaus_{#1}} }
+\newcommand{\CHaus}{{\categoryname{CHaus}}}
+\newcommand{\boundedCHaus}[1]{{\CHaus_{#1}}}
 
 \newcommand{\ProFiniteSpaces}{\categoryname{ProFin}}
 \newcommand{\boundedProFiniteSpaces}[1]{\ProFiniteSpaces_{#1}}
@@ -258,22 +262,22 @@
 \newcommand{\enlargementsymbol}[2]{{#1\rightsquigarrow #2}}
 
 % SHEAF SPECIFIC COMMANDS
-\newcommand{\sheaf}[1]{ {\mathcal{#1}} }
+\newcommand{\sheaf}[1]{{\mathcal{#1}}}
 \newcommand{\sheafificationsymbol}{\sharp}
-\newcommand{\sheafification}[1]{ {\left(#1\right)^\sheafificationsymbol} }
+\newcommand{\sheafification}[1]{{\left(#1\right)^\sheafificationsymbol}}
 \renewcommand{\restriction}{\vert}
-\newcommand{\shHom}{ \operatorname{\mathscr{H}om} }
+\newcommand{\shHom}{{\operatorname{\mathscr{H}om}}}
 
 % CARDINALS & ORDINALS
-\newcommand{\Ordinals}{ {\categoryname{Ord}} }
-\newcommand{\Cardinals}{ {\categoryname{Card}} }
-\newcommand{\cofinality}[1]{ {\operatorname{cof}(#1)} }
+\newcommand{\Ordinals}{{\categoryname{Ord}}}
+\newcommand{\Cardinals}{{\categoryname{Card}}}
+\newcommand{\cofinality}[1]{{\operatorname{cof}(#1)}}
 
 % GENERAL TOPOLOGY
-\newcommand{\kificationsymbol}[1]{ {#1\mathrm{-cg}} }
-\newcommand{\stonecechsymbol}{ {\beta} }
-\newcommand{\stonecech}[1]{ {\stonecechsymbol #1} }
-\newcommand{\filterkernel}{ {\operatorname{ker}} }
+\newcommand{\kificationsymbol}[1]{{#1\mathrm{-cg}}}
+\newcommand{\stonecechsymbol}{{\beta}}
+\newcommand{\stonecech}[1]{{\stonecechsymbol #1}}
+\newcommand{\filterkernel}{{\operatorname{ker}}}
 
 % RINGS AND MODULES
 \newcommand{\structsymbol}{{\mathcal{O}}}
@@ -282,10 +286,11 @@
 	
 \newcommand{\structTensor}[1]{\otimes_{\struct{#1}}}
 \newcommand{\structHom}[1]{\Hom_{\struct{#1}}}
-\newcommand{\associatedSheaf}[1]{ \widetilde{#1} }
+\newcommand{\associatedSheaf}[1]{\widetilde{#1}}
 
+\newcommand{\constantSheaf}[1]{{\underline{#1}}}
 \newcommand{\free}[2]{{#1[#2]}}
-%
+
 \newcommand{\ringedSpaces}{{\categoryname{RingSp}}}
 \newcommand{\locallyRingedSpaces}{{\categoryname{LocRingSp}}}
 \newcommand{\ringedSites}{{\categoryname{RingSit}}}
@@ -294,16 +299,16 @@
 \newcommand{\maybePMod}[1]{{\categoryname{(p)Mod}(#1)}}
 \newcommand{\structPMod}[1]{{\pMod{\struct{#1}}}}
 \newcommand{\structMod}[1]{{\mod{\struct{#1}}}}
-\newcommand{\qCoh}[1]{ {\categoryname{qCoh}(\struct{#1})} }
-\newcommand{\Coh}[1]{ {\categoryname{Coh}(\struct{#1})} }
+\newcommand{\qCoh}[1]{{\categoryname{qCoh}(\struct{#1})}}
+\newcommand{\Coh}[1]{{\categoryname{Coh}(\struct{#1})}}
 
 % SCHEMES AND ADIC SPACES
 \newcommand{\Spec}{\operatorname{Spec}}
 \newcommand{\Spa}{\operatorname{Spa}}
-\newcommand{\quot}[1]{ {\operatorname{Quot}\left(#1\right)} }
-%\renewcommand{\Vec}[1]{ {\catname{Vec}(#1)} }
-%\newcommand{\Shmod}[1]{ {\catname{Mod}(#1)} }
-%\newcommand{\AffSchemesOver}[1]{ {\catname{AffSchemes}_{#1}} }
+\newcommand{\quot}[1]{{\operatorname{Quot}\left(#1\right)}}
+%\renewcommand{\Vec}[1]{{\catname{Vec}(#1)}}
+%\newcommand{\Shmod}[1]{{\catname{Mod}(#1)}}
+%\newcommand{\AffSchemesOver}[1]{{\catname{AffSchemes}_{#1}}}
 
 
 % ANALYTIC RINGS
@@ -312,42 +317,42 @@
 \newcommand{\ufree}[2]{{\free {\underlying{#1}} {#2}}}
 \newcommand{\pfree}[2]{{\free {\preAnaRing{#1}} {#2}}}
 
-%\newcommand{\Complex}[1]{ {\catname{Kom}(#1)} }
-%\newcommand{\ComplexP}[1]{ {\catname{Kom}^+(#1)} }
-%\newcommand{\ComplexM}[1]{ {\catname{Kom}^-(#1)} }
-%\newcommand{\ComplexB}[1]{ {\catname{Kom}^b(#1)} }
-%\newcommand{\HTC}[1]{ {\catname{HoTo}(#1)} }
-%\newcommand{\HTCP}[1]{ {\catname{HoTo}^+(#1)} }
-%\newcommand{\HTCM}[1]{ {\catname{HoTo}^-(#1)} }
-%\newcommand{\HTCB}[1]{ {\catname{HoTo}^b(#1)} }
-%\newcommand{\Derived}[1]{ {\catname{D}(#1)} }
-%\newcommand{\DerivedP}[1]{ {\catname{D}^+(#1)} }
-%\newcommand{\DerivedM}[1]{ {\catname{D}^-(#1)} }
-%\newcommand{\DerivedB}[1]{ {\catname{D}^b(#1)} }
+%\newcommand{\Complex}[1]{{\catname{Kom}(#1)}}
+%\newcommand{\ComplexP}[1]{{\catname{Kom}^+(#1)}}
+%\newcommand{\ComplexM}[1]{{\catname{Kom}^-(#1)}}
+%\newcommand{\ComplexB}[1]{{\catname{Kom}^b(#1)}}
+%\newcommand{\HTC}[1]{{\catname{HoTo}(#1)}}
+%\newcommand{\HTCP}[1]{{\catname{HoTo}^+(#1)}}
+%\newcommand{\HTCM}[1]{{\catname{HoTo}^-(#1)}}
+%\newcommand{\HTCB}[1]{{\catname{HoTo}^b(#1)}}
+%\newcommand{\Derived}[1]{{\catname{D}(#1)}}
+%\newcommand{\DerivedP}[1]{{\catname{D}^+(#1)}}
+%\newcommand{\DerivedM}[1]{{\catname{D}^-(#1)}}
+%\newcommand{\DerivedB}[1]{{\catname{D}^b(#1)}}
 
 % DERIVED ALGEBRA
-%\newcommand{\Injectives}{ \mathcal{I} }
-%\newcommand{\Projectives}{ \mathcal{P} }
-\newcommand{\RightD}{ \mathcal{R} }
-\newcommand{\LeftD}{ \mathscr{L} }
-%\newcommand{\LAN}{ \operatorname{Lan} }
-%\newcommand{\RAN}{ \operatorname{Ran} }
+%\newcommand{\Injectives}{\mathcal{I}}
+%\newcommand{\Projectives}{\mathcal{P}}
+\newcommand{\RightD}{\mathcal{R}}
+\newcommand{\LeftD}{\mathscr{L}}
+%\newcommand{\LAN}{\operatorname{Lan}}
+%\newcommand{\RAN}{\operatorname{Ran}}
 
-\newcommand{\Ext}{ {\operatorname{Ext}} }
-\newcommand{\eExt}{ {\operatorname{\underline{Ext}}} }
-\newcommand{\shExt}{ {\operatorname{\mathscr{E}xt}} }
-\newcommand{\Dotimes}{ \otimes^\LeftD }
+\newcommand{\Ext}{{\operatorname{Ext}}}
+\newcommand{\eExt}{{\operatorname{\underline{Ext}}}}
+\newcommand{\shExt}{{\operatorname{\mathscr{E}xt}}}
+\newcommand{\Dotimes}{\otimes^\LeftD }
 
 % DUALITY
 \newcommand{\dual}{\vee}
-\newcommand{\Exterior}{ \bigwedge\nolimits }
-\newcommand{\Cotangent}{ \Omega }
-\newcommand{\Canonical}{ \omega }
-%\newcommand{\Dualizing}{ \omega^\circ }
-\newcommand{\Trace}{ \int }
-%\newcommand{\codim}{ \operatorname{codim} }
-%\newcommand{\projdim}{ \operatorname{pd} }
-%\newcommand{\depth}{ \operatorname{depth} }
+\newcommand{\Exterior}{\bigwedge\nolimits }
+\newcommand{\Cotangent}{\Omega }
+\newcommand{\Canonical}{\omega }
+%\newcommand{\Dualizing}{\omega^\circ }
+\newcommand{\Trace}{\int }
+%\newcommand{\codim}{\operatorname{codim}}
+%\newcommand{\projdim}{\operatorname{pd}}
+%\newcommand{\depth}{\operatorname{depth}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

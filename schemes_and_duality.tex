@@ -85,6 +85,8 @@ There is a straightforward generalization (once one is comfortable with replacin
 \end{proof}
 
 \begin{proposition}[The abelian category of sheaves of modules]
+	% TODO: Need to define what \restriction is for general sites! See https://stacks.math.columbia.edu/tag/03EH and https://stacks.math.columbia.edu/tag/04TT
+	
 	Let $(\site C, \structsymbol)$ be a ringed site. The category $\mod\structsymbol$ of sheaves of $\structsymbol$-modules is an abelian category with enough injectives, satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$}, that is, $\mod\structsymbol$ has all colimits, all limits and filtered colimits are exact. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Ab}$ is exact, hence kernels, cokernels and exactness of sheaves of $\structsymbol$-modules agree with the corresponding notions of abelian sheaves. Moreover $\mod\structsymbol$ admits a symmetric monoidal tensor product and an internal Hom, given by
 		$$\sheaf F \otimes_\structsymbol \sheaf G \ldef \sheafification{U\mapsto \sheaf F(U)\otimes_{\structsymbol(U)}\sheaf G(U)}$$
 	 and
@@ -96,6 +98,19 @@ There is a straightforward generalization (once one is comfortable with replacin
 	The existence of enough injectives is \cite[\href{https://stacks.math.columbia.edu/tag/01DH}{Tag 01DH}]{stacks-project}.
 	The existence of the tensor product and the internal Hom (as well as their properties)
 	can be found at \cite[\href{https://stacks.math.columbia.edu/tag/03EK}{Tag 03EK}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/04TT}{Tag 04TT}]{stacks-project} respectively.
+\end{proof}
+
+\begin{lemma}[(Enriched) tensor-Hom adjunction]
+	Let $(\site C, \structsymbol)$ be a ringed site. There are isomorphisms
+		$$\shHom_\structsymbol(\sheaf F\otimes_\structsymbol\sheaf G, \sheaf H) \cong \shHom_\structsymbol(\sheaf F, \shHom_\structsymbol(\sheaf G, \sheaf H))$$
+	natural in the sheaves $\sheaf F$, $\sheaf G$ and $\sheaf H$ of $\structsymbol$-modules. Taking global section we in particular obtain isomorphisms
+		$$\Hom_\structsymbol(\sheaf F\otimes_\structsymbol\sheaf G, \sheaf H) \cong \Hom_\structsymbol(\sheaf F, \shHom_\structsymbol(\sheaf G, \sheaf H))$$
+	that is
+		$$-\otimes_\structsymbol \sheaf G \ladj \shHom_\structsymbol(\sheaf G, -)$$
+	for any sheaf $\sheaf G$ of $\structsymbol$-modules.
+\end{lemma}
+\begin{proof}
+	This is \cite[\href{https://stacks.math.columbia.edu/tag/03EO}{Tag 03EO}]{stacks-project}.
 \end{proof}
 
 \begin{lemma}[Direct and inverse images of (pre)sheaves of modules]
@@ -146,8 +161,36 @@ There is a straightforward generalization (once one is comfortable with replacin
 	This trivially follows from lemma \ref{lemma: pullback and pushforward form an adjunction} observing that $(\id_\site C, \phi)\colon (\site C,\structsymbol')\to(\site C, \structsymbol)$ is a morphism of ringed sites. This however can (and maybe should) be proven directly.
 \end{proof}
 
+\begin{lemma}[Free sheaves]
+	Let $\site C$ be a site. 
+	\begin{enumerate}
+		\item
+		The forgetful functor $\Sheaves{\site C}{\Ab} \to \Sheaves{\site C}{\Set}$ admits a left adjoint $\free {\constantSheaf{\Z}} -$, such that
+			$$\free {\constantSheaf{\Z}} T = \sheafification{U \mapsto \free \Z {T(U)}},$$
+		for any sheaf of sets $T$. We call $\free {\constantSheaf{\Z}} T$ the \emph{free abelian group on $T$}.
+		
+		\item
+		Let $\structsymbol$ be a sheaf of rings on $\site C$. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Set}$ admits a left adjoint $\free \structsymbol -$ such that
+			$$\free \structsymbol T = \structsymbol \otimes_{\constantSheaf\Z} \free {\constantSheaf \Z} T$$
+		is the extension of scalars along the unique map $\constantSheaf{\Z} \to \structsymbol$, for any sheaf of sets $T$ . We call $\free \structsymbol T$ the \emph{free $\structsymbol$-module on $T$}.
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	Let $T$ be a sheaf of sets and $A$ a sheaf of abelian groups. Then there is a natural morphism
+		$$\Hom_{\Presheaves{\site C}{\Ab}}(U\mapsto \free \Z {T(U)}, A) \isorightarrow \Hom_{\Presheaves{\site C}{\Set}}(T, A)$$
+	given by
+		$$(\eta_U)_{U \in \site C}\mapsto (T(U)\hookrightarrow \free \Z {T(U)} \xrightarrow{\eta_U} A(U))_{U \in \site C},$$
+	that is an isomorphism by the universal property of $\free \Z -\colon \Set \to \mod \Z$. Hence by the universal property of sheafification we obtain the following chain
+		$$\Hom_\sheavesSymbol(\free {\constantSheaf{\Z}} - , A) \cong \Hom_\preSheavesSymbol(U\mapsto \free \Z {T(U)}, A) \cong \Hom_\preSheavesSymbol(T, A) \cong \Hom_\sheavesSymbol(T, A)$$
+	of natural isomorphisms. This proves the first claim.
+	
+	For the second claim consider a sheaf $M$ of $\structsymbol$-modules and the unique map of rings $\phi\colon \constantSheaf \Z \to \structsymbol$. Then from the first part it immediately follows, that
+		$$\Hom_\structsymbol(\free \structsymbol T, M) = \Hom_\structsymbol(\phi_! \free {\constantSheaf{\Z}} T, M) \cong \Hom_\constantSheaf{\Z}(\free {\constantSheaf{\Z}} T, M) \cong \Hom(T, M),$$
+	which proves the claim.
+\end{proof}
+
 % TODO: Tensor Hom adjunction
-% TODO: Free modules!
 
 
 \subsection{Coherentness and associated modules}
