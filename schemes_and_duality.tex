@@ -1,20 +1,36 @@
 
-\section{Scheme Theory \& Duality}
 
+\section{Rings \& Modules}
 
 \begin{definition}[Ringed spaces, {
 		\cite[\href{https://stacks.math.columbia.edu/tag/01HA}{Tag 01HA}]{stacks-project}}]
-		
+	
 	A \emph{ringed space} is a pair $(X, \struct X)$ where $X$ is a topological space and $\struct X$ is a sheaf of commutative unitary rings on $X$, called the \emph{structure sheaf}. If additionally $\stalkStruct X x$ is a local ring for any $x\in X$, then $(X, \struct X)$ is called a \emph{locally ringed space}.
 	
 	Let $(X,\struct X)$ and $(Y, \struct Y)$ be ringed spaces. A \emph{morphism of ringed spaces} $(X,\struct X) \to (Y, \struct Y)$ is a pair $(f, f^\sharp)$ where $f\colon X\to Y$ is continuous and $f^\sharp \colon \struct Y \to f_\ast \struct X$ is a morphism of sheaves of rings. If $(X, \struct X)$ and $(Y, \struct Y)$ are locally ringed spaces we call the pair $(f, f^\sharp)$ a \emph{morphism of locally ringed spaces} if additionally for any $x\in X$ the induced map
-		$$\stalkStruct Y {f(x)} \xrightarrow{f^\sharp_{f(x)}} (f_\ast \struct X)_{f(x)} \to \stalkStruct X x$$
+	$$\stalkStruct Y {f(x)} \xrightarrow{f^\sharp_{f(x)}} (f_\ast \struct X)_{f(x)} \to \stalkStruct X x$$
 	on stalks is a \emph{local morphism}, \ie maps the maximal ideal to the maximal ideal.
 	
 	We denote by $\ringedSpaces$ and $\locallyRingedSpaces$ the categories of ringed and locally ringed spaces respectively.
 \end{definition}
 
-\begin{remark}[Open subspaces are naturally ringed spaces]
+There is a straightforward generalization (once one is comfortable with replacing spaces by sites), that will prove useful when discussing condensed rings and modules over such a ring. Instead of considering sheaves on spaces, we simply generalize to sheaves on sites. The starting point of this is the content of the following
+\begin{definition}[Ringed sites, {
+		\cite[\href{https://stacks.math.columbia.edu/tag/03AD}{Tag 03AD}]{stacks-project}}]
+	
+	A \emph{ringed site} is a pair $(\site C, \structsymbol)$ where $\site C$ is a site and $\structsymbol$ is a sheaf of commutative unitary rings on $\site C$, called the \emph{structure sheaf}.
+	
+	Let $(\site C,\structsymbol)$ and $(\site C', \structsymbol')$ be ringed sites. A \emph{morphism of ringed sites} $(\site C,\structsymbol) \to (\site C', \structsymbol')$ is a pair $(f, f^\sharp)$ where $f\colon \site C\to \site C'$ is a map of sites and $f^\sharp \colon \structsymbol' \to f_\ast \structsymbol$ is a morphism of sheaves of rings.
+	
+	We denote by $\ringedSites$ the categories of ringed sites.
+\end{definition}
+
+\begin{remark}[Ringed spaces as ringed sites]
+	Any ringed space $(X,\struct X)$ induces a ringed sites $(\Open{X}, \struct X)$. Similarly for any morphism of ringed space $(f,f^\sharp)\colon (X,\struct X)\to(Y,\struct Y)$, the continuous map $f\colon X\to Y$ induces a morphism of sites $\Open X\to\Open Y$ and $f_\ast$ by definition is the direct image associated to this morphism. Hence this morphism of sites together with the map $f^\sharp$ constitutes a morphism of ringed sites $(\Open X, \struct X) \to (\Open Y, \struct Y)$. We obtain a faithful functor
+		$$\ringedSpaces \to \ringedSites.$$
+\end{remark}
+
+\begin{remark}[Open subspaces of ringed spaces]
 	Let $(X,\struct X)$ be a ringed space and $U\subseteq X$ open. Then $\struct U\ldef \struct X\restriction_U$ is a sheaf of rings on $U$ and hence $(U, \struct U)$ naturally is a ringed space. Even more, there is a natural map of ringed spaces $(i,i^\sharp)\colon (U, \struct U)\to (X, \struct X)$ where $i\colon U\to X$ is the inclusion and $i^\sharp_V \colon \struct X(V)\to (i_\ast\struct U)(V) = \struct X(U\cap V)$ is the restriction map for all $V$ open in $X$.
 \end{remark}
 
@@ -25,74 +41,126 @@
 	\cite[\href{https://stacks.math.columbia.edu/tag/03CT}{Tag 03CT}]{stacks-project}}]
 	\label{definition: Sheaves of modules}
 	
-	Let $(X, \struct X)$ be a ringed space. A \emph{presheaf of $\struct X$-modules} $\sheaf F$ is a module object over the sheaf of rings $\struct X$ internal to the category $\Presheaves{X}{\Ab}$. A \emph{sheaf of $\struct X$-modules} is a presheaf of $\struct X$-modules whose underlying presheaf is a sheaf.
+	Let $(\site C, \structsymbol)$ be a ringed site. A \emph{presheaf of $\structsymbol$-modules} $\sheaf F$ is a module object over the sheaf of rings $\structsymbol$ internal to the category $\Presheaves{\site C}{\Ab}$. A \emph{sheaf of $\structsymbol$-modules} is a presheaf of $\structsymbol$-modules whose underlying presheaf is a sheaf.
 	
-	A \emph{morphism of presheaves of $\struct X$-modules} $\sheaf F\to\sheaf G$ is a morphism of the underlying abelian presheaves, that is a morphism of the corresponding module objects internal to $\Presheaves{X}{\Ab}$. A \emph{morphism of sheaves of $\struct X$-modules} is a morphism of the the corresponding presheaves of $\struct X$-modules.
+	A \emph{morphism of presheaves of $\structsymbol$-modules} $\sheaf F\to\sheaf G$ is a morphism of the underlying abelian presheaves, that is a morphism of the corresponding module objects internal to $\Presheaves{\site C}{\Ab}$. A \emph{morphism of sheaves of $\structsymbol$-modules} is a morphism of the the corresponding presheaves of $\structsymbol$-modules.
 	
-	We denote by $\structPMod{X}$ and $\structMod{X}$ the categories of presheaves and sheaves of $\struct X$-modules respectively. Sets of morphisms in $\structPMod{X}$ and $\structMod{X}$ are denoted by $\structHom{X}$.
+	We denote by $\pMod{\structsymbol}$ and $\mod\structsymbol$ the categories of presheaves and sheaves of $\structsymbol$-modules respectively. Sets of morphisms in $\pMod\structsymbol$ and $\mod\structsymbol$ are denoted by $\Hom_\structsymbol$.
 \end{definition}
 
 \begin{remark}[(Pre)sheaves of modules, more explicit]
-	The condition in definition \ref{definition: Sheaves of modules} to be a (pre)sheaf of $\struct X$-modules can be given more explicitly. Indeed we require, that for any open $U \subseteq X$ the sections $\sheaf F(U)$ carry the structure of an $\struct X(U)$-module and for any inclusion $V\subseteq U$ the restriction $\sheaf F(U)\to \sheaf F(V)$ is $\struct X(U)$-linear where $\sheaf F(V)$ is considered as an $\struct X(U)$-module via restriction along the morphism $\struct X(U)\to\struct X(V)$. Concretely, for any section $s\in \sheaf F(U)$ and any $r\in \struct X(U)$ we require $(r\cdot s)\restriction_V = r\restriction_V \cdot s\restriction_V$.
+	The condition in definition \ref{definition: Sheaves of modules} to be a (pre)sheaf of $\structsymbol$-modules can be given more explicitly. Indeed we require, that for any $U \in \site C$ the sections $\sheaf F(U)$ carry the structure of an $\structsymbol(U)$-module and for any morphism $V\subseteq U$ the restriction $\sheaf F(U)\to \sheaf F(V)$ is $\structsymbol(U)$-linear where $\sheaf F(V)$ is considered as an $\structsymbol(U)$-module via restriction along the morphism $\structsymbol(U)\to\structsymbol(V)$. Concretely, for any section $s\in \sheaf F(U)$ and any $r\in \structsymbol(U)$ we require $(r\cdot s)\restriction_V = r\restriction_V \cdot s\restriction_V$.
 	
-	Similarly the condition on being a morphism of (pre)sheaves of $\struct X$-modules can be given more explicitly: An additive morphism $f\colon \sheaf F\to \sheaf G$ between (pre)sheaves of $\struct X$-modules is a morphism of (pre)sheaves of $\struct X$-modules if
+	Similarly the condition on being a morphism of (pre)sheaves of $\structsymbol$-modules can be given more explicitly: An additive morphism $f\colon \sheaf F\to \sheaf G$ between (pre)sheaves of $\structsymbol$-modules is a morphism of (pre)sheaves of $\structsymbol$-modules if
 	\begin{center}
 		\begin{tikzcd}
-			\struct X \times \sheaf F &\sheaf F\\
-			\struct X \times \sheaf G &\sheaf G
+			\structsymbol \times \sheaf F &\sheaf F\\
+			\structsymbol \times \sheaf G &\sheaf G
 			\ar[from=1-1, to=1-2]
 			\ar[from=2-1, to=2-2]
 			\ar[from=1-1, to=2-1, "\id \times f", swap]
 			\ar[from=1-2, to=2-2, "f"]
 		\end{tikzcd}
 	\end{center}
-	commutes, \ie for any $U\subseteq X$, $r\in \struct X(U)$ and $s\in \sheaf F(U)$ we require $f_U(r\cdot s) = r\cdot f_U(s)$.
+	commutes, \ie for any $U\subseteq X$, $r\in \structsymbol(U)$ and $s\in \sheaf F(U)$ we require $f_U(r\cdot s) = r\cdot f_U(s)$.
 \end{remark}
 
 \begin{lemma}[Sheafification of presheaves of modules]
-	Let $(X, \struct X)$ be a ringed space. For each presheaf of $\struct X$-modules $\sheaf F$ there is a unique $\struct X$-module structure $\struct X\times \sheaf F^\sheafificationsymbol \to \sheaf F^\sheafificationsymbol$ on $\sheaf F^\sheafificationsymbol$ such that
+	Let $(\site C, \structsymbol)$ be a ringed site. For each presheaf of $\structsymbol$-modules $\sheaf F$ there is a unique $\structsymbol$-module structure $\structsymbol\times \sheaf F^\sheafificationsymbol \to \sheaf F^\sheafificationsymbol$ on $\sheaf F^\sheafificationsymbol$ such that
 	\begin{center}
 		\begin{tikzcd}
-			\struct X \times \sheaf F &\sheaf F\\
-			\struct X \times \sheaf F^\sheafificationsymbol & \sheaf F^\sheafificationsymbol
+			\structsymbol \times \sheaf F &\sheaf F\\
+			\structsymbol \times \sheaf F^\sheafificationsymbol & \sheaf F^\sheafificationsymbol
 			\ar[from=1-1, to=1-2]
 			\ar[from=1-1, to=2-1]
 			\ar[from=1-2, to=2-2]
 			\ar[from=2-1, to=2-2]
 		\end{tikzcd}
 	\end{center}
-	commutes. Additionally if $\sheaf G$ is a sheaf of $\struct X$-modules, then any morphism $\sheaf F\to\sheaf G$ of presheaves of $\struct X$-modules factors uniquely as $\sheaf F\to \sheaf F^\sheafificationsymbol\to\sheaf G$ where $\sheaf F^\sheafificationsymbol \to \sheaf G$ is a morphism of sheaves of $\struct X$-modules. Hence sheafification of abelian sheaves gives rise to an adjunction
-		$$\structMod{X} \xleftrightarrows{\sheafification{-}}{} \structPMod{X}.$$
+	commutes. Additionally if $\sheaf G$ is a sheaf of $\structsymbol$-modules, then any morphism $\sheaf F\to\sheaf G$ of presheaves of $\structsymbol$-modules factors uniquely as $\sheaf F\to \sheaf F^\sheafificationsymbol\to\sheaf G$ where $\sheaf F^\sheafificationsymbol \to \sheaf G$ is a morphism of sheaves of $\structsymbol$-modules. Hence sheafification of abelian sheaves gives rise to an adjunction
+		$$\mod\structsymbol \xleftrightarrows{\sheafification{-}}{} \pMod\structsymbol.$$
 \end{lemma}
 \begin{proof}
-	This follows from \cite[\href{https://stacks.math.columbia.edu/tag/03CY}{Tag 03CY}]{stacks-project} using that the unit $\struct X\to\mathcal O_X ^\sheafificationsymbol$ is an isomorphism.
+	This follows from \cite[\href{https://stacks.math.columbia.edu/tag/03CY}{Tag 03CY}]{stacks-project} using that the unit $\structsymbol\to\structsymbol ^\sheafificationsymbol$ is an isomorphism.
 \end{proof}
 
 \begin{proposition}[The abelian category of sheaves of modules]
-	Let $(X, \struct X)$ be a ringed space. The category $\structMod{X}$ of sheaves of $\struct X$-modules is an abelian category with enough injectives, satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$}, that is, $\structMod X$ has all colimits, all limits and filtered colimits are exact. The forgetful functor $\structMod{X} \to \Sheaves{X}{\Ab}$ is exact, hence kernels, cokernels and exactness of sheaves of $\struct X$-modules agree with the corresponding notions of abelian sheaves. Moreover $\structMod{X}$ admits a symmetric monoidal tensor product and an internal Hom, given by
-		$$\sheaf F \structTensor{X} \sheaf G \ldef \sheafification{U\mapsto \sheaf F(U)\otimes_{\struct X(U)}\sheaf G(U)}$$
+	Let $(\site C, \structsymbol)$ be a ringed site. The category $\mod\structsymbol$ of sheaves of $\structsymbol$-modules is an abelian category with enough injectives, satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$}, that is, $\mod\structsymbol$ has all colimits, all limits and filtered colimits are exact. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Ab}$ is exact, hence kernels, cokernels and exactness of sheaves of $\structsymbol$-modules agree with the corresponding notions of abelian sheaves. Moreover $\mod\structsymbol$ admits a symmetric monoidal tensor product and an internal Hom, given by
+		$$\sheaf F \otimes_\structsymbol \sheaf G \ldef \sheafification{U\mapsto \sheaf F(U)\otimes_{\structsymbol(U)}\sheaf G(U)}$$
 	 and
-	 	$$\shHom_{\struct X}(\sheaf F, \sheaf G)\ldef \left(U\mapsto \Hom_{\struct{X}}(\sheaf F\restriction_U, \sheaf G\restriction_U)\right)$$
-	 for modules $\sheaf F, \sheaf G \in \structMod{X}$.
+	 	$$\shHom_\structsymbol(\sheaf F, \sheaf G)\ldef \left(U\mapsto \Hom_\structsymbol(\sheaf F\restriction_U, \sheaf G\restriction_U)\right)$$
+	 for modules $\sheaf F, \sheaf G \in \mod\structsymbol$. The \emph{\naive tensor product} $U\mapsto \sheaf F(U)\otimes_{\structsymbol(U)}\sheaf G(U)$ is a presheaf of $\structsymbol$-modules and is denoted by $\sheaf F\otimes_{p,\structsymbol} \sheaf G$.
 \end{proposition}
 \begin{proof}
-	That $\structMod{X}$ is abelian and that the forgetful functor is exact is \cite[\href{https://stacks.math.columbia.edu/tag/03DA}{Tag 03DA}]{stacks-project}. That $\structMod{X}$ satisfies \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$} is \cite[\href{https://stacks.math.columbia.edu/tag/03DB}{Tag 03DB}]{stacks-project}.
+	That $\mod\structsymbol$ is abelian and that the forgetful functor is exact is \cite[\href{https://stacks.math.columbia.edu/tag/03DA}{Tag 03DA}]{stacks-project}. That $\structMod{X}$ satisfies \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$} is \cite[\href{https://stacks.math.columbia.edu/tag/03DB}{Tag 03DB}]{stacks-project}.
 	The existence of enough injectives is \cite[\href{https://stacks.math.columbia.edu/tag/01DH}{Tag 01DH}]{stacks-project}.
 	The existence of the tensor product and the internal Hom (as well as their properties)
 	can be found at \cite[\href{https://stacks.math.columbia.edu/tag/03EK}{Tag 03EK}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/04TT}{Tag 04TT}]{stacks-project} respectively.
 \end{proof}
 
+\begin{lemma}[Direct and inverse images of (pre)sheaves of modules]
+	\label{lemma: direct and inverse images of (pre)sheaves of modules}
+	% TODO: Only do this for sheaves? 
+	Let $f\colon \site C\to\site C'$ be a morphism of sites and let $\structsymbol$ and $\structsymbol'$ be sheaves of rings on $\site C$ and $\site C'$ respectively. Let $\sheaf F$ be a (pre)sheaf of $\structsymbol$-modules. There is an natural map $f_\ast\structsymbol \times f_\ast \sheaf F\to f_\ast\sheaf F$ that turns $f_\ast\sheaf F$ into a (pre)sheaf of $f_\ast\structsymbol$-modules. Similarly for any (pre)sheaf $\sheaf G$ of $\structsymbol'$-modules there is a natural map $f^{-1}\structsymbol' \times f^{-1}\sheaf G\to f^{-1}\sheaf G$ which turns $f^{-1}\sheaf G$ into a (pre)sheaf of $f^{-1}\structsymbol'$-modules. Both constructions are functorial, that is we obtain functors
+		$$\maybePMod\structsymbol \to \maybePMod{f_\ast\structsymbol}$$
+	and
+		$$\maybePMod{\structsymbol'}\to\maybePMod{f^{-1}\structsymbol'}.$$
+\end{lemma}
+\begin{proof}
+	This is shown in \cite[\href{https://stacks.math.columbia.edu/tag/03D1}{Tag 03D1}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/03D2}{Tag 03D2}]{stacks-project} and boils down to the fact that both $f_\ast$ and $f^{-1}$ commute with finite products of sheaves of sets.
+\end{proof}
 
-% TODO: open subspaces U of ringed spaces and O_U
-% TODO: specs, schemes, properness
+\begin{definition}[Direct and inverse images, {
+	\cite[\href{https://stacks.math.columbia.edu/tag/03D6}{Tag 03D6}]{stacks-project}}]
+	Let $(f,f^\sharp)\colon (\site C, \structsymbol) \to (\site C',\structsymbol')$ be a morphism of ringed sites. We define two functors
+		$$f_\ast\colon \mod\structsymbol\rightarrow\mod{\structsymbol'}$$
+	and
+		$$f^\ast\colon \mod\structsymbol\leftarrow \mod{\structsymbol'}.$$
+	\begin{itemize}
+		\item
+		Let $\sheaf F$ be a sheaf of $\structsymbol$-modules. The \emph{pushforward of $\sheaf F$ along $f$} is the sheaf of $\structsymbol'$-modules with underlying abelian sheaf $f_\ast \sheaf F$ and module structure given by the map $f^\sharp\colon \structsymbol'\to f_\ast \structsymbol$ and the $f_\ast\structsymbol$-module structure $f_\ast\structsymbol\times f_\ast\sheaf F\to f_\ast\sheaf F$ of lemma \ref{lemma: direct and inverse images of (pre)sheaves of modules}.
+		
+		\item
+		Let $\sheaf G$ be a sheaf of $\structsymbol'$-modules. The \emph{pullback of $\sheaf G$ along $f$} is the sheaf of $\structsymbol$-modules with underlying abelian sheaf
+			$$f^\ast\sheaf G\ldef \structsymbol\otimes_{f^{-1}\structsymbol'} f^{-1}\sheaf G$$
+		where $\structsymbol$ is a sheaf of $f^{-1}\structsymbol'$-modules by virtue of the map $f^{-1}\structsymbol'\to\structsymbol$ corresponding to $f^\sharp\colon \structsymbol'\to f_\ast\structsymbol$ under the adjunction $f^{-1}\ladj f_\ast$. The module structure again is induced by lemma \ref{lemma: direct and inverse images of (pre)sheaves of modules} after applying $\structsymbol \otimes_{f^{-1}\structsymbol'} -$ and using the isomorphism $\structsymbol \to \structsymbol\otimes_{f^{-1}\structsymbol'} f^{-1}\structsymbol$.
+	\end{itemize}
+\end{definition}
+
+\begin{lemma}[Pullback and pushforward form an adjunction]
+	\label{lemma: pullback and pushforward form an adjunction}
+	Any morphism of ringed sites $(f,f^\sharp)\colon (\site C, \structsymbol) \to (\site C',\structsymbol')$ induces and adjunction
+		$$\mod{\structsymbol}\xleftrightarrows{f^\ast}{f_\ast}\mod{\structsymbol'},$$
+	that is, the pullback $f^\ast$ along $f$ is left adjoined to the pushforward $f_\ast$ along $f$.
+\end{lemma}
+\begin{proof}
+	This is \cite[\href{https://stacks.math.columbia.edu/tag/03D6}{Tag 03D6}]{stacks-project}.
+\end{proof}
+
+\begin{corollary}[Change of ring]
+	Let $\site C$ be a site and $\phi\colon \structsymbol \to \structsymbol'$ be a morphism of sheaves of rings on $\site C$. There is an adjoint pair of functors
+		$$\mod {\structsymbol'} \xleftrightarrows{\phi_!}{\phi^\ast} \mod\structsymbol$$
+	where $\phi_!\sheaf G \ldef \structsymbol' \otimes_\structsymbol \sheaf G$. The functors $\phi_!$ and $\phi^\ast$ are called \emph{scalar extension} and \emph{scalar extension} respectively.
+\end{corollary}
+\begin{proof}
+	This trivially follows from lemma \ref{lemma: pullback and pushforward form an adjunction} observing that $(\id_\site C, \phi)\colon (\site C,\structsymbol')\to(\site C, \structsymbol)$ is a morphism of ringed sites. This however can (and maybe should) be proven directly.
+\end{proof}
+
+% TODO: Tensor Hom adjunction
+% TODO: Free modules!
+
+
+\subsection{Coherentness and associated modules}
+
 % TODO: generated by global sections?
+% TODO: being presentable?
 
 \begin{definition}[Quasi-coherent sheaves, {
 	\cite[\href{https://stacks.math.columbia.edu/tag/01BE}{Tag 01BE}]{stacks-project}}]
 	
 	Let $(X, \struct X)$ be a ringed space. A sheaf $\sheaf F\in\structMod X$ is called \emph{quasi-coherent} if for every $x\in X$ there exists an open neighborhood $x\in U\subseteq X$ for which there is a presentation
 		$$\struct U^{\oplus \vert J\vert} \to \struct U^{\oplus \vert I\vert} \to \sheaf F\restriction_U \to 0$$
-	of $\sheaf F\restriction_U$, where $I$ and $J$ are possibly infinite sets, \ie if \emph{$\sheaf F$ is locally presentable}. We denote by $\qCoh X$ the full subcategory of quasi-coherent sheaves of $\structMod X$. If additionally finite $I$ and $J$ can be chosen finite, then $\sheaf F$ is called \emph{locally of finite presentation}.
+	of $\sheaf F\restriction_U$, where $I$ and $J$ are possibly infinite sets, \ie if \emph{$\sheaf F$ is locally presentable}. We denote by $\qCoh X$ the full subcategory of quasi-coherent sheaves of $\structMod X$. If additionally $I$ and $J$ can be chosen finite, then $\sheaf F$ is called \emph{locally of finite presentation}.
 	
 	% TODO: Apparently people call "locally of finite presentation" just "of finite presentation". This seems a misnomer.
 \end{definition}
@@ -104,7 +172,7 @@
 \end{definition}
 
 \begin{definition}[Fundamental systems of neighborhoods]
-	Let $X$ be a topological space and $x\in X$. A collection $\mathcal N\subseteq \mathcal N_x$ of neighborhoods of $x$ is called a \emph{fundamental system of neighborhoods of $x$}, if for every neighborhood $N$ of $x$ there exists some neighborhood $N' \in \mathcal N$ with $N'\subseteq N$. Hence if we define the partial order $\le$ by $N \le N' \Leftrightarrow N'\subseteq N$, then $\mathcal N$ is a fundamental system of neighborhoods for $x$ if and only if $\mathcal N$ is cofinal in $\mathcal N_x$.
+	Let $X$ be a topological space and $x\in X$. A collection $\mathcal N\subseteq \mathcal N_x$ of neighborhoods of $x$ is called a \emph{fundamental system of neighborhoods of $x$} or \emph{neighborhood basis of $x$}, if for every neighborhood $N$ of $x$ there exists some neighborhood $N' \in \mathcal N$ with $N'\subseteq N$. Hence if we define the partial order $\le$ by $N \le N' \Leftrightarrow N'\subseteq N$, then $\mathcal N$ is a fundamental system of neighborhoods for $x$ if and only if $\mathcal N$ is cofinal in $\mathcal N_x$.
 \end{definition}
 
 \begin{lemma}[Quasi-coherent sheaves are locally associated modules]
@@ -150,8 +218,10 @@
 
 
 
-
 \newpage
+\section{Scheme Theory \& Duality}
+
+% TODO: specs, schemes, properness
 
 \begin{definition}[Affine spectra, {
 	\cite[\href{https://stacks.math.columbia.edu/tag/00DY}{Tag 00DY}]{stacks-project}
@@ -193,26 +263,20 @@
 
 
 
-
-
-
-
-
-
 \newpage
 
-\begin{definition}[Direct and inverse images, {
-	\cite[\href{https://stacks.math.columbia.edu/tag/0095}{Tag 0095}]{stacks-project}
-	\&
-	\cite[\href{https://stacks.math.columbia.edu/tag/0096}{Tag 0096}]{stacks-project}}]
-	% TODO: Should these be called pushforward and pullback or is direct and inverse image fine?
-	
-	Let $(f,f^\sharp)\colon (X, \struct X)\to (Y, \struct Y)$ be a morphism of ringed spaces. Consider the direct and inverse image functors
-		$$\Sheaves{X}{\Ab} \xleftrightarrows{f^{-1}}{f_\ast} \Sheaves{Y}{\Ab}$$
-	of abelian sheaves. Then $f_\ast$ restricts to a functor $\structMod{X} \to \structMod{Y}$ called the \emph{direct image (of sheaves of modules)} and is denoted by $f_\ast$ as well. Additionally, $f_\ast$ admits a left adjoint
-		$$f^\ast\colon \structMod Y \to \structMod X$$
-	given by $f^\ast \coloneqq \struct X \otimes_{f^{-1}\struct Y} f^{-1}\sheaf (-)$, called the \emph{inverse image}. In both cases the module structure is given by $f^\sharp$.
-\end{definition}
+%\begin{definition}[Direct and inverse images, {
+%	\cite[\href{https://stacks.math.columbia.edu/tag/0095}{Tag 0095}]{stacks-project}
+%	\&
+%	\cite[\href{https://stacks.math.columbia.edu/tag/0096}{Tag 0096}]{stacks-project}}]
+%	% TODO: Should these be called pushforward and pullback or is direct and inverse image fine?
+%	
+%	Let $(f,f^\sharp)\colon (X, \struct X)\to (Y, \struct Y)$ be a morphism of ringed spaces. Consider the direct and inverse image functors
+%		$$\Sheaves{X}{\Ab} \xleftrightarrows{f^{-1}}{f_\ast} \Sheaves{Y}{\Ab}$$
+%	of abelian sheaves. Then $f_\ast$ restricts to a functor $\structMod{X} \to \structMod{Y}$ called the \emph{direct image (of sheaves of modules)} and is denoted by $f_\ast$ as well. Additionally, $f_\ast$ admits a left adjoint
+%		$$f^\ast\colon \structMod Y \to \structMod X$$
+%	given by $f^\ast \coloneqq \struct X \otimes_{f^{-1}\struct Y} f^{-1}\sheaf (-)$, called the \emph{inverse image}. In both cases the module structure is given by $f^\sharp$.
+%\end{definition}
 
 \begin{remark}
 	If $f\colon \Spec B \to \Spec A$ corresponds to $\phi \colon A\to B$, then restricted to quasi-coherent modules, $f_\ast$ and $f^\ast$ correspond to scalar restriction and scalar extension along $\phi$.

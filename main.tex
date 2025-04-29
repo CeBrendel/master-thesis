@@ -33,6 +33,8 @@
 %\usepackage{mathtools} % \coloneqq
 %\usepackage{mathrsfs} % \mathscr
 
+\usepackage{tcolorbox}  % adds a customizable box environment
+
 % REFERENCES AND LINKS
 \usepackage{hyperref}
 \hypersetup{
@@ -71,19 +73,24 @@
 
 
 \theoremstyle{normal}
-\newtheorem{theorem}{Theorem}[section]
+\newtheorem{customtheorem}{Theorem}[section]
+\newenvironment{theorem}{\tcolorbox\customtheorem}{\endcustomtheorem\endtcolorbox}
 
 \theoremstyle{normal}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{customcorollary}[customtheorem]{Corollary}
+\newenvironment{corollary}{\tcolorbox\customcorollary}{\endcustomcorollary\endtcolorbox}
 
 \theoremstyle{normal}
-\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{customlemma}[customtheorem]{Lemma}
+\newenvironment{lemma}{\tcolorbox\customlemma}{\endcustomlemma\endtcolorbox}
 
 \theoremstyle{normal}
-\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{customproposition}[customtheorem]{Proposition}
+\newenvironment{proposition}{\tcolorbox\customproposition}{\endcustomproposition\endtcolorbox}
 
 \theoremstyle{normal}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{customdefinition}[customtheorem]{Definition}
+\newenvironment{definition}{\tcolorbox\customdefinition}{\endcustomdefinition\endtcolorbox}
 
 \theoremstyle{proof}
 \newtheorem*{myproof}{Proof}
@@ -96,10 +103,10 @@
 %}
 
 \theoremstyle{normal}
-\newtheorem{notation}[theorem]{Notation/Convention}
+\newtheorem{notation}[customtheorem]{Notation/Convention}
 
 \theoremstyle{normal}
-\newtheorem{convention}[theorem]{Convention}
+\newtheorem{convention}[customtheorem]{Convention}
 \newenvironment{indconvention}
 {
 	\quote
@@ -113,16 +120,16 @@
 }
 
 \theoremstyle{normal}
-\newtheorem{example}[theorem]{Example}
+\newtheorem{example}[customtheorem]{Example}
 
 \theoremstyle{normal}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}[customtheorem]{Remark}
 
 \theoremstyle{normal}
-\newtheorem{construction}[theorem]{Construction}
+\newtheorem{construction}[customtheorem]{Construction}
 
 \theoremstyle{normal}
-\newtheorem{construction-sketch}[theorem]{Sketch of construction}
+\newtheorem{construction-sketch}[customtheorem]{Sketch of construction}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -142,12 +149,6 @@
 \newcommand{\setseparator}{\,\vert\,}
 \newcommand{\powerset}[1]{ {\mathcal P(#1)} }
 
-%\renewcommand{\phi}{\varphi}
-%\renewcommand{\epsilon}{\varepsilon}
-
-
-%\newcommand{\resclass}[1]{{ \overline{#1} }}
-
 \newcommand{\N}{ \mathbb{N} }
 \newcommand{\A}{ \mathbb{A} }
 %\renewcommand{\P}{ \mathbb{P} }
@@ -156,7 +157,7 @@
 \newcommand{\Q}{ \mathbb{Q} }
 \newcommand{\R}{ \mathbb{R} }
 \newcommand{\C}{ \mathbb{C} }
-\newcommand{\adicsQ}[1]{ {\Q_{#1}} }
+\newcommand{\adicsQ}[1]{{\Q_{#1}}}
 
 %\newcommand{\homotopic}{\simeq}
 %\newcommand{\Chomotopic}{\simeq}
@@ -164,7 +165,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % UNSORTED COMMANDS
-\newcommand{\yoneda}{ {\mathcal Y} }
+\newcommand{\yoneda}{{\mathcal Y}}
 \newcommand{\iso}{\cong}
 \renewcommand{\equiv}{\simeq}
 \newcommand{\grothendieckaxiom}[1]{(AB#1)}
@@ -204,15 +205,15 @@
 \newcommand{\xleftrightarrows}[2]{\xleftrightharpoons[\;#2\;]{\;#1\;}}
 
 % SPECIFIC CATEGORIES
-\newcommand{\Set}{ {\categoryname{\underline{S}et}} }
-\newcommand{\boundedSet}[1]{ {\Set_{#1}} }
-\newcommand{\set}{ {\categoryname{\underline{s}et}} }
-\newcommand{\Top}{ {\categoryname{Top}} }
-\newcommand{\Schemes}{ {\categoryname{Schemes}} }
-\newcommand{\Ab}{ {\categoryname{Ab}} }
-\newcommand{\TopAb}{ {\categoryname{TopAb}} }
-\newcommand{\lmod}[1]{ {\prescript{}{#1}{\categoryname{Mod}}} }
-%\newcommand{\rmod}[1]{ {\catname{Mod}_{#1}} }
+\newcommand{\Set}{{\categoryname{\underline{S}et}}}
+\newcommand{\boundedSet}[1]{{\Set_{#1}}}
+\newcommand{\set}{{\categoryname{\underline{s}et}}}
+\newcommand{\Top}{{\categoryname{Top}}}
+\newcommand{\Schemes}{{\categoryname{Schemes}}}
+\newcommand{\Ab}{{\categoryname{Ab}}}
+\newcommand{\TopAb}{{\categoryname{TopAb}}}
+\newcommand{\lmod}[1]{{\prescript{}{#1}{\categoryname{Mod}}}}
+%\newcommand{\rmod}[1]{{\catname{Mod}_{#1}}}
 
 % LIMITS & COLIMITS
 \newcommand{\ConstantFunctor}[1]{ {{\mathbf 1}_{#1}} }
@@ -232,6 +233,8 @@
 %\DeclareMathOperator{\CoImage}{CoImg}
 
 % SITES AND SITE SPECIFIC COMMANDS
+\newcommand{\site}[1]{{\categoryname{#1}}}
+	
 \newcommand{\Covers}[1]{ {\operatorname{Cov}(#1)} }
 
 \newcommand{\Open}[1]{ {\categoryname{Ouv}(#1)} }
@@ -254,16 +257,6 @@
 \newcommand{\Condensed}[1]{{\CondensedSymbol(#1)}}
 \newcommand{\enlargementsymbol}[2]{{#1\rightsquigarrow #2}}
 
-% MODULES
-\newcommand{\mod}[1]{{\categoryname{Mod}\left(#1\right)}}
-\newcommand{\free}[2]{{#1\left[#2\right]}}
-
-% ANALYTIC RINGS
-\newcommand{\preAnaRing}[1]{{\mathcal{#1}}}
-\newcommand{\underlying}[1]{{\underline{\preAnaRing{#1}}}}
-\newcommand{\ufree}[2]{\free {\underlying{#1}} {#2}}}
-\newcommand{\pfree}[2]{\free {\preAnaRing{#1}} {#2}}}
-
 % SHEAF SPECIFIC COMMANDS
 \newcommand{\sheaf}[1]{ {\mathcal{#1}} }
 \newcommand{\sheafificationsymbol}{\sharp}
@@ -282,16 +275,29 @@
 \newcommand{\stonecech}[1]{ {\stonecechsymbol #1} }
 \newcommand{\filterkernel}{ {\operatorname{ker}} }
 
-% Schemes and adic spaces
-\newcommand{\struct}[1]{ \mathcal{O}_{#1} }
-\newcommand{\stalkStruct}[2]{ {\mathcal{O}_{#1, #2}} }
-\newcommand{\structTensor}[1]{ \otimes_{\struct{#1}} }
-\newcommand{\structHom}[1]{ \Hom_{\struct{#1}} }
-\newcommand{\structPMod}[1]{ {\categoryname{PMod}(#1, \struct{#1})} }
-\newcommand{\structMod}[1]{ {\categoryname{Mod}(#1, \struct{#1})} }
-\newcommand{\qCoh}[1]{ {\categoryname{qCoh}(#1, \struct{#1})} }
-\newcommand{\Coh}[1]{ {\categoryname{Coh}(#1, \struct{#1})} }
+% RINGS AND MODULES
+\newcommand{\structsymbol}{{\mathcal{O}}}
+\newcommand{\struct}[1]{{\structsymbol_{#1}}}
+\newcommand{\stalkStruct}[2]{{\structsymbol_{#1, #2}}}
+	
+\newcommand{\structTensor}[1]{\otimes_{\struct{#1}}}
+\newcommand{\structHom}[1]{\Hom_{\struct{#1}}}
 \newcommand{\associatedSheaf}[1]{ \widetilde{#1} }
+
+\newcommand{\free}[2]{{#1[#2]}}
+%
+\newcommand{\ringedSpaces}{{\categoryname{RingSp}}}
+\newcommand{\locallyRingedSpaces}{{\categoryname{LocRingSp}}}
+\newcommand{\ringedSites}{{\categoryname{RingSit}}}
+\newcommand{\pMod}[1]{{\categoryname{pMod}(#1)}}
+\renewcommand{\mod}[1]{{\categoryname{Mod}(#1)}}
+\newcommand{\maybePMod}[1]{{\categoryname{(p)Mod}(#1)}}
+\newcommand{\structPMod}[1]{{\pMod{\struct{#1}}}}
+\newcommand{\structMod}[1]{{\mod{\struct{#1}}}}
+\newcommand{\qCoh}[1]{ {\categoryname{qCoh}(\struct{#1})} }
+\newcommand{\Coh}[1]{ {\categoryname{Coh}(\struct{#1})} }
+
+% SCHEMES AND ADIC SPACES
 \newcommand{\Spec}{\operatorname{Spec}}
 \newcommand{\Spa}{\operatorname{Spa}}
 \newcommand{\quot}[1]{ {\operatorname{Quot}\left(#1\right)} }
@@ -299,9 +305,12 @@
 %\newcommand{\Shmod}[1]{ {\catname{Mod}(#1)} }
 %\newcommand{\AffSchemesOver}[1]{ {\catname{AffSchemes}_{#1}} }
 
-\newcommand{\ringedSpaces}{ {\categoryname{RingSp}} }
-\newcommand{\locallyRingedSpaces}{ {\categoryname{LocRingSp}} }
 
+% ANALYTIC RINGS
+\newcommand{\preAnaRing}[1]{{\mathcal{#1}}}
+\newcommand{\underlying}[1]{{\underline{\preAnaRing{#1}}}}
+\newcommand{\ufree}[2]{{\free {\underlying{#1}} {#2}}}
+\newcommand{\pfree}[2]{{\free {\preAnaRing{#1}} {#2}}}
 
 %\newcommand{\Complex}[1]{ {\catname{Kom}(#1)} }
 %\newcommand{\ComplexP}[1]{ {\catname{Kom}^+(#1)} }
