@@ -72,35 +72,49 @@
 {}              % Theorem head spec (can be left empty, meaning ‘normal’)
 
 
+% colored box around e. g. definitions that respects the external parindent and parskip!
+\newenvironment{pbox}{
+	\tcolorbox[
+		parbox=false,
+		colframe=black!75!white,
+		colback=black!5!white,
+		toprule=0.5mm,
+		bottomrule=0.5mm,
+		leftrule=0.5mm,
+		opacityback=1.0
+	]
+}{
+	\endtcolorbox
+}
+
+
 \theoremstyle{normal}
 \newtheorem{customtheorem}{Theorem}[section]
-\newenvironment{theorem}{\tcolorbox\customtheorem}{\endcustomtheorem\endtcolorbox}
+\newenvironment{theorem}{\pbox\customtheorem}{\endcustomtheorem\endpbox}
 
 \theoremstyle{normal}
 \newtheorem{customcorollary}[customtheorem]{Corollary}
-\newenvironment{corollary}{\tcolorbox\customcorollary}{\endcustomcorollary\endtcolorbox}
+\newenvironment{corollary}{\pbox\customcorollary}{\endcustomcorollary\endpbox}
 
 \theoremstyle{normal}
 \newtheorem{customlemma}[customtheorem]{Lemma}
-\newenvironment{lemma}{\tcolorbox\customlemma}{\endcustomlemma\endtcolorbox}
+\newenvironment{lemma}{\pbox\customlemma}{\endcustomlemma\endpbox}
 
 \theoremstyle{normal}
 \newtheorem{customproposition}[customtheorem]{Proposition}
-\newenvironment{proposition}{\tcolorbox\customproposition}{\endcustomproposition\endtcolorbox}
+\newenvironment{proposition}{\pbox\customproposition}{\endcustomproposition\endpbox}
 
 \theoremstyle{normal}
 \newtheorem{customdefinition}[customtheorem]{Definition}
-\newenvironment{definition}{\tcolorbox\customdefinition}{\endcustomdefinition\endtcolorbox}
+\newenvironment{definition}{\pbox\customdefinition}{\endcustomdefinition\endpbox}
 
 \theoremstyle{proof}
-\newtheorem*{myproof}{Proof}
-\renewenvironment{proof}{\myproof}{\qed \endmyproof} % add QED symbol
+\newtheorem*{customproof}{Proof}
+\renewenvironment{proof}{\customproof}{\qed \endcustomproof} % add QED symbol
 
-%\theoremstyle{proof}
-%\newtheorem*{myproofsketch}{Proof sketch}
-%\newenvironment{proofsketch}{\myproofsketch}{
-%	\hfill $\blacksquare$ \endmyproofsketch  % add blacked QED symbol
-%}
+\theoremstyle{proof}
+\newtheorem*{customproofsketch}{Proof sketch}
+\newenvironment{proofsketch}{\customproofsketch}{\hfill $\blacksquare$ \endcustomproofsketch}  % add blacked QED symbol
 
 \theoremstyle{normal}
 \newtheorem{notation}[customtheorem]{Notation/Convention}
@@ -438,6 +452,12 @@
 %	\include{roadmap.tex}
 
 	\newpage
+	\include{sites.tex}
+	
+	\newpage
+	\include{rings_and_modules.tex}
+
+	\newpage
 	\include{schemes_and_duality.tex}
 	
 	\newpage
@@ -457,9 +477,6 @@
 	
 	\newpage
 	\include{general_topology.tex}
-	
-	\newpage
-	\include{sites.tex}
 	
 	% BIBLIOGRAPHY
 	\bibliographystyle{plain}
