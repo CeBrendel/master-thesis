@@ -173,6 +173,8 @@ There is a straightforward generalization (once one is comfortable with replacin
 \end{proof}
 
 \begin{lemma}[Free sheaves]
+	\label{lemma: free sheaves}
+	
 	Let $\site C$ be a site. 
 	\begin{enumerate}
 		\item
@@ -188,6 +190,8 @@ There is a straightforward generalization (once one is comfortable with replacin
 \end{lemma}
 
 \begin{proof}
+	% TODO: THis uses sheafification, so probably only works for essentially small sites or small sheaves!
+	
 	Let $T$ be a sheaf of sets and $A$ a sheaf of abelian groups. Then there is a natural morphism
 		$$\Hom_{\Presheaves{\site C}{\Ab}}(U\mapsto \free \Z {T(U)}, A) \isorightarrow \Hom_{\Presheaves{\site C}{\Set}}(T, A)$$
 	given by

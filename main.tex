@@ -199,7 +199,8 @@
 \newcommand{\categoryname}[1]{{\mathbf{#1}}}
 
 \newcommand{\Hom}{{\operatorname{Hom}}}
-\newcommand{\eHom}{{\underline{\operatorname{Hom}}}}
+%\newcommand{\eHom}{{\underline{\operatorname{Hom}}}}
+\newcommand{\eHom}{\shHom}
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\isorightarrow}{\stackrel{\sim\;\;\;\;\;}{\smash{\longrightarrow}\rule{0pt}{0.2ex}}}
 
@@ -330,19 +331,10 @@
 \newcommand{\underlying}[1]{{\underline{\preAnaRing{#1}}}}
 \newcommand{\ufree}[2]{{\free {\underlying{#1}} {#2}}}
 \newcommand{\pfree}[2]{{\free {\preAnaRing{#1}} {#2}}}
+\newcommand{\presentableMod}[1]{{\categoryname{Pres}(\preAnaRing{A})}}
+\newcommand{\completeMod}[1]{{\categoryname{Comp}(\preAnaRing{A})}}
 
-%\newcommand{\Complex}[1]{{\catname{Kom}(#1)}}
-%\newcommand{\ComplexP}[1]{{\catname{Kom}^+(#1)}}
-%\newcommand{\ComplexM}[1]{{\catname{Kom}^-(#1)}}
-%\newcommand{\ComplexB}[1]{{\catname{Kom}^b(#1)}}
-%\newcommand{\HTC}[1]{{\catname{HoTo}(#1)}}
-%\newcommand{\HTCP}[1]{{\catname{HoTo}^+(#1)}}
-%\newcommand{\HTCM}[1]{{\catname{HoTo}^-(#1)}}
-%\newcommand{\HTCB}[1]{{\catname{HoTo}^b(#1)}}
-%\newcommand{\Derived}[1]{{\catname{D}(#1)}}
-%\newcommand{\DerivedP}[1]{{\catname{D}^+(#1)}}
-%\newcommand{\DerivedM}[1]{{\catname{D}^-(#1)}}
-%\newcommand{\DerivedB}[1]{{\catname{D}^b(#1)}}
+\newcommand{\derived}[1]{{\categoryname{D}(#1)}}
 
 % DERIVED ALGEBRA
 %\newcommand{\Injectives}{\mathcal{I}}

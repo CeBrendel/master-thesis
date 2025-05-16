@@ -31,11 +31,11 @@
 \begin{definition}[Presentable modules]
 	Let $\preAnaRing{A}$ be a preanalytic ring. An $\underlying{A}$-module $M$ is called \emph{$\preAnaRing{A}$-presentable} if there is an exact sequence
 		$$\bigoplus_{i\in I} \pfree A {S'_i} \to \bigoplus_{j\in J} \pfree A {S_j}\to M\to 0$$
-	presenting $M$ via $\preAnaRing{A}$-free modules in $\lmod{\underlying A}$.
+	presenting $M$ in $\mod{\underlying A}$ via $\preAnaRing{A}$-free modules. Write $\presentableMod A$ for the (full) subcategory of $\mod{\underlying{A}}$ of $\preAnaRing{A}$-presentable modules.
 \end{definition}
 
 \begin{remark}
-	Let $\preAnaRing{A}=(\underlying{A}, \pfree A -, \eta)$ be a preanalytic ring. Since the functor $\ufree A -$ giving free $\underlying A$-modules is left adjoint to the forgetful functor $\lmod{\underlying{A}} \to \Condensed{\Set}$, the natural map $\eta$ gives rise to morphisms $\ufree A S\to \pfree A S$ of $\underlying{A}$-modules, natural in the extremally disconnected set $S$.
+	Let $\preAnaRing{A}=(\underlying{A}, \pfree A -, \eta)$ be a preanalytic ring. Since the functor $\ufree A -$ giving free $\underlying A$-modules is left adjoint to the forgetful functor $\mod{\underlying{A}} \to \Condensed{\Set}$, the natural map $\eta$ gives rise to morphisms $\ufree A S\to \pfree A S$ of $\underlying{A}$-modules, natural in the extremally disconnected set $S$.
 \end{remark}
 
 \begin{definition}[Analytic rings]
@@ -45,3 +45,40 @@
 		$$\RightD\eHom_\underlying{A}(\preAnaRing A[S], C^\bullet) \to \RightD\eHom_\underlying A(\underlying A[S], C^\bullet)$$
 	of condensed abelian groups is an isomorphism.
 \end{definition}
+
+\begin{definition}[Complete modules]
+	Let $\preAnaRing{A}$ be an analytic ring. An $\underlying{A}$-module $M$ is called \emph{$\preAnaRing{A}$-complete}, if for any extremally disconnected set $S$, the natural map
+		$$\Hom_{\underlying{A}}(\pfree A S, M) \to \Hom(\associated{S}, M)$$
+	induced by $\associated{S}\to \pfree A S$, is an isomorphism. That is, 
+	\begin{center}
+		\begin{tikzcd}
+			\associated{S} &[-1.5em]&[-1.5em] M\\
+			&\pfree A S
+			\ar[from=1-1, to=1-3, "\forall"]
+			\ar[from=1-1, to=2-2]
+			\ar[from=2-2, to=1-3, "\exists!\text{ $\underlying{A}$-linear}", swap]
+		\end{tikzcd}
+	\end{center}
+	commutes. Write $\completeMod A$ for the (full) subcategory of $\mod{\underlying{A}}$ of $\preAnaRing{A}$-complete modules.
+\end{definition}
+
+\begin{proposition}
+	Let $\preAnaRing{A}$ be an analytic ring.
+	\begin{enumerate}
+		\item
+		The category $\completeMod{A}$ of complete $\preAnaRing{A}$-modules is an abelian category stable under all limits, colimits and extensions in $\mod{\preAnaRing{A}}$. The objects $\pfree A S$ for $S$ extremally disconnected form a (proper) class of compact projective generators of $\completeMod{A}$. The inclusion $\completeMod{A} \to \mod{\preAnaRing{A}}$ admits a left adjoint
+			$$\preAnaRing{A}\otimes_{\underlying A} -\colon\mod{\preAnaRing{A}} \to \completeMod{A}$$
+		which is the unique colimit preserving extension of the functor $\ufree A S \mapsto \pfree A S$ from TODO \ref{TODO}. If $\underlying{A}$ is commutative, there is a unique symmetric monoidal tensor product $-\otimes_\preAnaRing{A} -$ on $\completeMod{A}$ for which $\preAnaRing{A}\otimes_\underlying{A} -$ is symmetric monoidal.
+		
+		\item
+		The functor
+			$$\derived{\completeMod{A}} \to \derived{\mod{\underlying{A}}}$$
+		induced by the inclusion $\completeMod{A} \to \mod{\underlying A}$ is fully faithful. Its essential image is stable under all limits and colimits in $\derived{\mod{\underlying{A}}}$ and is given by those complexes $C^\bullet \in \derived{\mod{\underlying{A}}}$ such that for all extremally disconnected $S$, the induced map
+			$$\RightD\Hom_{\underlying A}(\pfree A S, C^\bullet) \to \RightD\Hom_{\underlying A}(\ufree A S, C^\bullet)$$
+		is an isomorphism. In this case also 
+			$$\RightD\eHom_{\underlying A}(\pfree A S, C^\bullet) \to \RightD\eHom_{\underlying A}(\ufree A S, C^\bullet)$$
+		is an isomorphism.
+	
+		
+	\end{enumerate}
+\end{proposition}
