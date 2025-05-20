@@ -63,6 +63,8 @@
 \end{definition}
 
 \begin{proposition}[The category of complete $\preAnaRing{A}$-modules]
+	% TODO: Add here that Pres = Comp? Maybe remove freeness...
+	
 	Let $\preAnaRing{A}$ be an analytic ring.
 	\begin{enumerate}
 		\item
@@ -128,6 +130,7 @@
 
 \begin{lemma}[THE LEMMA]
 	\label{lemma: THE LEMMA}
+	% TODO: RHom only works if there is an internal Hom! What else is it supposed to be?? Maybe assume k-linear categories?
 	% TODO: Need to change the name and the label
 	Assume that any object $X\in\presentableMod{F}$ viewed as a complex concentrated in degree $0$ is $F$-complete, that is for any generator $G\in\category A_0$ the morphism
 		$$\RightD\Hom(F(G), X) \to \RightD\Hom(G, X)$$
@@ -172,19 +175,17 @@
 	is also a pushout. Hence by lemma \cite[\href{https://stacks.math.columbia.edu/tag/08N3}{Tag 08N3}]{stacks-project} the induced map $\coKernel{\tilde f}\to \coKernel f$ is an isomorphism. By replacing $f$ by $\tilde f$, we now assume without loss of generality that $Y$ is $F$-free. One can choose a similar epimorphism $q\colon\bigoplus_{j\in J}F(G'_j)\to X$ and argue that the cokernels of $f$ and $f\circ q$ agree (since $q$ is epic). Thus $X$ can be chosen $F$-free as well. Hence the cokernel is $F$-presentable so $F$-complete both as a complex concentrated in degree $0$ (by assumption) and as an object in $\category A$ (as $\RightD^0\Hom \cong \Hom$).
 	
 	In particular we now obtain $\presentableMod{F}=\completeMod{F}$, since on the one hand $\presentableMod{F}\subseteq\completeMod{F}$ by assumption and on the other hand, every $X\in \completeMod{F}$ can be realized as the cokernel of $0\to X$, which by the above argument is $F$-presentable.
-	
-%	We will now show, that the cokernel of $f$ is $F$-complete. Consider the exact sequence
-%		$$0\to \kernel f\to X\to Y \to \coKernel f \to 0$$
-%	where $\kernel f$, $X$ and $Y$ are $F$-complete. Hence
-	
+
 
 \end{proof}
 
 \begin{lemma}
+	% TODO: For the lemma we need $F$-completeness as a complex! Does this hold?
 	Suppose any complex
-		$$C^\bullet = \left(\dots \to C^{-2} \to C^{-1} \to C^0 \to 0\right)$$
-	of $F$-free modules is already $F$-complete, \ie for any generator $G\in\category A_0$ the induced $\RightD\Hom(F(G), C^\bullet) \to \RightD\Hom(G,C^\bullet)$ is an isomorphism. Then any $F$-presentable object is already $F$-complete and hence lemma \ref{lemma: THE LEMMA} applies.
+		$$C^\bullet = \left(\dots \to C^{-2} \to C^{-1} \to C^0 \to 0\right) \in \derived{\category A}$$
+	of $F$-free modules is already $F$-complete, \ie for any generator $G\in\category A_0$ the induced $\RightD\Hom(F(G), C^\bullet) \to \RightD\Hom(G,C^\bullet)$ is an isomorphism. Then any $F$-presentable object viewed as a complex concentrated in degree $0$ is already $F$-complete and hence lemma \ref{lemma: THE LEMMA} applies.
 \end{lemma}
 \begin{proof}
 	% TODO
 \end{proof}
+
