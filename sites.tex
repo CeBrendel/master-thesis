@@ -245,7 +245,7 @@ A general topos might not have enough points, or those points are very inexplici
 \begin{definition}[Generation]
 	\label{definition: generation}
 	
-	Let $\category C$ be a category. A class $\mathcal G$ of objects of $\category C$ is called \emph{generating}, if the collection of functors $\Hom(G, -)$ with $G\in \mathcal G$ is jointly faithful. Explicitly this means that for any parallel pair of morphisms $f,g \colon X\to Y$ in $\category C$ such that for any $e\colon G\to X$ with $G\in\mathcal G$ the two morphisms $f\circ e = g\circ e$ agree, we already have $f=g$.
+	Let $\category C$ be a category. A class $\mathcal G$ of objects of $\category C$ is called \emph{generating}, if for any parallel pair of morphisms $f,g \colon X\to Y$ in $\category C$ there is a set $\mathcal G'\subseteq \mathcal G$, such that if for any $h\colon G\to X$ with $G\in\mathcal G'$ the two morphisms $f\circ h = g\circ h$ agree, we already have $f=g$.
 \end{definition}
 
 In case the category in question carries more structure, definition \ref{definition: generation} can be reformulated in a manner of ways. One such reformulation if given in the following
@@ -258,28 +258,54 @@ In case the category in question carries more structure, definition \ref{definit
 		$\mathcal G$ is a generating class.
 		
 		\item
-		\label{generating sets in abelian categories: ii}
-		Every non-zero object $X\in\category A$ admits a non-zero morphism from an object of $\mathcal G$.
+		\label{generating sets in abelian categories: epi}
+		Every object $X\in\category A$ admits an epimorphism $\bigoplus_{i\in I} G_i \twoheadrightarrow X$ from the small direct sum of a family $(G_i)_{i\in I}$ of objects of $\mathcal G$.
 		
 		\item
-		\label{generating sets in abelian categories: iii}
-		Every object can be realized as a coequalizer of a pair of morphisms between direct sums of objects in $\mathcal G$
+		\label{generating sets in abelian categories: presentable}
+		Every object can be realized as a coequalizer of a pair of morphisms between small direct sums of objects in $\mathcal G$.
 		
-		\item
-		\label{generating sets in abelian categories: iv}
-		Every object $X\in\category A$ admits an epimorphism $\bigoplus_{i\in I} G_i \twoheadrightarrow X$ from a family $(G_i)_{i\in I}$ of objects of $\mathcal G$.
+		
+%		\item
+%		\label{generating sets in abelian categories: ii}
+%		Every non-zero object $X\in\category A$ admits a non-zero morphism from an object of $\mathcal G$.
 	\end{enumerate}
 \end{lemma}
 \begin{proof}
-	% TODO: Set theoretic issues! All aweful!
-	\ref{generating sets in abelian categories: i} $\Rightarrow$ \ref{generating sets in abelian categories: ii}:\newline
-	Suppose $\mathcal G$ is a generating class. If $\mathcal A\equiv 0$ there is nothing to show, hence assume $\mathcal A$ non-trivial. Take $X\in\category A$ any non-zero object and suppose. Suppose for every $G\in \mathcal G$ every morphism $G\to X$ is the zero-morphism. Consider the pair of parallel morphism $\id, 0\colon X\to X$. Then for any $e\colon G\to X$ with $G\in\mathcal G$ we have by assumption $e=0$, so $\id_X \circ e  = e = 0 = 0\circ e$. Since $\mathcal G$ is generating this implies $\id_X = 0$ which contradicts that $X$ is non-zero. Hence there must exists some non-zero $e\colon G\to X$ from some $G\in\mathcal G$.
+%	\ref{generating sets in abelian categories: i} $\Rightarrow$ \ref{generating sets in abelian categories: ii}:\newline
+%	Suppose $\mathcal G$ is a generating class. If $\mathcal A\equiv 0$ there is nothing to show, hence assume $\mathcal A$ non-trivial. Take $X\in\category A$ any non-zero object and suppose. Suppose for every $G\in \mathcal G$ every morphism $G\to X$ is the zero-morphism. Consider the pair of parallel morphism $\id, 0\colon X\to X$. Then for any $e\colon G\to X$ with $G\in\mathcal G$ we have by assumption $e=0$, so $\id_X \circ e  = e = 0 = 0\circ e$. Since $\mathcal G$ is generating this implies $\id_X = 0$ which contradicts that $X$ is non-zero. Hence there must exists some non-zero $e\colon G\to X$ from some $G\in\mathcal G$.
+
+	\ref{generating sets in abelian categories: i} $\Rightarrow$ \ref{generating sets in abelian categories: epi}:\newline
+	Take a set $\mathcal G'\subseteq \mathcal G$ as in definition \ref{definition: generation}. Consider the morphism $p\colon \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$. We claim that this is an epimorphism. Indeed if $f,g\colon X\to Y$ is a pair of parallel morphism in $\category A$ for which $f\circ p = g\circ p$, then also $f\circ h = g\circ h$ for any $h\colon G\to X$ with $G\in\mathcal G'$ since $h$ admits a factorization $G\to \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$ by definition of the direct sum. Thus by choice of $\mathcal G'$, we must have $f=g$. Since $f$ and $g$ were arbitrary, $p$ must be epic.
 	
-	\ref{generating sets in abelian categories: ii} $\Rightarrow$ \ref{generating sets in abelian categories: i}:\newline
-	Suppose every non-zero objects admits a non-zero morphism from an object of $\mathcal G$. Take $f,g\colon X\to Y$ be any pair of parallel morphisms in $\category C$. Suppose that $f\circ e = f\circ g$ for any morphism $e\colon G\to X$ with $G\in\mathcal G$. ...
+	\ref{generating sets in abelian categories: epi} $\Rightarrow$ \ref{generating sets in abelian categories: i}:\newline
+	Let $f,g\colon X\to Y$ be a pair of parallel morphisms in $\category A$. Choose an epimorphism $p\colon \bigoplus_{i\in I} G_i \twoheadrightarrow X$ and define $\mathcal G'\ldef \{G_i\setseparator i\in I\}$. Suppose that for any $h\colon G\to X$ with $G\in\mathcal G'$ we have $f\circ h=g\circ h$. Then in particular for $h_i\colon G_i \to \bigoplus_{i\in I} G_i \to X$ we have $f\circ h_i = g\circ h_i$ for all $i\in I$, so also $f\circ p = g\circ p$. But $p$ is epic, hence $f=g$.
 	
-	\ref{generating sets in abelian categories: ii} $\Rightarrow$ \ref{generating sets in abelian categories: iv}:\newline
-	Suppose every non-zero objects admits a non-zero morphisms from an object in $\mathcal G$. Consider some $X\in\category C$. If $X$ is the zero object, we can take $I$ to be empty.
+	\ref{generating sets in abelian categories: epi} $\Rightarrow$ \ref{generating sets in abelian categories: presentable}:\newline
+	Consider an epimorphism $p\colon \bigoplus_{i\in I} G_i \twoheadrightarrow X$. Pick a similar epimorphism $p'\colon \bigoplus_{j\in J} G_j' \twoheadrightarrow \ker p$ and define $q=i\circ p'$ where $i$ is the inclusion of the kernel. We obtain the commutative diagram
+	$$\begin{tikzcd}
+		0 &\kernel p 				&\bigoplus_{i\in I} G_i &X 				&0\\
+		0 &\bigoplus_{j\in J} G_j' 	&\bigoplus_{i\in I} G_i &\coKernel q 	&0
+		\ar[from=1-1, to=1-2]
+		\ar[from=1-2, to=1-3, "i"]
+		\ar[from=1-3, to=1-4, "p", two heads]
+		\ar[from=1-4, to=1-5]
+		\ar[from=2-1, to=2-2]
+		\ar[from=2-2, to=2-3, "q"]
+		\ar[from=2-3, to=2-4]
+		\ar[from=2-4, to=2-5]
+		\ar[from=2-2, to=1-2, two heads, "p'"]
+		\ar[from=2-3, to=1-3, equal]
+		\ar[from=2-4, to=1-4, dashed]
+	\end{tikzcd}$$
+	with exact rows and induced map $\coKernel q\to X$ by the universal property of $\coKernel q$ since $p \circ q = 0$. Hence by the 5-lemma, this induced map is an isomorphism, \ie $X$ is a cokernel of $q$.
+	
+	\ref{generating sets in abelian categories: presentable} $\Rightarrow$ \ref{generating sets in abelian categories: epi}:\newline
+	Clear.
+	
+%	\ref{generating sets in abelian categories: presentable} $\Rightarrow$ \ref{generating sets in abelian categories: i}:\newline
+	
+	
 \end{proof}
 
 \begin{definition}[Regular projectivity \& compactness]
@@ -293,7 +319,8 @@ In case the category in question carries more structure, definition \ref{definit
 		\emph{compact} if $\Hom_\category T(P, -)$ commutes with filtered colimits.
 		
 		\item 
-		\emph{compact projective} if it is both compact and projective. In particular $P$ is compact projective if and only if $\Hom_\category T(P, -)$ commutes with sifted colimits
+		\emph{compact projective} if it is both compact and reflexive projective. In particular $P$ is compact projective if and only if $\Hom_\category T(P, -)$ commutes with sifted colimits.
+		% TODO: Need to introduce sifted colimits? Maybe not, one can show i) and ii) easily in the condensed case
 	\end{itemize}
 \end{definition}
 
