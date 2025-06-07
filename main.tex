@@ -25,13 +25,10 @@
 \usepackage{amssymb}  % \beth
 \usepackage{mathtools}  % \coloneqq
 \usepackage{mathrsfs}  % for cool L and R in derived functors (mathscr)
+\usepackage{bbold}  % for \mathbb{1}
 
 \usepackage{tikz-cd}
 %\usepackage{quiver}
-%
-%\usepackage{amsfonts}
-%\usepackage{mathtools} % \coloneqq
-%\usepackage{mathrsfs} % \mathscr
 
 \usepackage{tcolorbox}  % adds a customizable box environment
 
@@ -253,7 +250,7 @@
 \DeclareMathOperator{\coKernel}{CoKer}
 %\DeclareMathOperator{\KernMap}{ker}
 %\DeclareMathOperator{\KoKernMap}{coker}
-\DeclareMathOperator{\Image}{Img}
+\DeclareMathOperator{\image}{Img}
 %\DeclareMathOperator{\CoImage}{CoImg}
 
 % SITES AND SITE SPECIFIC COMMANDS
@@ -471,6 +468,9 @@
 	
 	\newpage
 	\include{general_category_theory.tex}
+	
+	\newpage
+	\include{derived.tex}
 	
 	\newpage
 	\include{general_topology.tex}
