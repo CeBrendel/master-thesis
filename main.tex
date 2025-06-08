@@ -25,7 +25,7 @@
 \usepackage{amssymb}  % \beth
 \usepackage{mathtools}  % \coloneqq
 \usepackage{mathrsfs}  % for cool L and R in derived functors (mathscr)
-\usepackage{bbold}  % for \mathbb{1}
+%\usepackage{bbold}  % for \mathbb{1} ! Ugly bbs like N
 
 \usepackage{tikz-cd}
 %\usepackage{quiver}
@@ -209,7 +209,7 @@
 % CATEGORY SCHEMAS
 \newcommand{\op}{{\mathrm{op}}}
 \newcommand{\Overcategory}[2]{{#1\categoryname{/}#2}}
-\newcommand{\FunctorCategory}[2]{{\categoryname{Func}{\left(#1, #2\right)}}}
+\newcommand{\functorCategory}[2]{{\operatorname{Func}\left(#1, #2\right)}}
 
 \newcommand{\preSheavesSymbol}{{\categoryname{PSh}}}
 \newcommand{\sheavesSymbol}{{\categoryname{Sh}}}
@@ -401,6 +401,7 @@
 % covering instead of cover	
 
 % TODO: proper quotes. \glqq and \grqq are weird. Maybe wrap in a newcommand
+% TODO: proper \left\right by removing the automatically generated atom.
 
 \begin{document}
 	

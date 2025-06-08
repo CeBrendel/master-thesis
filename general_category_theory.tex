@@ -62,12 +62,12 @@
 	
 	More precisely, consider the fully faithful \emph{Yoneda embedding}
 	\begin{align*}
-		\yoneda\colon \category C^\op &\to \FunctorCategory {\category C} {\Set},\\
+		\yoneda\colon \category C^\op &\to \functorCategory {\category C} {\Set},\\
 		X&\mapsto \Hom_{\category C^\op}(-, X) = \Hom_\category C(X, -),\\
 		Y\xrightarrow{f^\op} X &\mapsto (f^\op)_\ast = f^\ast \colon \Hom_\category C(Y, -)\to \Hom_\category C(X, -)
 	\end{align*}
-	of $\category C^\op$. Consider its opposite $\yoneda^\op\colon \category C \to \FunctorCategory{\category C}{\Set}^\op$. Now $\ProCategory{\category C}$ is the full subcategory of $\FunctorCategory{\category C}{\Set}^\op$ of cofiltered limits of representable functors, \ie
-		$$\ProCategory{\category C} \ldef \left\{\limit \Hom_\category C(X, -)\setseparator X\colon \category I\to\category C\text{ cofiltered diagram}\right\}\subseteq_\text{full} \FunctorCategory{\category C}{\Set}^\op$$
+	of $\category C^\op$. Consider its opposite $\yoneda^\op\colon \category C \to \functorCategory{\category C}{\Set}^\op$. Now $\ProCategory{\category C}$ is the full subcategory of $\functorCategory{\category C}{\Set}^\op$ of cofiltered limits of representable functors, \ie
+		$$\ProCategory{\category C} \ldef \left\{\limit \Hom_\category C(X, -)\setseparator X\colon \category I\to\category C\text{ cofiltered diagram}\right\}\subseteq_\text{full} \functorCategory{\category C}{\Set}^\op$$
 	where $\Hom_\category C(X, -)$ is to be understood as $\yoneda^\op \circ X$.
 \end{construction}
 

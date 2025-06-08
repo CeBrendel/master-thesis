@@ -7,7 +7,7 @@
 \newcommand{\homotopyCategory}[1]{{h(#1)}}
 \newcommand{\categoryOfCategories}{{\categoryname{CAT}}}
 \newcommand{\categoryOfInftyCategories}{{\categoryname{CAT}_\infty}}
-\newcommand{\constantFunctor}[1]{{\mathbb{1}_{#1}}}
+\newcommand{\constantFunctor}[1]{{1_{#1}}}  % TODO: Want this to be mathbb
 \newcommand{\mappingSpace}{{\operatorname{Map}}}
 
 \section{$(\infty, 1)$-categories \& derived phenomena}
@@ -50,7 +50,30 @@
 \begin{remark}[Geometric realization \& interpretation of horns]
 	Viewing simplicial sets as a modeling the homotopy type of a CW-complex, it is not too surprising that there is a functor $\left\vert -\right\vert\colon \simplicialSets\to\Top$ called the \emph{geometric realization}. It is defined as the colimit preserving extension of the assignment
 		$$\Delta^n \mapsto \{(x_0,\dots, x_n)\in [0, 1]^{n+1}\setseparator \sum_{i=0}^n x_i = 1\},$$
-	mapping the standard simplicial $n$-simplex to the topological $n$-simplex. Let $n\ge 1$ and $i\in [n]$. It is not too hard to see that the horn $\horn n i$ is a union/colimit of $n$ simplicial subsets (\ie sub-presheaves) of $\horn n i$ each isomorphic to $\Delta^{n-1}$. Under the geometric realization the horn $\horn n i$ then corresponds to the topological $n$-simplex $\vert \Delta^n\vert$ with the interior and the face opposite to vertex $i$ removed, hence the name \emph{horn} (or \emph{Trichter} in German).
+	mapping the standard simplicial $n$-simplex to the topological $n$-simplex. Let $n\ge 1$ and $i\in [n]$. It is not too hard to see that the horn $\horn n i$ is a union/colimit of $n$ simplicial subsets (\ie sub-presheaves) of $\horn n i$ each isomorphic to $\Delta^{n-1}$. Under the geometric realization the horn $\horn n i$ then corresponds to the topological $n$-simplex $\vert \Delta^n\vert$ with the interior and the face opposite to vertex $i$ removed, hence the name \emph{horn} (or \emph{Trichter} in German). The geometric realizations of the $2$-horns are for example given by
+	\begin{center}
+		$\vert\horn 2 0\vert$:
+		\begin{tikzcd}[column sep=0.9em]
+			 &1&\\
+			0& &2
+			\ar[from=2-1, to=1-2, no head]
+			\ar[from=2-1, to=2-3, no head]
+		\end{tikzcd}
+		\phantom{2em}$\vert \horn 2 1 \vert$:
+		\begin{tikzcd}[column sep=0.9em]
+			&1&\\
+			0& &2
+			\ar[from=2-1, to=1-2, no head]
+			\ar[from=1-2, to=2-3, no head]
+		\end{tikzcd}
+		\phantom{2em}$\vert \horn 2 2\vert$:
+		\begin{tikzcd}[column sep=0.9em]
+			&1&\\
+			0& &2.
+			\ar[from=1-2, to=2-3, no head]
+			\ar[from=2-1, to=2-3, no head]
+		\end{tikzcd}
+	\end{center}
 \end{remark}
 
 \begin{remark}[Maps from horns]
@@ -80,47 +103,103 @@
 	How does this relate to the standard definition of categories?
 	
 	Suppose that $\category C$ is a category. The \emph{nerve of $\category C$} is the simplicial set $\nerve{\category C}$ given by the functor
-		$$[n]\mapsto \FunctorCategory{[n]}{\category C}\text{ and } (f\colon[n]\to[m])\mapsto f^\ast.$$
+		$$[n]\mapsto \functorCategory{[n]}{\category C}\text{ and } (f\colon[n]\to[m])\mapsto f^\ast.$$
 	Then indeed $\nerve{\category C}$ is an $\infty$-category (even with unique horn-fillers). The $0$-simplices of $\nerve{\category C}$ correspond to the objects of $\category C$, while the $1$-simplices correspond to morphisms. In general an $n$-simplex of $\nerve{\category C}$ corresponds to a chain of $n$ composable morphisms in $\category C$. Notice that in the case of the unique inner $2$-horn $\horn 2 1$, the $2$ compatible $1$-simplices specified by a map from $\horn 2 1$ are precisely $2$ composable morphism in $\category C$. Then for any such map the (unique) horn filler is a witness to their composition -- the three faces of the filler are precisely the two original morphisms and their composition.
 \end{remark}
 
 This motivates the following
 \begin{definition}[$\infty$-categories as generalized categories]
-	Let $X$ be an $\infty$-category. A $0$-simplex $x\in X_0$ is called an \emph{object} of $X$. A $1$-simplex $f\in X_1$ is called a \emph{morphism} of $X$. The two objects $s(f)\ldef d_1(f)$ and $t(f)\ldef d_0(f)$ are called the \emph{source/domain and target/codomain) of $f$} respectively and we write $f\colon s(f)\to t(f)$. The degeneracy map $X_0 \to X_1$ gives for each object $x$ a unique morphism $\id_x\colon x\to x$, called the \emph{identity of $x$}. If $f\colon x\to y$ and $g\colon y\to z$ are morphisms in $X$ then a morphism $h\colon x\to z$ is called \emph{a composition} of $f$ and $g$ if there is a $\sigma\in X_2$ with $d_2(\sigma)=f$, $d_0(\sigma)=g$ and $d_1(\sigma)=h$. In that case we write $h\equiv g\circ f$.
-	
-	% TODO: equivalency should have its own definition
-	In general two morphisms $f,g\colon x\to y$ are called \emph{equivalent} if there is a $\sigma\in X_2$ such that $d_2(\sigma)=f$, $d_1(\sigma)=g$ and $d_0(\sigma)=\id_y$. In that case we write $f\equiv g$. It is an easy exercise to show that $\equiv$ is an equivalence relation on morphism $x\to y$ and that in the case of two composable maps $f\colon x\to y$ and $g\colon y\to z$ as above, all compositions are equivalent (and that any morphism equivalent to a composition is a composition itself).
+	Let $X$ be an $\infty$-category. A $0$-simplex $x\in X_0$ is called an \emph{object} of $X$. We write $x\in X$. A $1$-simplex $f\in X_1$ is called a \emph{morphism} of $X$. The two objects $s(f)\ldef d_1(f)$ and $t(f)\ldef d_0(f)$ are called the \emph{source/domain and target/codomain) of $f$} respectively and we write $f\colon s(f)\to t(f)$. The degeneracy map $X_0 \to X_1$ gives for each object $x$ a unique morphism $\id_x\colon x\to x$, called the \emph{identity of $x$}. If $f\colon x\to y$ and $g\colon y\to z$ are morphisms in $X$ then a morphism $h\colon x\to z$ is called \emph{a composition} of $f$ and $g$ if there is a $\sigma\in X_2$ with $d_2(\sigma)=f$, $d_0(\sigma)=g$ and $d_1(\sigma)=h$. In that case we write $h\equiv g\circ f$.
 \end{definition}
+
+\begin{remark}[]%TODO
+	% TODO: SHould this be a definition? Draw a picture!
+	Let $X$ be an $\infty$-category. Two morphisms $f,g\colon x\to y$ of $X$ are called \emph{equivalent} if there is a $\sigma\in X_2$ such that $d_2(\sigma)=f$, $d_1(\sigma)=g$ and $d_0(\sigma)=\id_y$. In that case we write $f\equiv g$. It is an easy exercise to show that $\equiv$ is an equivalence relation on morphisms $x\to y$ and that in the case of two composable maps $f\colon x\to y$ and $g\colon y\to z$ as above, all compositions are equivalent (and that any morphism equivalent to a composition is a composition itself).
+\end{remark}
 
 \begin{definition}[Homotopy categories]
 	Let $X$ be an $\infty$-category. We naturally obtain a category $\homotopyCategory X$ called the \emph{homotopy category of $X$}. Its objects are the $0$-simplices $X_0$. If $A$, $B$ are objects, then the morphisms $\Hom_{\homotopyCategory X}(A, B)\ldef \{f\colon A\to B \in X_1\}/{\equiv}$ in $\homotopyCategory{X}$ are morphisms $A\to B$ in $X$ up to equivalence. Identities and composition are given by the ones in $X$. It is an easy exercise to show that associativity of composition and the left and right unit law in $X$ hold up to equivalence in $X$, so strictly in $\homotopyCategory{X}$, making the latter a category.
 \end{definition}
 
 \begin{remark}[The homotopy category as a right adjoint, {
-		\cite{higher-topoi}[Prop. 1.2.3.1]}]
+		\cite{higher-topoi}[Prop. 1.2.3.1] \& % TODO: We need that this h (which is pi) agrees with Luries h
+		}]
 		
 	Informally, taking the nerve $\nerve{-}\colon\categoryOfCategories \to \categoryOfInftyCategories$ is a fully faithful functor from the bicategory of categories to the $(\infty, 2)$-category of $\infty$-categories. Taking the homotopy category $\homotopyCategory{-}\colon\categoryOfInftyCategories\to \categoryOfCategories$ is right adjoined to $\nerve -$.
 \end{remark}
 
-% TODO: Functor categories as simplicial sets; equivalences
+As stated before, the collection of $(\infty, 1)$-categories $\categoryOfInftyCategories$ should form an $(\infty, 2)$-category. From the general idea of $(n, r)$-categories being categories enriched in $(n-1, r-1)$-categories, we thus expect $\categoryOfInftyCategories$ to be enriched over $(\infty, 1)$-categories. That is for any two $(\infty, 1)$-categories the functors between them should form an $(\infty, 1)$-category. This is the content of the following
+\begin{proposition}[Functor categories]
+	Let $X$ and $Y$ be simplicial sets. There is a simplicial set $\functorCategory{X}{Y}$ with $n$-simplices given by the collection $\Hom_{\largeSimplicialSets}(X\times \Delta^n, Y)$, hence its $0$-simplices are naturally in bijection with simplicial maps $X\to Y$. If $Y$ is an $\infty$-category, so is $\functorCategory{X}{Y}$. Hence if both $X$ and $Y$ are $\infty$-categories, we obtain an $\infty$-category $\functorCategory X Y$ of functors $X\to Y$.
+\end{proposition}
+\begin{proof}
+	% TODO
+\end{proof}
 
-\begin{definition}[Cones \& homotopy limits]
-	Let $X$ be an $\infty$-category and $I\in\simplicialSets$. An \emph{$I$-shaped diagram in $X$} is a map of simplicial sets $F\colon I\to X$.
+Similarly one expects an $(\infty, 1)$-category to be enriched over $(\infty, 0)$-categories, that is $\infty$-groupoids. Indeed, this is the content of the following
+\begin{proposition}[Mapping spaces]
+	Let $X$ be an $\infty$-category and $x, y\in X$. Consider the simplicial set $\mappingSpace_X(x, y)$ defined as the pullback
+	\begin{center}
+		\begin{tikzcd}
+			\mappingSpace_X(x,y)&\functorCategory{\Delta^1}{X}\\
+			\Delta^0 &X\times X
+			\ar[from=1-1, to=1-2]
+			\ar[from=1-1, to=2-1]
+			\ar[from=2-1, to=2-2, "{(x,y)}"]
+			\ar[from=1-2, to=2-2]
+		\end{tikzcd}
+	\end{center}
+	in $\largeSimplicialSets$ where the right morphism is induced by the two maps $\Delta^0\to \Delta^1$. Then $\mappingSpace_X(x,y)$ is called the \emph{mapping space of $X$} and is an $\infty$-groupoid. Since $\largeSimplicialSets$ is a presheaf category, limits can be calculated section-wise and one immediately observes that the objects of $\mappingSpace_X(x,y)$ (\ie the $0$-simplices, so $[0]$-sections) are in bijection with morphisms $x\to y$ in $X$ (\ie $1$-simplices $x\to y$). Hence $X$ has an enrichment over $\infty$-groupoids.
+\end{proposition}
+\begin{proof}
+	% TODO
+\end{proof}
+
+% TODO: equivalences (morphisms)/equivalent objects
+
+We can now define the notion of an equivalence of $\infty$-categories and give the expected characterization, that a functor is an equivalence if and only if it is \emph{fully faithful} and \emph{essentially surjective}. Consider
+\begin{definition}[Equivalences, fully faithfulness and being essentially surjective]
+	Let $X$ and $Y$ be $\infty$-categories and $F\colon X\to Y$ a functor.
 	
-	A \emph{cone over $F$} is a pair $(y, \eta)$ where $y\in X$ is an object and $\eta\colon \constantFunctor y \Rightarrow F$ is a natural transformation from the constant functor $\constantFunctor y\colon I\to \Delta^0 \xrightarrow x X$ to $F$.
+	Then $F$ is called an \emph{equivalence (of $\infty$-categories)} if there is a functor $G\colon Y\to X$ such that $\id_X\equiv G\circ F$ and $\id_Y\equiv F\circ G$ as objects in $\functorCategory{X}{X}$ and $\functorCategory{Y}{Y}$ respectively. We then call $X$ and $Y$ equivalent and write $X\equiv Y$.
+	
+	If for all $x,x'\in X$ the induced functor $\mappingSpace_X(x,x')\to \mappingSpace_Y(f(x), f(x'))$ of $\infty$-groupoids is an equivalence, then $F$ is called \emph{fully faithful}.
+	
+	If for all $y\in Y$ there is some $x\in X$ and some equivalence $f(x)\to y$ in $Y$, then $F$ is called \emph{essentially surjective}. 
+\end{definition}
+Then, as expected, we have the following
+\begin{theorem}[Characterization of being an equivalence]
+	Let $F\colon X\to Y$ be a functor between $\infty$-categories. Then $F$ is an equivalence if and only if $F$ is fully faithful and essentially surjective.
+\end{theorem}
+\begin{proof}
+	hard!
+	%TODO:
+\end{proof}
+
+\begin{remark}[On being fully faithful]
+	Observe that being fully faithful is a much stronger statement than the classical notion. Not only does it assert the existence of a (functorial) one-to-one correspondence between the morphism, but it also asserts that any higher structure (\eg homotopies, homotopies of homotopies, ...) in the domain and codomain agree!
+\end{remark}
+
+Similar to how a diagram $D$ in an ordinary category $\category C$ specifies some objects and (compatible) morphism in the category, so should a diagram in an $\infty$-category $X$. However it should also be able specify (compatible) higher morphisms in $X$, hence a diagram should be a map $F\colon I\to X$ from some general simplicial set $I$. Now a cone (so an object $y$ with some additional datum $\eta$ that specifies how $y$ relates to the diagram) can in both the ordinary and the $\infty$-categorical setting be described by a natural transformation from a constant diagram of the same shape. Now ordinarily, a cone $(y, \eta)$ is called universal, if for all objects $x$ the map $\Hom(x,y) \to \Hom(\constantFunctor{x}, D)$ is an isomorphism, that is any cone with tip $x$ factors through $y$ in a unique way. This has a straightforward $\infty$-categorical analogue: One specifies a similar map, but between the $\infty$-groupoids $\mappingSpace_X(x,y)$ and $\mappingSpace(\ConstantFunctor{x}, F)$ and requires this to be an equivalence. This is formalized in
+\begin{definition}[Diagrams, cones \& homotopy limits]
+	Let $X$ be an $\infty$-category and $I\in\simplicialSets$.
+	
+	An \emph{$I$-shaped diagram in $X$} is a map of simplicial sets $F\colon I\to X$.
+	
+	A \emph{cone over $F$} is a pair $(y, \eta)$ where $y\in X$ is an object and $\eta\colon \constantFunctor y \Rightarrow F$ is a natural transformation from the constant diagram $\constantFunctor y\colon I\to \Delta^0 \xrightarrow x X$ to $F$.
 	
 	For such a cone $(y,\eta)$ over $F$ and any object $x\in X$, define a map of simplicial sets
 	\begin{center}
 		\begin{tikzcd}
 			\mappingSpace_X(x, y)
-			&\mappingSpace_{\FunctorCategory{I}{X}}(\constantFunctor{x}, \constantFunctor{y})
-			&\mappingSpace_{\FunctorCategory{I}{X}}(\constantFunctor{x}, F)\\[-2em]
+			&\mappingSpace_{\functorCategory{I}{X}}(\constantFunctor{x}, \constantFunctor{y})
+			&\mappingSpace_{\functorCategory{I}{X}}(\constantFunctor{x}, F)\\[-2em]
 			
 			f\colon x\to y
 			&\constantFunctor{f}\colon \constantFunctor{x}\Rightarrow \constantFunctor{y} &\\[-2em]
 			
 			&\epsilon
-			&\eta\circ \epsilon.
+			&\eta\circ \epsilon
 			
 			\arrow[from=1-1, to=1-2, "\constantFunctor{(-)}"]
 			\arrow[from=1-2, to=1-3]
@@ -128,9 +207,15 @@ This motivates the following
 			\arrow[from=3-2, to=3-3, mapsto]
 		\end{tikzcd}
 	\end{center}
+	that on objects map an $f\colon x\to y$ to its induced cone.
 
 	The cone $(y,\eta)$ is called a \emph{limiting cone} if for all $x\in X$ the induced map $\mappingSpace_X(x,y)\to \mappingSpace(\constantFunctor{x}, F)$ is an equivalence. In that case we write $\limit F\ldef \limit_{i\in I} F(i)\ldef y$ and call it the \emph{(homotopy) limit of $F$}.
 \end{definition}
+
+\begin{remark}
+	If $F\colon I \to \category C$ is a functor of categories and $\tilde F\colon \nerve I\to \nerve{\category C}$ is its natural extension to the nerves, then the limit $\limit F$ and the homotopy colimit $\limit \tilde F$ agree.
+	% TODO: What does agree mean here?
+\end{remark}
 
 
 % TODO: Stable infinity categories, underlying traingulated categories, derived, gluing

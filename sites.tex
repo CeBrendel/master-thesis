@@ -65,7 +65,7 @@ It is often important to consider sub-sites, that is subcategories of the underl
 
 We can now define presheaves and sheaves on a site. Inspired by the example of a topological space and its category of open sets, a presheaf should map each object of the underlying site (\ie an open set) to an object of a certain category (\eg $\Set$) while morphisms (\ie inclusions of open sets) should be mapped to morphisms in a contravariant manner (\ie to \emph{restrictions} between these associated objects). Hence presheaves should be contravariant functors on the site. This gives rise to
 \begin{definition}[Presheaves]
-	Consider a site $\site C$ and a category $\category D$. A \emph{$\category D$-valued presheaf on $\site C$} is a functor $\site C^\op \to \category D$. Morphisms of presheaves are natural transformations. Hence the category $\Presheaves{\site C}{\category D}$ of $\category D$-valued presheaves on $\site C$ is simply the functor category $\FunctorCategory{\site C^\op}{\category D}$.
+	Consider a site $\site C$ and a category $\category D$. A \emph{$\category D$-valued presheaf on $\site C$} is a functor $\site C^\op \to \category D$. Morphisms of presheaves are natural transformations. Hence the category $\Presheaves{\site C}{\category D}$ of $\category D$-valued presheaves on $\site C$ is simply the functor category $\functorCategory{\site C^\op}{\category D}$.
 \end{definition}
 
 A presheaf is now called a sheaf if it respects covers. In essence if $(U_i\to U)_i$ is a cover then the values of the (pre)sheaf on $U$ should be precisely determined by \emph{compatible} values on each of the $U_i$. This leads to the following
