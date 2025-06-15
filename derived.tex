@@ -3,12 +3,26 @@
 \newcommand{\simplicialSets}{{\categoryname{s}\Set}}
 \newcommand{\largeSimplicialSets}{{\categoryname{s\underline{\mathfrak{S}}et}}}
 \newcommand{\horn}[2]{{\Lambda^{#1}_{#2}}}  % TODO: The spacing is a bit weird
-\newcommand{\nerve}[1]{{\mathcal N(#1)}}
+
+\newcommand{\nerveSymbol}{{\mathcal N}}
+\newcommand{\nerve}[1]{{\nerveSymbol(#1)}}
 \newcommand{\homotopyCategory}[1]{{h(#1)}}
+\newcommand{\categoryOfSmallCategories}{{\categoryname{Cat}}}
 \newcommand{\categoryOfCategories}{{\categoryname{CAT}}}
 \newcommand{\categoryOfInftyCategories}{{\categoryname{CAT}_\infty}}
 \newcommand{\constantFunctor}[1]{{1_{#1}}}  % TODO: Want this to be mathbb
 \newcommand{\mappingSpace}{{\operatorname{Map}}}
+\newcommand{\complexes}[1]{{\categoryname{Ch}(#1)}}
+\newcommand{\connectiveComplexes}[1]{{\categoryname{Ch}_{\ge 0}(#1)}}
+
+\newcommand{\blownUpSimplex}{{\mathfrak{C}}}
+\newcommand{\simpliciallyEnrichedSmallCategories}{\categoryOfSmallCategories_\simplicialSets}
+\newcommand{\simpliciallyEnrichedCategories}{{\categoryOfCategories_\simplicialSets}}
+\newcommand{\homotopyCoherentNerve}[1]{{\nerveSymbol_\mathrm{hcoh}(#1)}}
+
+\newcommand{\cTruncation}[1]{{\tau_{#1}}}
+\newcommand{\homotopyCategoryOfComplexes}[1]{{K(#1)}}
+
 
 \section{$(\infty, 1)$-categories \& derived phenomena}
 
@@ -50,7 +64,7 @@
 \begin{remark}[Geometric realization \& interpretation of horns]
 	Viewing simplicial sets as a modeling the homotopy type of a CW-complex, it is not too surprising that there is a functor $\left\vert -\right\vert\colon \simplicialSets\to\Top$ called the \emph{geometric realization}. It is defined as the colimit preserving extension of the assignment
 		$$\Delta^n \mapsto \{(x_0,\dots, x_n)\in [0, 1]^{n+1}\setseparator \sum_{i=0}^n x_i = 1\},$$
-	mapping the standard simplicial $n$-simplex to the topological $n$-simplex. Let $n\ge 1$ and $i\in [n]$. It is not too hard to see that the horn $\horn n i$ is a union/colimit of $n$ simplicial subsets (\ie sub-presheaves) of $\horn n i$ each isomorphic to $\Delta^{n-1}$. Under the geometric realization the horn $\horn n i$ then corresponds to the topological $n$-simplex $\vert \Delta^n\vert$ with the interior and the face opposite to vertex $i$ removed, hence the name \emph{horn} (or \emph{Trichter} in German). The geometric realizations of the $2$-horns are for example given by
+	mapping the standard simplicial $n$-simplex to the topological $n$-simplex. Let $n\ge 1$ and $i\in [n]$. It is not too hard to see that the horn $\horn n i$ is a union/colimit of $n$ simplicial subsets (\ie sub-presheaves) of $\horn n i$ each isomorphic to $\Delta^{n-1}$. Under the geometric realization the horn $\horn n i$ then corresponds to the topological $n$-simplex $\vert \Delta^n\vert$ with the interior and the face opposite to vertex $i$ removed, hence the name \emph{horn} (or \emph{Trichter} in German). The geometric realizations of the $2$-horns can be visualized as follows
 	\begin{center}
 		$\vert\horn 2 0\vert$:
 		\begin{tikzcd}[column sep=0.9em]
@@ -69,11 +83,12 @@
 		\phantom{2em}$\vert \horn 2 2\vert$:
 		\begin{tikzcd}[column sep=0.9em]
 			&1&\\
-			0& &2.
+			0& &2
 			\ar[from=1-2, to=2-3, no head]
 			\ar[from=2-1, to=2-3, no head]
 		\end{tikzcd}
 	\end{center}
+	where neighboring line segments are glued along their common vertex $0$, $1$ or $2$. The $2$-horn $\horn 2 1$ in particular will play a special role in what follows.
 \end{remark}
 
 \begin{remark}[Maps from horns]
@@ -98,7 +113,7 @@
 \end{definition}
 
 \begin{remark}[Horn-fillers, nerves and categories]
-	In the setting of definition \ref{definition: infinity categories}, the universal property in short says, that \emph{every map from an inner horn has a filler}. Indeed, by remark \ref{remark: maps from horns}, any map $\horn n i\to X$ corresponds to a choice of $n$ compatible $(n-1)$-simplices in $X$ and the universal property ensures, that there is a suitable choice of filler (an $n$-simplex) in $X$.
+	In the setting of definition \ref{definition: infinity categories}, the universal property in short says, that \emph{every map from an inner horn has a filler}. Indeed, by remark \ref{remark: maps from horns}, any map $\horn n i\to X$ corresponds to a choice of $n$ compatible $(n-1)$-simplices in $X$ and the universal property ensures, that there is a suitable choice of filler (an $n$-simplex, with faces precisely the given $(n-1)$-simplices) in $X$.
 	
 	How does this relate to the standard definition of categories?
 	
@@ -109,13 +124,15 @@
 
 This motivates the following
 \begin{definition}[$\infty$-categories as generalized categories]
-	Let $X$ be an $\infty$-category. A $0$-simplex $x\in X_0$ is called an \emph{object} of $X$. We write $x\in X$. A $1$-simplex $f\in X_1$ is called a \emph{morphism} of $X$. The two objects $s(f)\ldef d_1(f)$ and $t(f)\ldef d_0(f)$ are called the \emph{source/domain and target/codomain) of $f$} respectively and we write $f\colon s(f)\to t(f)$. The degeneracy map $X_0 \to X_1$ gives for each object $x$ a unique morphism $\id_x\colon x\to x$, called the \emph{identity of $x$}. If $f\colon x\to y$ and $g\colon y\to z$ are morphisms in $X$ then a morphism $h\colon x\to z$ is called \emph{a composition} of $f$ and $g$ if there is a $\sigma\in X_2$ with $d_2(\sigma)=f$, $d_0(\sigma)=g$ and $d_1(\sigma)=h$. In that case we write $h\equiv g\circ f$.
+	Let $X$ be an $\infty$-category. A $0$-simplex $x\in X_0$ is called an \emph{object} of $X$ and we write $x\in X$. A $1$-simplex $f\in X_1$ is called a \emph{morphism} of $X$ and the two objects $s(f)\ldef d_1(f)$ and $t(f)\ldef d_0(f)$ are called the \emph{source/domain and target/codomain) of $f$} respectively. We write $f\colon s(f)\to t(f)$. The degeneracy map $X_0 \to X_1$ gives for each object $x\in X$ a unique morphism $\id_x\colon x\to x$, called the \emph{identity of $x$}. If $f\colon x\to y$ and $g\colon y\to z$ are morphisms in $X$ then a morphism $h\colon x\to z$ is called \emph{a composition} of $f$ and $g$ if there is a $\sigma\in X_2$ with $d_2(\sigma)=f$, $d_0(\sigma)=g$ and $d_1(\sigma)=h$. In that case we write $h\equiv g\circ f$.
 \end{definition}
 
 \begin{remark}[]%TODO
 	% TODO: SHould this be a definition? Draw a picture!
 	Let $X$ be an $\infty$-category. Two morphisms $f,g\colon x\to y$ of $X$ are called \emph{equivalent} if there is a $\sigma\in X_2$ such that $d_2(\sigma)=f$, $d_1(\sigma)=g$ and $d_0(\sigma)=\id_y$. In that case we write $f\equiv g$. It is an easy exercise to show that $\equiv$ is an equivalence relation on morphisms $x\to y$ and that in the case of two composable maps $f\colon x\to y$ and $g\colon y\to z$ as above, all compositions are equivalent (and that any morphism equivalent to a composition is a composition itself).
 \end{remark}
+
+% TODO: homotopies
 
 \begin{definition}[Homotopy categories]
 	Let $X$ be an $\infty$-category. We naturally obtain a category $\homotopyCategory X$ called the \emph{homotopy category of $X$}. Its objects are the $0$-simplices $X_0$. If $A$, $B$ are objects, then the morphisms $\Hom_{\homotopyCategory X}(A, B)\ldef \{f\colon A\to B \in X_1\}/{\equiv}$ in $\homotopyCategory{X}$ are morphisms $A\to B$ in $X$ up to equivalence. Identities and composition are given by the ones in $X$. It is an easy exercise to show that associativity of composition and the left and right unit law in $X$ hold up to equivalence in $X$, so strictly in $\homotopyCategory{X}$, making the latter a category.
@@ -181,14 +198,14 @@ Then, as expected, we have the following
 \end{remark}
 
 Similar to how a diagram $D$ in an ordinary category $\category C$ specifies some objects and (compatible) morphism in the category, so should a diagram in an $\infty$-category $X$. However it should also be able specify (compatible) higher morphisms in $X$, hence a diagram should be a map $F\colon I\to X$ from some general simplicial set $I$. Now a cone (so an object $y$ with some additional datum $\eta$ that specifies how $y$ relates to the diagram) can in both the ordinary and the $\infty$-categorical setting be described by a natural transformation from a constant diagram of the same shape. Now ordinarily, a cone $(y, \eta)$ is called universal, if for all objects $x$ the map $\Hom(x,y) \to \Hom(\constantFunctor{x}, D)$ is an isomorphism, that is any cone with tip $x$ factors through $y$ in a unique way. This has a straightforward $\infty$-categorical analogue: One specifies a similar map, but between the $\infty$-groupoids $\mappingSpace_X(x,y)$ and $\mappingSpace(\ConstantFunctor{x}, F)$ and requires this to be an equivalence. This is formalized in
-\begin{definition}[Diagrams, cones \& homotopy limits]
+\begin{definition}[Diagrams, cones \& homotopy (co)limits]
 	Let $X$ be an $\infty$-category and $I\in\simplicialSets$.
 	
 	An \emph{$I$-shaped diagram in $X$} is a map of simplicial sets $F\colon I\to X$.
 	
-	A \emph{cone over $F$} is a pair $(y, \eta)$ where $y\in X$ is an object and $\eta\colon \constantFunctor y \Rightarrow F$ is a natural transformation from the constant diagram $\constantFunctor y\colon I\to \Delta^0 \xrightarrow x X$ to $F$.
+	A \emph{cone over $F$} is a pair $(y, \eta)$ where $y\in X$ is an object and $\eta\colon \constantFunctor y \Rightarrow F$ is a natural transformation from the constant diagram $\constantFunctor y\colon I\to \Delta^0 \xrightarrow x X$ to $F$. A \emph{cocone under $F$} is a pair $(y, \epsilon)$ where $y\in X$ is an objects and $\epsilon\colon F\Rightarrow \constantFunctor{y}$ is a natural transformation from $F$ to the constant diagram at $y$.
 	
-	For such a cone $(y,\eta)$ over $F$ and any object $x\in X$, define a map of simplicial sets
+	For a cone $(y,\eta)$ over $F$ and any object $x\in X$, define a map of simplicial sets
 	\begin{center}
 		\begin{tikzcd}
 			\mappingSpace_X(x, y)
@@ -207,13 +224,15 @@ Similar to how a diagram $D$ in an ordinary category $\category C$ specifies som
 			\arrow[from=3-2, to=3-3, mapsto]
 		\end{tikzcd}
 	\end{center}
-	that on objects map an $f\colon x\to y$ to its induced cone.
+	that (on objects) maps a morphism $x\to y$ to its induced cone over $F$ with tip $x$. Define similarly for a cone $(y, \epsilon)$ under $F$ and any $x\in X$ a map
+		$$\mappingSpace_X(y,x) \to \mappingSpace_{\functorCategory{I}{X}}(F, 1_x)$$
+	that (on objects) maps morphism $y\to x$ to its induced cone under $F$ with tip $x$.
 
-	The cone $(y,\eta)$ is called a \emph{limiting cone} if for all $x\in X$ the induced map $\mappingSpace_X(x,y)\to \mappingSpace(\constantFunctor{x}, F)$ is an equivalence. In that case we write $\limit F\ldef \limit_{i\in I} F(i)\ldef y$ and call it the \emph{(homotopy) limit of $F$}.
+	A cone $(y,\eta)$ over $F$ is called \emph{universal} if for all $x\in X$ the induced map $\mappingSpace_X(x,y)\to \mappingSpace(\constantFunctor{x}, F)$ is an equivalence. In that case we write $\homotopyLimit F\ldef \homotopyLimit_{i\in I} F(i)\ldef y$ and call it the \emph{(homotopy) limit of $F$}. Similarly a cone $(y, \epsilon)$ under $F$ is called \emph{universal} if for all $x\in X$ the induced map $\mappingSpace_X(y,x)\to\mappingSpace_{\functorCategory{I}{X}}(F, \constantFunctor{x})$ is an equivalence. In that case we write $\homotopyColimit F\ldef \homotopyColimit_{i\in I} F(i)\ldef y$ and call it the \emph{(homotopy) colimit of $F$}.
 \end{definition}
 
-\begin{remark}
-	If $F\colon I \to \category C$ is a functor of categories and $\tilde F\colon \nerve I\to \nerve{\category C}$ is its natural extension to the nerves, then the limit $\limit F$ and the homotopy colimit $\limit \tilde F$ agree.
+\begin{remark}[The relationship between ordinary and homotopy (co)limits]
+	If $F\colon I \to \category C$ is a functor of categories and $\tilde F\colon \nerve I\to \nerve{\category C}$ is its natural extension to the nerves, then the limit $\limit F$ and the homotopy limit $\homotopyLimit \tilde F$ as well as the colimit $\colimit F$ and the homotopy colimit $\homotopyColimit \tilde F$ agree.
 	% TODO: What does agree mean here?
 \end{remark}
 
@@ -223,3 +242,69 @@ Similar to how a diagram $D$ in an ordinary category $\category C$ specifies som
 % TODO: hypercovers, Dold Kan
 
 
+\subsection{The derived $(\infty, 1)$-category of complexes}
+
+The main class of examples of $\infty$-categories we will consider in this thesis, will be the $\infty$-categorical analogues of the usual derived categories of (complexes over) an abelian category $\category A$. The idea to construct these analogues, stands on three pillars:
+\begin{itemize}
+	\item
+	The category of chain complexes is naturally enriched over itself, that is for any two complexes $C^\bullet$ and $D^\bullet$ there is a third chain complex $[C^\bullet, D^\bullet]$, encoding not only chain maps between $C^\bullet$ and $D^\bullet$, but also (higher) homotopies thereof. This will be made precise in definition \ref{definition: internal homs and mapping complexes}.
+	
+	\item
+	Due to the Dold-Kan correspondence (which we will see in proposition \ref{proposition: dold-kan correspondence}), any (suitable) chain complex of $\category A$ corresponds to a simplicial object in $\category A$. With this the (homotopy) category of chain complexes can be viewed as a simplicially enriched category.
+	
+	\item 
+	Simplicially enriched categories can be realized as simplicial sets via the (homotopy coherent) nerve functor introduced in definition \ref{definition: homotopy coherent nerves}.
+\end{itemize}
+
+\begin{proposition}[Dold-Kan correspondence]
+	\label{proposition: dold-kan correspondence}
+	
+	% TODO: Wrong. For cochain complexes we have \simplicial{\category A^\op}
+	
+	Let $\category A$ be an abelian category. A chain complex $C^\bullet\in\complexes{\category A}$ is called \emph{connective} if it is concentrated in non-negative degrees. We denote the (full) subcategory of connective chain complexes by $\connectiveComplexes{\category A}$. There is an equivalence of categories
+		$$\Gamma\colon \connectiveComplexes{\category A}_{\ge 0} \to \simplicial{\category A}$$
+	between connective chain complexes and simplicial objects of $\category A$.
+\end{proposition}
+
+\begin{definition}[Homotopy coherent nerves]
+	\label{definition: homotopy coherent nerves}
+	
+	Let $\simpliciallyEnrichedSmallCategories$ and $\simpliciallyEnrichedCategories$ be the category of simplicially enriched categories that are small respectively possible large and with enriched functors between them. Consider the (fully faithful) functor $\blownUpSimplex[-]\colon \Delta\to \simpliciallyEnrichedSmallCategories$ such that for any $[n]\in\Delta$ the image $\blownUpSimplex[n]$ is the simplicially enriched category with set of objects $[n]$ and for all $i,j \in [n]$ with $\Hom(i, j)$ the simplicial set $\nerve{C_{i,j}}$, the nerve of the partially ordered set $C_{i,j} = \{I\subseteq [n]\setseparator \min I = i, \max I = j\}$.
+	
+	If $\category C\in\simpliciallyEnrichedCategories$ now is any simplicially enriched category, then the (restricted) Yoneda-embedding of $\category C$ gives rise to a functor
+		$$\homotopyCoherentNerve{\category C}\colon \Delta^\op \xrightarrow{\blownUpSimplex[-]^\op} \simpliciallyEnrichedSmallCategories^\op \xrightarrow{\Hom(-, \category C)} \Set$$
+	realizing $\category C$ as a simplicial set. Indeed this assignment $\simpliciallyEnrichedCategories\to\largeSimplicialSets$ is functorial and fully faithful. If for all $x,y\in\category C$ the simplicial set $\Hom_{\category C}(x, y)$ is an $\infty$-groupoid, then $\homotopyCoherentNerve{\category C}$ is an $\infty$-category. 
+\end{definition}
+
+\begin{definition}[Canonical truncations]
+	Let $\category A$ be an abelian category and $n\in\Z$. Consider the functor $\cTruncation{\ge n}\colon \complexes{\category A} \to \complexes{\category A}$ such that for a complex $C^\bullet$ its image $\cTruncation{\ge n}C^\bullet$ is the bottom row of the diagram
+	\begin{center}
+		\begin{tikzcd}
+			\cdots\ar[r] &C^{n-1}\ar[r]\ar[d] &C^n\ar[r]\ar[d] &C^{n+1}\ar[r]\ar[d, equal] &\cdots\\
+			\cdots\ar[r] &0\ar[r] &\coKernel(d_C^{n-1})\ar[r] &A^{n+1}\ar[r] &\cdots.
+		\end{tikzcd}
+	\end{center}
+	Then $\cTruncation{\ge n}$ is called the \emph{canonical truncation (in degree $n$)} and there is a natural chain map $C^\bullet \to \cTruncation{\ge n} C^\bullet$ for any complex $C^\bullet$. Clearly for $k< n$ we have $H^k(\cTruncation{\ge n} C^\bullet) \cong 0$ while for $k\ge n$ the map $C^\bullet \to \cTruncation{\ge n}$ induces an isomorphism $H^k(C^\bullet)\cong H^k(\cTruncation{\ge n} C^\bullet)$.
+\end{definition}
+
+\begin{definition}[Internal Homs and mapping complexes]
+	\label{definition: internal homs and mapping complexes}
+	
+	Let $\category A$ be an abelian category. For any two complexes $C^\bullet, D^\bullet\in\complexes{\category A}$ there is a chain complex $[C^\bullet, D^\bullet]$ functorial in both arguments, called the \emph{internal Hom of $C^\bullet$ and $D^\bullet$}, given in degree $n$ by the $\Z$-graded object
+		$$[C^\bullet, D^\bullet]_n \ldef \prod_{k\in \Z} \Hom_{\category A}(C^k, D^{k + n})$$
+	and whose differential $d$ is defined by
+		$$d(f)\ldef d_D^{k+n}\circ f + (-1)^{n+1}\cdot (f\circ d_C^{k-1})$$
+	for any $f\in [C^\bullet, D^\bullet]_n$ homogeneous in degree $k$. The $0$-th canonical truncation
+		$$\cTruncation {\ge 0} {[C^\bullet, D^\bullet]}$$
+	is called the \emph{mapping complex of $C^\bullet$ and $D^\bullet$}.
+\end{definition}
+
+\begin{remark}[Investigating mapping complexes]
+	label{remark: investigating mapping complexes}
+		
+	In the setting of definition \ref{definition: internal homs and mapping complexes} the cycles $Z^0([C^\bullet, D^\bullet])$ corresponds to chain maps $C^\bullet \to D^\bullet$ and the boundaries $B^0([C^\bullet, D^\bullet])$ correspond to null homotopies. In particular the $0$-cohomology classifies chain maps $C^\bullet\to D^\bullet$ up to homotopy. Hence the $0$-th canonical truncation $\cTruncation {\ge 0} {[C^\bullet, D^\bullet]}$ is a connective complex, which in degree $0$ classifies chain maps $C^\bullet\to D^\bullet$ up to homotopy.
+\end{remark}
+
+\begin{construction}[The derived $\infty$-category of complexes]
+	Let $\category A$ be an abelian category. Consider the \emph{homotopy category of chain complexes} $\homotopyCategoryOfComplexes{\category A}$ obtained from $\complexes{\category A}$ by identifying homotopic chain maps.
+\end{construction}
