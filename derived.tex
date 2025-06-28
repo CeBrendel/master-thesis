@@ -24,7 +24,44 @@
 \newcommand{\homotopyCategoryOfComplexes}[1]{{K(#1)}}
 
 
-\section{$(\infty, 1)$-categories \& derived phenomena}
+\section{Derived categories}
+
+In this section we will recall the basics of the theory of homological algebra and derived categories. We will give a rough idea of the main motivations -- for detail and rigor we refer to \cite[\href{https://stacks.math.columbia.edu/tag/05QI}{Tag 05QI}]{stacks-project}.
+
+Since our main application of this theory will be derived categories of condensed modules, whose categories have enough projectives, let us restrict to this setting. Hence we will make the following
+\begin{convention}
+	Throughout this section, let $\category{A}$ be an additive category with enough projectives. Unless otherwise stated a \emph{complex in $A$} is supposed to be a cochain complex in $\category A$. Denote the category of complexes in $\category A$ by $\complexes{\category A}$. Denote the homotopy category of complexes in $\category A$, obtained by identifying homotopic chain maps, by $\homotopyCategoryOfComplexes{\category A}$. 
+\end{convention}
+Recall that homotopic chain maps induce the same morphisms in cohomology, that is if $f^\bullet, g^\bullet\colon C^\bullet \to D^\bullet$ are homotopic chain maps, then for any $k\in \Z$ the induced maps in cohomology $H^n(C^\bullet) \to H^n(D^\bullet)$ agree. Hence the cohomology functors $H^k\colon \complexes{\category A} \to \category A$ induce well defined functors $H^k\colon \homotopyCategoryOfComplexes{\category A}\to \category A$. Since the whole point of considering complexes (at least for us) is to study cohomology, it is very natural to consider two complexes $C^\bullet$ and $D^\bullet$ the \emph{same} if there is a chain map $f^\bullet\colon C^\bullet\to D^\bullet$ for which the maps in cohomology $H^k(f^\bullet)$ are isomorphisms for all $k\in \Z$. That is: There is a natural identification of the cohomology of $C^\bullet$ with that of $D^\bullet$. Such a chain map is called a \emph{quasi-isomorphism} and $C^\bullet$ and $D^\bullet$ are called \emph{quasi-isomorphic}. Now in the usual spirit of category theory, one would like to have a category $D(\category A)$ of complexes, in which quasi-isomorphic complexes are indeed isomorphic in the usual sense. The idea to realize such a category is roughly to take a category of complexes and adjoin two-sided inverses $(f^\bullet)^{-1}$ for every quasi-isomorphism $f^\bullet$, turning $f^\bullet$ into an isomorphism. Since as previously mentioned, homotopic chain maps induce the same morphisms in cohomology, a good choice of category of complexes is $\homotopyCategoryOfComplexes{\category A}$. Indeed we make the
+\begin{proposition}[Existence of derived categories]
+	\label{proposition: existence of derived categories}
+	
+	Suppose that every complex $C^\bullet$ in $\category A$ admits a (functorial) quasi-isomorphism $P^\bullet\to C^\bullet$ where each $P^k$ is projective, each $P^k\to C^k$ is an epimorphism and $P^\bullet$ is $K$-projective, \ie for every acyclic complex $C^\bullet$, any chain map $P^\bullet\to C^\bullet$ is null-homotopic.
+	
+	Then the derived category of $\category A$ exists, is locally small and can be realized as the category
+		$$D(\category A) \ldef \categoryname{qis}^{-1}\homotopyCategoryOfComplexes{\category A}$$
+	obtained by localizing the homotopy category of complexes $\homotopyCategoryOfComplexes{\category A}$ at the class $\categoryname{qis}$ of quasi-isomorphism. In particular there is a localization functor $\homotopyCategoryOfComplexes{\category A}\to D(\category A)$ and the cohomology functors $H^k\colon \homotopyCategoryOfComplexes{\category A}\to\category A$ induce functors $H^k\colon D(\category A)\to\category{A}$ compatible with that localization.
+\end{proposition}
+\begin{proof}
+	This is \cite[\href{https://stacks.math.columbia.edu/tag/05RU}{Tag 05RU}]{stacks-project} together with remark \cite[\href{https://stacks.math.columbia.edu/tag/09PA}{Tag 09PA}]{stacks-project}, both adapted for projective resolutions.
+\end{proof}
+
+\begin{remark}
+	If $\category A$ is a Grothendieck abelian category (\ie has a generator, is cocomplete and all small filtered colimits are exact), then the condition in \ref{proposition: existence of derived categories} is met by \cite[\href{https://stacks.math.columbia.edu/tag/079P}{Tag 079P}]{stacks-project}. In particular this is the case if $\category A$ is the category of $\kappa$-condensed abelian groups or more general the category of $\kappa$-condensed modules over some $\kappa$-condensed (commutative) ring. Even more this hold true in the limit as well? Let $C^\bullet$ be a complex of condensed objects and pick a $\kappa$, such that $(C^\bullet\restriction_{\kappa})^\enlargementsymbol{\kappa}{\infty}\to C^\bullet$ is an isomorphism. Not let  $A^\bullet$ is any acyclic complex of condensed objects. Then there is some $\kappa''$ such that $A^\bullet$ lives in the $\kappa''$ world. Then enlarging to $\kappa'\ldef \max(\kappa, \kappa'')$ we can pick a complex $P^\bullet$ for some $\kappa$
+	
+	% TODO: Reference, there are some in the examples section of https://ncatlab.org/nlab/show/Grothendieck+category#Johnstone1977
+	
+	% TODO: Does this pass to the limit? The property might not be stable when acyclic complexes for larger and larger \kappa come around.
+\end{remark}
+
+% TODO: triangulated categories
+% TODO: shift functors
+% TODO: derived functors, Ext, Hom_DA(A, B[i]) = Ext^i(A, B)
+% TODO: Hom complexes, "to see why this is true: the object B[i] is isomorphic to a shift of an injective resolution in D(A), hence the Hom in D(A) is nothing but a way of computing the derived functors of Hom. Sometimes we’ll denote Hom_DA(A*, B*)=RHom*(A*, B*) to save a little on the notation."
+% TODO: check out https://ncatlab.org/nlab/files/BelmansDuality.pdf
+
+
+\section{$(\infty, 1)$-categories}
 
 \begin{definition}[The simplex category \& simplicial objects, {
 	\cite[\href{https://stacks.math.columbia.edu/tag/0164}{Tag 0164}]{stacks-project}
@@ -262,8 +299,8 @@ The main class of examples of $\infty$-categories we will consider in this thesi
 	% TODO: Wrong. For cochain complexes we have \simplicial{\category A^\op}
 	
 	Let $\category A$ be an abelian category. A chain complex $C^\bullet\in\complexes{\category A}$ is called \emph{connective} if it is concentrated in non-negative degrees. We denote the (full) subcategory of connective chain complexes by $\connectiveComplexes{\category A}$. There is an equivalence of categories
-		$$\Gamma\colon \connectiveComplexes{\category A}_{\ge 0} \to \simplicial{\category A}$$
-	between connective chain complexes and simplicial objects of $\category A$.
+		$$\Gamma\colon \connectiveComplexes{\category A}_{\ge 0} \to \simplicial{\category A^\op}$$
+	between connective chain complexes and simplicial objects of the opposite $\category A^\op$.
 \end{proposition}
 
 \begin{definition}[Homotopy coherent nerves]

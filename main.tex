@@ -224,6 +224,7 @@
 \newcommand{\ladj}{\dashv}
 %\newcommand{\radj}{\vdash}
 
+\newcommand{\longxrightarrow}[1]{\xrightarrow{\;#1\;}}
 \newcommand{\xleftrightarrows}[2]{\xleftrightharpoons[\;#2\;]{\;#1\;}}
 
 % SPECIFIC CATEGORIES
@@ -280,7 +281,7 @@
 \newcommand{\sheafificationsymbol}{\sharp}
 \newcommand{\sheafification}[1]{{\left(#1\right)^\sheafificationsymbol}}
 \renewcommand{\restriction}{\vert}
-\newcommand{\shHom}{{\operatorname{\mathscr{H}om}}}
+\newcommand{\shHom}{{\operatorname{\mathscr{H}\!om}}}
 
 % CARDINALS & ORDINALS
 \newcommand{\Ordinals}{{\categoryname{Ord}}}
@@ -330,8 +331,8 @@
 \newcommand{\underlying}[1]{{\underline{\preAnaRing{#1}}}}
 \newcommand{\ufree}[2]{{\free {\underlying{#1}} {#2}}}
 \newcommand{\pfree}[2]{{\free {\preAnaRing{#1}} {#2}}}
-\newcommand{\presentableMod}[1]{{\categoryname{Pres}(\preAnaRing{A})}}
-\newcommand{\completeMod}[1]{{\categoryname{Comp}(\preAnaRing{A})}}
+\newcommand{\presentableMod}[1]{{\categoryname{Pres}(\preAnaRing{#1})}}
+\newcommand{\completeMod}[1]{{\categoryname{Comp}(\preAnaRing{#1})}}
 
 \newcommand{\derived}[1]{{\categoryname{D}(#1)}}
 
@@ -400,6 +401,7 @@
 % TODO: Check for occurrence:
 % : instead of $\colon$
 % covering instead of cover	
+% preanalytic instead of pre-analytic
 
 % TODO: proper quotes. \glqq and \grqq are weird. Maybe wrap in a newcommand
 % TODO: proper \left\right by removing the automatically generated atom.
@@ -457,6 +459,9 @@
 	
 	\newpage
 	\include{analytic_rings.tex}
+	
+	\newpage
+	\include{duality.tex}
 	
 	% APPENDIX
 	\appendix

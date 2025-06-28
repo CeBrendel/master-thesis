@@ -2,44 +2,55 @@
 
 \section{Analytic rings \& Complete Modules}
 
-\begin{definition}[Preanalytic rings]
-	A \emph{preanalytic ring} $\preAnaRing A$ is a triple $(\underlying A, \pfree A -, \eta)$, where $\underlying A$ is a condensed ring, called the \emph{underlying ring}, $\pfree A - \colon \ExtremallyDisconnectedSets \to \mod{\underlying A}$ is a functor preserving finite disjoint unions, called the \emph{free completion} and $\eta$ is a natural transformation, containing the datum of a morphism $\eta_S\colon \associated{S} \to \pfree A S$ of condensed sets for every $S\in \ExtremallyDisconnectedSets$.
+% TODO: Dont really wanna use \phi^\ast here, just makes it less clear
+
+\begin{definition}[Pre-analytic rings]
+	A \emph{pre-analytic ring} $\preAnaRing A$ is a triple $(\underlying A, \pfree A -, \eta)$, where $\underlying A$ is a condensed ring, called the \emph{underlying ring}, $\pfree A - \colon \ExtremallyDisconnectedSets \to \mod{\underlying A}$ is a functor preserving finite disjoint unions, called the \emph{free completion} and $\eta$ is a natural transformation, containing the datum of a morphism $\eta_S\colon \associated{S} \to \pfree A S$ of condensed sets for every $S\in \ExtremallyDisconnectedSets$.
+	
+	A \emph{map of pre-analytic rings} $\preAnaRing{A} \to \preAnaRing{B}$ is a map of underlying rings $\phi\colon \underlying A \to \underlying B$ together with a natural transformation $\pfree A - \Rightarrow \phi^\ast\pfree B -$ consisting of maps of $\underlying A$-modules, such that for all extremally disconnected $S$ the induced diagram
+	\begin{center}
+		\begin{tikzcd}[column sep=0.75em]
+								&S\ar[dl]\ar[dr]	&\\
+			\pfree A S\ar[rr]	&					&\phi^\ast\pfree B S
+		\end{tikzcd}
+	\end{center}
+	of condensed sets commutes.
 \end{definition}
 
 \begin{example}
-	We have the following list of examples
+	We have the following list of examples of pre-analytic rings:
 	\begin{itemize}
 		\item
-		The preanalytic ring $\Z_\blacksquare$ with underlying ring $\Z$ and free completion $S\mapsto \Z[S]^\blacksquare$ along with the natural map $S\to \Z[S]^\blacksquare$.
+		The pre-analytic ring $\Z_\blacksquare$ with underlying ring $\Z$ and free completion $S=\limit_i S_i\mapsto \Z[S]^\blacksquare\ldef \limit_i \free{\Z}{S_i}$ along with the natural map $S\to \Z[S]^\blacksquare$.
 		
 		\item 
-		For some prime $p$ the preanalytic ring $\Z_{p, \blacksquare}$ with underlying ring $\Z_p$ and free completion $S=\limit_i S_i \mapsto \Z_p[S]^\blacksquare \ldef \limit_i \Z_p[S_i]$ along with the natural map $S\to \Z_p[S]^\blacksquare$.
+		For some prime $p$ the pre-analytic ring $\Z_{p, \blacksquare}$ with underlying ring $\Z_p$ and free completion $S=\limit_i S_i \mapsto \Z_p[S]^\blacksquare \ldef \limit_i \Z_p[S_i]$ along with the natural map $S\to \Z_p[S]^\blacksquare$.
 		
 		\item
-		In general for any (finitely generated, discrete) $\Z$-algebra $A$ the preanalytic ring $A_\blacksquare$ with underlying ring $A$ and free completion $S=\limit_i S_i \mapsto \limit_i A[S_i]$ along with the natural map $S\mapsto A_\blacksquare[S]$. This can readily be generalized for a general discrete or condensed ring $A$, but we will only need the finitely generated case.
+		In general for any (finitely generated, discrete) $\Z$-algebra $A$ the pre-analytic ring $A_\blacksquare$ with underlying ring $A$ and free completion $S=\limit_i S_i \mapsto \limit_i A[S_i]$ along with the natural map $S\mapsto A_\blacksquare[S]$. This can readily be generalized for a general discrete or condensed ring $A$, but we will only need the finitely generated case.
 		
 		\item
-		For any discrete ring $A$ the preanalytic ring $(A, \Z)_\blacksquare$ with underlying ring $A$ and free completion $S\mapsto \Z[S]_\blacksquare\otimes_\Z A$ and natural map $S\to \Z[S]_\blacksquare \otimes_\Z A$ induced by $S\to \Z[S]_\blacksquare$.
+		For any discrete ring $A$ the pre-analytic ring $(A, \Z)_\blacksquare$ with underlying ring $A$ and free completion $S\mapsto \Z[S]_\blacksquare\otimes_\Z A$ and natural map $S\to \Z[S]_\blacksquare \otimes_\Z A$ induced by $S\to \Z[S]_\blacksquare$.
 		
 	\end{itemize}
 \end{example}
 
 \begin{definition}[Free and finitely free complete modules]
-	Let $\preAnaRing{A}$ be a preanalytic ring. An $\underlying{A}$-module $M$ is called \emph{finitely-$\preAnaRing{A}$-free} if there is an isomorphism $M\cong \pfree A S$, for some extremally disconnected set $S$. If $M$ is a direct sum of finitely-$\preAnaRing{A}$-free modules, then $M$ is called \emph{$\preAnaRing{A}$-free}.
+	Let $\preAnaRing{A}$ be a pre-analytic ring. An $\underlying{A}$-module $M$ is called \emph{finitely-$\preAnaRing{A}$-free} if there is an isomorphism $M\cong \pfree A S$, for some extremally disconnected set $S$. If $M$ is a direct sum of finitely-$\preAnaRing{A}$-free modules, then $M$ is called \emph{$\preAnaRing{A}$-free}.
 \end{definition}
 
 \begin{definition}[Presentable modules]
-	Let $\preAnaRing{A}$ be a preanalytic ring. An $\underlying{A}$-module $M$ is called \emph{$\preAnaRing{A}$-presentable} if there is an exact sequence
+	Let $\preAnaRing{A}$ be a pre-analytic ring. An $\underlying{A}$-module $M$ is called \emph{$\preAnaRing{A}$-presentable} if there is an exact sequence
 		$$\bigoplus_{i\in I} \pfree A {S'_i} \to \bigoplus_{j\in J} \pfree A {S_j}\to M\to 0$$
 	presenting $M$ in $\mod{\underlying A}$ via $\preAnaRing{A}$-free modules. Write $\presentableMod A$ for the (full) subcategory of $\mod{\underlying{A}}$ of $\preAnaRing{A}$-presentable modules.
 \end{definition}
 
 \begin{remark}
-	Let $\preAnaRing{A}=(\underlying{A}, \pfree A -, \eta)$ be a preanalytic ring. Since the functor $\ufree A -$ giving free $\underlying A$-modules is left adjoint to the forgetful functor $\mod{\underlying{A}} \to \Condensed{\Set}$, the natural map $\eta$ gives rise to morphisms $\ufree A S\to \pfree A S$ of $\underlying{A}$-modules, natural in the extremally disconnected set $S$.
+	Let $\preAnaRing{A}=(\underlying{A}, \pfree A -, \eta)$ be a pre-analytic ring. Since the functor $\ufree A -$ giving free $\underlying A$-modules is left adjoint to the forgetful functor $\mod{\underlying{A}} \to \Condensed{\Set}$, the natural map $\eta$ gives rise to morphisms $\ufree A S\to \pfree A S$ of $\underlying{A}$-modules, natural in the extremally disconnected set $S$.
 \end{remark}
 
 \begin{definition}[Analytic rings]
-	A preanalytic ring $\preAnaRing{A}$ is called \emph{analytic} if for any complex
+	A pre-analytic ring $\preAnaRing{A}$ is called \emph{analytic} if for any complex
 		$$C^\bullet = \left(\dots \to C^{-2} \to C^{-1} \to C^0 \to 0\right)$$
 	of $\preAnaRing{A}$-free modules and any extremally disconnected $S$ the induced morphism
 		$$\RightD\eHom_\underlying{A}(\preAnaRing A[S], C^\bullet) \to \RightD\eHom_\underlying A(\underlying A[S], C^\bullet)$$
@@ -62,6 +73,16 @@
 	commutes. Write $\completeMod A$ for the (full) subcategory of $\mod{\underlying{A}}$ of $\preAnaRing{A}$-complete modules.
 \end{definition}
 
+\begin{definition}[Maps of analytic rings]
+	\label{definition: maps of analytic rings}
+	
+	Let $\preAnaRing A=(\underlying{A}, \pfree{A}{-}, \eta)$ and $\preAnaRing{B}=(\underlying{B}, \pfree{B}{-}, \eta')$ be pre-analytic rings. A \emph{map of pre-analytic rings} $\preAnaRing{A}\to\preAnaRing B$ is a map of the underlying condensed rings $\phi\colon \underlying{A}\to \underlying{B}$ such that for each extremally disconnected $S$ the free module $\pfree B S$ considered as an $\underlying{A}$-module is $\preAnaRing{A}$-complete, \ie the scalar restriction $\phi^\ast \pfree B S$ is $\preAnaRing{A}$-complete.
+\end{definition}
+
+\begin{remark}[Maps of analytic rings induce maps of pre-analytic rings]
+	In the setting of definition \ref{definition: maps of analytic rings}, since $\phi^\ast\pfree B S$ is $\preAnaRing{A}$-complete, the map of condensed sets $\associated S\to \phi^\ast\pfree B S$ factors through $\associated S\to \pfree A S$ via a unique map $\pfree A S \to \phi^\ast \pfree B S$. Hence a map of analytic rings induces a map of corresponding pre-analytic rings. Under mild hypotheses the converse holds true as well, that is any map of pre-analytic rings between analytic rings, gives rise to a map of analytic rings. This is the content of \cite[Appendix to Lec. VII]{condenseddotpdf}.
+\end{remark}
+
 \begin{proposition}[The category of complete $\preAnaRing{A}$-modules]
 	% TODO: Add here that Pres = Comp? Maybe remove freeness...
 	
@@ -70,7 +91,7 @@
 		\item
 		The category $\completeMod{A}$ of complete $\preAnaRing{A}$-modules is an abelian category stable under all limits, colimits and extensions in $\mod{\preAnaRing{A}}$. The objects $\pfree A S$ for $S$ extremally disconnected form a (proper) class of compact projective generators of $\completeMod{A}$. The inclusion $\completeMod{A} \to \mod{\preAnaRing{A}}$ admits a left adjoint
 			$$\preAnaRing{A}\otimes_{\underlying A} -\colon\mod{\preAnaRing{A}} \to \completeMod{A}$$
-		which is the unique colimit preserving extension of the functor $\ufree A S \mapsto \pfree A S$ from TODO \ref{TODO}. If $\underlying{A}$ is commutative, there is a unique symmetric monoidal tensor product $\otimes_\preAnaRing{A}$ on $\completeMod{A}$ for which $\preAnaRing{A}\otimes_\underlying{A} -$ is symmetric monoidal.
+		which is the unique colimit preserving extension of the functor $\ufree A S \mapsto \pfree A S$ from TODO \ref{TODO} and is called the \emph{completion}. If $\underlying{A}$ is commutative, there is a unique symmetric monoidal tensor product $\otimes_\preAnaRing{A}$ on $\completeMod{A}$ for which the completion $\preAnaRing{A}\otimes_\underlying{A} -$ is symmetric monoidal.
 		
 		\item
 		The functor
@@ -102,9 +123,34 @@
 	% TODO (7.6 I think)
 \end{remark}
 
+Now knowing, that complete modules give rise to extremally well behaved abelian categories, we should also investigate how one can transport complete modules along a map of analytic rings. This is the content of
+\begin{proposition}
+	Let $\phi\colon \preAnaRing{A}\to \preAnaRing{B}$ be a map of analytic rings.
+	\begin{enumerate}
+		\item
+		Scalar extension along $\phi\colon \underlying{A}\to \underlying B$ followed by $\preAnaRing{B}$-completion gives rise to a functor
+			$$\mod{\underlying{A}} \longxrightarrow{\phi_!} \mod{\underlying{B}} \longxrightarrow{\preAnaRing{B}\otimes_{\underlying B} -} \completeMod{\preAnaRing{B}}$$
+		which factors over $\completeMod{\preAnaRing{A}}$ via a functor denoted 
+			$$\preAnaRing{B}\otimes_\preAnaRing{A} -\colon \completeMod{A}\to\completeMod{B},$$
+		called the \emph{scalar extension}.
+		
+		\item
+		The composite functor
+			$$D(\mod{\underlying{A}}) \longxrightarrow{\LeftD\phi_!} D(\mod{\underlying{B}}) \longxrightarrow{\preAnaRing{B}\Dotimes_{\underlying B} -} D(\completeMod{\preAnaRing{B}})$$
+		factors over $D(\completeMod{\preAnaRing{A}})$ via a functor denoted 
+			$$\preAnaRing{B}\Dotimes_\preAnaRing{A} -\colon D(\completeMod{A})\to D(\completeMod{B}),$$
+		which is the left derived functor of the scalar extension $\preAnaRing{B}\otimes_\preAnaRing{A}-$.
+	\end{enumerate}
+\end{proposition}
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{The Underlying Machinery}
+
+% TODO: This should be in the appendix
 
 \begin{notation}
 	Throughout this subsection, let $\category A$ be a cocomplete abelian category that admits a subcategory $i\colon \category A_0 \subseteq \category A$ of compact projective generators. Furthermore let $F\colon \category A_0\to \category A$ be a functor equipped with a natural transformation $\eta\colon i\Rightarrow F$.
