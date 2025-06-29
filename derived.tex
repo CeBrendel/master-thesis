@@ -61,6 +61,36 @@ Recall that homotopic chain maps induce the same morphisms in cohomology, that i
 % TODO: check out https://ncatlab.org/nlab/files/BelmansDuality.pdf
 
 
+\begin{definition}[Canonical truncations]
+	Let $\category A$ be an abelian category and $n\in\Z$. Consider the functor $\cTruncation{\ge n}\colon \complexes{\category A} \to \complexes{\category A}$ such that for a complex $C^\bullet$ its image $\cTruncation{\ge n}C^\bullet$ is the bottom row of the diagram
+	\begin{center}
+		\begin{tikzcd}
+			\cdots\ar[r] &C^{n-1}\ar[r]\ar[d] &C^n\ar[r]\ar[d] &C^{n+1}\ar[r]\ar[d, equal] &\cdots\\
+			\cdots\ar[r] &0\ar[r] &\coKernel(d_C^{n-1})\ar[r] &A^{n+1}\ar[r] &\cdots.
+		\end{tikzcd}
+	\end{center}
+	Then $\cTruncation{\ge n}$ is called the \emph{canonical truncation (in degree $n$)} and there is a natural chain map $C^\bullet \to \cTruncation{\ge n} C^\bullet$ for any complex $C^\bullet$. Clearly for $k< n$ we have $H^k(\cTruncation{\ge n} C^\bullet) \cong 0$ while for $k\ge n$ the map $C^\bullet \to \cTruncation{\ge n}$ induces an isomorphism $H^k(C^\bullet)\cong H^k(\cTruncation{\ge n} C^\bullet)$.
+\end{definition}
+
+\begin{definition}[Internal Homs and mapping complexes]
+	\label{definition: internal homs and mapping complexes}
+	
+	Let $\category A$ be an abelian category. For any two complexes $C^\bullet, D^\bullet\in\complexes{\category A}$ there is a chain complex $\Hom^\bullet(C^\bullet, D^\bullet)$ functorial in both arguments, called the \emph{internal Hom of $C^\bullet$ and $D^\bullet$}, given in degree $n$ by the $\Z$-graded object
+	$$[C^\bullet, D^\bullet]_n \ldef \prod_{k\in \Z} \Hom_{\category A}(C^k, D^{k + n})$$
+	and whose differential $d$ is defined by
+	$$d(f)\ldef d_D^{k+n}\circ f + (-1)^{n+1}\cdot (f\circ d_C^{k-1})$$
+	for any $f\in [C^\bullet, D^\bullet]_n$ homogeneous in degree $k$. The $0$-th canonical truncation
+	$$\cTruncation {\ge 0} {[C^\bullet, D^\bullet]}$$
+	is called the \emph{mapping complex of $C^\bullet$ and $D^\bullet$}.
+\end{definition}
+
+\begin{remark}[Investigating mapping complexes]
+	label{remark: investigating mapping complexes}
+	
+	In the setting of definition \ref{definition: internal homs and mapping complexes} the cycles $Z^0([C^\bullet, D^\bullet])$ corresponds to chain maps $C^\bullet \to D^\bullet$ and the boundaries $B^0([C^\bullet, D^\bullet])$ correspond to null homotopies. In particular the $0$-cohomology classifies chain maps $C^\bullet\to D^\bullet$ up to homotopy. Hence the $0$-th canonical truncation $\cTruncation {\ge 0} {[C^\bullet, D^\bullet]}$ is a connective complex, which in degree $0$ classifies chain maps $C^\bullet\to D^\bullet$ up to homotopy.
+\end{remark}
+
+
 \section{$(\infty, 1)$-categories}
 
 \begin{definition}[The simplex category \& simplicial objects, {
@@ -313,35 +343,8 @@ The main class of examples of $\infty$-categories we will consider in this thesi
 	realizing $\category C$ as a simplicial set. Indeed this assignment $\simpliciallyEnrichedCategories\to\largeSimplicialSets$ is functorial and fully faithful. If for all $x,y\in\category C$ the simplicial set $\Hom_{\category C}(x, y)$ is an $\infty$-groupoid, then $\homotopyCoherentNerve{\category C}$ is an $\infty$-category. 
 \end{definition}
 
-\begin{definition}[Canonical truncations]
-	Let $\category A$ be an abelian category and $n\in\Z$. Consider the functor $\cTruncation{\ge n}\colon \complexes{\category A} \to \complexes{\category A}$ such that for a complex $C^\bullet$ its image $\cTruncation{\ge n}C^\bullet$ is the bottom row of the diagram
-	\begin{center}
-		\begin{tikzcd}
-			\cdots\ar[r] &C^{n-1}\ar[r]\ar[d] &C^n\ar[r]\ar[d] &C^{n+1}\ar[r]\ar[d, equal] &\cdots\\
-			\cdots\ar[r] &0\ar[r] &\coKernel(d_C^{n-1})\ar[r] &A^{n+1}\ar[r] &\cdots.
-		\end{tikzcd}
-	\end{center}
-	Then $\cTruncation{\ge n}$ is called the \emph{canonical truncation (in degree $n$)} and there is a natural chain map $C^\bullet \to \cTruncation{\ge n} C^\bullet$ for any complex $C^\bullet$. Clearly for $k< n$ we have $H^k(\cTruncation{\ge n} C^\bullet) \cong 0$ while for $k\ge n$ the map $C^\bullet \to \cTruncation{\ge n}$ induces an isomorphism $H^k(C^\bullet)\cong H^k(\cTruncation{\ge n} C^\bullet)$.
-\end{definition}
-
-\begin{definition}[Internal Homs and mapping complexes]
-	\label{definition: internal homs and mapping complexes}
-	
-	Let $\category A$ be an abelian category. For any two complexes $C^\bullet, D^\bullet\in\complexes{\category A}$ there is a chain complex $[C^\bullet, D^\bullet]$ functorial in both arguments, called the \emph{internal Hom of $C^\bullet$ and $D^\bullet$}, given in degree $n$ by the $\Z$-graded object
-		$$[C^\bullet, D^\bullet]_n \ldef \prod_{k\in \Z} \Hom_{\category A}(C^k, D^{k + n})$$
-	and whose differential $d$ is defined by
-		$$d(f)\ldef d_D^{k+n}\circ f + (-1)^{n+1}\cdot (f\circ d_C^{k-1})$$
-	for any $f\in [C^\bullet, D^\bullet]_n$ homogeneous in degree $k$. The $0$-th canonical truncation
-		$$\cTruncation {\ge 0} {[C^\bullet, D^\bullet]}$$
-	is called the \emph{mapping complex of $C^\bullet$ and $D^\bullet$}.
-\end{definition}
-
-\begin{remark}[Investigating mapping complexes]
-	label{remark: investigating mapping complexes}
-		
-	In the setting of definition \ref{definition: internal homs and mapping complexes} the cycles $Z^0([C^\bullet, D^\bullet])$ corresponds to chain maps $C^\bullet \to D^\bullet$ and the boundaries $B^0([C^\bullet, D^\bullet])$ correspond to null homotopies. In particular the $0$-cohomology classifies chain maps $C^\bullet\to D^\bullet$ up to homotopy. Hence the $0$-th canonical truncation $\cTruncation {\ge 0} {[C^\bullet, D^\bullet]}$ is a connective complex, which in degree $0$ classifies chain maps $C^\bullet\to D^\bullet$ up to homotopy.
-\end{remark}
-
 \begin{construction}[The derived $\infty$-category of complexes]
 	Let $\category A$ be an abelian category. Consider the \emph{homotopy category of chain complexes} $\homotopyCategoryOfComplexes{\category A}$ obtained from $\complexes{\category A}$ by identifying homotopic chain maps.
+	
+	% TODO
 \end{construction}

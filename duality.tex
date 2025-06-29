@@ -80,26 +80,35 @@ that is discrete $A$-modules naturally embed into complete $A_\blacksquare$-modu
 	Let $R\to A$ be a map of finitely generated rings. Then $(A, R)_\blacksquare$ is the pre-analytic ring with underlying ring $A$, with free completion $(A, R)_\blacksquare[S] \ldef \free {R_\blacksquare}S \otimes_R A$ and with the natural map $S\to (A, R)_\blacksquare[S]$ induced by $S\to \free {R_\blacksquare} S$.
 \end{definition}
 
-\begin{theorem}
+\begin{proposition}
 	\begin{itemize}
 		\item
 		For any morphism $R\to A$ of finitely generated rings, the pre-analytic ring $(A, R)_\blacksquare$ is analytic.
 		
 		\item
-		Let $R\to S\to A$ be any two morphisms of finitely generated rings. Then any $(A,S)_\blacksquare$-complete module if $(A,R)_\blacksquare$-complete and the forgetful functor
+		Let $R\to S\to A$ be any two morphisms of finitely generated rings. Then any $(A,S)_\blacksquare$-complete module is $(A,R)_\blacksquare$-complete and the forgetful functor
 		$$j_\ast\colon D((A, S))_\blacksquare \to D((A, R)_\blacksquare)$$
 		admits a left adjoint $j^\ast \ldef - \otimes^\LeftD_{(A, R)_\blacksquare} (A, S)_\blacksquare$ which in turn admits a left adjoint
 		$$j_!\colon D((A, S)_\blacksquare) \to D((A, R)_\blacksquare).$$
 		Then $j_!$ and $j^\ast$ satisfy
 		$$j_!j^\ast M = M\otimes_{(A, R)_\blacksquare} j_! A$$
 		for all $M\in D((A, R)_\blacksquare)$.
-		
+	\end{itemize}
+\end{proposition}
+
+\begin{theorem}
+	\label{theorem: existience of upper shriek for affines}
+	
+	Let $f\colon \Spec A\to\Spec R$ be a map of affine, finite type $\Z$-schemes.
+	\begin{itemize}
 		\item
-		For a map $f\colon \Spec A\to\Spec R$ of affine, finite type $\Z$-schemes, consider the functor
-		$$f_!\colon D(A_\blacksquare) \xrightarrow{j_!} D((A, R)_\blacksquare)\to D(R_\blacksquare).$$
-		Then $f_!$ commutes with all direct sums and satisfies the \emph{projection formula}
-		$$f_!((M \otimes^\LeftD_{R_\blacksquare} A_\blacksquare)\otimes^\LeftD_{A_\blacksquare} N) \cong M\otimes^\LeftD_{R_\blacksquare} f_!N$$
-		for all $M\in D(R_\blacksquare)$ and all $N\in D(A_\blacksquare)$. If $f$ is of finite Tor-dimension, then $f_!$ preserved compact objects. Furthermore $(g\circ f)_! \cong g_!\circ f_!$ if $g$ is another map of affine, finite type $\Z$-schemes.
+		The functor
+			$$f_!\colon D(A_\blacksquare) \xrightarrow{j_!} D((A, R)_\blacksquare)\to D(R_\blacksquare)$$
+		commutes with all direct sums and satisfies the \emph{projection formula}
+			$$f_!((M \otimes^\LeftD_{R_\blacksquare} A_\blacksquare)\otimes^\LeftD_{A_\blacksquare} N) \cong M\otimes^\LeftD_{R_\blacksquare} f_!N$$
+		for all $M\in D(R_\blacksquare)$ and all $N\in D(A_\blacksquare)$. If $f$ is of finite Tor-dimension, then $f_!$ preserves compact objects. Furthermore $(g\circ f)_! \cong g_!\circ f_!$ if $g$ is another map of affine, finite type $\Z$-schemes.
+		
+		% TODO: What is Tor dimension of f? That A has finite Tor dimension as R module?
 		
 		\item
 		The functor $f_!$ admits a right adjoint
@@ -109,3 +118,27 @@ that is discrete $A$-modules naturally embed into complete $A_\blacksquare$-modu
 		If $f$ is a complete intersection, then $f^!R\in D(A)$ is an invertible object, \ie locally a line bundle concentrated in some degree. Furthermore $(g\circ f)^! \iso f^!\circ g^!$ if $g$ is another map of affine, finite type $\Z$-schemes.
 	\end{itemize}
 \end{theorem}
+
+%\begin{remark}
+%	Let $f\colon X=\Spec A\to S=\Spec R$ be a morphism of affine, finite type $\Z$-schemes. Define $H_!^\bullet(X, -) \ldef H^\bullet f_!$. Theorem \ref{theorem: existience of upper shriek for affines} asserts, that $f_!$ preserves compact objects. A discrete compact object of $D(A_\blacksquare)$
+%\end{remark}
+
+% TODO: Define perfect complexes
+
+\begin{remark}
+	The definition of $f^!$ as a right-adjoint to $f_!$ naturally enriches to a natural isomorphism $\eHom_R(f_!-, -)\cong \eHom_A(-, f^!-)$ of condensed $R$-modules. This then formally implies that for any $M\in D(A_\blacksquare)$ one has
+		$$\RightD\eHom_R(f_!M,R)\cong \RightD\eHom_A(M, f^!R),$$
+	using the construction of $\RightD\eHom$ by means of $\eHom^\bullet$. If $f$ is a complete intersection the complex $\omega_A\ldef f^!R$ is invertible. If $P$ is a finite projective $A$-module (or more generally a perfect complex of $A$-modules), then for $M=\RightD\eHom_R(P, \omega_A)\cong P^\dual\otimes_A \omega_A$ this gives an isomorphism
+		$$\RightD\eHom_R(f_!(P^\dual\otimes_A \omega_A), R)\cong \RightD\eHom_A(M, \omega_A) \cong P$$
+	of $A$-modules.
+\end{remark}
+
+
+
+
+
+
+
+
+
+
