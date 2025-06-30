@@ -81,8 +81,8 @@ For inverse images this is \cite[\href{https://stacks.math.columbia.edu/tag/01BG
 
 \begin{theorem}[Serre Duality]
 \label{theorem: Serre duality}
-Let $X\to \Spec K$ be a proper, smooth variety over a field $K$ of (relative) dimension $n$. Denote by $\omega_X\ldef \Exterior^n T^\ast X$ the sheaf of $n$-forms on $X$. Then for any locally free sheaf $\sheaf F$ of finite rank we obtain
-$$H^k(X, \sheaf F) \iso H^{n-k}(X, \sheaf F^\dual \structTensor{X} \omega_X)^\dual$$
+Let $X\to \Spec K$ be a proper, smooth variety over a field $K$ of (relative) dimension $n$. Denote by $\canonical_X\ldef \exterior^n T^\ast X$ the sheaf of $n$-forms on $X$. Then for any locally free sheaf $\sheaf F$ of finite rank we obtain
+$$H^k(X, \sheaf F) \iso H^{n-k}(X, \sheaf F^\dual \structTensor{X} \canonical_X)^\dual$$
 for all $k\in \Z$.
 \end{theorem}
 
@@ -121,7 +121,7 @@ $$\RightD \structHom{X}(\sheaf L, -) \iso \RightD \Gamma(X, \sheaf L^\dual\struc
 
 \begin{remark}
 By corollary \ref{corollary: Ext of vector bundle} we can thus rephrase Serre duality \ref{theorem: Serre Duality} as the existence of natural isomorphisms
-$$\Ext_{\struct X}^k(\sheaf F, \omega_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
+$$\Ext_{\struct X}^k(\sheaf F, \canonical_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
 for all $k\in \Z$, where $\sheaf F$ is some locally free sheaf of finite rank. In fact one obtains such natural isomorphisms for any \emph{coherent} sheaf $\sheaf F$. One can also relax the smoothness assumption somewhat, this leads to theorem \ref{theorem: Serre duality for Cohen-Macaualay schemes}.
 \end{remark}
 
@@ -129,15 +129,15 @@ for all $k\in \Z$, where $\sheaf F$ is some locally free sheaf of finite rank. I
 
 \begin{theorem}[Serre Duality for Cohen-Macaulay schemes]
 \label{theorem: Serre duality for Cohen-Macaualay schemes}
-If $X$ is a proper Cohen-Macaulay scheme over some field $K$ of relative dimension $n$, then there exists a coherent sheaf $\omega_X$ such that there are natural isomorphisms
-$$\Ext_{\struct X}^k(\sheaf F, \omega_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
-for all $k\in \Z$, natural in the coherent sheaf $\sheaf F$. If $i\colon X\to Y$ is a closed immersion into some smooth scheme $Y$ proper over $K$ such that $X$ is of codimension $r$ in $Y$, then $\omega_X = i^\ast\shExt_{\struct Y}^r(i_\ast\struct X, \omega_Y)$. If additionally $X$ is a complete intersection then $\omega_X = \omega_Y\restriction_X \structTensor{X} \Exterior^r N_{X/Y}$ where $N_{X/Y}$ is the normal bundle of $X$ in $Y$, a locally free $\struct X$-module of rank $r$.
+If $X$ is a proper Cohen-Macaulay scheme over some field $K$ of relative dimension $n$, then there exists a coherent sheaf $\canonical_X$ such that there are natural isomorphisms
+$$\Ext_{\struct X}^k(\sheaf F, \canonical_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
+for all $k\in \Z$, natural in the coherent sheaf $\sheaf F$. If $i\colon X\to Y$ is a closed immersion into some smooth scheme $Y$ proper over $K$ such that $X$ is of codimension $r$ in $Y$, then $\canonical_X = i^\ast\shExt_{\struct Y}^r(i_\ast\struct X, \canonical_Y)$. If additionally $X$ is a complete intersection then $\canonical_X = \canonical_Y\restriction_X \structTensor{X} \exterior^r N_{X/Y}$ where $N_{X/Y}$ is the normal bundle of $X$ in $Y$, a locally free $\struct X$-module of rank $r$.
 \end{theorem}
 
 
 \begin{theorem}[Coherent duality]
-If $X\to\Spec K$ is proper and of finite type over some field $K$, then there is an object $\omega_X^\bullet \in D^\flat(\Coh X)$ called the \emph{dualizing complex} such that for any $E^\bullet \in D^\flat(\Coh X)$ there is a natural isomorphism
-$$\RightD\Hom(E^\bullet, \omega_X^\bullet)\iso \Hom(\struct X, E^\bullet)^\dual$$
+If $X\to\Spec K$ is proper and of finite type over some field $K$, then there is an object $\canonical_X^\bullet \in D^\flat(\Coh X)$ called the \emph{dualizing complex} such that for any $E^\bullet \in D^\flat(\Coh X)$ there is a natural isomorphism
+$$\RightD\Hom(E^\bullet, \canonical_X^\bullet)\iso \Hom(\struct X, E^\bullet)^\dual$$
 of $K$-vector spaces.
 \end{theorem}
 

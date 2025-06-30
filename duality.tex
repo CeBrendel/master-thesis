@@ -95,6 +95,9 @@ that is discrete $A$-modules naturally embed into complete $A_\blacksquare$-modu
 		for all $M\in D((A, R)_\blacksquare)$.
 	\end{itemize}
 \end{proposition}
+\begin{proof}
+	% TODO
+\end{proof}
 
 \begin{theorem}
 	\label{theorem: existience of upper shriek for affines}
@@ -118,6 +121,9 @@ that is discrete $A$-modules naturally embed into complete $A_\blacksquare$-modu
 		If $f$ is a complete intersection, then $f^!R\in D(A)$ is an invertible object, \ie locally a line bundle concentrated in some degree. Furthermore $(g\circ f)^! \iso f^!\circ g^!$ if $g$ is another map of affine, finite type $\Z$-schemes.
 	\end{itemize}
 \end{theorem}
+\begin{proof}
+	% TODO
+\end{proof}
 
 %\begin{remark}
 %	Let $f\colon X=\Spec A\to S=\Spec R$ be a morphism of affine, finite type $\Z$-schemes. Define $H_!^\bullet(X, -) \ldef H^\bullet f_!$. Theorem \ref{theorem: existience of upper shriek for affines} asserts, that $f_!$ preserves compact objects. A discrete compact object of $D(A_\blacksquare)$
@@ -134,11 +140,40 @@ that is discrete $A$-modules naturally embed into complete $A_\blacksquare$-modu
 \end{remark}
 
 
+\subsection{Towards globalization}
 
+Let $R\to A$ be a morphism of finitely generated $\Z$-algebras and $f\colon \Spec A\to \Spec R$ the corresponding morphism of schemes. Recall that the definition of $f_!$ (and hence $f^!$) crucially involved the derived category $D((A, R)_\blacksquare)$. Suppose that $A^+$ is any integral extension of $R$ in $A$, then $(A, R)_\blacksquare$ and $(A, A^+)_\blacksquare$ agree, that is the natural map $(A, R)_\blacksquare\to (A, A^+)_\blacksquare$ is an isomorphism of analytic rings: 
+\begin{proof}
+	Indeed both analytic rings have the same underlying (discrete) ring $A$. Let us now see that also the free modules agree. For this let $S$ be a finite discrete set. We will show that $\free {(A, R)_\blacksquare} S$ and $\free {(A, A^+)_\blacksquare} S$ agree. The result for general extremally disconnected $S =\limit_i S_i$ with all $S_i$ finite then follows by passage to the limit. Now the natural map $A^+\otimes_R \prod_S R\to \prod_S A^+$ is an isomorphism of $(R, A^+)$-bimodules, since $A^+$ is a finite $R$-module by integrality. In particular, since $S$ is finite, we obtain a natural isomorphism
+	$$\free {(A, R)_\blacksquare} S = A\otimes_R \prod_S R \to A \otimes_{A^+} \prod_S A^+ = \free{(A, A^+)_\blacksquare} S$$
+	of $(R, A)$-bimodules after application of $A\otimes_{A^+} -$ to the previous isomorphism. This construction is natural and hence passes to be above mentioned limit.
+\end{proof}
 
+This allows us to replace $R$ by e.g. its integral closure in $A$, showing that we essentially have a functor taking pairs $(A, A^+)$ (with $A$ a finitely generated $\Z$-algebra and an integrally closed, finitely generated subalgebra $A^+ \subseteq A$) to the derived category $D((A, A^+)_\blacksquare)$. 
 
+\begin{theorem}
+	Let $X$ be a discrete adic space. The assignment 
+		$$U=\Spa(A, A^+)\subseteq X \mapsto \inftyD((A, A^+)_\blacksquare)$$
+	defined on affinoid opens of $X$ extends to a sheaf of $\infty$-categories on $X$. Taking global sections defines an $\infty$-category $\inftyD((\struct X, \struct X^+)_\blacksquare)$ whose homotopy category is denoted $D((\struct X, \struct X^+)_\blacksquare)$.
+\end{theorem}
+\begin{proof}
+	% TODO
+\end{proof}
 
+\begin{definition}
+	Let $X$ be a scheme. Define a triangulated category 
+		$$D(\struct {X,\blacksquare})\ldef D((\struct{X^\ad}, \struct{X^\ad}^+)_\blacksquare)$$
+	associated to $X$. If $X=\Spec A$ then $X^\ad=\Spa(A, A)$ and $D(\struct{X,\blacksquare})=D(A_\blacksquare)$.
+\end{definition}
 
+% TODO: Discrete modules, ie quasi-coherent sheaves embedd fully faithfully in this category
 
-
-
+\begin{theorem}
+	Let $f\colon X\to \Spec R$ be a separated smooth map of finite type, of dimension $d$. Let $\canonical_{X/R}=\exterior^d \cotangent_{X/R}^1$ be the $d$the exterior power of the cotangent sheaf of $X$ over $R$. There is a canonical functor
+		$$f_!\colon D(\struct{X,\blacksquare}) \to D(R_\blacksquare)$$
+	that preserves compact objects and agrees with $\RightD\Gamma(X, -)$ in case $f$ is proper. There is a natural trace map
+		$$f_!\canonical_{X/R}[d] \to R$$
+	such that for all $C^\bullet\in D(\struct{X,\blacksquare})$ the natural map
+		$$\RightD\Hom_{\struct X}(C, \canonical_{X/R})[d] \to \RightD\Hom_R(f_!C^\bullet, R)$$
+	is an isomorphism.
+\end{theorem}

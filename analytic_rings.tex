@@ -1,10 +1,13 @@
 
 
-\section{Analytic rings \& Complete Modules}
+\section{Analytic rings \& Completeness}
+\label{section: analytic rings and completeness}
 
 % TODO: Dont really wanna use \phi^\ast here, just makes it less clear
 
 \begin{definition}[Pre-analytic rings]
+	\label{definition: pre-analytic rings}
+	
 	A \emph{pre-analytic ring} $\preAnaRing A$ is a triple $(\underlying A, \pfree A -, \eta)$, where $\underlying A$ is a condensed ring, called the \emph{underlying ring}, $\pfree A - \colon \ExtremallyDisconnectedSets \to \mod{\underlying A}$ is a functor preserving finite disjoint unions, called the \emph{free completion} and $\eta$ is a natural transformation, containing the datum of a morphism $\eta_S\colon \associated{S} \to \pfree A S$ of condensed sets for every $S\in \ExtremallyDisconnectedSets$.
 	
 	A \emph{map of pre-analytic rings} $\preAnaRing{A} \to \preAnaRing{B}$ is a map of underlying rings $\phi\colon \underlying A \to \underlying B$ together with a natural transformation $\pfree A - \Rightarrow \phi^\ast\pfree B -$ consisting of maps of $\underlying A$-modules, such that for all extremally disconnected $S$ the induced diagram
@@ -27,13 +30,31 @@
 		For some prime $p$ the pre-analytic ring $\Z_{p, \blacksquare}$ with underlying ring $\Z_p$ and free completion $S=\limit_i S_i \mapsto \Z_p[S]^\blacksquare \ldef \limit_i \Z_p[S_i]$ along with the natural map $S\to \Z_p[S]^\blacksquare$.
 		
 		\item
-		In general for any (finitely generated, discrete) $\Z$-algebra $A$ the pre-analytic ring $A_\blacksquare$ with underlying ring $A$ and free completion $S=\limit_i S_i \mapsto \limit_i A[S_i]$ along with the natural map $S\mapsto A_\blacksquare[S]$. This can readily be generalized for a general discrete or condensed ring $A$, but we will only need the finitely generated case.
+		In general for any (finitely generated, discrete) $\Z$-algebra $A$ the pre-analytic ring $A_\blacksquare$ with underlying ring $A$ and free completion $S=\limit_i S_i \mapsto \limit_i A[S_i]$ along with the natural map $S\mapsto A_\blacksquare[S]$.
 		
 		\item
 		For any discrete ring $A$ the pre-analytic ring $(A, \Z)_\blacksquare$ with underlying ring $A$ and free completion $S\mapsto \Z[S]_\blacksquare\otimes_\Z A$ and natural map $S\to \Z[S]_\blacksquare \otimes_\Z A$ induced by $S\to \Z[S]_\blacksquare$.
 		
 	\end{itemize}
 \end{example}
+
+
+% TODO: Some text
+\begin{definition}[The rings $A_\blacksquare$ and $(A, R)_\blacksquare$]
+	Let $A$ be a discrete $\Z$-algebra. Then the pre-analytic ring $A_\blacksquare$ has underlying ring $A$, free completion given by the assignment $S\mapsto \colimit_{A'\subseteq A} \free{A'_\blacksquare} S$, where the colimit runs over all finitely generated subalgebras $A'$ of $A$, and the natural maps $S\to \free {A_\blacksquare} S$ are induced by ...
+	
+	
+	Let $A$ be a $\Z$-algebra and $R\subseteq A$ any subalgebra. Define a pre-analytic ring $(A, R)_\blacksquare$ with underlying ring $A$ and free-completion
+	$$S\mapsto \colimit_{(A', R')\to (A, R)} A \otimes_{A'} \free {(A', R')_\blacksquare} S$$
+	where $(A', R')$ runs over all pairs of finitely generated $\Z$-algebras $R'\subseteq A'$ together a morphism $A'\to A$ that restricts to a morphism $R'\to R$. The morphism $S\to \free{(A, R)_\blacksquare} S$ of condensed sets, is the one induced by the morphisms $S\to \free{(A', R')_\blacksquare} S$ for all such pairs $(A', R')\to (A, R)$.
+	
+	Up to isomorphism (of pre-analytic rings), the underlying ring of $(A, R)_\blacksquare$ is $A$ itself. For an extremally disconnected $S$ we have
+	$$\free {(A, R)_\blacksquare} S = \colimit_{(A', R')\to (A, R)} A\otimes_{A'} \free {(A', R')_\blacksquare} S.$$
+	
+	% TODO: Maybe only do this for Huber pairs, or check out https://arxiv.org/pdf/2105.12591, Prop.2.11, 3.15, 3.16, 3.17
+\end{definition}
+
+
 
 \begin{definition}[Free and finitely free complete modules]
 	Let $\preAnaRing{A}$ be a pre-analytic ring. An $\underlying{A}$-module $M$ is called \emph{finitely-$\preAnaRing{A}$-free} if there is an isomorphism $M\cong \pfree A S$, for some extremally disconnected set $S$. If $M$ is a direct sum of finitely-$\preAnaRing{A}$-free modules, then $M$ is called \emph{$\preAnaRing{A}$-free}.
@@ -50,6 +71,8 @@
 \end{remark}
 
 \begin{definition}[Analytic rings]
+	\label{definition: analytic rings}
+	
 	A pre-analytic ring $\preAnaRing{A}$ is called \emph{analytic} if for any complex
 		$$C^\bullet = \left(\dots \to C^{-2} \to C^{-1} \to C^0 \to 0\right)$$
 	of $\preAnaRing{A}$-free modules and any extremally disconnected $S$ the induced morphism
@@ -142,96 +165,3 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 		which is the left derived functor of the scalar extension $\preAnaRing{B}\otimes_\preAnaRing{A}-$.
 	\end{enumerate}
 \end{proposition}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\subsection{The Underlying Machinery}
-
-% TODO: This should be in the appendix
-
-\begin{notation}
-	Throughout this subsection, let $\category A$ be a cocomplete abelian category that admits a subcategory $i\colon \category A_0 \subseteq \category A$ of compact projective generators. Furthermore let $F\colon \category A_0\to \category A$ be a functor equipped with a natural transformation $\eta\colon i\Rightarrow F$.
-\end{notation}
-
-\begin{definition}[$F$-Freeness]
-	An object $X\in\category A$ is called \emph{finitely $F$-free} if there is an isomorphism $X\cong F(G)$ for some $G\in\category A_0$. Furthermore $X$ is called \emph{$F$-free} if $X$ is isomorphic to a (not necessarily finite) direct sum of finitely $F$-free modules.
-\end{definition}
-
-\begin{definition}[$F$-Presentability]
-	An object $X\in\category A$ is called \emph{$F$-presentable} if there is an exact sequence
-		$$\bigoplus_{i\in I} F(G'_i) \to \bigoplus_{j\in J} F(G_j)\to X\to 0$$
-	presenting $X$ in $\category A$ via $F$-free modules. Write $\presentableMod F$ for the (full) subcategory of $\category A$ of $F$-presentable modules.
-\end{definition}
-
-\begin{definition}[$F$-Completeness]
-	An object $X\in\category A$ is called \emph{$F$-complete} if for any generator $G\in\category A_0$ the natural map
-		$$\Hom(F(G), X) \to \Hom(G, X)$$
-	induced by $\eta_G\colon G\to F(G)$ is an isomorphism. Write $\completeMod F$ for the (full) subcategory of $\category A$ of $F$-complete modules. Similarly a complex $C^\bullet \in \derived{\category A}$ is called \emph{$F$-complete} if for any generator $G\in\category A_0$ the induced map
-		$$\RightD\Hom(F(G), C^\bullet) \to \RightD\Hom(G, C^\bullet)$$
-	is an isomorphism. Write $\categoryname{D}_F(\category A)$ for the (full) subcategory of all $F$-complete complexes.
-\end{definition}
-
-\begin{lemma}[THE LEMMA]
-	\label{lemma: THE LEMMA}
-	% TODO: RHom only works if there is an internal Hom! What else is it supposed to be?? Maybe assume k-linear categories?
-	% TODO: Need to change the name and the label
-	Assume that any object $X\in\presentableMod{F}$ viewed as a complex concentrated in degree $0$ is $F$-complete, that is for any generator $G\in\category A_0$ the morphism
-		$$\RightD\Hom(F(G), X) \to \RightD\Hom(G, X)$$
-	is an isomorphism. Then the following properties hold true:
-	\begin{itemize}
-		\item
-		The category $\completeMod{F}$ is an abelian subcategory stable under all limits, colimits and extensions in $\category A$ and the objects $F(G)$ for $G\in\category A_0$ form a family of compact projective generators. The inclusion $\completeMod F\subseteq \category A$ admits a left-adjoint $\tilde F\colon \category A\to\completeMod{F}$ that is the unique colimit preserving extension of $F\colon \category A_0\to \category A$. Additionally $\presentableMod{F} = \completeMod{F}$, that is $F$-presentability and $F$-completeness agree.
-		
-		\item
-		Furthermore, the functor $\derived{\completeMod F}\to \derived{\category A}$ is fully faithful and identifies the derived category $\derived{\completeMod{F}}$ with $\categoryname{D}_F(\category A)$. A complex $C^\bullet\in\derived{\category A}$ lies in $\categoryname{D}_F(\category A)$ (\ie is $F$-complete) if and only if all $H^i(C^\bullet)\in\category A$ are $F$-complete. The inclusion
-			$$\derived{\completeMod{F}}\equiv\categoryname{D}_F(\category A) \to\derived{\category A}$$
-		admits a left-adjoint, which is given by left-derived functor of $\tilde F$.
-	\end{itemize}
-\end{lemma}
-\begin{proof}
-	% TODO.
-	Suppose $X=\limit_{i\in I} X_i \in\category A$ is a limit (in $\category A$) of objects $X_i\in\completeMod F$. Since for any generator $G\in\category A_0$, the functors $\Hom(F(G), -)$ and $\Hom(G, -)$ map limits to limits, we obtain the commutative square
-	\begin{center}
-		\begin{tikzcd}
-			\Hom(F(G), X) 						&\Hom(G, X)\\
-			 \limit_{i\in I} \Hom(F(G), X_i) 	&\limit_{i\in I}\Hom(G, X_i)
-			\ar[from=1-1, to=1-2]
-			\ar[from=1-1, to=2-1, "\sim", sloped]
-			\ar[from=1-2, to=2-2, "\sim", sloped]
-			\ar[from=2-1, to=2-2]
-		\end{tikzcd}
-	\end{center}
-	where the bottom morphism is an isomorphism by $F$-completeness of the $X_i$. Hence the top morphism is an isomorphism and $X$ is $F$-complete, so $\completeMod{F}$ is stable under limits in $\category A$.
-	
-	% TODO: Can we choose such a morphism by generation?? Set theoretic problems!
-	We will now show that $\completeMod{F}$ is complete under cokernels from $\category A$. For this let $f\colon X\to Y$ be any morphism in $\completeMod{F}$, we will show that the cokernel $\coKernel f$ in $\category A$ is $F$-complete. By generation, choose an epimorphism $p\colon \bigoplus_{i\in I} G_i \to Y$ with $G_i\in\category A_0$ for $i\in I$. Since $Y$ is $F$-complete we have that $\eta_{G_i}^\ast\colon\Hom(F(G_i), Y)\to \Hom(G_i, Y)$ is an isomorphism for each $i\in I$. Hence we obtain a morphism $p'\colon\bigoplus_{i\in I} F(G_i) \to Y$ for which $p = p'\circ (\eta_{G_i}^\ast)_{i\in I}$. Since $p$ was an epimorphism, so must be $p'$. Call $\widetilde Y\ldef \bigoplus_{i\in I}F(G_i)$. Then since $p'$ is an epimorphism, by lemma \cite[\href{https://stacks.math.columbia.edu/tag/08N4}{Tag 08N4}]{stacks-project}, the pullback square
-	\begin{center}
-		\begin{tikzcd}
-			\tilde X 	&\widetilde Y\\
-			X 			&Y
-			\ar[from=1-1, to=1-2, "\tilde f"]
-			\ar[from=1-1, to=2-1]
-			\ar[from=1-2, to=2-2, "p'"]
-			\ar[from=2-1, to=2-2, "f"]
-		\end{tikzcd}
-	\end{center}
-	is also a pushout. Hence by lemma \cite[\href{https://stacks.math.columbia.edu/tag/08N3}{Tag 08N3}]{stacks-project} the induced map $\coKernel{\tilde f}\to \coKernel f$ is an isomorphism. By replacing $f$ by $\tilde f$, we now assume without loss of generality that $Y$ is $F$-free. One can choose a similar epimorphism $q\colon\bigoplus_{j\in J}F(G'_j)\to X$ and argue that the cokernels of $f$ and $f\circ q$ agree (since $q$ is epic). Thus $X$ can be chosen $F$-free as well. Hence the cokernel is $F$-presentable so $F$-complete both as a complex concentrated in degree $0$ (by assumption) and as an object in $\category A$ (as $\RightD^0\Hom \cong \Hom$).
-	
-	In particular we now obtain $\presentableMod{F}=\completeMod{F}$, since on the one hand $\presentableMod{F}\subseteq\completeMod{F}$ by assumption and on the other hand, every $X\in \completeMod{F}$ can be realized as the cokernel of $0\to X$, which by the above argument is $F$-presentable.
-
-
-\end{proof}
-
-\begin{lemma}
-	% TODO: For the lemma we need $F$-completeness as a complex! Does this hold?
-	Suppose any complex
-		$$C^\bullet = \left(\dots \to C^{-2} \to C^{-1} \to C^0 \to 0\right) \in \derived{\category A}$$
-	of $F$-free modules is already $F$-complete, \ie for any generator $G\in\category A_0$ the induced $\RightD\Hom(F(G), C^\bullet) \to \RightD\Hom(G,C^\bullet)$ is an isomorphism. Then any $F$-presentable object viewed as a complex concentrated in degree $0$ is already $F$-complete and hence lemma \ref{lemma: THE LEMMA} applies.
-\end{lemma}
-\begin{proof}
-	% TODO
-\end{proof}
-
