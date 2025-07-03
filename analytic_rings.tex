@@ -38,24 +38,6 @@
 	\end{itemize}
 \end{example}
 
-
-% TODO: Some text
-\begin{definition}[The rings $A_\blacksquare$ and $(A, R)_\blacksquare$]
-	Let $A$ be a discrete $\Z$-algebra. Then the pre-analytic ring $A_\blacksquare$ has underlying ring $A$, free completion given by the assignment $S\mapsto \colimit_{A'\subseteq A} \free{A'_\blacksquare} S$, where the colimit runs over all finitely generated subalgebras $A'$ of $A$, and the natural maps $S\to \free {A_\blacksquare} S$ are induced by ...
-	
-	
-	Let $A$ be a $\Z$-algebra and $R\subseteq A$ any subalgebra. Define a pre-analytic ring $(A, R)_\blacksquare$ with underlying ring $A$ and free-completion
-	$$S\mapsto \colimit_{(A', R')\to (A, R)} A \otimes_{A'} \free {(A', R')_\blacksquare} S$$
-	where $(A', R')$ runs over all pairs of finitely generated $\Z$-algebras $R'\subseteq A'$ together a morphism $A'\to A$ that restricts to a morphism $R'\to R$. The morphism $S\to \free{(A, R)_\blacksquare} S$ of condensed sets, is the one induced by the morphisms $S\to \free{(A', R')_\blacksquare} S$ for all such pairs $(A', R')\to (A, R)$.
-	
-	Up to isomorphism (of pre-analytic rings), the underlying ring of $(A, R)_\blacksquare$ is $A$ itself. For an extremally disconnected $S$ we have
-	$$\free {(A, R)_\blacksquare} S = \colimit_{(A', R')\to (A, R)} A\otimes_{A'} \free {(A', R')_\blacksquare} S.$$
-	
-	% TODO: Maybe only do this for Huber pairs, or check out https://arxiv.org/pdf/2105.12591, Prop.2.11, 3.15, 3.16, 3.17
-\end{definition}
-
-
-
 \begin{definition}[Free and finitely free complete modules]
 	Let $\preAnaRing{A}$ be a pre-analytic ring. An $\underlying{A}$-module $M$ is called \emph{finitely-$\preAnaRing{A}$-free} if there is an isomorphism $M\cong \pfree A S$, for some extremally disconnected set $S$. If $M$ is a direct sum of finitely-$\preAnaRing{A}$-free modules, then $M$ is called \emph{$\preAnaRing{A}$-free}.
 \end{definition}
@@ -165,3 +147,39 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 		which is the left derived functor of the scalar extension $\preAnaRing{B}\otimes_\preAnaRing{A}-$.
 	\end{enumerate}
 \end{proposition}
+
+Let us now introduce the two classes of analytic rings, that we will need in this thesis. Recall that for a finitely generated $\Z$-algebra $A$ and for some morphism $R\to A$ of finitely generated $\Z$-algebras we introduced the pre-analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$. We will need to generalize their construction to the non-finitely generated case. The general pre-analytic ring $A_\blacksquare$ is introduced in
+\begin{definition}[The pre-analytic ring $A_\blacksquare$]
+	\label{definition: absolute pre-analytic ring non fg}
+	% TODO: Should distinguish the fg case notationally. This is a bit unclean
+	
+	Let $A$ be a discrete $\Z$-algebra. Define a pre-analytic ring $A_\blacksquare$ with underlying ring $A$, free completion given by the assignment $S\mapsto \colimit_{A'\subseteq A} \free{A'_\blacksquare} S$, where the colimit runs over all finitely generated subalgebras $A'$ of $A$, and natural maps $S\to \free {A_\blacksquare} S$ given as follows: Suppose $S=\limit_{i\in I} S_i$ where all $S_i$ are finite and discrete, so by definition
+	$$\free{A_\blacksquare} S = \colimit_{A'\subseteq A} \free{A'_\blacksquare}{S_i}=\colimit_{A'\subseteq A} \limit_{i\in I} \free{A'}{S_i}.$$
+	Observe that there is a natural (in both $i\in I$ and $A'\subseteq A$) inclusion $S_i\to \free {A'}{S_i}$. This map of diagrams then extends to a map
+	$$S \cong \colimit_{A'\subseteq A} S = \colimit_{A'\subseteq A} \limit_{i\in I} S_i \to \colimit_{A'\subseteq A} \limit_{i\in I} \free{A'}{S_i} = \free{A_\blacksquare} S,$$
+	by functoriality of $\colimit$ and $\limit$, giving the desired natural morphism $S\to \free{A_\blacksquare} S$.
+	% TODO: Once I is chosen functorially in S this makes everything natural
+\end{definition}
+
+\begin{remark}
+	Suppose that in the setting of definition \ref{definition: absolute pre-analytic ring non fg} the $\Z$-algebra $A$ is a finitely generated. Then clearly $A'\ldef A$ is cofinal in the partially ordered indexing set of the colimit, ensuring that the natural map
+		$$\free{A_\blacksquare^{\text{old}}} S \cong \colimit_{A' = A} \free{A'_\blacksquare} S \to \colimit_{A'\subseteq A} \free{A'_\blacksquare} S \rdef \free{A_\blacksquare} S$$
+	is an isomorphism, recovering the definition of the finitely generated case.
+\end{remark}
+
+Using \ref{definition: absolute pre-analytic ring non fg} we can now construct the relative version. This is
+\begin{definition}[The pre-analytic ring $(A, R)_\blacksquare$]
+	\label{definition: relative pre-analytic ring non fg}
+	
+	Let $R\to A$ be a morphism of $\Z$ algebras. Define a pre-analytic ring $(A, R)_\blacksquare$ with underlying ring $A$, free-completion
+		$$S\mapsto A\otimes_R  \free{R_\blacksquare} S$$
+	and natural maps $S\to \free{(A, R)_\blacksquare} S$ induced by the maps $S\to \free{R_\blacksquare} S$.
+	
+\end{definition}
+
+\begin{proposition}[Analyticity]
+	The rings $A_\blacksquare$ and $(A, R)_\blacksquare$ from definition \ref{definition: absolute pre-analytic ring non fg} and \ref{definition: relative pre-analytic ring non fg} respectively are analytic.
+\end{proposition}
+\begin{proof}
+	% TODO: check out https://arxiv.org/pdf/2105.12591, Prop.2.11, 3.15, 3.16, 3.17
+\end{proof}

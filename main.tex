@@ -209,7 +209,7 @@
 % CATEGORY SCHEMAS
 \newcommand{\op}{{\mathrm{op}}}
 \newcommand{\Overcategory}[2]{{#1\categoryname{/}#2}}
-\newcommand{\functorCategory}[2]{{\operatorname{Func}\left(#1, #2\right)}}
+\newcommand{\functorCategory}[2]{{\operatorname{Func}\left(#1, #2\right)}}  % TODO: Fix the left(right) spacing!
 
 \newcommand{\preSheavesSymbol}{{\categoryname{PSh}}}
 \newcommand{\sheavesSymbol}{{\categoryname{Sh}}}
@@ -254,9 +254,9 @@
 % SITES AND SITE SPECIFIC COMMANDS
 \newcommand{\site}[1]{{\categoryname{#1}}}
 	
-\newcommand{\Covers}[1]{{\operatorname{Cov}(#1)}}
+\newcommand{\covers}[1]{{\operatorname{Cov}(#1)}}
 
-\newcommand{\Open}[1]{{\categoryname{Ouv}(#1)}}
+\newcommand{\open}[1]{{\categoryname{Ouv}(#1)}}
 \newcommand{\etalesite}[1]{{{#1}_{\text{ét}}}}
 \newcommand{\proetalesite}[1]{{{#1}_{\text{pro-ét}}}}
 
@@ -447,17 +447,30 @@
 %	\newpage
 %	\include{roadmap.tex}
 
+	% New roadmap:
+	% 1. Condensed Sets (topology, sites, definition, small sheaves)
+	% 2. Condensed Algebra (modules over sites, definition)
+	% 3. Interlude on topology (eg sheaf cohomology)
+	% 4. Analytic rings and completeness
+	% 4.5 infty-stuff? Maybe just appendix
+	% 5. Duality
+
 	\newpage
+	\section{Sites, Sheaves, Topoi \& Condensed Sets}
+	\label{section: sites, sheaves, topoi and condensed sets}
+	
+	As mentioned before, condensed sets will be modeled by sheaves on the site $\ProFiniteSpaces$ of profinite spaces. To understand what this means we will introduce the basics of the very general theory of sites and sheaves in subsection \ref{subsection: sites and sheaves}. This will lead us to investigate general categories of sheaves, so called topoi, in subsection \ref{subsection: topoi}. Afterwards, in subsection \ref{subsection: condensed sets}, we will start to develop the theory of condensed sets and how they relate to traditional topological spaces.
+	
 	\include{sites.tex}
+	\newpage
+	\include{condensed.tex}
+	
 	
 	\newpage
 	\include{rings_and_modules.tex}
 
 	\newpage
 	\include{schemes_and_duality.tex}
-	
-	\newpage
-	\include{condensed.tex}
 	
 	\newpage
 	\include{analytic_rings.tex}
