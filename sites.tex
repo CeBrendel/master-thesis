@@ -236,10 +236,14 @@ We now obtain the desired result which formalizes the idea, that giving a sheaf 
 
 % TODO: morphisms of pretopoi
 
-% We will later be in a setting of non-small (not even essentially small) sites. In such a case it is dangerous to consider the full category of sheaves, since there is no guarantee that it is locally small. Indeed given two sheaves, morphisms between them are natural transformation -- these are collections of morphisms (the components of the transformation) indexed by the objects of the site in question! This is a priori a large amount of data! If one imposes certain regularity on the two sheaves, then one can biject this data to a set, giving local smallness for a subcategory of such sheaves. Condensed sets will turn out precisely to be such regular sheaves! It turns out however, that the category $\Condensed{\Set}$ of condensed sets will not be a topos! It satisfies all but one of Giraud's axioms: It does not admit a generator! Instead there is a whole class of generators!
+As mentioned in remark \ref{remark: giraud's theorem}, we will need to study the notion of generation. When defining condensed sets, we will need to work with sheaves on a large site. On such a site however, it is dangerous to consider the full category of sheaves, since there is no guarantee that it is locally small: For two given sheaves, morphisms between them are natural transformations -- these are collections of morphisms (the components of the transformation) indexed by the objects of the site in question! This is a priori a large amount of data! Indeed the full category of sheaves on a large site in general is not topos!
 
-One might be interested in recovering a sheaf from stalks. Consider a topological space $X$ and some point $x\in X$. The inclusion $\ast \to X$ of the point induces a morphism of sites $i\colon\open{\ast} \to \open{X}$ which in turn induces a morphism of topoi $$\Set \iso \Sheaves{\ast}{\Set} \xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{X}{\Set}.$$
-Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ determines the stalk of $\sheaf F$ at $x$. Recall that a morphism $f\colon \sheaf F\to\sheaf F'$ is an isomorphism if and only if $f_x\colon \sheaf F_x\to\sheaf F'_x$ is an isomorphism for all $x\in X$. While in general this will not be quite true, it is still instructive to consider points and stalks for a general topos. This is the content of the following
+If one imposes certain regularity on the two sheaves, then one can biject morphisms between two such regular sheaves to a set. Hence the full subcategory of such regular sheaves turns out to be locally small a posteriori. Condensed sets will turn out precisely to be such regular sheaves!
+
+The question now remains: What are the properties of this new category of sheaves? It turns out that for the category of condensed sets the answer is rather satisfactory! It satisfies all but one of Giraud's axioms: It does not admit a set of generator, but instead there is a proper class of them! Such a category will be called a \emph{pretopos}. 
+
+Let us now work towards the notion of generation. A natural starting point is the theory of stalks. Recall that for any point $x$ of a topological space $X$, one obtains the stalk $(-)_x\colon \Sheaves{X}\Set\to \Set$. Let us model this in the setting of topoi. The inclusion $\ast \to X$ of the point induces a morphism of sites $i\colon\open{\ast} \to \open{X}$ which in turn induces a morphism of topoi $$\Set \iso \Sheaves{\ast}{\Set} \xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{X}{\Set}.$$
+Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ recovers the stalk of $\sheaf F$ at $x$. Such a geometric morphism will be called a point of the topos. Recall that a morphism $f\colon \sheaf F\to\sheaf F'$ is an isomorphism if and only if $f_x\colon \sheaf F_x\to\sheaf F'_x$ is an isomorphism for all points $x\in X$. While in a general topos this will not be true, it is still instructive to consider points and stalks for a general topos. This is the content of the following
 \begin{definition}[(Having enough) points in a topos]
 	Let $\category T$ be a topos. A \emph{point} $x=(x^{-1}, x_\ast)$ of $\category T$ is a geometric morphism
 		$$\Set\iso \Sheaves \ast \Set \xleftrightarrows{x^{-1}}{x_\ast}\category T.$$
@@ -250,14 +254,16 @@ Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ determines the stalk
 % TODO: Check http://sinhp.github.io/scribbling/22-11-2017-a-topos-without-points for an example of a topos without enough points
 
 
-
-% TODO: What about ProFin(_k)?
-A general topos might not have enough points, or those points are very inexplicit and hard to work with. An alternative to points and stalks for distinguishing parallel morphisms is given by \emph{generating classes}. Consider the following
+A general topos might not have enough points, or those points are very inexplicit and hard to work with. The idea of considering functors that \emph{jointly} give information about the category in question is however a fruitful approach on even a general category. For this we will ask for a collection of objects $G$ such that the functors $\Hom(G, -)$ are jointly faithful. This leads to the following
 \begin{definition}[Generation]
 	\label{definition: generation}
 	
 	Let $\category C$ be a category. A class $\mathcal G$ of objects of $\category C$ is called \emph{generating}, if for any parallel pair of morphisms $f,g \colon X\to Y$ in $\category C$ there is a set $\mathcal G'\subseteq \mathcal G$, such that if for any $h\colon G\to X$ with $G\in\mathcal G'$ the two morphisms $f\circ h = g\circ h$ agree, we already have $f=g$.
 \end{definition}
+
+\begin{remark}
+	Suppose that $\category C$ is a category and $\mathcal G$ a generating class of $\category C$. Much like stalks this generating class can make statements about a morphism $f\colon X\to Y$ being an isomorphism. Indeed suppose we have a candidate morphism $g\colon Y\to X$ that we suspect is an inverse of $f$. This can be reformulated as asking the two questions $\id_X \overset{?}= g\circ f$ and $\id_Y\overset ? = f\circ g$, which can be answered using the generating class $\mathcal G$. Indeed by checking $(\id_X)_\ast\overset ? = (g\circ f)_\ast \colon \Hom(G, X)\to \Hom(G, X)$ and $(\id_Y)\overset ? = (f\circ g)_\ast\colon \Hom(G, Y)\to\Hom(G, Y)$ for any $G\in\mathcal G'$ in some suitable set $\mathcal G'\subseteq \mathcal G$, we can answer these two questions!
+\end{remark}
 
 In case the category in question carries more structure, definition \ref{definition: generation} can be reformulated in a manner of ways. One such reformulation if given in the following
 \begin{lemma}[Generating sets in abelian categories]
@@ -275,17 +281,9 @@ In case the category in question carries more structure, definition \ref{definit
 		\item
 		\label{generating sets in abelian categories: presentable}
 		Every object can be realized as a coequalizer of a pair of morphisms between small direct sums of objects in $\mathcal G$.
-		
-		
-%		\item
-%		\label{generating sets in abelian categories: ii}
-%		Every non-zero object $X\in\category A$ admits a non-zero morphism from an object of $\mathcal G$.
 	\end{enumerate}
 \end{lemma}
 \begin{proof}
-%	\ref{generating sets in abelian categories: i} $\Rightarrow$ \ref{generating sets in abelian categories: ii}:\newline
-%	Suppose $\mathcal G$ is a generating class. If $\mathcal A\equiv 0$ there is nothing to show, hence assume $\mathcal A$ non-trivial. Take $X\in\category A$ any non-zero object and suppose. Suppose for every $G\in \mathcal G$ every morphism $G\to X$ is the zero-morphism. Consider the pair of parallel morphism $\id, 0\colon X\to X$. Then for any $e\colon G\to X$ with $G\in\mathcal G$ we have by assumption $e=0$, so $\id_X \circ e  = e = 0 = 0\circ e$. Since $\mathcal G$ is generating this implies $\id_X = 0$ which contradicts that $X$ is non-zero. Hence there must exists some non-zero $e\colon G\to X$ from some $G\in\mathcal G$.
-
 	\ref{generating sets in abelian categories: i} $\Rightarrow$ \ref{generating sets in abelian categories: epi}:\newline
 	Take a set $\mathcal G'\subseteq \mathcal G$ as in definition \ref{definition: generation}. Consider the morphism $p\colon \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$. We claim that this is an epimorphism. Indeed if $f,g\colon X\to Y$ is a pair of parallel morphism in $\category A$ for which $f\circ p = g\circ p$, then also $f\circ h = g\circ h$ for any $h\colon G\to X$ with $G\in\mathcal G'$ since $h$ admits a factorization $G\to \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$ by definition of the direct sum. Thus by choice of $\mathcal G'$, we must have $f=g$. Since $f$ and $g$ were arbitrary, $p$ must be epic.
 	
@@ -312,13 +310,11 @@ In case the category in question carries more structure, definition \ref{definit
 	with exact rows and induced map $\coKernel q\to X$ by the universal property of $\coKernel q$ since $p \circ q = 0$. Hence by the 5-lemma, this induced map is an isomorphism, \ie $X$ is a cokernel of $q$.
 	
 	\ref{generating sets in abelian categories: presentable} $\Rightarrow$ \ref{generating sets in abelian categories: epi}:\newline
-	Clear.
-	
-%	\ref{generating sets in abelian categories: presentable} $\Rightarrow$ \ref{generating sets in abelian categories: i}:\newline
-	
-	
+	Clear since any coequalizer is just a cokernel of the difference of the two morphisms in question.
 \end{proof}
 
+% TODO: HEREEEE
+% -------------------------------------------------------------------
 \begin{definition}[Regular projectivity \& compactness]
 	\label{definition: regular projectivity and compactness}
 	Let $\category T$ be a cocomplete category and $P\in \category T$. Then $P$ is called
