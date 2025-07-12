@@ -1,21 +1,40 @@
  
 \section*{Introduction: Why work with condensed mathematics?}
+
+The content of this thesis will be two-fold.
+
+% TODO: Maybe talk about sheaf cohomology
+Initially we will focus purely on the theory of condensed mathematics. In section \ref{section: sites, sheaves, topoi and condensed set} we will introduce the necessary  background needed to define condensed sets and to state the formal properties their category possesses. In particular we will see how condensed sets generalize (good) topological spaces. In section \ref{section: rings, modules, condensed algebraic structures and cohomology} the interplay between condensed sets and algebra is established -- one of the motivating drives that led Clausen and Scholze to introduce condensed mathematics. In section \ref{section: analytic rings and completeness} analytic rings and their associated notion of complete module are introduced. They will play a major part in proving the duality theorem in the second part of the thesis, but have vast applications outside of \quote{traditional algebraic geometry}. For example, Clausen and Scholze introduce in their \cite[Lectures on Analytic Geometry]{analyticdotpdf} a special (class of) analytic rings, whose associated complete modules provide a well-rounded notion of topological vector space in functional analysis. To cite them in the introduction of said lecture notes:
+
+\emphquote{The goal of this course is to launch a new attack, turning functional analysis into a branch of commutative algebra, and various types of analytic geometry (like manifolds) into algebraic geometry.}
+
+We will however not cover this quite ambitious aspect of condensed mathematics and instead restrict ourselves to that part of the theory of analytic rings which is needed to prove the duality theorem later on. Overall, the first part of thesis aims to establish a well-rounded picture of the theory of condensed mathematics and tries to show what can be gained \emph{theoretically} from working with condensed mathematics.
+
+% TODO: Maybe only in the smooth case
+Then in the second part of the thesis we will see an application of the theory. We will be able to reprove coherent duality from the perspective of condensed mathematics. In particular we will obtain a new representation of the infamous dualizing complex of the duality theorem, in terms of \emph{functions near the boundary of a scheme}. Classically, in the projective case, one chooses an embedding into projective space and proves duality there by hand, then pulling back the result -- this is for example the approach taken in Hartshorne's \emph{Algebraic Geometry} \cite[Chap. III. §7.1 and §7.6]{algebraic-geometry} when proving Serre duality. This, to some degree, obfuscates \eg the naturality of the associated trace map. To remedy this, one (and of course originally Grothendieck) adopts a top-down approach that aims to construct for any morphism of schemes $f\colon X\to Y$ a certain functor $f^!$, called the \emph{exceptional inverse image}. This functor is defined as the right adjoint to some functor $f_!$, called the \emph{exceptional direct image}. However in the traditional setting, while $f_!$ exists, $f^!$ does not without further assumptions. Indeed in this approach, the main work in proving coherent duality consists of showing the existence of $f^!$ in case that $f$ is proper. 
+
+For relief we turn to Clausen and Scholze. Using condensed techniques we will define an alternative functor $f_!$ which does not have an analogue in the traditional setting. Furthermore, without many additional assumptions, this functor admits a adjoint $f^!$. In fact one can construct a whole so-called \emph{$6$-functor formalism}. Then in the case that $f$ is proper we obtain $f_!=\RightD f_\ast$ and the duality theorem follows. We will see that the definition of $f_!$ makes critical use of condensed mathematics! To cite Clausen and Scholze at the end of \cite[Chap. XI]{condenseddotpdf}:
+
+\emphquote{Thus, modulo establishing the formalism and checking various abstract results, this gives a proof of the finiteness of coherent cohomology and Grothendieck duality where the only computation one has to do is for $\A^1$.}
+
+Hence condensed mathematics reduces the problem (almost by formalities) to $\A^1$ where the result is very easily checked using simple commutative algebra.
+% TODO: Is it really that simple?
  
-The basic question motivating condensed mathematics is:
+For the remainder of the introduction, let us investigate the basic question motivating condensed mathematics:
 \begin{center}
-\glqq{}How to do algebra when the algebraic objects carry a topology?\grqq{}
+	\emphquote{How to do algebra when the algebraic objects carry a topology?}
 \end{center}
  
-This question often arises naturally. We list a few scenarios given by Scholze, where the underlying topology of objects is an integral part of the theory.
+This question often arises naturally. We list a few scenarios given by Clausen and Scholze, where the underlying topology of objects is an integral part of the theory.
 \begin{enumerate}
 	\item
-	The Representation theory of topological groups, \eg matrix groups over $\R$ or $\adicsQ p$, where we might be interested in representations given by a continuous action on a Banach space or more generally a topological vector space.
+	The representation theory of topological groups, \eg matrix groups over $\R$ or $\adicsQ p$, where we might be interested in representations given by a continuous action on a Banach space or more generally a topological vector space.
 	
 	\item 
 	Algebraic/analytic geometry over topological fields such as again $\R$ or $\adicsQ p$.
 	
 	\item
-	Constructing cohomological theories explicitly incorporating and respecting the underlying topology, \eg Tate's continuous group cohomology:
+	Constructing cohomological theories, explicitly incorporating and respecting the underlying topology, \eg Tate's continuous group cohomology:
 	
 	For a topological group $G$ acting continuously on a topological abelian group $M$, one can construct a complex $C^\bullet(G, M)$ given by $\Hom_\Top(G^n, M)$ in degree $n\ge 0$, yielding cohomology groups $H^n(G, M) \ldef H^n(C^\bullet(G, M))$.
 \end{enumerate}
@@ -28,43 +47,28 @@ While in many cases solutions have been found to work with this extra structure,
 	This is certainly not an isomorphism, yet its kernel and cokernel in $\TopAb$ are trivial -- this is impossible in an abelian category. Hence if we wish to have an ambient abelian category, we would need to alter kernel and cokernel in such a way to explain the failure of being an isomorphism.
 	
 	\item
-	Base changes and tensor products do not generalize well to the topological setting. If $A\to B$ is a morphism of topological $R$ algebras it is in general not clear how to construct a good base change $M\otimes_A^\text{top} B$ of a topological $A$-module $M$. The implications are manifold, \eg in the context of geometry over topological fields, a theory of (quasi)coherent sheaves lacks a base change. Similarly in representation theory if one would like to consider some topological analogue of a $p$-modular system $(F, \mathcal O, k)$, the associated functor of $p$-modular reduction (sending topological modules in characteristic $0$ to topological modules in characteristic $p$) should be a base change along $\mathcal O \twoheadrightarrow \mathcal O/\mathfrak m = k$.
+	Base changes and tensor products do not generalize well to the topological setting. If $A\to B$ is a morphism of topological $R$ algebras it is in general not clear how to construct a good base change $M\otimes_A^\text{top} B$ of a topological $A$-module $M$. The implications are manifold, \eg in the context of geometry, a theory of topological (quasi)coherent sheaves lacks a base change. Similarly in representation theory if one would like to consider some topological analogue of a $p$-modular system $(F, \mathcal O, k)$, the associated functor of $p$-modular reduction (sending topological modules in characteristic $0$ to topological modules in characteristic $p$) should be a base change along $\mathcal O \twoheadrightarrow \mathcal O/\mathfrak m = k$.
 	
 	\item 
 	Very natural definitions of (co)homology fail to produce satisfactory theories, \ie topological structure does not mix well with the standard theory of derived categories. In \eg Tate's continuous group cohomology a short exact sequence of topological modules fails to produce a long exact sequence in cohomology. Hence the theory does not produce a $\delta$-functor in the sense of Grothendieck and many important homological tools expected from such a theory fail (for example dimensional shifting arguments).
 \end{enumerate}
  
-How do we deal with these problems? Consider for example the category $\TopAb$ of topological abelian groups which turned out to be not abelian. To remedy this, we will see, that we can pass into bigger, well-behaved and abelian category $\Condensed{\Ab}$ -- the category of condensed abelian groups. Similarly for any sufficiently nice category $\category C$ one can construct the category $\Condensed{\category C}$ of condensed objects. The precise construction of these larger categories is however rather technical and initially very surprising.
+How do we deal with these problems? Consider for example the category $\TopAb$ of topological abelian groups which we saw to not be abelian. To remedy this, we will see, that we can pass into a bigger, well-behaved and abelian category $\condensedAb$ -- the category of condensed abelian groups. Similarly for any sufficiently nice category $\category C$ one can construct a category $\condensed{\category C}$ of condensed objects. The precise construction of these larger categories is however rather technical and initially very surprising.
 
 Roughly speaking, Clausen and Scholze introduce condensed objects in a category $\category C$ as (special) $\category C$-valued sheaves on the \emph{pro-étale site} $\proetalesite{\ast}$ of a point. This site is a variant of the well known étale site on a scheme, where loosely speaking the étale condition on affine morphisms is relaxed to a pro-étale condition, that is we consider cofiltered limits of pro-étale morphisms instead (\confer construction \ref{Construction: Pro-categories} for a formalization of pro-categories).
 
 The pro-étale site was originally introduced by Bhatt and Scholze in \cite{bhatt2014proetaletopologyschemes} to give a new definition of the derived category of constructible $\ell$-adic sheaves.
 
-In this text however, only the pro-étale site of a point will be of interest. It turns out, this site can equivalently given by the site of profinite sets with finite, jointly surjective families of continuous maps as coverings. Calling this site $\ProFiniteSpaces$ and returning to the example of $\TopAb$, we obtain a Yoneda-like functor
+In this text however, only the pro-étale site of a point will be of interest. It turns out, this site can equivalently given by the site of profinite sets with finite, jointly surjective families of continuous maps as coverings. Calling this site $\proFiniteSets$ and returning to the example of $\TopAb$, we obtain a Yoneda-like functor
 \begin{align*}
-	\TopAb &\to \Sheaves{\ProFiniteSpaces}{\Ab},\\
-	X&\mapsto \eHom_\Top(-, X).
+	\TopAb &\longrightarrow \Sheaves{\proFiniteSets}{\Ab},\\
+	X&\longmapsto \eHom_\Top(-, X).
 \end{align*}
-Since we are considering sheaves only on the site of profinite spaces (vs say all topological spaces), we cannot expect that this functor (contrary to the standard Yoneda embedding) is fully faithful. Rather we can only hope to distinguish spaces whose topology is generated by profinite spaces. As any compact Hausdorff space is a quotient of a profinite space, it turns out that we are dealing with the well known class of \emph{compactly generated spaces}, \ie those spaces whose topology can be characterized in terms of continuous images of compact Hausdorff spaces. This will be spelled out somewhere: \ref{blabla}. %TODO: Reference for CHaus as quotients of ProFin.
-Indeed the above functor restricts to a fully faithful inclusion
-$$\{X\in \TopAb \colon X\text{ is compactly generated}\} \to \Condensed{\Ab}$$
-by \ref{blabla} % TODO reference the later proposition
+Since we are considering sheaves only on the site of profinite spaces (vs say all topological spaces), we cannot expect this functor (contrary to the standard Yoneda embedding) to be fully faithful. Rather we can only hope to distinguish spaces whose topology is generated by profinite spaces. As any compact Hausdorff space is a quotient of a profinite space, it turns out that these spaces precisely form the well known class of \emph{compactly generated spaces}, \ie those spaces whose topology can be characterized in terms of continuous images of compact Hausdorff spaces. We will see, that indeed the above functor restricts to a fully faithful inclusion
+$$\{X\in \TopAb \colon X\text{ is compactly generated}\} \to \condensed{\Ab}$$
+by \ref{blabla}. % TODO reference the later proposition
+
+Furthermore one can even argue that we would not even want this functor to be fully faithful, akin to the usual convention of restricting to \emph{good} topological spaces where we are interested in \eg homotopy theory or geometry. A general Yoneda embedding would retain too much of the nastiness of \emph{general} topological spaces (in which one is seldomly interested in anyways). Indeed, much of the strength of condensed mathematics actually stems from this restricted view. Why that is the case will become clear in subsection \ref{subsection: condensed sets}.
 
 
-
-
-
-% TODO: Reference algebraic structures https://stacks.math.columbia.edu/tag/007L for algebraic structures and forgetful functors thereof!
  
-% TODO: the commented out part:
-%Suppose we are in the setting where we have a category $\category T$ with a faithful functor $\category T\to\Top$ which reflects isomorphisms. This is supposed to model some algebraic structure on topological spaces, \eg topological abelian rings or groups for which morphisms behave nicely. That is two morphisms can be distinguished by their underlying continuous map and a morphism is an isomorphism if the underlying map is a homeomorphism.
-% 
-%Recall that we have the Yoneda embedding
-%\begin{align*}
-%	\yoneda\colon \Top &\to \Presheaves{\Top}{\Set},\\ X &\mapsto \Hom_\Top(-, X)
-%\end{align*}
-%which realizes $\Top$ as a certain full subcategory of a presheaf category. Now $\Top$ carries a natural Grothendieck topology given by finite families of jointly surjective continuous maps. That is families $(f_i\colon U_i \to U)_{i\in I}$ where $I$ is finite and $\bigcup_{i\in I} f_i(U_i) = U$. Hence one can ask if $\Hom_\Top(-, X)$ already is a sheaf with respect to that topology.
-%$$\yoneda\colon \category T \to \Sheaves{\category T}{\Set}.$$
-%% TODO: Don't use subcanonical but rather that we are really dealing with continuous functions, hence everything is sheafy. THen say "in general this is the property of being subcanonical, here is a reference".
-%This is the case precisely if the topology on $\category T$ is subcanonical. Hence such a site can be realized as a full subcategory of a sheaf category.
-% 

@@ -154,6 +154,8 @@
 \newcommand{\eg}{e.\,g.\ }
 \newcommand{\confer}{cf.\ }
 \newcommand{\naive}{na\"ive\ }
+\renewcommand{\quote}[1]{\glqq{}#1\grqq{}}  % TODO: Maybe use grqq twice. Like this its very German
+\newcommand{\emphquote}[1]{\emph{\quote{#1}}}
 %\newcommand{\coolquotes}[1]{{\frqq #1\flqq\,}} % french quotes
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -244,7 +246,7 @@
 \newcommand{\homotopyLimit}{{\mathrm{h}\!\limit}}
 \newcommand{\homotopyColimit}{{\mathrm{h}\!\colimit}}
 
-\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\equalizer}{Eq}
 %\DeclareMathOperator{\CoEq}{CoEq}
 \DeclareMathOperator{\kernel}{Ker}
 \DeclareMathOperator{\coKernel}{CoKer}
@@ -263,17 +265,21 @@
 \newcommand{\CHaus}{{\categoryname{CHaus}}}
 \newcommand{\boundedCHaus}[1]{{\CHaus_{#1}}}
 
-\newcommand{\ProFiniteSpaces}{\categoryname{ProFin}}
-\newcommand{\boundedProFiniteSpaces}[1]{\ProFiniteSpaces_{#1}}
+\newcommand{\proFiniteSets}{\categoryname{ProFin}}
+\newcommand{\boundedProFiniteSets}[1]{\proFiniteSets_{#1}}
 
-\newcommand{\ExtremallyDisconnectedSets}{\categoryname{ExDisc}}
-\newcommand{\boundedExtremallyDisconnectedSets}[1]{\ExtremallyDisconnectedSets_{#1}}
+\newcommand{\extremallyDisconnectedSets}{\categoryname{ExDisc}}
+\newcommand{\boundedExtremallyDisconnectedSets}[1]{\extremallyDisconnectedSets_{#1}}
 
 % CONDENSED
-\newcommand{\CondensedSymbol}{{\categoryname{Cond}}}
-\newcommand{\boundedCondensed}[2]{{\CondensedSymbol_{#1}(#2)}}
+\newcommand{\condensedSymbol}{{\categoryname{Cond}}}
+\newcommand{\boundedCondensed}[2]{{\condensedSymbol_{#1}(#2)}}
+\newcommand{\boundedCondensedSets}[1]{{\condensedSymbol\Set_{#1}}}
 \newcommand{\associated}[1]{\underline{#1}}
-\newcommand{\Condensed}[1]{{\CondensedSymbol(#1)}}
+\newcommand{\condensed}[1]{{\condensedSymbol(#1)}}
+\newcommand{\condensedSets}{{\condensedSymbol\Set}}
+\newcommand{\condensedAb}{{\condensedSymbol\Ab}}
+\newcommand{\topologizedUnderlying}[1]{{#1(\ast)_\mathrm{top}}}
 \newcommand{\enlargementsymbol}[2]{{#1\rightsquigarrow #2}}
 
 % SHEAF SPECIFIC COMMANDS
@@ -404,9 +410,9 @@
 % : instead of $\colon$
 % covering instead of cover	
 % preanalytic instead of pre-analytic
-
-% TODO: proper quotes. \glqq and \grqq are weird. Maybe wrap in a newcommand
-% TODO: proper \left\right by removing the automatically generated atom.
+% so called instead of so-called (and similar things where - should be consistent)
+% 's for possessives
+% proper \left\right by removing the automatically generated atom. (also search for usages)
 
 \begin{document}
 	
@@ -425,10 +431,11 @@
 		\vspace{0.8cm}
 		
 		% \includegraphics[width=0.4\textwidth]{TUK_LOGO_RGB.png}
+		\includegraphics[width=0.8\textwidth]{vorsicht_funktor.png}
 		
 		\vspace{0.8cm}
 		
-		Fachbereich Mathematik\\
+		Department of Mathematics\\
 		Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau\\ \vspace{1cm}
 		
 %		I would like to thank Felix.
@@ -450,21 +457,18 @@
 	% New roadmap:
 	% 1. Condensed Sets (topology, sites, definition, small sheaves)
 	% 2. Condensed Algebra (modules over sites, definition)
-	% 3. Interlude on topology (eg sheaf cohomology)
+	% 3. Interlude on topology (eg sheaf cohomology, homotopy types, anima)
 	% 4. Analytic rings and completeness
 	% 4.5 infty-stuff? Maybe just appendix
 	% 5. Duality
 
 	\newpage
 	\section{Sites, Sheaves, Topoi \& Condensed Sets}
-	\label{section: sites, sheaves, topoi and condensed sets}
-	
-	As mentioned before, condensed sets will be modeled by sheaves on the site $\ProFiniteSpaces$ of profinite spaces. To understand what this means we will introduce the basics of the very general theory of sites and sheaves in subsection \ref{subsection: sites and sheaves}. This will lead us to investigate general categories of sheaves, so called topoi, in subsection \ref{subsection: topoi}. Afterwards, in subsection \ref{subsection: condensed sets}, we will start to develop the theory of condensed sets and how they relate to traditional topological spaces.
-	
-	\include{sites.tex}
-	\newpage
-	\include{condensed.tex}
-	
+	\label{section: sites, sheaves, topoi and condensed set}
+
+	As mentioned before, condensed sets will be modeled by sheaves on the site $\proFiniteSets$ of profinite sets. To understand what this means we will introduce the basics of the very general theory of sites and sheaves in subsection \ref{subsection: sites and sheaves}. This will lead us to investigate general categories of sheaves, so-called \emph{Grothendieck topoi}, in subsection \ref{subsection: topoi}. A generalization of topoi, called \emph{(infinitary) pretopoi}, are introduced in \ref{subsection: pretopoi}. Afterwards, in subsection \ref{subsection: condensed sets}, we will start to develop the theory of condensed sets and how they relate to traditional topological spaces.
+	\input{sites.tex}
+	\input{condensed.tex}
 	
 	\newpage
 	\include{rings_and_modules.tex}

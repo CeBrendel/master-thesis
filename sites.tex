@@ -109,14 +109,27 @@ If the site admits fiber products (which one should regard as the analogue of th
 
 	Let $\site C$ be a site with fiber products and $\category D$ be a complete category with underlying sets. A presheaf $\sheaf F$ is a sheaf if and only if for each $U \in \site C$ and each cover $(f_i \colon U_i \to U)_{i\in I}$ of $U$ the natural morphism
 	$$\begin{tikzcd}
-		\sheaf F(U) \ar[r] &\Eq\Bigg(\prod_{i\in I} \sheaf F(U_i) \ar[r, shift left=1.1] \ar[r, shift right=1.1] &\prod_{i, j \in I} \sheaf F(U_i \times_U U_j)\Bigg)
+		\sheaf F(U) \ar[r] &\equalizer\Bigg(\prod_{i\in I} \sheaf F(U_i) \ar[r, shift left=1.1] \ar[r, shift right=1.1] &\prod_{i, j \in I} \sheaf F(U_i \times_U U_j)\Bigg)
 	\end{tikzcd}$$
-	is an isomorphism.
+	is an isomorphism, where the two parallel maps are induced by the assignments $(s_i)_{i\in I}\mapsto \sheaf F(U_i\times_U U_j \to U_i)(s_i)$ and $(s_i)_{i\in I}\mapsto \sheaf F(U_i\times_U U_j \to U_j)(s_j)$.
 \end{lemma}
-\begin{proofsketch}
-	% TODO: ... not cool
-	This is most easily shown using the notion of \emph{sieves}. Each cover in $\site C$ naturally corresponds to a certain coequalizer of (fiber products of) sieves. The unique gluing of compatible families then is expressible as the desired equalizer after applying the Yoneda lemma (more or less) to this coequalizer. We will not need the statement, hence we will not prove it.
-\end{proofsketch}
+\begin{proof}
+	Let $(f_i\colon U_i\to U)_i$ be a cover. Clearly $\prod_{i\in I} \sheaf F(U_i)$ is the set of families of sections $(s_i)_{i\in I}$ where $s_i\in \sheaf F(U_i)$.
+	
+	Suppose such a family $(s_i)_{i\in I}$ is compatible with the cover. Then by definition of compatibility, for all $i,j\in I$ the restrictions of $s_i$ and $s_j$ under the two maps $\sheaf F(U_i)\rightrightarrows \sheaf F(U_i\times_U U_j)$ agree. Hence every compatible family lies in the equalizer.
+	
+	Now suppose we are given a family $(s_i)_{i\in I}$ in this equalizer. We will show that the family is compatible. Suppose that $U_i\xleftarrow g V\xrightarrow h U_j$ is any pair of morphisms with $g\circ f_i=h\circ f_j$. Then by the universal property of the fiber product there is a unique compatible morphism $u\colon V\to U_i\times_U U_j$, such that the diagram
+	$$\begin{tikzcd}
+		V\ar[dr, "u"]\ar[drr, bend left=15, "g"]\ar[ddr, bend right=15, "h", swap]&&\\
+			&U_i\times_U U_j \ar[r, "p_i", swap] \ar[d, "p_j"] &U_i\ar[d, "f_i", swap]\\
+			&U_j \ar[r, "f_j"] & U
+	\end{tikzcd}$$
+	commutes. Now as by definition of the equalizer we have $\sheaf F(p_i)(s_i)=\sheaf F(p_j)(s_j)$ it follows, that
+		$$\sheaf F(g)(s_i)=(\sheaf F(u)\circ \sheaf F(p_i))(s_i)=(\sheaf F(u)\circ \sheaf F(p_j))(s_j)=\sheaf F(h)(s_j)$$
+	proving compatibility, since $i, j$ were arbitrary.
+	
+	Hence the equalizer is precisely the set of compatible families. The claim now follows immediately. Indeed surjectivity of the induced map to the equalizer ensures that gluing is possible, while injectivity ensures that gluing is unique.
+\end{proof}
 
 As we are used to, there exists a well behaved notion of turning a presheaf of sets into a sheaf of sets. This is the content of the following
 \begin{definition}[Sheafification]
@@ -171,7 +184,7 @@ Similarly one can ask to transport sheaves in the other direction. As with topol
 	Notice how each morphism $g\colon U\to U'$ in $\site C$ functorially induces a morphism $I_U \to I_{U'}, (V, \phi)\mapsto (V, \phi\circ g)$, so the rule above similarly extends to morphisms, hence prior to sheafification we really obtain a presheaf.
 \end{proposition}
 \begin{proof}
-	% TODO: What about the general D? Elephant only gives it for sets. What is the induced algebrauc structure
+	% TODO: What about the general D? Elephant only gives it for sets. What is the induced algebraic structure
 	This is very similar to \cite[corollary C2.3.4]{elephant2} keeping in mind \cite[remark C2.3.7]{elephant2}.
 \end{proof}
 
@@ -195,20 +208,18 @@ We will now study the properties of sheaf categories. To this end make the follo
 	A \emph{(Grothendieck) topos} is a category $\category T$ equivalent to the category of sheaves $\Sheaves{\site C}{\Set}$ on some small site $\site C$.
 \end{definition}
 
-\begin{remark}[Giraud's theorem]
+\begin{remark}[Being a topos is a property]
 	\label{remark: giraud's theorem}
-	% TODO: Look at this and maybe write some of it: https://ncatlab.org/nlab/show/Giraud%27s+theorem
-	% TODO: Reference
-	A theorem by Giraud \cite{blabla} characterizes a topos $\category T$ by certain axioms internal to the category $\category T$. Hence \emph{being a topos} is a property of a given category, not extra structure. One of these axioms (or rather a relaxation thereof) will play an important role in the theory of condensed mathematics. The axiom states: $\category T$ admits a generating set. We will introduce the notion of generation in \ref{subsection: generation and pretopoi}.
+	
+	In \ref{theorem: girauds axioms} we will see a theorem due to Giraud that characterizes a topos $\category T$ by certain axioms internal to the category $\category T$. Hence \emph{being a topos} is a property of a given category, not extra structure. One of these axioms (or rather a relaxation thereof) will play an important role in the theory of condensed mathematics. The axiom states: $\category T$ admits a generating set. We will introduce the notion of generation in \ref{subsection: generation} and use it to provided the mentioned relaxation in \ref{subsection: pretopoi}.
 \end{remark}
 
 We will now define a suitable notion of morphism between topoi. Recall that for any map of sites $f\colon \site C\to\site D$ there is an adjoint pair $f^{-1}\ladj f_\ast$ between the associated topoi. This motivates the following
 \begin{definition}[Morphisms of topoi, {\cite[Definition A4.1.1]{elephant1}}]
 	\label{definition: Morphisms of topoi}
 	
-	A (geometric) morphism of topoi $\category T\to \category T'$ is a pair $f^{-1} \ladj f_\ast$ of adjoint functors, which we will denote by
-		$$\category T \xleftrightarrows{f^{-1}}{f_\ast} \category T',$$
-	such that $f^{-1}$ is commutes with finite limits. In particular isomorphisms of topoi are precisely adjoint equivalences.
+	A (geometric) morphism of topoi $\category T\to \category T'$ is a pair $f^{-1} \ladj f_\ast$ of adjoint functors, such that $f^{-1}$ commutes with finite limits. In particular isomorphisms of topoi are precisely adjoint equivalences. We will denote such a morphism by
+		$$\category T \xleftrightarrows{f^{-1}}{f_\ast} \category T'.$$
 \end{definition}
 
 \begin{remark}
@@ -231,19 +242,37 @@ We now obtain the desired result which formalizes the idea, that giving a sheaf 
 	This is \cite[Thm. C2.2.3]{elephant2}
 \end{proof}
 
-\subsection{Generation and Pretopoi}
-\label{subsection: generation and pretopoi}
+This lets us introduce some handy terminology. If a site is large but has a small dense subsite, we obtain from the comparison lemma \ref{lemma: comparison lemma} that their sheaf categories are equivalent. This motivates the following
+\begin{definition}[Essentially small sites]
+	\label{definition: essentially small sites}
+	
+	A locally small site $\site C$ is called \emph{essentially small} if it admits a small dense subsite.
+\end{definition}
 
-% TODO: morphisms of pretopoi
+\begin{remark}[Terminological clash]
+	Notice that there is some clash of terminology when talking about essentially small sites. When referring to an essentially small $\site C$, we might (contrary to the previous definition in definition \ref{definition: essentially small sites}) interpret this as saying that the underlying category of $\site C$ is essentially small (\ie its isomorphism classes are in bijection with a set).
+	
+	Indeed, some authors define an essentially small site to be a site whose underlying category is essentially small.
+	
+	Clearly if the underlying category is essentially small, one can obtain a dense subsite of $\site C$ by considering a skeleton of the underlying category with induced covers. This is then a small dense subsite, so $\site C$ is essentially small.
+	
+	It is however not clear to the author that the converse holds true as well. To him there seems to be no reason that admitting a small dense subsite tells anything about the isomorphism classes of the underlying category.
+	
+	% TODO: Maybe we can resolve this?
+\end{remark}
+
+
+\subsection{Generation}
+\label{subsection: generation}
 
 As mentioned in remark \ref{remark: giraud's theorem}, we will need to study the notion of generation. When defining condensed sets, we will need to work with sheaves on a large site. On such a site however, it is dangerous to consider the full category of sheaves, since there is no guarantee that it is locally small: For two given sheaves, morphisms between them are natural transformations -- these are collections of morphisms (the components of the transformation) indexed by the objects of the site in question! This is a priori a large amount of data! Indeed the full category of sheaves on a large site in general is not topos!
 
-If one imposes certain regularity on the two sheaves, then one can biject morphisms between two such regular sheaves to a set. Hence the full subcategory of such regular sheaves turns out to be locally small a posteriori. Condensed sets will turn out precisely to be such regular sheaves!
+If one imposes certain regularity on the two sheaves, then one can biject the morphisms between any two regular sheaves to a set. Hence the full subcategory of such regular sheaves turns out to be locally small a posteriori. Condensed sets indeed will be defined as regular sheaves on a large site!
 
-The question now remains: What are the properties of this new category of sheaves? It turns out that for the category of condensed sets the answer is rather satisfactory! It satisfies all but one of Giraud's axioms: It does not admit a set of generator, but instead there is a proper class of them! Such a category will be called a \emph{pretopos}. 
+The question now remains: What are the properties of this new category of sheaves? It turns out that for the category of condensed sets the answer is rather satisfactory! It satisfies all but one of Giraud's axioms: It does not admit a set of generators, but instead there is a proper class of them! Such a category will be called a \emph{pretopos} -- we will introduce pretopoi in \ref{subsection: pretopoi}. 
 
 Let us now work towards the notion of generation. A natural starting point is the theory of stalks. Recall that for any point $x$ of a topological space $X$, one obtains the stalk $(-)_x\colon \Sheaves{X}\Set\to \Set$. Let us model this in the setting of topoi. The inclusion $\ast \to X$ of the point induces a morphism of sites $i\colon\open{\ast} \to \open{X}$ which in turn induces a morphism of topoi $$\Set \iso \Sheaves{\ast}{\Set} \xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{X}{\Set}.$$
-Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ recovers the stalk of $\sheaf F$ at $x$. Such a geometric morphism will be called a point of the topos. Recall that a morphism $f\colon \sheaf F\to\sheaf F'$ is an isomorphism if and only if $f_x\colon \sheaf F_x\to\sheaf F'_x$ is an isomorphism for all points $x\in X$. While in a general topos this will not be true, it is still instructive to consider points and stalks for a general topos. This is the content of the following
+Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ recovers the stalk of $\sheaf F$ at $x$. Such a geometric morphism will be called a \emph{point} of the topos. Recall that a morphism $f\colon \sheaf F\to\sheaf F'$ is an isomorphism if and only if $f_x\colon \sheaf F_x\to\sheaf F'_x$ is an isomorphism for all points $x\in X$. While in a general topos this will not be true, it is still instructive to consider points and stalks for a general topos. This is the content of the following
 \begin{definition}[(Having enough) points in a topos]
 	Let $\category T$ be a topos. A \emph{point} $x=(x^{-1}, x_\ast)$ of $\category T$ is a geometric morphism
 		$$\Set\iso \Sheaves \ast \Set \xleftrightarrows{x^{-1}}{x_\ast}\category T.$$
@@ -262,13 +291,13 @@ A general topos might not have enough points, or those points are very inexplici
 \end{definition}
 
 \begin{remark}
-	Suppose that $\category C$ is a category and $\mathcal G$ a generating class of $\category C$. Much like stalks this generating class can make statements about a morphism $f\colon X\to Y$ being an isomorphism. Indeed suppose we have a candidate morphism $g\colon Y\to X$ that we suspect is an inverse of $f$. This can be reformulated as asking the two questions $\id_X \overset{?}= g\circ f$ and $\id_Y\overset ? = f\circ g$, which can be answered using the generating class $\mathcal G$. Indeed by checking $(\id_X)_\ast\overset ? = (g\circ f)_\ast \colon \Hom(G, X)\to \Hom(G, X)$ and $(\id_Y)\overset ? = (f\circ g)_\ast\colon \Hom(G, Y)\to\Hom(G, Y)$ for any $G\in\mathcal G'$ in some suitable set $\mathcal G'\subseteq \mathcal G$, we can answer these two questions!
+	Suppose that $\category C$ is a category and $\mathcal G$ a generating class of $\category C$. Much like stalks, this generating class can make statements about a morphism $f\colon X\to Y$ being an isomorphism. Indeed suppose we have a candidate morphism $g\colon Y\to X$ that we suspect is an inverse of $f$. This can be reformulated as asking the two questions $\id_X \overset{?}= g\circ f$ and $\id_Y\overset ? = f\circ g$, which can be answered using the generating class $\mathcal G$. Indeed by checking $(\id_X)_\ast\overset ? = (g\circ f)_\ast \colon \Hom(G, X)\to \Hom(G, X)$ and $(\id_Y)\overset ? = (f\circ g)_\ast\colon \Hom(G, Y)\to\Hom(G, Y)$ for any $G\in\mathcal G'$ in some suitable set $\mathcal G'\subseteq \mathcal G$, we can answer these two questions!
 \end{remark}
 
-In case the category in question carries more structure, definition \ref{definition: generation} can be reformulated in a manner of ways. One such reformulation if given in the following
+In case the category in question carries more structure, definition \ref{definition: generation} can be reformulated in a manner of ways. One such reformulation is given in the following
 \begin{lemma}[Generating sets in abelian categories]
 	% This is from: Compare to https://mathoverflow.net/questions/377324/compact-object-and-compact-generator-in-a-category
-	Let $\category A$ be a abelian category with arbitrary direct sums. Then for a family $\mathcal G$ of objects of $\category A$ the following are all equivalent:
+	Let $\category A$ be a abelian category with arbitrary direct sums. Then for a class $\mathcal G$ of objects of $\category A$ the following are all equivalent:
 	\begin{enumerate}[(i)]
 		\item
 		\label{generating sets in abelian categories: i}
@@ -293,30 +322,170 @@ In case the category in question carries more structure, definition \ref{definit
 	\ref{generating sets in abelian categories: epi} $\Rightarrow$ \ref{generating sets in abelian categories: presentable}:\newline
 	Consider an epimorphism $p\colon \bigoplus_{i\in I} G_i \twoheadrightarrow X$. Pick a similar epimorphism $p'\colon \bigoplus_{j\in J} G_j' \twoheadrightarrow \ker p$ and define $q=i\circ p'$ where $i$ is the inclusion of the kernel. We obtain the commutative diagram
 	$$\begin{tikzcd}
-		0 &\kernel p 				&\bigoplus_{i\in I} G_i &X 				&0\\
-		0 &\bigoplus_{j\in J} G_j' 	&\bigoplus_{i\in I} G_i &\coKernel q 	&0
-		\ar[from=1-1, to=1-2]
-		\ar[from=1-2, to=1-3, "i"]
-		\ar[from=1-3, to=1-4, "p", two heads]
-		\ar[from=1-4, to=1-5]
+		0 &\bigoplus_{j\in J} G_j' 	&\bigoplus_{i\in I} G_i &\coKernel q 	&0\\
+		0 &\kernel p 				&\bigoplus_{i\in I} G_i &X 				&0
 		\ar[from=2-1, to=2-2]
-		\ar[from=2-2, to=2-3, "q"]
-		\ar[from=2-3, to=2-4]
+		\ar[from=2-2, to=2-3, "i"]
+		\ar[from=2-3, to=2-4, "p", two heads]
 		\ar[from=2-4, to=2-5]
-		\ar[from=2-2, to=1-2, two heads, "p'"]
-		\ar[from=2-3, to=1-3, equal]
-		\ar[from=2-4, to=1-4, dashed]
+		\ar[from=1-1, to=1-2]
+		\ar[from=1-2, to=1-3, "q"]
+		\ar[from=1-3, to=1-4]
+		\ar[from=1-4, to=1-5]
+		\ar[from=1-2, to=2-2, two heads, "p'"]
+		\ar[from=1-3, to=2-3, equal]
+		\ar[from=1-4, to=2-4, dashed]
 	\end{tikzcd}$$
 	with exact rows and induced map $\coKernel q\to X$ by the universal property of $\coKernel q$ since $p \circ q = 0$. Hence by the 5-lemma, this induced map is an isomorphism, \ie $X$ is a cokernel of $q$.
 	
 	\ref{generating sets in abelian categories: presentable} $\Rightarrow$ \ref{generating sets in abelian categories: epi}:\newline
-	Clear since any coequalizer is just a cokernel of the difference of the two morphisms in question.
+	Clear since any coequalizer is just a cokernel.
 \end{proof}
 
-% TODO: HEREEEE
-% -------------------------------------------------------------------
+
+\subsection{Pretopoi}
+\label{subsection: pretopoi}
+
+In this section we will provide the definition of pretopoi, where \emph{being a pretopoi} is a certain relaxation to \emph{being a topos}. As previously mentioned this relaxation hinges on a theorem of Giraud, stated in theorem \ref{theorem: girauds axioms}, which characterizes a topos by properties internal to the category in question. 
+
+We will need a few additional concepts to state Giraud's theorem. These properties are true in any topos and are heavily inspired by the behavior of $\Set$. 
+
+\begin{definition}[Universally disjoint coproducts]
+	Let $\category T$ be a category with all finite limits and all small colimits.
+	
+	A coproduct $X\ldef \coprod_{i\in I} X_i$ in $\category T$ is called \emph{disjoint}, if the associated morphisms $X_i\to X$ are monomorphisms and for each pair $i\ne j$ in $I$ the fiber product $X_i\times_X X_j$ (the intersection of $X_i$ and $X_j$ inside of $X$) is an initial object in $\category T$. If additionally for every morphism $X'\to X$ the pullbacks of the morphisms $X_i\to X$ induce an isomorphism
+		$$\coprod_{i \in I} (X'\times_X X_i) \to X',$$
+	then the coproduct is called \emph{universally disjoint}.
+\end{definition}
+		
+% TODO: Compare with sets: Coproducts are disjoint and preimages of disjoint unions are disjoint unions
+
+\begin{definition}[Equivalence relations \& quotients]
+	Let $\category T$ be a category with all finite limits and all small colimits.
+	
+	Let $X$ be an object of $\category T$. A \emph{relation on $X$} is a monomorphism $\iota\colon R\to X\times X$. Denote its components by $p_1, p_2\colon R\to X$, so that $\iota=(p_1, p_2)$. Then $\iota$ is called an \emph{equivalence relation} if
+	\begin{enumerate}[(i)]
+		\item
+		the diagonal map $X\to X\times X$ factors over $\iota$, that is $\iota$ is \emph{reflexive},
+		
+		\item
+		the morphism $(p_2, p_1)\colon R\to X\times X$ factors over $\iota$, that is $\iota$ is \emph{symmetric},
+		
+		\item 
+		and if the morphism $(p_1\circ q_1, p_2\circ q_2)\colon R\times_X R \to X\times X$ factors over $\iota$ as well, where $R\times_X R$, $q_1$ and $q_2$ are given by by the pullback
+			$$\begin{tikzcd}
+				R\times_X R\ar[r, "q_2"]\ar[d, "q_1"] &R \ar[d, "p_1"]\\
+				R \ar[r, "p_2"] &X,
+			\end{tikzcd}$$
+		that is $\iota$ is \emph{transitive}.
+	\end{enumerate}
+	If $\iota\colon R\to X\times X$ is an equivalence relation its \emph{quotient} is the coequalizer
+	$$R\rightrightarrows X\twoheadrightarrow E/R$$
+	and it is always an epimorphism.
+\end{definition}
+
+\begin{definition}[Kernel pairs]
+	Let $\category T$ be a category with all finite limits and all small colimits.
+	
+	If $u\colon X\to X'$ is any morphism, then a \emph{kernel pair} for $u$ is a parallel pair of morphisms $p_1, p_2\colon R\to X$ such that
+		$$\begin{tikzcd}
+			R\ar[r, "p_2"]\ar[d, "p_1"] &X\ar[d, "u"]\\
+			X\ar[r, "u"] &X'
+		\end{tikzcd}$$
+	is a pullback square.
+\end{definition}
+
+\begin{definition}[Stably exact forks]
+	Let $\category T$ be a category with all finite limits and all small colimits.
+	
+	A diagram of the form
+		$$\begin{tikzcd}
+			R\ar[r, "p_1", shift left=.25em]\ar[r, "p_2", shift right=.25em, swap] &X \ar[r, "q"] &Q
+		\end{tikzcd}$$
+	is called a \emph{fork}. A fork is said to be \emph{exact} if $q$ is a coequalizer of $p_1$, $p_2$ and $p_1$, $p_2$ form a kernel pair for $q$. If additionally any base change
+		$$\begin{tikzcd}
+			R\times_Q Q' \ar[r, shift left=.25em]\ar[r, shift right=.25em] &X\times_Q Q' \ar[r] &Q \times_Q Q'\cong Q'
+		\end{tikzcd}$$
+	along some morphism $Q'\to Q$ stays exact, then the fork is called \emph{stably exact}.
+\end{definition}
+
+We can now state Giraud's axioms. This is the content of
+\begin{theorem}[Giraud's axioms]
+	\label{theorem: girauds axioms}
+	
+	A locally small category $\category T$ with all finite limits and all small colimits is a topos if and only if
+	\begin{enumerate}[(i)]
+		\item
+		coproducts in $\category T$ are universally disjoint,
+		
+		\item
+		every epimorphism in $\category T$ is a coequalizer,
+		% TODO: https://ncatlab.org/nlab/show/epimorphism -- know as the AoC for that pretopos
+		
+		\item
+		every equivalence relation in $\category T$ is a kernel pair,
+		
+		\item
+		every exact fork $R\rightrightarrows X\to Q$ in $\category T$ is stably exact,
+		
+		\item
+		and $\category T$ admits a small generating class.
+	\end{enumerate}
+\end{theorem}
+\begin{proof}
+	This is proven in \cite[Appendix §3]{sheaves-in-geometry-and-logic}.
+\end{proof}
+
+
+This theorem now allows us to define pretopoi. As previously mentioned the idea is to relax Giraud's axioms by allowing \emph{large} classes of generators. This is the content of
+\begin{definition}[(Infinitary) pretopoi]
+	\label{definition: pretopoi}
+	
+	A locally small category $\category T$ with all finite limits and all small limits is called a \emph{(infinitary) pretopos} if
+	\begin{enumerate}[(i)]
+		\item
+		coproducts in $\category T$ are universally disjoint,
+		
+		\item
+		every epimorphism in $\category T$ is a coequalizer,
+		
+		\item
+		every equivalence relation in $\category T$ is a kernel pair,
+		
+		\item
+		every exact fork $R\rightrightarrows X\to Q$ in $\category T$ is stably exact,
+		
+		\item
+		and $\category T$ admits a generating class.
+	\end{enumerate}
+	
+	A \emph{(geometric) morphism of pretopoi} $\category T\to\category T'$ is a pair $f^{-1}\ladj f_\ast$ of adjoint functors, such that $f^{-1}$ commutes with finite limits. As with morphisms of topoi, we will denote such a morphism of pretopoi by
+		$$\category T \xleftrightarrows{f^{-1}}{f_\ast} \category T'.$$
+\end{definition}
+
+
+\newpage
+\subsection{Regular Projectivity \& Compactness}
+
+The category of condensed sets will be a pretopos, so admits a class of generators. This class of generators can be chosen to consist of very well-behaved objects. In this subsection we will introduce the terminology that formalizes what we shall mean by well-behavedness.
+
+\begin{definition}[Reflexive coequalizers]
+	A \emph{reflexive pair} in a category $\category T$ is a diagram of the form
+		$$\begin{tikzcd}
+			\cdot \ar[r, shift left=0.35em]\ar[r, shift right=0.35em] &\cdot\ar[l]
+		\end{tikzcd}$$
+	where the arrow to the left is a common section of the two arrows to the right. A colimit of a reflexive pair is called a \emph{reflexive coequalizer}.
+\end{definition}
+
+\begin{remark}[Reflexive pairs from reflexive relations]
+	\label{remark: reflexive pairs from reflexive relations}
+	
+	Notice that if $X$ is some object and $\iota\colon R\to X\times X$ is any reflexive relation on $X$ then b definition there is some morphism $X\to R$ providing a factorization of $X\to X\times X$ along $\iota$. This morphism is a common section of the two components $R\to X$ of $\iota$. Hence to every reflexive relation we can naturally associated a reflexive pair. If the relation is even an equivalence relation then the associated quotient is a reflexive coequalizer for this associated reflexive pair.
+\end{remark}
+
 \begin{definition}[Regular projectivity \& compactness]
 	\label{definition: regular projectivity and compactness}
+	
 	Let $\category T$ be a cocomplete category and $P\in \category T$. Then $P$ is called
 	\begin{itemize}
 		\item
@@ -326,24 +495,13 @@ In case the category in question carries more structure, definition \ref{definit
 		\emph{compact} if $\Hom_\category T(P, -)$ commutes with filtered colimits.
 		
 		\item 
-		\emph{compact projective} if it is both compact and reflexive projective. In particular $P$ is compact projective if and only if $\Hom_\category T(P, -)$ commutes with sifted colimits.
+		\emph{compact projective} if it is both compact and reflexive projective. In particular $P$ is compact projective if and only if $\Hom_\category T(P, -)$ commutes with so-called sifted colimits.
 		% TODO: Need to introduce sifted colimits? Maybe not, one can show i) and ii) easily in the condensed case
 	\end{itemize}
 \end{definition}
 
 \begin{remark}[Comparison of reflexive projectivity to normal projectivity]
-	The definition of reflexive projectivity in definition \ref{definition: regular projectivity and compactness} is closely related to the usual notion of projectivity and provides a relaxation to it. Instead of requiring the lifting against all epimorphisms, being a reflexive projective requires only the lifting against reflexive epimorphisms, that is morphisms that arise as coequalizers of reflexive pairs! Any congruence $\sim$ on an object $X$ (\ie an equivalence relation on $X$ internal to the ambient category) gives rise to such a pair, and the corresponding map is simply the gluing map $X\to X/{\sim}$. In particular a reflexive projective object allows lifting against such gluing maps.
-\end{remark}
-
-
-\begin{remark}[(Infinitary) pretopoi \& compact projectives]
-	\label{remark: (infinitary) pretopoi & compact projectives}
+	The definition of reflexive projectivity in definition \ref{definition: regular projectivity and compactness} is closely related to the usual notion of projectivity and provides a relaxation to it. Instead of requiring the lifting against all epimorphisms, being a reflexive projective requires only the lifting against reflexive epimorphisms, that is morphisms that arise as coequalizers of reflexive pairs! By remark \ref{remark: reflexive pairs from reflexive relations} any quotient of an equivalence relation fits that description. Hence being a reflexive projective allows to lift against gluing maps.
 	
-	Recall that by Giraud's theorem, that \emph{being a topos} for a category $\category T$ is characterized by axioms internal to $\category T$. One of these axioms is that $\category T$ admits a \emph{small} collection of compact projective generators. If we relax this axiom to allow for a proper class of compact projective generators instead, we call $\category T$ an \emph{(infinitary) pretopos}.
-	
-	% This is from:
-	% 	- commutes with all coequalizers: https://ncatlab.org/nlab/show/compact+projective+object
-	%	- every morphism is a coequalizer: https://ncatlab.org/nlab/show/epimorphism -- know as the AoC for that pretopos
-	% TODO: Cite this!
-	If $\category T$ is a pretopos then for a compact projective object $P$, the functor $\Hom(P,-)$ commutes with all coequalizers and additionally every epimorphism actually arises as such a coequalizer. In particular $P$ exhibits lifting against all epimorphism. Hence, in a pretopos, every compact projective is actually projective.
+	If furthermore the ambient category is a pretopos, then every epimorphism $q\colon X\to Y$ is already the quotient of the equivalence relation $X\times_Y X\to X\times X$, so is a reflexive epimorphism. Thus in a pretopos reflexive projectivity and projectivity agree!
 \end{remark}
