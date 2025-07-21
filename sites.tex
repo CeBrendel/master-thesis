@@ -139,9 +139,9 @@ As we are used to, there exists a well behaved notion of turning a presheaf of s
 		$$\sheafification{-}\colon \Presheaves{\site C}{\Set} \to \Sheaves{\site C}{\Set}$$
 	called \emph{sheafification}.
 \end{definition}
-\begin{proof}
+\begin{shortproof}
 	This follows from \cite[Prop. C2.2.6]{elephant2}.
-\end{proof}
+\end{shortproof}
 
 \begin{remark}[Complications of sheafification in a general setting]
 	% TODO: Make this a bit more elegant, maybe really talk about internal objects and so on
@@ -168,9 +168,9 @@ Now having introduced maps of sites we can of course ask to transport sheaves al
 	\end{align*}
 	is called the \emph{direct image} and restricts to a functor $f_\ast \colon \Sheaves{\site C}{\category D} \to \Sheaves{\site C'}{\category D}$.
 \end{lemma}
-\begin{proof}
+\begin{shortproof}
 	This is very similar to \cite[lemma C2.3.3]{elephant2} keeping in mind \cite[remark C2.3.7]{elephant2}.
-\end{proof}
+\end{shortproof}
 
 Similarly one can ask to transport sheaves in the other direction. As with topological spaces, this is initially problematic. If one tries to mimic the definition of the direct image by setting $f^{-1}\sheaf F(U) \coloneqq \sheaf F(f(U))$ one immediately runs into the problem that $f(U)$ might not be open and hence $\sheaf F(f(U))$ is ill-defined. Abstractly the solution comes from simply requesting a functor $f^{-1} \ladj f_\ast$ left adjoined to the direct image. More concretely, one can try to approximate $f(U)$ from above by open sets. For this take open sets $V$ such that $U\subseteq f^{-1}(V)$ (which implies $f(U)\subseteq V\cap \image f \subseteq V$) and glue the values $\sheaf F(V)$ suitably. In the general case this is described by a cofiltered colimit given by the comma-category of maps $U\to f^t(V)$. This is
 \begin{proposition}[Inverse images]
@@ -183,10 +183,10 @@ Similarly one can ask to transport sheaves in the other direction. As with topol
 		$$f^{-1}\sheaf F = \sheafification{U\mapsto \colimit_{(V, \phi) \in I_U} \sheaf F(V)}.$$
 	Notice how each morphism $g\colon U\to U'$ in $\site C$ functorially induces a morphism $I_U \to I_{U'}, (V, \phi)\mapsto (V, \phi\circ g)$, so the rule above similarly extends to morphisms, hence prior to sheafification we really obtain a presheaf.
 \end{proposition}
-\begin{proof}
+\begin{shortproof}
 	% TODO: What about the general D? Elephant only gives it for sets. What is the induced algebraic structure
 	This is very similar to \cite[corollary C2.3.4]{elephant2} keeping in mind \cite[remark C2.3.7]{elephant2}.
-\end{proof}
+\end{shortproof}
 
 In the special case where one site is a full sub-site of the other, the situation is a bit more straightforward. For topological spaces this corresponds to pulling back from a coarser topology to a finer one along the identity. In this case we cover $f(U)=U$ by open sets $V$ in the coarser topology.
 \begin{remark}[Inverse images for inclusions]
@@ -238,9 +238,9 @@ We now obtain the desired result which formalizes the idea, that giving a sheaf 
 	$$\Sheaves{\site C}{\Set}\xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{\site B}{\Set}$$
 	of topoi.
 \end{lemma}
-\begin{proof}
+\begin{shortproof}
 	This is \cite[Thm. C2.2.3]{elephant2}
-\end{proof}
+\end{shortproof}
 
 This lets us introduce some handy terminology. If a site is large but has a small dense subsite, we obtain from the comparison lemma \ref{lemma: comparison lemma} that their sheaf categories are equivalent. This motivates the following
 \begin{definition}[Essentially small sites]
@@ -432,9 +432,9 @@ We can now state Giraud's axioms. This is the content of
 		and $\category T$ admits a small generating class.
 	\end{enumerate}
 \end{theorem}
-\begin{proof}
+\begin{shortproof}
 	This is proven in \cite[Appendix §3]{sheaves-in-geometry-and-logic}.
-\end{proof}
+\end{shortproof}
 
 
 This theorem now allows us to define pretopoi. As previously mentioned the idea is to relax Giraud's axioms by allowing \emph{large} classes of generators. This is the content of

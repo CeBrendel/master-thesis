@@ -1,50 +1,30 @@
 \section{General topology}
 
-% TODO: Extremally disconnected sets, and that they are projective
-
-% TODO: Remark that there is a very good way of writing any profinite set S as a certain \limit_i S_i, namely \limit_{\tilde S\subseteq S} \tilde S, where \tilde S i some finite subset of S that is discrete in the subspace topology. This allows for example the definition of A_\blacksquare to be functorial. This assigned indexing poset is functorial in S.
-
-\subsection{Profinite sets}
-
-
-\begin{definition}[Extremal disconnectedness]
-	A topological space $X$ is called \emph{extremally disconnected} if the closure of any open set in $X$ is again open.
-\end{definition}
-
-\begin{theorem}[Gleason '58; extremally disconnected spaces are projective]
-	\label{theorem: extremally disconnected spaces are projective}
-	% TODO: Give reference. See here: https://en.wikipedia.org/wiki/Extremally_disconnected_space
-	The projective objects of $\CHaus$ are precisely the extremally disconnected compact Hausdorff spaces.
-\end{theorem}
-
-\begin{corollary}
-	Let $\kappa$ be a cardinal. Recall that the categories $\proFiniteSets$, $\boundedCHaus{\kappa}$ and $\boundedProFiniteSets{\kappa}$ are full subcategories of $\CHaus$. Thus any extremally disconnected space in one of these categories is projective.
-\end{corollary}
-
-
-\subsection{Compactly generated spaces}
+\begin{lemma}
+	For any profinite set $S$ there is a natural diagram $D_S\colon I_S\to \Top$ of finite discrete spaces with a natural isomorphism
+		$$S\to\limit D_S =\limit_{i\in I_S} D_S(i),$$
+	presenting $S$ as a projective limit of finite discrete spaces. 
+\end{lemma}
+\begin{proof}
+	For each profinite $S$ consider the category $I_S = S/\N \subseteq S/\Top$, the under-category of finite, discrete spaces, where we identify $n\in \N$ with the discrete space $\{0, \dots, n\}$. Consider the diagram $D_S\colon I_S\to \Top$ given by mapping $S\to S'$ to the finite discrete space $S'$. This construction is clearly natural in $S$.
+	
+	Now all the $S\to S'$ in $D_S$, already constitute a cone over $D_S$ with tip $S$, hence there is a natural morphism $S\to \limit D_S$. Again this construction (by functoriality of taking limits) is natural in $S$.
+	
+	It remains to show that this morphism is an isomorphism. Clearly since $S$ is profinite there is a presentation $S\cong \limit_{i\in I} S_i$ of $S$ by finite discrete spaces $S_i$. We thus have induced morphisms $p_i\colon S\to \{0, \dots, n_i\}$, where $S_i \cong \{0, \dots, n_i\}$.
+	
+	% TODO
+\end{proof}
 
 \begin{definition}[Final topologies]
+	\label{definition: final topologies}
+	
 	Let $X$ be a set and $(f_i\colon X_i \to X)_{i\in I}$ a family of functions from topological spaces $X_i$ into $X$. The finest topology on $X$ such that all maps $f_i$ are continuous is called the \emph{final topology}. Equivalently the final topology is the collection of sets $U\subseteq X$ such that $f_i^{-1}(U)$ is open in $X_i$ for any $i\in I$. That is a subset of $X$ is open if and only if its preimage under any $f_i$ is open.
 \end{definition}
 
 \begin{remark}
 	% TODO: Turn this into a proposition and give reference
-	The inclusion $i$ of $\kappa$-compactly generated spaces into $\Top$ has a right adjoint $X\mapsto X^{\kificationsymbol \kappa}$ where $X^{\kificationsymbol \kappa}$ has the same underlying set as $X$ and carries the final topology induced by all continuous maps $S\to X$ from a $\kappa$-small compact Hausdorff space $S$. The unit and counit of the adjunction $i\ladj (-)^{\kificationsymbol{\kappa}}$ are both induced by the identities of the underlying sets. 
+	The inclusion $i$ of $\kappa$-compactly generated spaces into $\Top$ has a right adjoint $X\mapsto X^{\boundedkificationsymbol \kappa}$ where $X^{\boundedkificationsymbol \kappa}$ has the same underlying set as $X$ and carries the final topology induced by all continuous maps $S\to X$ from a $\kappa$-small compact Hausdorff space $S$. The unit and counit of the adjunction $i\ladj (-)^{\boundedkificationsymbol{\kappa}}$ are both induced by the identities of the underlying sets. 
 \end{remark}
-
-%\begin{definition}[Stone-\v Cech-compactification]
-%	% TODO: Turn this into a proposition and give reference.
-%	The \emph{Stone-\v Cech-compactification} $\stonecechsymbol\colon \Top \to \CHaus$ is the left adjoint of the natural inclusion $\CHaus \to \Top$. Explicitly, the Stone-\v Cech compactification of a topological space $X$ yields a compact Hausdorff space $\stonecech X$ together with a morphism $X \to \stonecech X$ such that 
-%	$$\begin{tikzcd}
-%		X 	&\stonecech X\\
-%			&K		
-%		\arrow[from=1-1, to=1-2]
-%		\arrow[from=1-2, to=2-2, "\exists!"]
-%		\arrow[from=1-1, to=2-2, "\forall", swap]
-%	\end{tikzcd}$$
-%	for all compact Hausdorff spaces $K$.
-%\end{definition}
 
 \begin{definition}[Ultrafilters, principal ultrafilters \& the Stone-topology]
 	\label{definition: ultrafilters, principal ultrafilters and the stone-topology}
@@ -91,17 +71,6 @@
 %%	
 %\end{proof}
 
-%\begin{lemma}
-%	\label{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces}
-%	Any compact Hausdorff space $X$ is a quotient of an extremally disconnected compact Hausdorff space of cardinality $2^{2^{\vert X\vert}}$.
-%\end{lemma}
-%
-%\begin{proof}
-%	Consider the discrete space $S$ with underlying set $X$. The universal property of the Stone-\v Cech compactification $S'\coloneqq \stonecech S$ applied to the map $\id_S\colon S\to X$ yields a surjective map $S' \to X$ of compact Hausdorff spaces. By proposition \ref{proposition: Stone-Cech of discrete spaces} $S'$ is extremally disconnected compact Hausdorff and can be constructed as the space of all ultrafilters on $S$, hence $\vert S'\vert = 2^{2^{\vert X\vert}}$.
-%	
-%	It remains to show that $\pi\colon S' \to X$ is a quotient map. Consider the relation $\sim$ on $S'$ given by $s\sim s'$ if and only if $\pi(s)=\pi(s')$. The induced map $S'/{\sim} \to X$ is clearly bijective. As a continuous image of the compact set $S'$, the quotient $S'/{\sim}$ is still a compact space. Thus the induced map is a bijective map from a compact space into a Hausdorff space, so even a homeomorphism. Hence $\pi$ was a quotient map.
-%\end{proof}
-
 
 %\begin{lemma}
 %	If $X\colon \category I \to \Top$ is a diagram of compact Hausdorff spaces, then $\limit X$ is compact.
@@ -117,22 +86,3 @@
 %		$$\limit X = \{(x_i)_{i\in\category I}\setseparator\forall i\to j\colon X(i\to j)(x_i) = x_j \}=\bigcap_{f\colon i\to j}\{(x_i)_{i\in\category I}\setseparator (x_i, x_j) \in \Gamma_f\}$$
 %	is the intersection of the Cartesian products of the $\Gamma_f$ with all other $X_k$ for $k\ne i, j$. These products are closed and hence so is $\limit X$ itself.
 %\end{proof}
-
-\begin{proposition}[Equivalent characterizations of compact generation]
-	\label{proposition: Equivalent characterizations of compact generation}
-	Let $\kappa$ be a strong limit cardinal. For a topological space $(X, \mathcal T)$ the following are all equivalent:
-	\begin{enumerate}
-		\item
-		$X$ is $\kappa$-compactly generated, \ie $\mathcal T$ is the final topology induced by all maps $S\to X$ where $S$ is $\kappa$-small compact Hausdorff,
-		
-		\item
-		$\mathcal T$ is the final topology induced by all maps $S\to X$ where $S$ is $\kappa$-small totally disconnected compact Hausdorff,
-		
-		\item
-		$\mathcal T$ is the final topology induced by all maps $S\to X$ where $S$ is $\kappa$-small extremally disconnected compact Hausdorff.
-	\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-	Let $\mathcal T_1$, $\mathcal T_2$ and $\mathcal T_3$ be the three final topologies. Clearly $\mathcal T_1\subseteq \mathcal T_2 \subseteq \mathcal T_3$ as the families of maps get increasingly small. It remains to show that $\mathcal T_3 \subseteq \mathcal T_1$. To this end let $U\in \mathcal T_3$. Consider any $f\colon S\to X$ where $S$ is a $\kappa$-small compact Hausdorff space. By lemma \ref{lemma: compact hausdorff spaces are quotients of extremally disconnected spaces} there is a quotient map $\pi\colon S'\to S$ where $S'$ is an extremally disconnected compact Hausdorff space. By definition of $U$ we know that the preimage $\pi^{-1}(f^{-1}(U))$ under the function $f\circ\pi\colon S'\to X$ is open. Hence also $f^{-1}(U)$ is open as $\pi$ is a quotient map. Thus $U\in \mathcal T_1$.
-\end{proof}

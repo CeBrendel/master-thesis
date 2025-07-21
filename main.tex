@@ -68,6 +68,17 @@
 {\newline}      % Space after theorem head
 {}              % Theorem head spec (can be left empty, meaning ‘normal’)
 
+\newtheoremstyle
+{shortproof}    % name
+{3pt}           % Space above
+{5pt}           % Space below
+{\normalfont}   % Body font
+{}              % Indent amount
+{\itshape}      % Theorem head font
+{:}             % Punctuation after theorem head
+{ }      		% Space after theorem head
+{}              % Theorem head spec (can be left empty, meaning ‘normal’)
+
 
 % colored box around e. g. definitions that respects the external parindent and parskip!
 \newenvironment{pbox}{
@@ -75,10 +86,14 @@
 		parbox=false,
 		colframe=black!75!white,
 		colback=black!5!white,
-		toprule=0.5mm,
-		bottomrule=0.5mm,
-		leftrule=0.5mm,
-		opacityback=1.0
+		before skip=2pt,
+		after skip=4pt,
+		toprule=0.4mm,
+		bottomrule=0.4mm,
+		leftrule=1mm,
+		rightrule=0.5mm,
+		opacityback=1.0,
+		sharp corners
 	]
 }{
 	\endtcolorbox
@@ -108,6 +123,10 @@
 \theoremstyle{proof}
 \newtheorem*{customproof}{Proof}
 \renewenvironment{proof}{\customproof}{\qed \endcustomproof} % add QED symbol
+
+\theoremstyle{shortproof}
+\newtheorem*{customshortproof}{Proof}
+\newenvironment{shortproof}{\customshortproof}{\qed \endcustomshortproof} % add QED symbol
 
 \theoremstyle{proof}
 \newtheorem*{customproofsketch}{Proof sketch}
@@ -206,6 +225,7 @@
 %\newcommand{\eHom}{{\underline{\operatorname{Hom}}}}
 \newcommand{\eHom}{\shHom}
 \newcommand{\id}{\mathrm{id}}
+\newcommand{\shortisorightarrow}{\stackrel{\sim\;\;}{\smash{\to}\rule{0pt}{0.2ex}}}
 \newcommand{\isorightarrow}{\stackrel{\sim\;\;\;\;\;}{\smash{\longrightarrow}\rule{0pt}{0.2ex}}}
 
 % CATEGORY SCHEMAS
@@ -295,10 +315,16 @@
 \newcommand{\cofinality}[1]{{\operatorname{cof}(#1)}}
 
 % GENERAL TOPOLOGY
-\newcommand{\kificationsymbol}[1]{{#1\mathrm{-cg}}}
+\newcommand{\topology}[1]{{\mathscr{#1}}}
+\newcommand{\boundedkSpaces}[1]{{\mathrm{k}\Top^{#1}}}
+\newcommand{\kSpaces}{{\mathrm{k}\Top}}
+\newcommand{\kificationsymbol}{{\mathrm{cg}}}
+\newcommand{\boundedkificationsymbol}[1]{{#1\mathrm{-cg}}}
 \newcommand{\stonecechsymbol}{{\beta}}
 \newcommand{\stonecech}[1]{{\stonecechsymbol #1}}
 \newcommand{\filterkernel}{{\operatorname{ker}}}
+\newcommand{\tOne}{{T_1}}
+\newcommand{\tOneSpaces}{{\Top_1}}
 
 % RINGS AND MODULES
 \newcommand{\structsymbol}{{\mathcal{O}}}
@@ -324,12 +350,11 @@
 \newcommand{\Coh}[1]{{\categoryname{Coh}(\struct{#1})}}
 
 % SCHEMES AND ADIC SPACES
+\newcommand{\ideal}[1]{{\langle #1\rangle}}
 \newcommand{\Spec}{\operatorname{Spec}}
 \newcommand{\Spa}{\operatorname{Spa}}
 \newcommand{\ad}{{\mathrm{ad}}}
 \newcommand{\quot}[1]{{\operatorname{Quot}\left(#1\right)}}
-%\renewcommand{\Vec}[1]{{\catname{Vec}(#1)}}
-%\newcommand{\Shmod}[1]{{\catname{Mod}(#1)}}
 %\newcommand{\AffSchemesOver}[1]{{\catname{AffSchemes}_{#1}}}
 
 
@@ -348,7 +373,7 @@
 %\newcommand{\Projectives}{\mathcal{P}}
 \newcommand{\RightD}{\mathcal{R}}
 \newcommand{\LeftD}{\mathscr{L}}
-%\newcommand{\LAN}{\operatorname{Lan}}
+\newcommand{\leftKanExtension}{\operatorname{Lan}}
 %\newcommand{\RAN}{\operatorname{Ran}}
 
 \newcommand{\Ext}{{\operatorname{Ext}}}
@@ -471,7 +496,13 @@
 	\input{condensed.tex}
 	
 	\newpage
+	\section{Rings, Modules \& Condensed Algebra}
+	\label{setion rings, modules and condensed algebra}
+		
+	Having now introduced the foundational object of condensed mathematics: condensed sets, we can now start to build algebra on top of them. 
+	
 	\include{rings_and_modules.tex}
+	\include{condensed_algebra.tex}
 
 	\newpage
 	\include{schemes_and_duality.tex}
