@@ -49,9 +49,16 @@
 \end{remark}
 
 \begin{definition}[Siftedness]
+	\label{definition: siftedness}
+	
 	A category $\category I$ is called \emph{sifted} if colimits of $\Set$-valued diagrams of shape $\category I$ commute with finite products. Explicitly for every diagram $D\colon \category I \times \category S \to \Set$ where $\category S$ is finite and discrete (\ie the only morphisms are the various identities), the canonical morphism
-		$$\limit_{\category I} \prod_{\category S} D \to \prod_{\category S} \lim_{\category I} D$$
+		$$\colimit_{\category I} \prod_{\category S} D \to \prod_{\category S} \colimit_{\category I} D$$
 	is an isomorphism.
+	
+	\begin{todo}
+		% TODO:
+		Show that filtered colimits and reflexive coequalizers are sifted
+	\end{todo}
 \end{definition}
 
 % TODO: Do we need this? Plays a very minor role. We only deal with ProFin as spaces anyways. Still refrence it and show that one can embedd proobjects in a bigger complete category

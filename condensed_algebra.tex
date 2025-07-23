@@ -1,4 +1,6 @@
 
+% TODO: Say that abelian sheaves on any site satisfy AB3, AB3*, AB4, AB5 but almost never AB4* and AB6, these are however simple consequences of compact projective generators. See remark 1.11
+
 \subsection{Condensed Algebraic structures \& cohomology}
 
 We can now start to investigate how condensed sets synergize with algebraic structures. If $X$ is a topological group/ring/..., \ie an internal group/ring/... in the category $\Top$, then $\associated X$ naturally is an internal group/ring/... in $\condensedSets$, as the functor $\associated{(-)}$ has a left adjoint, hence commutes with all limits (and internal objects are most commonly given by certain maps from limits). Now as $\condensedSets$ essentially is a category of sheaves, internal groups/rings/... precisely correspond to sheaves of groups/rings/... on the same site, that is: each $\associated{X}(S)$ for suitable $S$ is a group/ring/... as well. This leads us to make the following
@@ -62,7 +64,7 @@ We thus obtain from general theory, for example the following
 \end{theorem}
 
 \begin{proof}
-	Via restriction we can identify $\condensedAb$ with the full subcategory of \naive sheaves $T\colon \extremallyDisconnectedSets^\op\to\Ab$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the counit $(T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}$ is an isomorphism of abelian groups. Limits and colimits of such sheaves are then computed pointwise (that is to say as presheaves) as follows from the simplified sheaf conditions of lemma \ref{lemma: simplified sheaf conditions}. Hence all but the last statement follow at once from the corresponding statements in $\Ab$. 
+	Via restriction we can identify $\condensedAb$ with the full subcategory of \naive sheaves $T\colon \extremallyDisconnectedSets^\op\to\Ab$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the counit $(T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}$ is an isomorphism of abelian groups. Limits and colimits of such sheaves are then computed pointwise (that is to say as presheaves) as follows from the simplified sheaf conditions of lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets}. Hence all but the last statement follow at once from the corresponding statements in $\Ab$. 
 	
 	Thus it remains to show the existence of compact projective generators. We claim that the collection of free condensed abelian groups $\Z[\associated S]$ for extremally disconnected sets $S$ forms such a collection. Indeed, let $M$ be any condensed abelian group. By adjointness and the Yoneda lemma we obtain natural isomorphisms
 	$$\Hom_\condensedAb(\Z[\associated S], M)\cong \Hom_\condensedSets(\associated S, M) \cong M(S).$$

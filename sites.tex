@@ -172,12 +172,12 @@ Now having introduced maps of sites we can of course ask to transport sheaves al
 	This is very similar to \cite[lemma C2.3.3]{elephant2} keeping in mind \cite[remark C2.3.7]{elephant2}.
 \end{shortproof}
 
-Similarly one can ask to transport sheaves in the other direction. As with topological spaces, this is initially problematic. If one tries to mimic the definition of the direct image by setting $f^{-1}\sheaf F(U) \coloneqq \sheaf F(f(U))$ one immediately runs into the problem that $f(U)$ might not be open and hence $\sheaf F(f(U))$ is ill-defined. Abstractly the solution comes from simply requesting a functor $f^{-1} \ladj f_\ast$ left adjoined to the direct image. More concretely, one can try to approximate $f(U)$ from above by open sets. For this take open sets $V$ such that $U\subseteq f^{-1}(V)$ (which implies $f(U)\subseteq V\cap \image f \subseteq V$) and glue the values $\sheaf F(V)$ suitably. In the general case this is described by a cofiltered colimit given by the comma-category of maps $U\to f^t(V)$. This is
+Similarly one can ask to transport sheaves in the other direction. As with topological spaces, this is initially problematic. If one tries to mimic the definition of the direct image by setting $f^{-1}\sheaf F(U) \coloneqq \sheaf F(f(U))$ one immediately runs into the problem that $f(U)$ might not be open and hence $\sheaf F(f(U))$ is ill-defined. Abstractly the solution comes from simply requesting a functor $f^{-1} \ladj f_\ast$ left adjoint to the direct image. More concretely, one can try to approximate $f(U)$ from above by open sets. For this take open sets $V$ such that $U\subseteq f^{-1}(V)$ (which implies $f(U)\subseteq V\cap \image f \subseteq V$) and glue the values $\sheaf F(V)$ suitably. In the general case this is described by a cofiltered colimit given by the comma-category of maps $U\to f^t(V)$. This is
 \begin{proposition}[Inverse images]
 	\label{Proposition: Existence of inverse image}
 	% TODO: This only works for small sites AND for target-categories where sheafification exists! The second one is ok since we say somewhere that all target-categories have this!
 	
-	Let $f\colon \site C\to \site C'$ be a map of sites and $\category D$ such that sheafification of $\category D$-valued presheaves exists. Assume that $\site C$ is small and that $\site C'$ is essentially small. There exists a functor $f^{-1}\colon \Sheaves{\site C'}{\category D}\to \Sheaves{\site C}{\category D}$ left adjoined to the direct image $f_\ast$, called the \emph{inverse image}. 
+	Let $f\colon \site C\to \site C'$ be a map of sites and $\category D$ such that sheafification of $\category D$-valued presheaves exists. Assume that $\site C$ is small and that $\site C'$ is essentially small. There exists a functor $f^{-1}\colon \Sheaves{\site C'}{\category D}\to \Sheaves{\site C}{\category D}$ left adjoint to the direct image $f_\ast$, called the \emph{inverse image}. 
 	
 	More precisely for each $U \in \site C$ define the category $I_U$ with objects $\{(V, \phi)\setseparator V\in\site C', \phi\colon U \to f^t(V)\}$ and morphism $\Hom_{I_U}((V, \phi), (V', \phi')) = \{g\colon V\to V'\setseparator g\circ \phi = \phi'\}$. For a sheaf $\sheaf F$ on $\site C'$, we obtain the inverse image as the sheafification
 		$$f^{-1}\sheaf F = \sheafification{U\mapsto \colimit_{(V, \phi) \in I_U} \sheaf F(V)}.$$
@@ -441,21 +441,26 @@ This theorem now allows us to define pretopoi. As previously mentioned the idea 
 \begin{definition}[(Infinitary) pretopoi]
 	\label{definition: pretopoi}
 	
-	A locally small category $\category T$ with all finite limits and all small limits is called a \emph{(infinitary) pretopos} if
+	A locally small category $\category T$ with all finite limits and all small colimits is called a \emph{(infinitary) pretopos} if
 	\begin{enumerate}[(i)]
 		\item
+		\label{definition: pretopoi, coproducts are universally disjoint}
 		coproducts in $\category T$ are universally disjoint,
 		
 		\item
+		\label{definition: pretopoi, every epimorphism is a coequalizer}
 		every epimorphism in $\category T$ is a coequalizer,
 		
 		\item
+		\label{definition: pretopoi, every equivalence relation is a kernel pair}
 		every equivalence relation in $\category T$ is a kernel pair,
 		
 		\item
+		\label{definition: pretopoi, every exact fork is stably exact}
 		every exact fork $R\rightrightarrows X\to Q$ in $\category T$ is stably exact,
 		
 		\item
+		\label{definition: pretopoi, existence of a generating class}
 		and $\category T$ admits a generating class.
 	\end{enumerate}
 	
@@ -495,13 +500,12 @@ The category of condensed sets will be a pretopos, so admits a class of generato
 		\emph{compact} if $\Hom_\category T(P, -)$ commutes with filtered colimits.
 		
 		\item 
-		\emph{compact projective} if it is both compact and reflexive projective. In particular $P$ is compact projective if and only if $\Hom_\category T(P, -)$ commutes with so-called sifted colimits.
-		% TODO: Need to introduce sifted colimits? Maybe not, one can show i) and ii) easily in the condensed case
+		\emph{compact projective} if it is both compact and reflexive projective. In particular $P$ is compact projective if and only if $\Hom_\category T(P, -)$ commutes with so-called sifted colimits, \confer \ref{definition: siftedness}
 	\end{itemize}
 \end{definition}
 
 \begin{remark}[Comparison of reflexive projectivity to normal projectivity]
 	The definition of reflexive projectivity in definition \ref{definition: regular projectivity and compactness} is closely related to the usual notion of projectivity and provides a relaxation to it. Instead of requiring the lifting against all epimorphisms, being a reflexive projective requires only the lifting against reflexive epimorphisms, that is morphisms that arise as coequalizers of reflexive pairs! By remark \ref{remark: reflexive pairs from reflexive relations} any quotient of an equivalence relation fits that description. Hence being a reflexive projective allows to lift against gluing maps.
 	
-	If furthermore the ambient category is a pretopos, then every epimorphism $q\colon X\to Y$ is already the quotient of the equivalence relation $X\times_Y X\to X\times X$, so is a reflexive epimorphism. Thus in a pretopos reflexive projectivity and projectivity agree!
+	If the ambient category is a pretopos, then every epimorphism $q\colon X\to Y$ is already the quotient of the equivalence relation $X\times_Y X\to X\times X$, so is a reflexive epimorphism. Thus in a pretopos reflexive projectivity and projectivity agree!
 \end{remark}

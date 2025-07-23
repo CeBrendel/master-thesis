@@ -30,7 +30,7 @@
 \usepackage{tikz-cd}
 %\usepackage{quiver}
 
-\usepackage{tcolorbox}  % adds a customizable box environment
+\usepackage[most, skins]{tcolorbox}  % adds a customizable box environment
 
 % REFERENCES AND LINKS
 \usepackage{hyperref}
@@ -81,9 +81,21 @@
 
 
 % colored box around e. g. definitions that respects the external parindent and parskip!
+
+% make variables "savedparskip" and "savedparindent"
+\makeatletter
+\newlength{\savedparskip}
+\newlength{\savedparindent}
+\makeatother
+
 \newenvironment{pbox}{
-	\tcolorbox[
-		parbox=false,
+	
+	% save parskip and parindent values
+	\setlength{\savedparskip}{\parskip}
+	\setlength{\savedparindent}{\parindent}
+	
+	\begin{tcolorbox}[
+%		parbox=false,
 		colframe=black!75!white,
 		colback=black!5!white,
 		before skip=2pt,
@@ -93,12 +105,37 @@
 		leftrule=1mm,
 		rightrule=0.5mm,
 		opacityback=1.0,
-		sharp corners
+		sharp corners,
+		enhanced,
+		breakable,
+		before upper={
+			% adjust parskip and parindent to expected level
+			\setlength{\parskip}{\savedparskip}
+			\setlength{\parindent}{\savedparindent}
+		}
 	]
+}{
+	\end{tcolorbox}
+}
+
+\newenvironment{todo}{
+	\tcolorbox[
+		colframe=black!75!white,
+		colback=blue!50,
+		before skip=2pt,
+		after skip=4pt,
+		toprule=0.4mm,
+		bottomrule=0.4mm,
+		leftrule=1mm,
+		rightrule=0.5mm,
+		opacityback=1.0,
+		sharp corners,
+		enhanced
+	]
+	TODO:
 }{
 	\endtcolorbox
 }
-
 
 \theoremstyle{normal}
 \newtheorem{customtheorem}{Theorem}[section]
@@ -133,33 +170,44 @@
 \newenvironment{proofsketch}{\customproofsketch}{\hfill $\blacksquare$ \endcustomproofsketch}  % add blacked QED symbol
 
 \theoremstyle{normal}
-\newtheorem{notation}[customtheorem]{Notation/Convention}
+\newtheorem{customnotation}[customtheorem]{Notation}
+\newenvironment{notation}{\pbox\customnotation}{\endcustomnotation\endpbox}
 
 \theoremstyle{normal}
-\newtheorem{convention}[customtheorem]{Convention}
-\newenvironment{indconvention}
-{
-	\quote
-	\vspace{-1.75\baselineskip}
-	\convention
+\newtheorem{customconvention}[customtheorem]{Convention}
+\newenvironment{convention}{\pbox\customconvention}{\endcustomconvention\endpbox}
+%\newenvironment{indconvention}
+%{
+%	\quote
+%	\vspace{-1.75\baselineskip}
+%	\convention
+%}
+%{
+%	\endconvention
+%	\vspace{0.5\baselineskip}
+%	\endquote
+%}
+
+\theoremstyle{normal}
+\newtheorem{customexample}[customtheorem]{Example}
+\newenvironment{example}{\pbox\customexample}{\endcustomexample\endpbox}
+
+\theoremstyle{normal}
+\newtheorem{customremark}[customtheorem]{Remark}
+\newenvironment{remark}{\pbox\customremark}{\endcustomremark\endpbox}
+
+\theoremstyle{normal}
+\newtheorem{customconstruction}[customtheorem]{Construction}
+\newenvironment{construction}{\pbox\customconstruction}{\endcustomconstruction\endpbox}
+
+\theoremstyle{normal}
+\newtheorem{customconstructionsketch}[customtheorem]{Sketch of construction}
+\newenvironment{construction-sketch}{
+	\pbox\customconstructionsketch
+}{
+	\endcustomconstructionsketch\endpbox
 }
-{
-	\endconvention
-	\vspace{0.5\baselineskip}
-	\endquote
-}
 
-\theoremstyle{normal}
-\newtheorem{example}[customtheorem]{Example}
-
-\theoremstyle{normal}
-\newtheorem{remark}[customtheorem]{Remark}
-
-\theoremstyle{normal}
-\newtheorem{construction}[customtheorem]{Construction}
-
-\theoremstyle{normal}
-\newtheorem{construction-sketch}[customtheorem]{Sketch of construction}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -438,6 +486,7 @@
 % so called instead of so-called (and similar things where - should be consistent)
 % 's for possessives
 % proper \left\right by removing the automatically generated atom. (also search for usages)
+% adjoint vs adjoined
 
 \begin{document}
 	
@@ -495,14 +544,15 @@
 	\input{sites.tex}
 	\input{condensed.tex}
 	
+	
 	\newpage
 	\section{Rings, Modules \& Condensed Algebra}
 	\label{setion rings, modules and condensed algebra}
 		
-	Having now introduced the foundational object of condensed mathematics: condensed sets, we can now start to build algebra on top of them. 
+	Having now introduced condensed sets -- the foundational object of condensed mathematics -- we can start to build algebra on top of them. For this we will first discuss the general theory of abelian sheaves, sheaves of rings and sheaves of modules over such a ring in \ref{subsection: abelian sheaves}, \ref{subsection: rings and modules}. Then afterwards we will start to build the theory of condensed algebra in \ref{subsection: condensed algebra}.
 	
-	\include{rings_and_modules.tex}
-	\include{condensed_algebra.tex}
+	\input{rings_and_modules.tex}
+	\input{condensed_algebra.tex}
 
 	\newpage
 	\include{schemes_and_duality.tex}

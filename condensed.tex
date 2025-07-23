@@ -100,12 +100,18 @@ When is this functor $X\mapsto \associated{X}$ fully faithful? We can only ever 
  
 	A compactly generated space is also called a \emph{$k$-space}, hence we will denote the full subcategory of $\Top$ of compactly generated spaces by $\kSpaces$. The full subcategory of $\Top$ of $\kappa$-compactly generated spaces is denoted by $\boundedkSpaces{\kappa}$.
 	
-	% TODO: Reference (also for weakly Hausdorff for later).
+	\begin{todo}
+		% TODO:
+		Reference (also for weakly Hausdorff for later).
+	\end{todo}
 \end{definition}
+
+\begin{example}[First-countable spaces are compactly generated]
+	Any first-countable topological space, \ie a space in which every points admits a countable neighborhood basis, is compactly generated. This is shown in \cite[Remark 1.6]{condenseddotpdf}. This class includes all metrizable topological spaces, all locally euclidean spaces (\eg manifolds) and all analytic spaces over $\R$ and $\C$.
+\end{example}
 
 There is a canonical way to turn any space into a $\kappa$-compactly generated one. This is the content of
 \begin{lemma}[k-ification]
-	% TODO: Maybe also do it independent of \kappa
 	The inclusions $\boundedkSpaces{\kappa}\to \Top$ admits a right-adjoint $(-)^\boundedkificationsymbol{\kappa}\colon \Top\to\boundedkSpaces{\kappa}$ called the \emph{k-ification}. For a topological space $X$, the k-ification $X^\boundedkificationsymbol{\kappa}$ has the same underlying set as $X$ and carries the final topology induced by all continuous maps $K\to X$ from a $\kappa$-small compact Hausdorff spaces $K$. 
 	
 	We obtain an analogous result for the inclusion $\kSpaces\to\Top$. We will call its right-adjoint $(-)^\kificationsymbol\colon \Top\to\kSpaces$ the k-ification as well.
@@ -115,7 +121,10 @@ There is a canonical way to turn any space into a $\kappa$-compactly generated o
 	% This final topology is finer than the original one and the counit of the adjunction is component-wise the identity $\id\colon X^\boundedkificationsymbol{\kappa}\to X$ of the underlying sets. Thus the counit of the adjunction is epic (even monic, so is a bimorphism) and k-ification is faithful.
 \end{lemma}
 \begin{proof}
-	% TODO: proof or reference
+	\begin{todo}
+		% TODO:
+		proof or reference
+	\end{todo}
 \end{proof}
 
 We will now work towards the fact that compactly generated spaces, \ie spaces whose topology is determined by continuous images of compact Hausdorff spaces, are the same as spaces whose topology is determined by continuous images of profinite sets, so \emph{totally disconnected} compact Hausdorff spaces -- this will we shown in proposition \ref{proposition: equivalent characterizations of compact generation}. This class of spaces is then well-represented in condensed sets by proposition \ref{proposition: adjointness and faithfulness}. Both of these facts hinge on the following 
@@ -135,7 +144,10 @@ We will now work towards the fact that compactly generated spaces, \ie spaces wh
 	If $X$ is a discrete topological space, then the Stone-\v Cech compactification of $X$ is a profinite set and is given by the topological space of all ultrafilters on $X$ (\confer \ref{definition: ultrafilters, principal ultrafilters and the stone-topology}).
 \end{proposition}
 \begin{proof}
-	% TODO: Give reference
+	\begin{todo}
+		% TODO: reference
+		reference
+	\end{todo}
 \end{proof}
 
 
@@ -144,7 +156,10 @@ These Stone-\v Cech compactifications of discrete spaces are a very special type
 	A topological space $X$ is called \emph{extremally disconnected} if the closure of any open set in $X$ is again open.
 \end{definition}
 
-% TODO: Remark about weirdness: Every convergent sequence constant; no non-trivial points without AoC, ...
+\begin{todo}
+	% TODO:
+	Remark about weirdness of extremally disconnected spaces: Every convergent sequence constant; no non-trivial points without AoC, ...
+\end{todo}
 
 Now indeed, Stone-\v Cech-compactifications of discrete spaces are extremally disconnected, as stated by
 \begin{lemma}[{\cite[\href{https://stacks.math.columbia.edu/tag/090C}{Tag 090C}]{stacks-project}}]
@@ -152,9 +167,9 @@ Now indeed, Stone-\v Cech-compactifications of discrete spaces are extremally di
 	If $X$ is a discrete space, then $\stonecech{X}$ is an extremally disconnected profinite set.
 \end{lemma}
 
-\begin{notation}
+\begin{convention}
 	In this thesis we will never have to work with extremally disconnected spaces that are not also profinite. Hence from now on we will call such spaces simply \emph{extremally disconnected sets}. Additionally we will use the adjective \quote{extremally disconnected} to always mean \quote{extremally disconnected and profinite}. Using this convention, we denote by $\extremallyDisconnectedSets$ the full subcategory of $\Top$ of extremally disconnected sets.
-\end{notation}
+\end{convention}
 
 We can now state a very important corollary of \ref{proposition: stone-cech compactification}. This is
 \begin{corollary}
@@ -169,8 +184,7 @@ We can now state a very important corollary of \ref{proposition: stone-cech comp
 \end{proof}
 
 Now what makes these spaces so important? Due to Gleason we have the following
-\begin{theorem}[extremally disconnected spaces are projective, {
-		\cite{gleason}}]
+\begin{theorem}[extremally disconnected spaces are projective, {\cite{gleason}}]
 	\label{theorem: extremally disconnected spaces are projective}
 	
 	The projective objects of $\CHaus$ are precisely the extremally disconnected sets.
@@ -213,8 +227,8 @@ We are now equipped to show the desired alternative characterization of compact 
 
 
 These alternative characterizations of compact generation now allow us to study which topological spaces are well-represented by their associated $\kappa$-condensed sets. Consider the following
-\begin{remark}[The underlying space and functions into an associated condensed set]
-	\label{remark: the underlying space and functions into an associated condensed set}
+\begin{remark}[Recovering a space from its associated condensed set]
+	\label{remark: recovering a space from its associated condensed set}
 	
 	Suppose $X$ is a topological space and $\associated{X}$ is its associated $\kappa$-condensed set. Let us try to reconstruct $X$ from $\associated{X}$. Up to bijection, one can recover the underlying set of $X$ as the set of sections $\associated{X}(\ast)=\Hom_\Top(\ast, X)$ on a point. Similarly, for any $\kappa$-small profinite set $S$ one recovers the continuous functions $S\to X$ as the sections in $\associated{X}(S)=\Hom_\Top(S, X)$	which by Yoneda's lemma these are precisely the morphisms of $\kappa$-condensed sets $\associated S\to \associated{X}$. Using this information one can construct a natural topology on the underlying set $\associated{X}(\ast)$, namely the final topology of all maps of sets $S\shortisorightarrow \associated{S}(\ast)\to \associated{X}(\ast)$ ranging over all morphisms $\associated{S}\to \associated{X}$ from some $\kappa$-small profinite sets $S$. Denote the so obtained space by $\topologizedUnderlying{\associated{X}}$.
 	
@@ -222,17 +236,17 @@ These alternative characterizations of compact generation now allow us to study 
 \end{remark}
 	
 We can generalize this construction to any $\kappa$-condensed set.
-\begin{definition}[The underlying set of a condensed set]
-	\label{definition: the underlying set of a condensed set}
+\begin{definition}[The underlying space of a $\kappa$-condensed set]
+	\label{definition: the underlying space of a kappa-condensed set}
 	
 	Let $T$ be a $\kappa$-condensed set. Then $T(\ast)$ is called the \emph{underlying set of $T$}. For any profinite set $S$, the set of sections $T(S)$ is called the \emph{set of functions on $S$}. Define a topology on the underlying set $T(\ast)$ as the final topology of all maps of sets $S\shortisorightarrow \associated{S}(\ast)\to T(\ast)$ induced by morphisms $\associated{S}\to T$ ranging over all $\kappa$-small profinite sets $S$. Ignoring set theoretic issues this is equivalently the quotient topology of the surjective map
 		$$\smashoperator{\coprod_{\substack{\associated{S}\to T\\S\in\boundedProFiniteSets{\kappa}}}} S\to T(\ast).$$
-	Denote the resulting space by $\topologizedUnderlying{T}$.
+	Denote the resulting space by $\topologizedUnderlying{T}$ and call it the \emph{underlying space} of $T$.
 \end{definition}
 
 
 \begin{remark}
-	Remark \ref{remark: the underlying space and functions into an associated condensed set} and \ref{definition: the underlying set of a condensed set} lead to a shift in perspective. Instead of being a space itself, a ($\kappa$-)condensed set is rather a collection of functions on a \emph{virtual} space. Indeed there are many non-trivial condensed sets with trivial underlying set. Consider \eg the presheaf (of abelian groups) $Q = \associated{\R}/\associated{\R^\delta}$ that assigns to each profinite $S$ the quotient of continuous function $S\to \R$ by locally constant functions $S\to \R$. One can argue that this is indeed a sheaf, but we will not do so. Now clearly $Q$ is not trivial, but nevertheless $Q(\ast)$ is a single point. Much like for schemes, a condensed set carries additional \emph{infinitesimal} information about how functions should behave in neighborhoods of the underlying set -- even if the underlying set is merely a single point. In this sense, a condensed set is very similar to the structure sheaf of a scheme, \eg of $\Spec k[x]/\ideal{x^2}$ for some field $k$.
+	Remark \ref{remark: recovering a space from its associated condensed set} and \ref{definition: the underlying space of a kappa-condensed set} lead to a shift in perspective. Instead of being a space itself, a ($\kappa$-)condensed set is rather a collection of functions into a \emph{virtual} space. Indeed there are many non-trivial condensed sets with trivial underlying set. Consider \eg the presheaf (of abelian groups) $Q = \associated{\R}/\associated{\R^\delta}$ that assigns to each profinite $S$ the quotient of continuous function $S\to \R$ by locally constant functions $S\to \R$. One can argue that this is indeed a sheaf, but we will not do so. Now clearly $Q$ is not trivial, but nevertheless $Q(\ast)$ is a single point. Much like for schemes, a condensed set carries additional \emph{infinitesimal} information about how functions should behave in neighborhoods of the underlying set -- even if the underlying set is merely a single point. In this sense, a condensed set is very similar to the structure sheaf of a scheme, \eg of the non-reduced $\Spec k[x]/\ideal{x^2}$ for some field $k$.
 	
 	Indeed this example was by no means chosen arbitrarily and is exactly the \emph{missing} quotient $\associated{\R^\delta}\to\associated{\R}\to Q\to 0$ mentioned in the introduction of this thesis, which is trivial in the category of topological abelian groups.
 \end{remark}
@@ -245,7 +259,6 @@ We can generalize this construction to any $\kappa$-condensed set.
 	The functor $\boundedCondensedSets{\kappa} \to \Top, T\mapsto \topologizedUnderlying{T}$ is left adjoint to $X\mapsto \associated{X}$ and the counit $\topologizedUnderlying{\associated{X}}\to X$ of the adjunction agrees with the counit $X^\boundedkificationsymbol{\kappa}\to X$ of the adjunction between $\kappa$-compactly generated spaces and all topological spaces. In particular $\topologizedUnderlying{\associated{X}}\cong X^\boundedkificationsymbol{\kappa}$ is the k-ification of $X$.
 \end{proposition}
 \begin{proof}
-	% TODO
 	The claim formally reduces to proving the adjunction and observing that the counit is componentwise epic for faithfulness and componentwise an isomorphism for full faithfulness, be the general theory of adjunctions.
 	
 	To this end, consider the natural morphism $\Hom(T, \associated{X}) \to \Hom(\topologizedUnderlying{T}, X)$ given by mapping $g\colon T\to \associated{X}$ to $\topologizedUnderlying{T}\xrightarrow{g_\ast} \topologizedUnderlying{\associated{X}} \xrightarrow{\epsilon_X\ldef\id} X$, where $g_\ast$ is the component of the natural transformation $g$ at the object $\ast\in\boundedProFiniteSets{\kappa}$. We claim that this is an isomorphism.
@@ -267,7 +280,10 @@ We can generalize this construction to any $\kappa$-condensed set.
 	We will now show surjectivity. So suppose a map $f\colon \topologizedUnderlying{T}\to X$ is given. Consider the morphism $\eta_T\colon \associated{\topologizedUnderlying{T}} \to T$ given componentwise by
 		$$\eta_{T, S}\colon T(S)\cong \Hom(\associated{S}, T)\to \Hom(\topologizedUnderlying{\associated{S}}, \topologizedUnderlying{T})\cong \Hom(S, \topologizedUnderlying{T})=\associated{\topologizedUnderlying{T}}(S)$$
 	for $S$ profinite. Define the composite morphism $\hat f\colon T\xrightarrow{\eta_T} \associated{\topologizedUnderlying{T}}\longxrightarrow{\associated{f}} \associated{X}$. Then 
-	% TODO
+	\begin{todo}
+		% TODO:
+		prove that this is a preimage
+	\end{todo}
 	
 	This shows the claimed adjunction. One easily checks that $\eta$ is the unit and $\epsilon$ is the counit. Now indeed for any $X$ we have $\epsilon_X\colon \topologizedUnderlying{\associated{X}}\to X$ which agrees with the counit $X^\boundedkificationsymbol{\kappa}\to X$. In particular it is always epic (even more it is always a bimorphism) and even an isomorphism if $X$ is $\kappa$-compactly generated, proving the claimed faithfulness and full faithfulness respectively.
 \end{proof}
@@ -304,8 +320,15 @@ While extremally disconnected sets are quite unintuitive in nature, at least the
 	
 	Suppose $T$ satisfies the analogues of the properties \ref{lemma: simplified sheaf conditions for profinite sets, i} and \ref{lemma: simplified sheaf conditions for profinite sets, ii} from the simplified sheaf conditions lemma for profinite sets, that is $T$ respects both finite coproducts and coequalizers of the form $S''\rightrightarrows S' \to S$, where $S''\twoheadrightarrow S'\times_S S'$ again is given by corollary \ref{corollary: compact hausdorff spaces are quotients of extremally disconnected spaces}. Then analogous to the proof of lemma \ref{lemma: simplified sheaf conditions for profinite sets} the above equalizer condition is met for all covers, hence $T$ is a sheaf.
 	
-	Now indeed $T$ respects finite coproducts by assumptions. That $T$ respects the posited coequalizers is automatic. As $S$ is extremally disconnected and hence projective by theorem \ref{theorem: extremally disconnected spaces are projective}, the epimorphism $S'\twoheadrightarrow S$ splits.
-	% TODO: So?
+	But by assumption $T$ already respects finite coproducts, and that $T$ respects the posited coequalizers is automatic. Hence this shows the claim.
+	
+	\begin{todo}
+		% TODO
+		Show that this is \quote{automatic}, using:
+		As $S$ is extremally disconnected and hence projective by theorem \ref{theorem: extremally disconnected spaces are projective}, the epimorphism $S'\twoheadrightarrow S$ splits.
+		
+		Also: Proof is a bit hard to read.
+	\end{todo}
 \end{proof}
 
 \begin{remark}[The trade-off]
@@ -376,6 +399,11 @@ To this end, consider a variant of proposition \ref{proposition: transitioning b
 	from $\kappa$-condensed sets to \naive sheaves, such that
 		$$T \mapsto \left(\tilde S\mapsto \colimit_{\tilde S\to S} T(S)\right),$$
 	where the colimit is $\cofinality{\kappa}$-filtered and runs over all $\kappa$-small extremally disconnected $S$ with a map $\tilde S\to S$. This functor $(-)^\enlargementsymbol{\kappa}{\infty}$ is fully faithful, commutes with all colimits and all $\cofinality{\kappa}$-small limits.
+	
+	\begin{todo}
+		% TODO
+		Introduce notation for $T\mapsto T\vert_{\boundedExtremallyDisconnectedSets{\kappa}}$. It's rather unwieldy and occurs often.
+	\end{todo}
 \end{proposition}
 \begin{proof}
 	Observe that $(-)^\enlargementsymbol{\kappa}{\infty}$ is the inverse image of presheaves(!) -- along the map of sites $\extremallyDisconnectedSets\to\boundedExtremallyDisconnectedSets{\kappa}$ induced by the inclusion of the underlying categories -- restricted sheaves. Clearly for any $T$, its image $T^\enlargementsymbol{\kappa}{\infty}$ satisfies the simplified sheaf conditions from lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets} so already is a sheaf. In particular it is clear that $(-)^\enlargementsymbol{\kappa}{\infty}$ is left adjoint to the restriction of sheaves along this inclusion.
@@ -393,6 +421,8 @@ We can now give a working definition of unrestricted condensed sets. This is
 \end{definition}
 
 \begin{remark}[Local smallness]
+	\label{remark: local smallness}
+	
 	We have now used precisely what we tried to avoid! The category of \naive sheaves $\Sheaves{\extremallyDisconnectedSets}{\Set}$ for which we can not guarantee that it is locally small! So is the full subcategory $\condensedSets$ locally small? It is! Indeed all transition maps $(-)^\enlargementsymbol{\kappa}{\kappa'}$ and $(-)^\enlargementsymbol{\kappa}{\infty}$ are fully faithful, so $\Hom$-sets between condensed sets can always be calculated in some $\boundedCondensedSets{\kappa}$, since by definition any condensed set is (up to isomorphism) induced from some $\kappa$-condensed set! But all the topoi $\boundedCondensedSets{\kappa}$ are locally small and so $\Hom$-sets in $\condensedSets$ must be small as well. The effort of approximating from below was not in vain!
 \end{remark}
 
@@ -402,27 +432,15 @@ We can now give a working definition of unrestricted condensed sets. This is
 	A way out of this conundrum is the theory of \emph{small sheaves} introduced by Shulman in \cite{shulman2012exactcompletionssmallsheaves}. In his work, Shulman constructs a very general exact completion of certain $2$-categories. As a special case he defines a category of so called \emph{small sheaves} on even a large site. In this setting one can then show that condensed sets are precisely small sheaves on the site $\extremallyDisconnectedSets$. Furthermore Shulman provides an analogue of the comparison lemma \ref{lemma: comparison lemma}, that ensures that categories of small sheaves are invariant under considering dense sub-sites. In particular on obtains the desired analogue of proposition \ref{proposition: independence to the defining site}, that condensed sets are small sheaves on either $\CHaus$, $\proFiniteSets$ or $\extremallyDisconnectedSets$. While much more elegant than considering cutoff cardinals \quote{by hand} and trying to glue the resulting topoi, Shulman's work is quite technical and would need tremendous amount of work to reintroduce in this thesis.
 \end{remark}
 
-
-
-
-
-
-
-
-
-
-
-\newpage
-BLABLA
-\newpage
-
-% TODO: adjointness, full faithfullnes, ...
-
+We should now start to reinvestigate all properties and definitions familiar to $\kappa$-condensed sets and try to reimagine them in the glued world. However we have to consider the following
 \begin{remark}
 	Unfortunately, the natural functor $\Top \to \Sheaves{\extremallyDisconnectedSets}{\Set}, X\mapsto \associated{X}$ does not land in condensed sets. The problem are spaces that are not $\tOne$, \ie spaces in which there exist non-closed points. Consider for example the Sierpinski space $X=\{0, 1\}$ with topology $\topology{T} = \{\emptyset, \{1\}, X\}$. Then clearly $\{1\}$ is not a closed set, so $X$ is not $\tOne$. Consider the sheaf $\associated{X}$. For any $S$, the sections $\associated{X}(S)$ are in bijection with the closed subsets of $S$, let us call them $C(S)$. For a continuous map $g\colon S\to S'$, the map $\associated{X}(g)$ then corresponds to taking inverse images $g^{-1}\colon C(S')\to C(S)$. Thus as sheaves $\associated{X}\cong C$. Now suppose that $\associated{X}$ and hence $C$ is a condensed set. Then there is some $\kappa$ such that $(C\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty} \to C$ is an isomorphism. Now
 		$$(C\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}(S)=\colimit_{S\to S'} C(S')$$
 	where the colimit ranges over all $\kappa$-small extremely disconnected sets $S'$ and the map into $C(S)$ corresponds to choosing representatives $Z'$ in $C(S')$ for some $g\colon S\to S'$ and mapping them to $g^{-1}(Z')$ in $S$.
-	% TODO
+	\begin{todo}
+		% TODO
+		Finish this. Argument very ugly and unintuitive.
+	\end{todo}
 	
 	This argument applies to any space that is not $\tOne$, as it necessarily contains a copy of the Sierpinski space.
 \end{remark}
@@ -434,7 +452,9 @@ This is however all that can happen. Indeed we have the following
 	For each $\tOne$-space $X$, the sheaf $\associated{X}$ is a condensed set.
 \end{lemma}
 \begin{proof}
-	% TODO
+	\begin{todo}
+		% TODO
+	\end{todo}
 \end{proof}
 
 With this we can now define the analogue of definition \ref{definition: associated kappa-condensed sets}. This is
@@ -447,49 +467,81 @@ With this we can now define the analogue of definition \ref{definition: associat
 	that assigns to each $\tOne$-topological space $X$ its \emph{associated condensed set} $\associated{X}$.
 \end{definition}
 
-\begin{lemma}[$\tOne$-spaces and quasicompact points]
-	\label{lemma: T1-spaces and quascompact points}
+And in the other direction, we also obtain the analogue of \ref{definition: the underlying space of a kappa-condensed set}
+\begin{definition}[The underlying space of a condensed set]
+	\label{definition: the underlying space of a condensed set}
 	
-	If $X$ is a $\tOne$-space, then for every point $x\in X$, the corresponding map $\associated{\ast}\to \associated{X}$ is quasicompact. Conversely if $T$ is a condensed set such that every point $\associated{\ast}\to T$ is quasicompact, then $\topologizedUnderlying{T}$ is compactly generated and $\tOne$.
-	
-	In particular $X\mapsto \associated{X}$ and its left-adjoint $T\mapsto \topologizedUnderlying{T}$ restrict to an adjoint pair between $\tOne$-topological spaces and condensed sets for which all maps from points are quasicompact.
-\end{lemma}
-\begin{proof}
-	% TODO
-\end{proof}
-
-
-% TODO: Where to put this? Attention: T1 is mentioned
-\begin{definition}[Weak Hausdorff spaces]
-	A topological space $X$ is said to be \emph{weak Hausdorff} if for any compact Hausdorff space $K$ and any continuous map $K\to X$, its image is closed in $X$. In particular all points of $X$ are closed, so $X$ is a $\tOne$-space.
+	Let $T$ be a condensed set. Then $T(\ast)$ is called the \emph{underlying set of $T$}. Define a topology on the underlying set $T(\ast)$ as the final topology of all maps of sets $S\shortisorightarrow \associated{S}(\ast)\to T(\ast)$ induced by morphisms $\associated{S}\to T$ ranging over all profinite sets $S$. Ignoring set theoretic issues this is equivalently the quotient topology of the surjective map
+	$$\smashoperator{\coprod_{\substack{\associated{S}\to T\\S\in\proFiniteSets}}} S\to T(\ast).$$
+	Denote the resulting space by $\topologizedUnderlying{T}$ and call it the \emph{underlying space} of $T$.
 \end{definition}
 
-% TODO: Need to define \topologizedUnderlying{-} for unrestricted condensed sets
-As with $\kappa$-condensed sets, we can associated to any condensed set a underlying set and give it a topology based on the data provided by the condensed set. This is definition
-\begin{definition}
-	For any condensed set $T$, call $T(\ast)$ the \emph{underlying set} of $T$. Define a topological space $\topologizedUnderlying{T}$ with underlying set $T(\ast)$ and topology the final topology of all maps $S\shortisorightarrow \associated{S}(\ast)\to T(\ast)$ induced by maps $\associated{S}\to T$ ranging over all extremally disconnected $S$. This defines a functor $\condensedSets\to \Top$.
-\end{definition}
-
+To ensure a good adjunction with right-adjoint $X\mapsto\associated{X}$ and left-adjoint $T\mapsto \topologizedUnderlying{T}$, we have to restrict our attention to condensed sets $T$, such that the underlying space $\topologizedUnderlying{T}$ is $\tOne$. For this (and the following theory) we need the notions of quasicompactness and quasiseparatedness in a (pre)topos. Recall these notions in
 \begin{definition}[Quasicompactness \& quasiseparatedness]
-	% TODO: Need to define qcqs; also give alternative to qcfor morphism if generated by qc objects; qs morphism same as qs in slice topos
+	\label{definition: quasicompactness and quasiseparatedness}
 	
 	Let $\category T$ be a topos or pretopos.
 	\begin{itemize}
 		\item
-		An object $X\in \category T$ is called \emph{quasicompact} if for any epimorphism $\coprod_{i\in I} X_i \twoheadrightarrow X$ there exists a finite subset $J\subseteq I$ such that $\coprod_{i\in I} X_i \to X$ is still an epimorphism.
+		An object $X\in \category T$ is called \emph{quasicompact (in short qc)} if for any epimorphism $\coprod_{i\in I} X_i \twoheadrightarrow X$ there exists a finite subset $J\subseteq I$ such that $\coprod_{i\in I} X_i \to X$ is still an epimorphism.
 		
 		\item
-		A map $f\colon X\to S$ is called \emph{quasicompact} if $f\in \category T/S$ is quasicompact. % TODO: Fundamental theorem of topos theory (eg Elephant)
+		A map $f\colon X\to S$ is called \emph{quasicompact} if $f\in \category T/S$ is quasicompact.
+		
+		If $\category T$ is generated by quasicompact objects, this is equivalent to the fiber product $X\times_S Y$ being quasicompact for all morphisms $Y\to S$ and $Y$ quasicompact -- \emphquote{base changes of qc objects over $S$ along $f$ are qc}.
 		
 		\item
-		An object $X\in \category T$ is called \emph{quasiseparated} if for all quasicompact $Y,Z\in \category T$ with maps $Y\to X$ and $Z\to X$ the fiber product $Y\times_X Z$ is quasicompact as well.
+		An object $X\in \category T$ is called \emph{quasiseparated (in short qs)} if for all quasicompact $K, L\in \category T$ with maps $K\to X$ and $L\to X$ the fiber product $K\times_X L$ is quasicompact as well -- \emphquote{intersections of qc objects in $X$ are qc}.
 		
 		\item
-		If $\category T$ is generated by qcqs objects, then a map $f\colon X\to S$ is called \emph{quasiseparated} if for all $Y$ qcqs and all maps $Y\to S$ also $X\times_S Y$ is quasiseparated.
+		A morphism $f\colon X\to S$ in $\category T$ is called \emph{quasiseparated} if it is quasiseparated in $\category T/S$.
+		
+		If $\category T$ is generated by qcqs objects, then this is equivalent to the fiber product $X\times_S Y$ being quasiseparated for all morphisms $Y\to S$ where $Y$ is qcqs -- \emphquote{base changes of qcqs objects over $S$ along $f$ are qs}.
 	\end{itemize}
+	\begin{todo}
+		% TODO
+		Show or reference these two equivalences
+	\end{todo}
 \end{definition}
 
+\begin{remark}[Slice (pre)topoi \& the Fundamental Theorem of Topos Theory]
+	In the setting of definition \ref{definition: quasicompactness and quasiseparatedness}, the slice category $\category T/S$ is again a (pre)topos by what one usually calls the \emph{fundamental theorem of topos theory}. See \eg \cite[A2.3]{elephant1} for a proof in the case of (not-necessarily-Grothendieck) topoi. In any case, even without the knowledge that $\category T/S$ again is a (pre)topos, one can mimick the definitions of quasicompactness and quasiseparatedness to allow for more general categories.
+\end{remark}
 
+Quasicompactness of points now gives the analogue of being $\tOne$ in the condensed world. This is the content of
+\begin{lemma}[$\tOne$-spaces and quasicompact points]
+	\label{lemma: T1-spaces and quascompact points}
+	
+	If $X$ is a $\tOne$-space, then for every point $x\in X$, the corresponding map $\associated{\ast}\to \associated{X}$ is quasicompact. Conversely if $T$ is a condensed set such that every point $\associated{\ast}\to T$ is quasicompact, then $\topologizedUnderlying{T}$ is compactly generated and $\tOne$.
+\end{lemma}
+\begin{proof}
+	\begin{todo}
+		% TODO
+	\end{todo}
+\end{proof}
+
+\begin{remark}[Maps from points and compact fibers]
+	\begin{todo}
+		% TODO:
+		Talk a little more here and reference later that we are generated by qc objects. Maybe give those $T$ with this property a special name. Its really very analogous to $\tOne$! Fibers of closed points are closed, so would be compact in a compact space!
+	\end{todo}
+	If $\condensedSets$ generated by qc objects, then $\associated{\ast} \to T$ being quasicompact means, that for any quasicompact $T'$ and any $f\colon T'\to T$ the fiber $T'\times_T \associated{\ast}$ is quasicompact as well, \ie for $T$, \emphquote{fibers from quasicompact condensed sets are quasicompact}.
+\end{remark}
+
+In particular we obtain the following
+\begin{corollary}[The adjunction]
+	There is an adjunction with right-adjoint $X\mapsto \associated{X}$ and left-adjoint $T\mapsto \topologizedUnderlying{T}$ between $\tOne$-topological spaces and condensed sets for which all maps from points are quasicompact.
+\end{corollary}
+
+
+This adjunction now gives rise to several correspondences of certain sub-classes of topological spaces and condensed sets. One of these is the class of compactly generated weak Hausdorff spaces. Recall the notion of weak Hausdorffness in 
+\begin{definition}[Weak Hausdorff spaces]
+	A topological space $X$ is said to be \emph{weak Hausdorff} if for any compact Hausdorff space $K$ and any continuous map $K\to X$, its image is closed in $X$. In particular all points of $X$ are closed, so $X$ is a $\tOne$-space.
+	
+	Recall the well known fact that any continuous map from a compact space to a Hausdorff space is closed. Thus any Hausdorff space is indeed also weak Hausdorff.
+\end{definition}
+
+We can now state these correspondences in
 \begin{theorem}[Some correspondences]
 	Under the adjunction from lemma \ref{lemma: T1-spaces and quascompact points} we obtain the following statements:
 	\begin{enumerate}[(i)]
@@ -497,40 +549,66 @@ As with $\kappa$-condensed sets, we can associated to any condensed set a underl
 		The functor $X\to\associated{X}$ induces an equivalence between $\CHaus$ and qcqs condensed sets.
 		
 		\item 
-		A space $X$ is compactly generated weak Hausdorff if and only if $\associated{X}$ is quasiseparated. Conversely for every quasiseparated condensed set $T$, the space $\topologizedUnderlying{T}$ is CGWH.
-		
-		In particular $X\to \associated{X}$ and its left-adjoint $T\mapsto \topologizedUnderlying{T}$ restrict to an adjunction between CGWH spaces and quasiseparated condensed sets. Furthermore $X\to\associated{X}$ is fully faithful.
+		A space $X$ is compactly generated weak Hausdorff (\emph{CGWH} for short) if and only if $\associated{X}$ is quasiseparated. For every quasiseparated condensed set $T$, the space $\topologizedUnderlying{T}$ is CGWH.
 	\end{enumerate}
+	
+	In particular $X\to \associated{X}$ and its left-adjoint $T\mapsto \topologizedUnderlying{T}$ restrict to an adjunction between CGWH spaces and quasiseparated condensed sets. Furthermore $X\to\associated{X}$ is fully faithful.
 \end{theorem}
+\begin{proof}
+	\begin{todo}
+		% TODO
+		On the one hand: Maybe not very interesting, so just reference. On the other hand: One of the main theorems ...
+	\end{todo}
+\end{proof}
 
-
-\begin{remark}
+Let us now consider some categorical properties of the category $\condensedSets$ of condensed sets. As a first exposition, let us show that it admits all small limits. This is
+\begin{remark}[$\condensedSets$ is complete]
+	\label{remark: the category of condensed sets is complete}
 	
-	Argument for why $\condensedSets$ has all \eg limits. This involves a few steps:
+	Suppose $D\colon I\to \condensedSets$ is a diagram of condensed sets. For any $i\in I$ there is some uncountable strong limit cardinal $\kappa(i)$ such that
+		$$(D(i)\vert_{\boundedExtremallyDisconnectedSets{\kappa(i)}^\op})^\enlargementsymbol{\kappa(i)}{\infty} \isorightarrow D(i),$$
+	as all $D(i)$ are condensed sets. Choose some uncountable strong limit cardinal $\kappa$ such that $\kappa(i) < \kappa$ for all $i\in I$ and for which the indexing category $I$ is $\cofinality{\kappa}$-small. Then for each $i\in I$ also
+		$$(D(i)\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}\isorightarrow D(i),$$
+	 as $(-)^\enlargementsymbol{\kappa}{\infty}\circ (-)^\enlargementsymbol{\kappa(i)}{\kappa} \cong (-)^\enlargementsymbol{\kappa(i)}{\infty}$ and the isomorphism is compatible with the counit.
 	
-	- Fix a limit $D\colon I \to \condensedSets$ to investigate.
+	Now $\boundedCondensedSets{\kappa}$ is a topos, so is complete. Thus the restricted diagram $D'\ldef (i\mapsto D(i)\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})$ admits a limiting cone, with tip say $L$. As $(-)^\enlargementsymbol{\kappa}{\infty}$ commutes with $\cofinality{\kappa}$-small limits and $D'$ is $\cofinality{\kappa}$-small by definition of $\kappa$, the image cone with tip $L^\enlargementsymbol{\kappa}{\infty}$ is limiting as well. Thus $L^\enlargementsymbol{\kappa}{\infty}$ is a limit for the image diagram $(D')^\enlargementsymbol{\kappa}{\infty} = (i\mapsto D'(i)^\enlargementsymbol{\kappa}{\infty})$. But clearly $(D')^\enlargementsymbol{\kappa}{\infty}\isorightarrow D$, so $L^\enlargementsymbol{\kappa}{\infty}$ is also a limit for $D$. As $D$ was arbitrary, $\condensedSets$ is complete.
 	
-	- We can choose $\kappa$ large enough so that the diagram is $\cofinality{\kappa}$-small and all condensed sets in the diagram have representative in $\kappa$-condensed sets. As $\kappa$-condensed sets form a topos, the limit thus exists in $\boundedCondensedSets{\kappa}$.
-	
-	- The functor $(-)^\enlargementsymbol{\kappa}{\kappa'}$ commutes with $\cofinality{\kappa}$-small limits.
-	
-	Hence *eventually* all of the $(-)^{\kappa\rightsquigarrow\kappa'}$ commute with this given limit, so the "enlargements" of this limit stabilize. The limit is given by $(\limit D)^\enlargementsymbol{\kappa}{\infty}$, hence $\condensedSets$ has this limit (in particular any) and it can be computed in some $\kappa$-condensed sets.
+%	Argument for why $\condensedSets$ has all \eg limits. This involves a few steps:
+%	
+%	- Fix a limit $D\colon I \to \condensedSets$ to investigate.
+%	
+%	- We can choose $\kappa$ large enough so that the diagram is $\cofinality{\kappa}$-small and all condensed sets in the diagram have representative in $\kappa$-condensed sets. As $\kappa$-condensed sets form a topos, the limit thus exists in $\boundedCondensedSets{\kappa}$.
+%	
+%	- The functor $(-)^\enlargementsymbol{\kappa}{\kappa'}$ commutes with $\cofinality{\kappa}$-small limits.
+%	
+%	Hence *eventually* all of the $(-)^{\kappa\rightsquigarrow\kappa'}$ commute with this given limit, so the "enlargements" of this limit stabilize. The limit is given by $(\limit D)^\enlargementsymbol{\kappa}{\infty}$, hence $\condensedSets$ has this limit (in particular any) and it can be computed in some $\kappa$-condensed sets.
 \end{remark}
 
-
-% TODO: All first-countable spaces are (\kappa-)compactly generated (for all uncountable \kappa), Remark 1.6
-% TODO: Say that abelian sheaves on any site satisfy AB3, AB3*, AB4, AB5 but almost never AB4* and AB6, these are however simple consequences of compact projective generators. See remark 1.11
-% TODO: introdcue weak hausdorff spaces, say that they are T1
+Indeed the category $\condensedSets$ behaves extremely well. This is the content of
 \begin{theorem}[The pretopos of condensed set]
 	The category $\condensedSets$ is a pretopos that admits a class of compact projective generators.
 \end{theorem}
 \begin{proof}
-	% TODO
-	% TODO: pretopos
+	By remark \ref{remark: local smallness}, $\condensedSets$ is locally small. By remark \ref{remark: the category of condensed sets is complete}, $\condensedSets$ is complete and by a similar argument it is also cocomplete. To show that $\condensedSets$ is a pretopoi it thus remains to show the five conditions in definition \ref{definition: pretopoi}.
 	
-	Now suppose $S$ is extremally disconnected. Consider the functor $\Hom_\condensedSets(S, -)$. By Yoneda's lemma this functor is nothing else but the functor $\Gamma(S, -)$ of $S$-valued sections. 
+	Any coproduct $X=\coprod_{i\in I} X_i$ in $\condensedSets$ and the base-changes of the natural morphisms $X_i\to X$ along some fixed morphism $X'\to X$ can be realized in some $\boundedCondensedSets{\kappa}$ for a suitably large $\kappa$. Since $\boundedCondensedSets{\kappa}$ is a topos and hence satisfies Giraud's axioms from theorem \ref{theorem: girauds axioms}, this new coproduct is disjoint and its base change is disjoint as well. By proposition \ref{proposition: unbounded transitioning} base changes and being disjoint are stable under passage $\enlargementsymbol{\kappa}{\infty}$ after possibly enlarging $\kappa$, so the original coproduct and its base change are disjoint too. Thus the original coproduct is universally disjoint, since the base change was arbitrary. This shows condition \ref{definition: pretopoi, coproducts are universally disjoint} of definition \ref{definition: pretopoi}
 	
-	%	Filtered colimit as presheaves is sheaf: https://stacks.math.columbia.edu/tag/0738
+	Analogously, $\condensedSets$ satisfies conditions \ref{definition: pretopoi, every epimorphism is a coequalizer}, \ref{definition: pretopoi, every equivalence relation is a kernel pair} and \ref{definition: pretopoi, every exact fork is stably exact} of definition \ref{definition: pretopoi}.
 	
-	Clearly the functor $\associated S = \Hom_\Top(-, S)$ respects all colimits, in particular all reflexive coequalizers and all filtered colimits. Thus $\associated S$ is a compact projective object
+	Thus we have shown all but condition \ref{definition: pretopoi, existence of a generating class} -- the existence of a generating class -- for being a pretopoi.  Denote by $\mathcal G$ the class of associated sheaves $\associated{S}$ for $S$ extremally disconnected. Notice that by Yoneda's lemma $\Hom(\associated{S}, -)\cong \Gamma(S, -)$ is the $S$-valued section functor. We will now show that $\mathcal G$ is a generating class. Observe that any topological space is homeomorphic to a topological space whose underlying set is a cardinal, \ie a well-ordered set. With this in mind, define for each $\kappa$ the class $E_\kappa$ given by
+		$$E_\kappa \ldef \{S \in \boundedExtremallyDisconnectedSets{\kappa}\setseparator \text{$S$ has underlying set a cardinal $\lambda < \kappa$}\}$$
+	and the subclass $\mathcal G_\kappa\subsetneq \mathcal G$ given by
+		$$\mathcal G_\kappa\ldef \{\associated{S} \in \condensedSets \setseparator S\in E_\kappa\}.$$
+	In particular for any extremally disconnected $\kappa$-small $S$, there is some $S'\in E_\kappa$ with $S'\cong S$ and $\associated{S'}\cong \associated{S}$. Now the class of cardinals $\lambda < \kappa$ is small and for any given cardinal $\lambda$ the class of $S$ with underlying set $\lambda$ is small as well (a topology is just a certain subset of the powerset, so there are at most $\vert\powerset{\powerset{\lambda}}\vert$ many topologies on $\lambda$). Thus $E_\kappa$ and $\mathcal G_\kappa$ are small unions of smalls and hence small. 
+	
+	We will now show generation. So suppose that $f,g\colon T\to T'$ is a pair of parallel morphism. Take $\kappa$ large enough, such that $(T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. Clearly the inclusion $E_\kappa \to \boundedExtremallyDisconnectedSets{\kappa}$ is an equivalence and thus gives rise to a dense subsite. Hence restricting further even yields $(T\vert_{E_\kappa^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\vert_{E_\kappa^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. Furthermore the morphisms $T\to T'$ are in natural bijection with morphisms $T\vert_{E_\kappa^\op} \to T'\vert_{E_\kappa^\op}$. Thus if for any $h\colon \associated{S}\to T$ with $\associated{S}\in \mathcal G_\kappa$ we have $f\circ h = g\circ h$ then also $f\vert_{\mathcal G_\kappa^\op}\circ h' = g\vert_{\mathcal G_\kappa^\op}\circ h'$ for any morphism $h'$ from a representable sheaf in $\Sheaves{E_\kappa}{\Set}$, as every such morphism is of the form $h\vert_{E_\kappa^\op}$ for some suitable $h$. But by Yoneda's lemma these morphism $h'$ from a representable, say $\Hom(-, S)$, are in bijection with sections $s\in \Gamma(S, T\vert_{E_\kappa^\op})$ and $f\vert_{E_\kappa^\op}\circ h'=g\vert_{E_\kappa^\op}\circ h'$ precisely corresponds to the equality $(f\vert_{E_\kappa^\op})_S(s)=(g\vert_{E_\kappa^\op})_S(s)$. As $S$ and $s$ were arbitrary this then gives $f\vert_{E_\kappa^\op} = g\vert_{E_\kappa^\op}$ so $f=g$. This shows generation.
+	
+	It remains to show that each $\associated{S}$ for $S$ extremally disconnected is compact projective. Suppose $D\colon I\to \condensedSets$ is any sifted diagram of condensed sets. Any colimit $\colimit_\preSheavesSymbol D$ of $D$ as a diagram of presheaves is calculated componentwise. In particular, using siftedness (\confer definition \ref{definition: siftedness}), it is easy to verify that $\colimit_\preSheavesSymbol D$ respects finite disjoint unions of extremally disconnected sets, so satisfies the simplified sheaf conditions from lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets}. Thus $\colimit_\preSheavesSymbol D$ is already a sheaf and the natural map
+		$$\colimit\nolimits_\preSheavesSymbol D \to \sheafification{\colimit\nolimits_\preSheavesSymbol D}\rdef \colimit D$$
+	is an isomorphism. Then the natural map $\colimit_{i\in I} \Gamma(S, D_i)\to\Gamma(S, \colimit D)$ is an isomorphism as well, so $\Hom(\associated S, -)\cong \Gamma(S, -)$ commutes with all sifted colimits. In particular $\Hom(\associated{S}, -)$ commutes with all filtered colimits (so is compact) and with all reflexive coequalizers (so is reflexive projective), proving the theorem.
+	
+	\begin{todo}
+		% TODO:
+		Proving at some point that filtered colimits and reflexive coequalizers are sifted.
+	\end{todo}
 \end{proof}
