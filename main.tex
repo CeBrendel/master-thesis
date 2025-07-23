@@ -13,13 +13,10 @@
 \usepackage[utf8]{inputenc}  % encoding
 \usepackage[english]{babel}  % english grammar
 
-%\usepackage[shortlabels]{enumitem} % letters in enumerate environment
-%\usepackage{enumitem}  % resume for enumerate environment
-\usepackage{enumerate}  % for roman numerals in enumerate
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % OTHER PACKAGES
+
 \usepackage{amsthm}  % for theorem/proof/... styling
 \usepackage{amsmath}
 \usepackage{amssymb}  % \beth
@@ -29,6 +26,10 @@
 
 \usepackage{tikz-cd}
 %\usepackage{quiver}
+
+%\usepackage[shortlabels]{enumitem} % letters in enumerate environment
+%\usepackage{enumitem}  % resume for enumerate environment
+\usepackage{enumerate}  % for roman numerals in enumerate
 
 \usepackage[most, skins]{tcolorbox}  % adds a customizable box environment
 
@@ -44,405 +45,29 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% TEXT BLOCKS
-\newtheoremstyle
-{normal}        % name
-% {3pt}           % Space above
-{-2pt}          % Space above
-{5pt}           % Space below
-{\normalfont}   % Body font
-{}              % Indent amount
-{\bfseries}     % Theorem head font
-{}              % Punctuation after theorem head
-{\newline}      % Space after theorem head
-{}              % Theorem head spec (can be left empty, meaning ‘normal’)
-
-\newtheoremstyle
-{proof}         % name
-{3pt}           % Space above
-{5pt}           % Space below
-{\normalfont}   % Body font
-{}              % Indent amount
-{\itshape}      % Theorem head font
-{:}             % Punctuation after theorem head
-{\newline}      % Space after theorem head
-{}              % Theorem head spec (can be left empty, meaning ‘normal’)
-
-\newtheoremstyle
-{shortproof}    % name
-{3pt}           % Space above
-{5pt}           % Space below
-{\normalfont}   % Body font
-{}              % Indent amount
-{\itshape}      % Theorem head font
-{:}             % Punctuation after theorem head
-{ }      		% Space after theorem head
-{}              % Theorem head spec (can be left empty, meaning ‘normal’)
-
-
-% colored box around e. g. definitions that respects the external parindent and parskip!
-
-% make variables "savedparskip" and "savedparindent"
-\makeatletter
-\newlength{\savedparskip}
-\newlength{\savedparindent}
-\makeatother
-
-\newenvironment{pbox}{
-	
-	% save parskip and parindent values
-	\setlength{\savedparskip}{\parskip}
-	\setlength{\savedparindent}{\parindent}
-	
-	\begin{tcolorbox}[
-%		parbox=false,
-		colframe=black!75!white,
-		colback=black!5!white,
-		before skip=2pt,
-		after skip=4pt,
-		toprule=0.4mm,
-		bottomrule=0.4mm,
-		leftrule=1mm,
-		rightrule=0.5mm,
-		opacityback=1.0,
-		sharp corners,
-		enhanced,
-		breakable,
-		before upper={
-			% adjust parskip and parindent to expected level
-			\setlength{\parskip}{\savedparskip}
-			\setlength{\parindent}{\savedparindent}
-		}
-	]
-}{
-	\end{tcolorbox}
-}
-
-\newenvironment{todo}{
-	\tcolorbox[
-		colframe=black!75!white,
-		colback=blue!50,
-		before skip=2pt,
-		after skip=4pt,
-		toprule=0.4mm,
-		bottomrule=0.4mm,
-		leftrule=1mm,
-		rightrule=0.5mm,
-		opacityback=1.0,
-		sharp corners,
-		enhanced
-	]
-	TODO:
-}{
-	\endtcolorbox
-}
-
-\theoremstyle{normal}
-\newtheorem{customtheorem}{Theorem}[section]
-\newenvironment{theorem}{\pbox\customtheorem}{\endcustomtheorem\endpbox}
-
-\theoremstyle{normal}
-\newtheorem{customcorollary}[customtheorem]{Corollary}
-\newenvironment{corollary}{\pbox\customcorollary}{\endcustomcorollary\endpbox}
-
-\theoremstyle{normal}
-\newtheorem{customlemma}[customtheorem]{Lemma}
-\newenvironment{lemma}{\pbox\customlemma}{\endcustomlemma\endpbox}
-
-\theoremstyle{normal}
-\newtheorem{customproposition}[customtheorem]{Proposition}
-\newenvironment{proposition}{\pbox\customproposition}{\endcustomproposition\endpbox}
-
-\theoremstyle{normal}
-\newtheorem{customdefinition}[customtheorem]{Definition}
-\newenvironment{definition}{\pbox\customdefinition}{\endcustomdefinition\endpbox}
-
-\theoremstyle{proof}
-\newtheorem*{customproof}{Proof}
-\renewenvironment{proof}{\customproof}{\qed \endcustomproof} % add QED symbol
-
-\theoremstyle{shortproof}
-\newtheorem*{customshortproof}{Proof}
-\newenvironment{shortproof}{\customshortproof}{\qed \endcustomshortproof} % add QED symbol
-
-\theoremstyle{proof}
-\newtheorem*{customproofsketch}{Proof sketch}
-\newenvironment{proofsketch}{\customproofsketch}{\hfill $\blacksquare$ \endcustomproofsketch}  % add blacked QED symbol
-
-\theoremstyle{normal}
-\newtheorem{customnotation}[customtheorem]{Notation}
-\newenvironment{notation}{\pbox\customnotation}{\endcustomnotation\endpbox}
-
-\theoremstyle{normal}
-\newtheorem{customconvention}[customtheorem]{Convention}
-\newenvironment{convention}{\pbox\customconvention}{\endcustomconvention\endpbox}
-%\newenvironment{indconvention}
-%{
-%	\quote
-%	\vspace{-1.75\baselineskip}
-%	\convention
-%}
-%{
-%	\endconvention
-%	\vspace{0.5\baselineskip}
-%	\endquote
-%}
-
-\theoremstyle{normal}
-\newtheorem{customexample}[customtheorem]{Example}
-\newenvironment{example}{\pbox\customexample}{\endcustomexample\endpbox}
-
-\theoremstyle{normal}
-\newtheorem{customremark}[customtheorem]{Remark}
-\newenvironment{remark}{\pbox\customremark}{\endcustomremark\endpbox}
-
-\theoremstyle{normal}
-\newtheorem{customconstruction}[customtheorem]{Construction}
-\newenvironment{construction}{\pbox\customconstruction}{\endcustomconstruction\endpbox}
-
-\theoremstyle{normal}
-\newtheorem{customconstructionsketch}[customtheorem]{Sketch of construction}
-\newenvironment{construction-sketch}{
-	\pbox\customconstructionsketch
-}{
-	\endcustomconstructionsketch\endpbox
-}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% NEW ENVIRONMENTS
-\newenvironment{ctikzcd}{\center\tikzcd}{\endtikzcd\endcenter}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 % TEXT FORMATTING
+
 \newcommand{\ie}{i.\,e.\ }
 \newcommand{\eg}{e.\,g.\ }
 \newcommand{\confer}{cf.\ }
 \newcommand{\naive}{na\"ive\ }
-\renewcommand{\quote}[1]{\glqq{}#1\grqq{}}  % TODO: Maybe use grqq twice. Like this its very German
+
+% TODO: Maybe use grqq twice. Like this its very German
+\renewcommand{\quote}[1]{\glqq{}#1\grqq{}}
+
 \newcommand{\emphquote}[1]{\emph{\quote{#1}}}
+
 %\newcommand{\coolquotes}[1]{{\frqq #1\flqq\,}} % french quotes
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% GENERAL MATH MODE FORUMALS
-\newcommand{\ldef}{\coloneqq}
-\newcommand{\rdef}{\eqqcolon}
-\newcommand{\setseparator}{\,\vert\,}
-\newcommand{\powerset}[1]{{\mathcal P(#1)}}
-
-\newcommand{\N}{{\mathbb{N}}}
-\newcommand{\A}{{\mathbb{A}}}
-%\renewcommand{\P}{\mathbb{P}}
-%\newcommand{\F}{\mathbb{F}}
-\newcommand{\Z}{{\mathbb{Z}}}
-\newcommand{\Q}{{\mathbb{Q}}}
-\newcommand{\R}{{\mathbb{R}}}
-\newcommand{\C}{{\mathbb{C}}}
-\newcommand{\adicsQ}[1]{{\Q_{#1}}}
-
-%\newcommand{\homotopic}{\simeq}
-%\newcommand{\Chomotopic}{\simeq}
+% load newcommands
+\input{newcommands.tex}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% UNSORTED COMMANDS
-\newcommand{\yoneda}{{\mathcal Y}}
-\newcommand{\iso}{\cong}
-\renewcommand{\equiv}{\simeq}
-\newcommand{\grothendieckaxiom}[1]{(AB#1)}
-
-% CATEGORIES
-%\newcommand{\Ob}{\operatorname{Ob}}
-%\newcommand{\Mor}{\operatorname{Mor}}
-%\newcommand{\End}{\operatorname{End}}
-%\newcommand{\Aut}{\operatorname{Aut}}
-
-
-% general commands regarding category theory
-\DeclareMathAlphabet\mathbfcal{OMS}{cmsy}{b}{n}
-
-\newcommand{\category}[1]{{\mathbfcal{#1}}}
-%\newcommand{\categoryname}[1]{{\normalfont{\textbf{#1}}}}
-\newcommand{\categoryname}[1]{{\mathbf{#1}}}
-
-\newcommand{\Hom}{{\operatorname{Hom}}}
-%\newcommand{\eHom}{{\underline{\operatorname{Hom}}}}
-\newcommand{\eHom}{\shHom}
-\newcommand{\id}{\mathrm{id}}
-\newcommand{\shortisorightarrow}{\stackrel{\sim\;\;}{\smash{\to}\rule{0pt}{0.2ex}}}
-\newcommand{\isorightarrow}{\stackrel{\sim\;\;\;\;\;}{\smash{\longrightarrow}\rule{0pt}{0.2ex}}}
-
-% CATEGORY SCHEMAS
-\newcommand{\op}{{\mathrm{op}}}
-\newcommand{\Overcategory}[2]{{#1\categoryname{/}#2}}
-\newcommand{\functorCategory}[2]{{\operatorname{Func}\left(#1, #2\right)}}  % TODO: Fix the left(right) spacing!
-
-\newcommand{\preSheavesSymbol}{{\categoryname{PSh}}}
-\newcommand{\sheavesSymbol}{{\categoryname{Sh}}}
-\newcommand{\Presheaves}[2]{{\preSheavesSymbol{\left(#1, #2\right)}}}
-\newcommand{\Sheaves}[2]{{\sheavesSymbol{\left(#1, #2\right)}}}
-
-\newcommand{\smallPresheaves}[2]{{\categoryname{P\underline{s}h}{\left(#1, #2\right)}}}
-\newcommand{\smallSheaves}[2]{{\categoryname{\underline{s}h}{\left(#1, #2\right)}}}
-
-\newcommand{\ProCategory}[1]{{\categoryname{Pro}{\left(#1\right)}}}
-
-\newcommand{\ladj}{\dashv}
-%\newcommand{\radj}{\vdash}
-
-\newcommand{\longxrightarrow}[1]{\xrightarrow{\;#1\;}}
-\newcommand{\xleftrightarrows}[2]{\xleftrightharpoons[\;#2\;]{\;#1\;}}
-
-% SPECIFIC CATEGORIES
-\newcommand{\Set}{{\categoryname{\underline{S}et}}}
-\newcommand{\boundedSet}[1]{{\Set_{#1}}}
-\newcommand{\set}{{\categoryname{\underline{s}et}}}
-\newcommand{\Top}{{\categoryname{Top}}}
-\newcommand{\Schemes}{{\categoryname{Schemes}}}
-\newcommand{\Ab}{{\categoryname{Ab}}}
-\newcommand{\TopAb}{{\categoryname{TopAb}}}
-\newcommand{\lmod}[1]{{\prescript{}{#1}{\categoryname{Mod}}}}
-
-% LIMITS & COLIMITS
-\newcommand{\ConstantFunctor}[1]{{{\mathbf 1}_{#1}}}
-\newcommand{\limit}{\varprojlim }
-\newcommand{\colimit}{\varinjlim }
-\newcommand{\homotopyLimit}{{\mathrm{h}\!\limit}}
-\newcommand{\homotopyColimit}{{\mathrm{h}\!\colimit}}
-
-\DeclareMathOperator{\equalizer}{Eq}
-%\DeclareMathOperator{\CoEq}{CoEq}
-\DeclareMathOperator{\kernel}{Ker}
-\DeclareMathOperator{\coKernel}{CoKer}
-\DeclareMathOperator{\image}{Img}
-%\DeclareMathOperator{\CoImage}{CoImg}
-
-% SITES AND SITE SPECIFIC COMMANDS
-\newcommand{\site}[1]{{\categoryname{#1}}}
-	
-\newcommand{\covers}[1]{{\operatorname{Cov}(#1)}}
-
-\newcommand{\open}[1]{{\categoryname{Ouv}(#1)}}
-\newcommand{\etalesite}[1]{{{#1}_{\text{ét}}}}
-\newcommand{\proetalesite}[1]{{{#1}_{\text{pro-ét}}}}
-
-\newcommand{\CHaus}{{\categoryname{CHaus}}}
-\newcommand{\boundedCHaus}[1]{{\CHaus_{#1}}}
-
-\newcommand{\proFiniteSets}{\categoryname{ProFin}}
-\newcommand{\boundedProFiniteSets}[1]{\proFiniteSets_{#1}}
-
-\newcommand{\extremallyDisconnectedSets}{\categoryname{ExDisc}}
-\newcommand{\boundedExtremallyDisconnectedSets}[1]{\extremallyDisconnectedSets_{#1}}
-
-% CONDENSED
-\newcommand{\condensedSymbol}{{\categoryname{Cond}}}
-\newcommand{\boundedCondensed}[2]{{\condensedSymbol_{#1}(#2)}}
-\newcommand{\boundedCondensedSets}[1]{{\condensedSymbol\Set_{#1}}}
-\newcommand{\associated}[1]{\underline{#1}}
-\newcommand{\condensed}[1]{{\condensedSymbol(#1)}}
-\newcommand{\condensedSets}{{\condensedSymbol\Set}}
-\newcommand{\condensedAb}{{\condensedSymbol\Ab}}
-\newcommand{\topologizedUnderlying}[1]{{#1(\ast)_\mathrm{top}}}
-\newcommand{\enlargementsymbol}[2]{{#1\rightsquigarrow #2}}
-
-% SHEAF SPECIFIC COMMANDS
-\newcommand{\sheaf}[1]{{\mathcal{#1}}}
-\newcommand{\sheafificationsymbol}{\sharp}
-\newcommand{\sheafification}[1]{{\left(#1\right)^\sheafificationsymbol}}
-\renewcommand{\restriction}{\vert}
-\newcommand{\shHom}{{\operatorname{\mathscr{H}\!om}}}
-
-% CARDINALS & ORDINALS
-\newcommand{\Ordinals}{{\categoryname{Ord}}}
-\newcommand{\Cardinals}{{\categoryname{Card}}}
-\newcommand{\cofinality}[1]{{\operatorname{cof}(#1)}}
-
-% GENERAL TOPOLOGY
-\newcommand{\topology}[1]{{\mathscr{#1}}}
-\newcommand{\boundedkSpaces}[1]{{\mathrm{k}\Top^{#1}}}
-\newcommand{\kSpaces}{{\mathrm{k}\Top}}
-\newcommand{\kificationsymbol}{{\mathrm{cg}}}
-\newcommand{\boundedkificationsymbol}[1]{{#1\mathrm{-cg}}}
-\newcommand{\stonecechsymbol}{{\beta}}
-\newcommand{\stonecech}[1]{{\stonecechsymbol #1}}
-\newcommand{\filterkernel}{{\operatorname{ker}}}
-\newcommand{\tOne}{{T_1}}
-\newcommand{\tOneSpaces}{{\Top_1}}
-
-% RINGS AND MODULES
-\newcommand{\structsymbol}{{\mathcal{O}}}
-\newcommand{\struct}[1]{{\structsymbol_{#1}}}
-\newcommand{\stalkStruct}[2]{{\structsymbol_{#1, #2}}}
-	
-\newcommand{\structTensor}[1]{\otimes_{\struct{#1}}}
-\newcommand{\structHom}[1]{\Hom_{\struct{#1}}}
-\newcommand{\associatedSheaf}[1]{\widetilde{#1}}
-
-\newcommand{\constantSheaf}[1]{{\underline{#1}}}
-\newcommand{\free}[2]{{#1[#2]}}
-
-\newcommand{\ringedSpaces}{{\categoryname{RingSp}}}
-\newcommand{\locallyRingedSpaces}{{\categoryname{LocRingSp}}}
-\newcommand{\ringedSites}{{\categoryname{RingSit}}}
-\newcommand{\pMod}[1]{{\categoryname{pMod}(#1)}}
-\renewcommand{\mod}[1]{{\categoryname{Mod}(#1)}}
-\newcommand{\maybePMod}[1]{{\categoryname{(p)Mod}(#1)}}
-\newcommand{\structPMod}[1]{{\pMod{\struct{#1}}}}
-\newcommand{\structMod}[1]{{\mod{\struct{#1}}}}
-\newcommand{\qCoh}[1]{{\categoryname{qCoh}(\struct{#1})}}
-\newcommand{\Coh}[1]{{\categoryname{Coh}(\struct{#1})}}
-
-% SCHEMES AND ADIC SPACES
-\newcommand{\ideal}[1]{{\langle #1\rangle}}
-\newcommand{\Spec}{\operatorname{Spec}}
-\newcommand{\Spa}{\operatorname{Spa}}
-\newcommand{\ad}{{\mathrm{ad}}}
-\newcommand{\quot}[1]{{\operatorname{Quot}\left(#1\right)}}
-%\newcommand{\AffSchemesOver}[1]{{\catname{AffSchemes}_{#1}}}
-
-
-% ANALYTIC RINGS
-\newcommand{\preAnaRing}[1]{{\mathcal{#1}}}
-\newcommand{\underlying}[1]{{\underline{\preAnaRing{#1}}}}
-\newcommand{\ufree}[2]{{\free {\underlying{#1}} {#2}}}
-\newcommand{\pfree}[2]{{\free {\preAnaRing{#1}} {#2}}}
-\newcommand{\presentableMod}[1]{{\categoryname{Pres}(\preAnaRing{#1})}}
-\newcommand{\completeMod}[1]{{\categoryname{Comp}(\preAnaRing{#1})}}
-
-\newcommand{\derived}[1]{{\categoryname{D}(#1)}}
-
-% DERIVED ALGEBRA
-%\newcommand{\Injectives}{\mathcal{I}}
-%\newcommand{\Projectives}{\mathcal{P}}
-\newcommand{\RightD}{\mathcal{R}}
-\newcommand{\LeftD}{\mathscr{L}}
-\newcommand{\leftKanExtension}{\operatorname{Lan}}
-%\newcommand{\RAN}{\operatorname{Ran}}
-
-\newcommand{\Ext}{{\operatorname{Ext}}}
-\newcommand{\eExt}{{\operatorname{\underline{Ext}}}}
-\newcommand{\shExt}{{\operatorname{\mathscr{E}xt}}}
-\newcommand{\Dotimes}{\otimes^\LeftD }
-
-\newcommand{\inftyD}{{\mathcal D}}
-
-% DUALITY
-\newcommand{\dual}{\vee}
-\newcommand{\exterior}{\bigwedge\nolimits}
-\newcommand{\cotangent}{\Omega}
-\newcommand{\canonical}{\omega}
-\newcommand{\Trace}{\int }
-%\newcommand{\codim}{\operatorname{codim}}
-%\newcommand{\projdim}{\operatorname{pd}}
-%\newcommand{\depth}{\operatorname{depth}}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+% load new environments
+\input{environments.tex}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -450,12 +75,13 @@
 
 %\usepackage{fancyhdr}
 %\usepackage{lastpage}
+%
 %\pagestyle{fancy}
+%
 %\lhead{Cedric Brendel}
-%\chead{}
+%\chead{$\blacksquare$}
 %\rhead{\thepage/\pageref{LastPage}} % set the page number to the head line
 %
-%%clean the foot line
 %\lfoot{}
 %\cfoot{}
 %\rfoot{}
@@ -545,23 +171,23 @@
 	\input{condensed.tex}
 	
 	
-	\newpage
-	\section{Rings, Modules \& Condensed Algebra}
-	\label{setion rings, modules and condensed algebra}
-		
-	Having now introduced condensed sets -- the foundational object of condensed mathematics -- we can start to build algebra on top of them. For this we will first discuss the general theory of abelian sheaves, sheaves of rings and sheaves of modules over such a ring in \ref{subsection: abelian sheaves}, \ref{subsection: rings and modules}. Then afterwards we will start to build the theory of condensed algebra in \ref{subsection: condensed algebra}.
-	
-	\input{rings_and_modules.tex}
-	\input{condensed_algebra.tex}
-
-	\newpage
-	\include{schemes_and_duality.tex}
-	
-	\newpage
-	\include{analytic_rings.tex}
-	
-	\newpage
-	\include{duality.tex}
+%	\newpage
+%	\section{Rings, Modules \& Condensed Algebra}
+%	\label{setion rings, modules and condensed algebra}
+%		
+%	Having now introduced condensed sets -- the foundational object of condensed mathematics -- we can start to build algebra on top of them. For this we will first discuss the general theory of abelian sheaves, sheaves of rings and sheaves of modules over such a ring in \ref{subsection: abelian sheaves}, \ref{subsection: rings and modules}. Then afterwards we will start to build the theory of condensed algebra in \ref{subsection: condensed algebra}.
+%	
+%	\input{rings_and_modules.tex}
+%	\input{condensed_algebra.tex}
+%
+%	\newpage
+%	\include{schemes_and_duality.tex}
+%	
+%	\newpage
+%	\include{analytic_rings.tex}
+%	
+%	\newpage
+%	\include{duality.tex}
 	
 	% APPENDIX
 	\appendix
@@ -578,7 +204,7 @@
 	\newpage
 	\include{general_topology.tex}
 	
-	\newpage{}
+	\newpage
 	\include{machinery_of_analytic_rings_and_completeness.tex}
 	
 	% BIBLIOGRAPHY
