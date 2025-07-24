@@ -3,10 +3,12 @@
 
 \subsection{Condensed Algebraic structures \& cohomology}
 
-We can now start to investigate how condensed sets synergize with algebraic structures. If $X$ is a topological group/ring/..., \ie an internal group/ring/... in the category $\Top$, then $\associated X$ naturally is an internal group/ring/... in $\condensedSets$, as the functor $\associated{(-)}$ has a left adjoint, hence commutes with all limits (and internal objects are most commonly given by certain maps from limits). Now as $\condensedSets$ essentially is a category of sheaves, internal groups/rings/... precisely correspond to sheaves of groups/rings/... on the same site, that is: each $\associated{X}(S)$ for suitable $S$ is a group/ring/... as well. This leads us to make the following
+We can now start to investigate how condensed sets synergize with algebraic structures. If $X$ is a topological group/ring/..., \ie an internal group/ring/... in the category $\Top$, then $\associated X$ naturally is an internal group/ring/... in $\condensedSets$, as the functor $X\mapsto \associated{X}$ has a left adjoint, hence commutes with all limits (and internal objects are most commonly given by certain maps from limits). Now since condensed sets are sheaves on the site $\extremallyDisconnectedSets$, internal groups/rings/... precisely correspond to sheaves of groups/rings/... on the same site, that is: each $\associated{X}(S)$ for suitable $S$ is a group/ring/... as well. This leads us to make the following
 \begin{definition}[Condensed groups/rings/...]
 	\label{definition: condensed groups/rings/...}
-	For $\category C$ the category of groups/rings/..., the category of \emph{condensed groups/rings/...} $\condensed{\category C}$ is the category of internal group/ring/... objects of $\condensedSets$ where the morphism are those of the underlying condensed sets, that are compatible with the internal structures. Equivalently this is the full subcategory of the \naive sheaf category $\Sheaves{\proFiniteSets}{\category C}$ consisting of those sheaves $T\colon \proFiniteSets^\op\to \category C$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the counit $( T\vert_{\boundedProFiniteSets{\kappa}})^\enlargementsymbol{\kappa}{\infty}\to T$ induced by the inclusion of sites $\boundedProFiniteSets{\kappa} \subseteq \proFiniteSets$ is an isomorphism.
+	For $\category C$ the category of groups/rings/..., the category of \emph{condensed groups/rings/...} $\condensed{\category C}$ is the category of internal group/ring/... objects of $\condensedSets$ where the morphism are those of the underlying condensed sets, that are compatible with the internal structures.
+	
+	Equivalently this is the full subcategory of the \naive sheaf category $\Sheaves{\extremallyDisconnectedSets}{\category C}$ consisting of those sheaves $T\colon \extremallyDisconnectedSets^\op\to \category C$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the component of the counit $( T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}\to T$ is an isomorphism.
 \end{definition}
 
 Consider the following
@@ -48,8 +50,26 @@ We thus obtain from general theory, for example the following
 \end{proof}
 
 
-\begin{theorem}[Condensed abelian groups form a pretopos]
-	The category $\condensedAb$ of condensed abelian groups satisfies Grothendieck's axioms \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$}, \grothendieckaxiom{$4$} \grothendieckaxiom{$4^\ast$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$6$}. That is, in order:
+\begin{theorem}[Condensed modules form an abelian category]
+	Suppose that $A$ is a condensed ring.
+	
+	The category $\mod{A}$ of condensed $A$-modules is abelian and satisfies Grothendieck's axioms \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$}, \grothendieckaxiom{$4$} \grothendieckaxiom{$4^\ast$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$6$}. That is, in order:
+	\begin{itemize}
+		\item all colimits exist,
+		\item all limits exist,
+		\item arbitrary direct sums exist,
+		\item arbitrary products exist,
+		\item filtered colimits are exact,
+		\item and for any set $J$, filtered categories $I_j$ for $j\in J$ and diagrams $i\mapsto M_i$ in $\condensedAb$ the natural map
+		$$\colimit_{i\in\prod_{j\in J} I_j} \prod_{j\in J} M_{i_j} \to \prod_{j\in J} \colimit_{i_j \in I_j} M_{i_j}$$
+		is an isomorphism.
+	\end{itemize}
+	Furthermore, $\condensedAb$ admits a collection of compact projective generators.
+\end{theorem}
+
+
+\begin{theorem}[$\condensedAb$ is abelian]
+	The category $\condensedAb$ of condensed abelian groups is abelian and satisfies Grothendieck's axioms \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$}, \grothendieckaxiom{$4$} \grothendieckaxiom{$4^\ast$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$6$}. That is, in order:
 	\begin{itemize}
 		\item all colimits exist,
 		\item all limits exist,
