@@ -95,6 +95,7 @@ There is a straightforward generalization (once one is comfortable with replacin
 \end{proof}
 
 \begin{proposition}[The abelian category of sheaves of modules]
+	\label{proposition: the abelian category of sheaves of modules}
 	% TODO: Need to define what \restriction is for general sites! See https://stacks.math.columbia.edu/tag/03EH and https://stacks.math.columbia.edu/tag/04TT
 	
 	% TODO: Remark about naive tensor product! Doesn't fit in here!
@@ -113,6 +114,8 @@ There is a straightforward generalization (once one is comfortable with replacin
 \end{proof}
 
 \begin{lemma}[(Enriched) tensor-Hom adjunction]
+	\label{lemma: enriched tensor-Hom adjunction}
+	
 	Let $(\site C, \structsymbol)$ be an essentially small ringed site. There are isomorphisms
 		$$\shHom_\structsymbol(\sheaf F\otimes_\structsymbol\sheaf G, \sheaf H) \cong \shHom_\structsymbol(\sheaf F, \shHom_\structsymbol(\sheaf G, \sheaf H))$$
 	natural in the sheaves $\sheaf F$, $\sheaf G$ and $\sheaf H$ of $\structsymbol$-modules. Taking global section we in particular obtain isomorphisms
@@ -167,7 +170,9 @@ There is a straightforward generalization (once one is comfortable with replacin
 	This is \cite[\href{https://stacks.math.columbia.edu/tag/03D6}{Tag 03D6}]{stacks-project}.
 \end{shortproof}
 
-\begin{corollary}[Change of ring]
+\begin{corollary}[Change of rings]
+	\label{corollary: change of rings}
+	
 	Let $\site C$ be an essentially small site and $\phi\colon \structsymbol \to \structsymbol'$ be a morphism of sheaves of rings on $\site C$. There is an adjoint pair of functors
 		$$\mod {\structsymbol'} \xleftrightarrows{\phi_!}{\phi^\ast} \mod\structsymbol$$
 	where $\phi_!\sheaf G \ldef \structsymbol' \otimes_\structsymbol \sheaf G$. The functors $\phi_!$ and $\phi^\ast$ are called \emph{scalar extension} and \emph{scalar restriction} respectively.
