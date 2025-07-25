@@ -76,7 +76,7 @@ There is a straightforward generalization (once one is comfortable with replacin
 \end{remark}
 
 \begin{lemma}[Sheafification of presheaves of modules]
-	Let $(\site C, \structsymbol)$ be a ringed site. For each presheaf of $\structsymbol$-modules $\sheaf F$ there is a unique $\structsymbol$-module structure $\structsymbol\times \sheaf F^\sheafificationsymbol \to \sheaf F^\sheafificationsymbol$ on $\sheaf F^\sheafificationsymbol$ such that
+	Let $(\site C, \structsymbol)$ be an essentially small ringed site. For each presheaf of $\structsymbol$-modules $\sheaf F$ there is a unique $\structsymbol$-module structure $\structsymbol\times \sheaf F^\sheafificationsymbol \to \sheaf F^\sheafificationsymbol$ on $\sheaf F^\sheafificationsymbol$ such that
 	\begin{center}
 		\begin{tikzcd}
 			\structsymbol \times \sheaf F &\sheaf F\\
@@ -99,7 +99,7 @@ There is a straightforward generalization (once one is comfortable with replacin
 	
 	% TODO: Remark about naive tensor product! Doesn't fit in here!
 	
-	Let $(\site C, \structsymbol)$ be a ringed site. The category $\mod\structsymbol$ of sheaves of $\structsymbol$-modules is an abelian category with enough injectives, satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$}, that is, $\mod\structsymbol$ has all colimits, all limits and filtered colimits are exact. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Ab}$ is exact, hence kernels, cokernels and exactness of sheaves of $\structsymbol$-modules agree with the corresponding notions of abelian sheaves. Moreover $\mod\structsymbol$ admits a symmetric monoidal tensor product and an internal Hom, given by
+	Let $(\site C, \structsymbol)$ be an essentially small ringed site. The category $\mod\structsymbol$ of sheaves of $\structsymbol$-modules is an abelian category with enough injectives, satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$}, that is, $\mod\structsymbol$ has all colimits, all limits and filtered colimits are exact. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Ab}$ is exact, hence kernels, cokernels and exactness of sheaves of $\structsymbol$-modules agree with the corresponding notions of abelian sheaves. Moreover $\mod\structsymbol$ admits a symmetric monoidal tensor product and an internal Hom, given by
 		$$\sheaf F \otimes_\structsymbol \sheaf G \ldef \sheafification{U\mapsto \sheaf F(U)\otimes_{\structsymbol(U)}\sheaf G(U)}$$
 	 and
 	 	$$\shHom_\structsymbol(\sheaf F, \sheaf G)\ldef \left(U\mapsto \Hom_\structsymbol(\sheaf F\restriction_U, \sheaf G\restriction_U)\right)$$
@@ -113,7 +113,7 @@ There is a straightforward generalization (once one is comfortable with replacin
 \end{proof}
 
 \begin{lemma}[(Enriched) tensor-Hom adjunction]
-	Let $(\site C, \structsymbol)$ be a ringed site. There are isomorphisms
+	Let $(\site C, \structsymbol)$ be an essentially small ringed site. There are isomorphisms
 		$$\shHom_\structsymbol(\sheaf F\otimes_\structsymbol\sheaf G, \sheaf H) \cong \shHom_\structsymbol(\sheaf F, \shHom_\structsymbol(\sheaf G, \sheaf H))$$
 	natural in the sheaves $\sheaf F$, $\sheaf G$ and $\sheaf H$ of $\structsymbol$-modules. Taking global section we in particular obtain isomorphisms
 		$$\Hom_\structsymbol(\sheaf F\otimes_\structsymbol\sheaf G, \sheaf H) \cong \Hom_\structsymbol(\sheaf F, \shHom_\structsymbol(\sheaf G, \sheaf H))$$
@@ -121,18 +121,17 @@ There is a straightforward generalization (once one is comfortable with replacin
 		$$-\otimes_\structsymbol \sheaf G \ladj \shHom_\structsymbol(\sheaf G, -)$$
 	for any sheaf $\sheaf G$ of $\structsymbol$-modules.
 \end{lemma}
-\begin{proof}
+\begin{shortproof}
 	This is \cite[\href{https://stacks.math.columbia.edu/tag/03EO}{Tag 03EO}]{stacks-project}.
-\end{proof}
+\end{shortproof}
 
 
-\newpage
 \subsection{Modules under Morphisms}
 
 \begin{lemma}[Direct and inverse images of (pre)sheaves of modules]
 	\label{lemma: direct and inverse images of (pre)sheaves of modules}
 	% TODO: Only do this for sheaves? 
-	Let $f\colon \site C\to\site C'$ be a morphism of sites and let $\structsymbol$ and $\structsymbol'$ be sheaves of rings on $\site C$ and $\site C'$ respectively. Let $\sheaf F$ be a (pre)sheaf of $\structsymbol$-modules. There is an natural map $f_\ast\structsymbol \times f_\ast \sheaf F\to f_\ast\sheaf F$ that turns $f_\ast\sheaf F$ into a (pre)sheaf of $f_\ast\structsymbol$-modules. Similarly for any (pre)sheaf $\sheaf G$ of $\structsymbol'$-modules there is a natural map $f^{-1}\structsymbol' \times f^{-1}\sheaf G\to f^{-1}\sheaf G$ which turns $f^{-1}\sheaf G$ into a (pre)sheaf of $f^{-1}\structsymbol'$-modules. Both constructions are functorial, that is we obtain functors
+	Let $f\colon \site C\to\site C'$ be a morphism of essentially small sites and let $\structsymbol$ and $\structsymbol'$ be sheaves of rings on $\site C$ and $\site C'$ respectively. Let $\sheaf F$ be a (pre)sheaf of $\structsymbol$-modules. There is an natural map $f_\ast\structsymbol \times f_\ast \sheaf F\to f_\ast\sheaf F$ that turns $f_\ast\sheaf F$ into a (pre)sheaf of $f_\ast\structsymbol$-modules. Similarly for any (pre)sheaf $\sheaf G$ of $\structsymbol'$-modules there is a natural map $f^{-1}\structsymbol' \times f^{-1}\sheaf G\to f^{-1}\sheaf G$ which turns $f^{-1}\sheaf G$ into a (pre)sheaf of $f^{-1}\structsymbol'$-modules. Both constructions are functorial, that is we obtain functors
 		$$\maybePMod\structsymbol \to \maybePMod{f_\ast\structsymbol}$$
 	and
 		$$\maybePMod{\structsymbol'}\to\maybePMod{f^{-1}\structsymbol'}.$$
@@ -143,7 +142,7 @@ There is a straightforward generalization (once one is comfortable with replacin
 
 \begin{definition}[Direct and inverse images, {
 	\cite[\href{https://stacks.math.columbia.edu/tag/03D6}{Tag 03D6}]{stacks-project}}]
-	Let $(f,f^\sharp)\colon (\site C, \structsymbol) \to (\site C',\structsymbol')$ be a morphism of ringed sites. We define two functors
+	Let $(f,f^\sharp)\colon (\site C, \structsymbol) \to (\site C',\structsymbol')$ be a morphism of essentially small ringed sites. We define two functors
 		$$f_\ast\colon \mod\structsymbol\rightarrow\mod{\structsymbol'}$$
 	and
 		$$f^\ast\colon \mod\structsymbol\leftarrow \mod{\structsymbol'}.$$
@@ -160,27 +159,27 @@ There is a straightforward generalization (once one is comfortable with replacin
 
 \begin{lemma}[Pullback and pushforward form an adjunction]
 	\label{lemma: pullback and pushforward form an adjunction}
-	Any morphism of ringed sites $(f,f^\sharp)\colon (\site C, \structsymbol) \to (\site C',\structsymbol')$ induces and adjunction
+	Any morphism of essentially small ringed sites $(f,f^\sharp)\colon (\site C, \structsymbol) \to (\site C',\structsymbol')$ induces an adjunction
 		$$\mod{\structsymbol}\xleftrightarrows{f^\ast}{f_\ast}\mod{\structsymbol'},$$
 	that is, the pullback $f^\ast$ along $f$ is left adjoined to the pushforward $f_\ast$ along $f$.
 \end{lemma}
-\begin{proof}
+\begin{shortproof}
 	This is \cite[\href{https://stacks.math.columbia.edu/tag/03D6}{Tag 03D6}]{stacks-project}.
-\end{proof}
+\end{shortproof}
 
 \begin{corollary}[Change of ring]
-	Let $\site C$ be a site and $\phi\colon \structsymbol \to \structsymbol'$ be a morphism of sheaves of rings on $\site C$. There is an adjoint pair of functors
+	Let $\site C$ be an essentially small site and $\phi\colon \structsymbol \to \structsymbol'$ be a morphism of sheaves of rings on $\site C$. There is an adjoint pair of functors
 		$$\mod {\structsymbol'} \xleftrightarrows{\phi_!}{\phi^\ast} \mod\structsymbol$$
 	where $\phi_!\sheaf G \ldef \structsymbol' \otimes_\structsymbol \sheaf G$. The functors $\phi_!$ and $\phi^\ast$ are called \emph{scalar extension} and \emph{scalar restriction} respectively.
 \end{corollary}
 \begin{proof}
-	This trivially follows from lemma \ref{lemma: pullback and pushforward form an adjunction} observing that $(\id_\site C, \phi)\colon (\site C,\structsymbol')\to(\site C, \structsymbol)$ is a morphism of ringed sites. This however can (and maybe should) be proven directly.
+	This trivially follows from lemma \ref{lemma: pullback and pushforward form an adjunction} observing that $(\id_\site C, \phi)\colon (\site C,\structsymbol')\to(\site C, \structsymbol)$ is a morphism of ringed sites.
 \end{proof}
 
 \begin{lemma}[Free sheaves]
 	\label{lemma: free sheaves}
 	
-	Let $\site C$ be a site. 
+	Let $\site C$ be an essentially small site. 
 	\begin{enumerate}
 		\item
 		The forgetful functor $\Sheaves{\site C}{\Ab} \to \Sheaves{\site C}{\Set}$ admits a left adjoint $\free {\constantSheaf{\Z}} -$, such that
@@ -188,7 +187,7 @@ There is a straightforward generalization (once one is comfortable with replacin
 		for any sheaf of sets $T$. We call $\free {\constantSheaf{\Z}} T$ the \emph{free abelian group on $T$}.
 		
 		\item
-		Let $\structsymbol$ be a sheaf of rings on $\site C$. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Set}$ admits a left adjoint $\free \structsymbol -$ such that
+		Let $\structsymbol$ be a sheaf of rings on $\site C$. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Set}$ admits a left adjoint $\free \structsymbol -$, such that
 			$$\free \structsymbol T = \structsymbol \otimes_{\constantSheaf\Z} \free {\constantSheaf \Z} T$$
 		is the extension of scalars along the unique map $\constantSheaf{\Z} \to \structsymbol$, for any sheaf of sets $T$ . We call $\free \structsymbol T$ the \emph{free $\structsymbol$-module on $T$}.
 	\end{enumerate}
@@ -197,7 +196,7 @@ There is a straightforward generalization (once one is comfortable with replacin
 \begin{proof}
 	% TODO: THis uses sheafification, so probably only works for essentially small sites or small sheaves!
 	
-	Let $T$ be a sheaf of sets and $A$ a sheaf of abelian groups. Then there is a natural morphism
+	Let $T$ be a sheaf of sets and $A$ be a sheaf of abelian groups. Then there is a natural morphism
 		$$\Hom_{\Presheaves{\site C}{\Ab}}(U\mapsto \free \Z {T(U)}, A) \isorightarrow \Hom_{\Presheaves{\site C}{\Set}}(T, A)$$
 	given by
 		$$(\eta_U)_{U \in \site C}\mapsto (T(U)\hookrightarrow \free \Z {T(U)} \xrightarrow{\eta_U} A(U))_{U \in \site C},$$
@@ -273,7 +272,7 @@ There is a straightforward generalization (once one is comfortable with replacin
 	
 	Let $(X, \struct X)$ be a ringed space for which the structure sheaf $\struct X$ is coherent and let $\sheaf F$ be a sheaf of $\struct X$-modules. Then $\sheaf F$ is coherent if and only if it is locally of finite presentation.
 \end{lemma}
-\begin{proof}
+\begin{shortproof}
 	This is \cite[\href{https://stacks.math.columbia.edu/tag/01BZ}{Tag 01BZ}]{stacks-project}.
-\end{proof}
+\end{shortproof}
 

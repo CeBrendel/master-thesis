@@ -8,12 +8,12 @@ We can now start to investigate how condensed sets synergize with algebraic stru
 	\label{definition: condensed groups/rings/...}
 	For $\category C$ the category of groups/rings/..., the category of \emph{condensed groups/rings/...} $\condensed{\category C}$ is the category of internal group/ring/... objects of $\condensedSets$ where the morphism are those of the underlying condensed sets, that are compatible with the internal structures.
 	
-	Equivalently this is the full subcategory of the \naive sheaf category $\Sheaves{\extremallyDisconnectedSets}{\category C}$ consisting of those sheaves $T\colon \extremallyDisconnectedSets^\op\to \category C$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the component of the counit $( T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}\to T$ is an isomorphism.
+	Equivalently this is the full subcategory of the \naive sheaf category $\Sheaves{\extremallyDisconnectedSets}{\category C}$ consisting of those sheaves $T\colon \extremallyDisconnectedSets^\op\to \category C$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the component of the counit $( T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\to T$ is an isomorphism.
 \end{definition}
 
 Consider the following
 \begin{remark}[Condensed rings and modules]
-	In particular we obtain from definition \ref{definition: condensed groups/rings/...} the notions of \emph{condensed rings} and \emph{(condensed) modules} over such rings. Notice that given a condensed ring $A$, the pair $(\proFiniteSets, A)$ is a ringed site and condensed modules are precisely sheaves of $A$-modules. Hence we will denote them by $\mod A$ as well.
+	In particular we obtain from definition \ref{definition: condensed groups/rings/...} the notions of \emph{condensed rings} and \emph{(condensed) modules} over such rings. Notice that given a condensed ring $A$, the pair $(\extremallyDisconnectedSets, A)$ is a ringed site and condensed modules are precisely sheaves of $A$-modules. Hence we will denote them by $\mod A$ as well.
 \end{remark}
 
 We thus obtain from general theory, for example the following
@@ -46,24 +46,45 @@ We thus obtain from general theory, for example the following
 	Restricting to some uncountable strong limit cardinal $\kappa$, this is precisely lemma \ref{lemma: free sheaves}.
 	
 	% TODO: Spell this out more
-	The general case follows since $\free {\constantSheaf \Z} -$ and $\free A -$ commute (up to natural isomorphism) with $(-)^\enlargementsymbol{\kappa}{\infty}$ (which is the sheafification of a certain pointwise colimit), hence $\Hom$s (and thus the adjunction) can be computed instead for this $\kappa$.
+	In the general case, consider for some condensed set $T$ the smallest cardinal $\kappa(T)$ such that $(T\resTo{\kappa(T)})^\enlargementsymbol{\kappa(T)}{\infty} \shortisorightarrow T$ and define the condensed abelian group
+		$$\free {\constantSheaf{\Z}} T \ldef \free {\constantSheaf{\Z}} {T\resTo{\kappa(T)}}^\enlargementsymbol{\kappa(T)}{\infty},$$
+	observing that $(-)^\enlargementsymbol{\kappa(T)}{\infty}$ always commutes with finite products
+		
+	For any two $T$ and $T'$ consider the smallest $\kappa$ such that both $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. 
+	
+	\begin{todo}
+		A calculation using the full faithfulness of $(-)^\enlargementsymbol{\kappa}{\infty}$ and he definition of $\kappa$ shows that $\free {\associated{\Z}} T \resTo{\kappa} =\free {\associated{\Z}} {T\resTo{\kappa}}$ and $\free {\associated{\Z}} {T'} \resTo{\kappa} =\free {\associated{\Z}} {T'\resTo{\kappa}}$.
+	\end{todo}
+%	Observe that
+%		$$\free {\associated{\Z}} T \resTo{\kappa} = \left(\free {\associated{\Z}} {T\resTo{\kappa(T)}}\right)^\enlargementsymbol{\kappa(T)}{\infty}\resTo{\kappa} \cong \free {\associated{\Z}} {T\resTo{\kappa(T)}}^\enlargementsymbol{\kappa(T)}{\kappa} \cong \free {\associated{\Z}}{(T\resTo{\kappa(T)})\enlargementsymbol{\kappa(T)}{\kappa}}\cong\free {\associated{\Z}} {T\resTo{\kappa}}$$
+
+	Since $\kappa \ge \kappa(T)$ and $\kappa\ge \kappa(T')$ we have that
+		$$(-)\resTo{\kappa}\colon \Hom(\free {\associated{\Z}} T, \free {\associated{\Z}} {T'}) \to \Hom(\free {\associated{\Z}} T \resTo{\kappa}, \free {\associated{\Z}} {T'} \resTo{\kappa})$$
+	is a bijection.	Using this, define
+		$$\Hom(T, T')\to \Hom(\free {\associated{\Z}} T, \free {\associated{\Z}} {T'})$$
+	by mapping any $f\colon T\to T'$ to the unique map $\free {\associated{\Z}} f\colon \free {\associated{\Z}} T \to \free {\associated{\Z}} {T'}$ such that its restriction $\free {\associated{\Z}} f \resTo{\kappa}$ corresponds -- under the isomorphisms $\free {\associated{\Z}} T \resTo{\kappa} \cong \free {\associated{\Z}} {T\resTo{\kappa}}$ and $\free {\associated{\Z}} {T'} \resTo{\kappa} \cong \free {\associated{\Z}} {T'\resTo{\kappa}}$ -- the map $\free {\associated{\Z}} {f_\kappa}$.
+	
 \end{proof}
 
 
 \begin{theorem}[Condensed modules form an abelian category]
 	Suppose that $A$ is a condensed ring.
 	
-	The category $\mod{A}$ of condensed $A$-modules is abelian and satisfies Grothendieck's axioms \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$}, \grothendieckaxiom{$4$} \grothendieckaxiom{$4^\ast$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$6$}. That is, in order:
-	\begin{itemize}
-		\item all colimits exist,
-		\item all limits exist,
-		\item arbitrary direct sums exist,
-		\item arbitrary products exist,
-		\item filtered colimits are exact,
-		\item and for any set $J$, filtered categories $I_j$ for $j\in J$ and diagrams $i\mapsto M_i$ in $\condensedAb$ the natural map
-		$$\colimit_{i\in\prod_{j\in J} I_j} \prod_{j\in J} M_{i_j} \to \prod_{j\in J} \colimit_{i_j \in I_j} M_{i_j}$$
-		is an isomorphism.
-	\end{itemize}
+	The category $\mod{A}$ of condensed $A$-modules is abelian and satisfies Grothendieck's axioms 
+	\begin{todo}
+		% TODO
+		Which axioms does it satisfy? \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$}, \grothendieckaxiom{$4$} \grothendieckaxiom{$4^\ast$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$6$}. That is, in order:
+		\begin{itemize}
+			\item all colimits exist,
+			\item all limits exist,
+			\item arbitrary direct sums exist,
+			\item arbitrary products exist,
+			\item filtered colimits are exact,
+			\item and for any set $J$, filtered categories $I_j$ for $j\in J$ and diagrams $i\mapsto M_i$ in $\condensedAb$ the natural map
+			$$\colimit_{i\in\prod_{j\in J} I_j} \prod_{j\in J} M_{i_j} \to \prod_{j\in J} \colimit_{i_j \in I_j} M_{i_j}$$
+			is an isomorphism.
+		\end{itemize}
+	\end{todo}
 	Furthermore, $\condensedAb$ admits a collection of compact projective generators.
 \end{theorem}
 
@@ -84,7 +105,7 @@ We thus obtain from general theory, for example the following
 \end{theorem}
 
 \begin{proof}
-	Via restriction we can identify $\condensedAb$ with the full subcategory of \naive sheaves $T\colon \extremallyDisconnectedSets^\op\to\Ab$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the counit $(T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}$ is an isomorphism of abelian groups. Limits and colimits of such sheaves are then computed pointwise (that is to say as presheaves) as follows from the simplified sheaf conditions of lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets}. Hence all but the last statement follow at once from the corresponding statements in $\Ab$. 
+	Via restriction we can identify $\condensedAb$ with the full subcategory of \naive sheaves $T\colon \extremallyDisconnectedSets^\op\to\Ab$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the counit $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}$ is an isomorphism of abelian groups. Limits and colimits of such sheaves are then computed pointwise (that is to say as presheaves) as follows from the simplified sheaf conditions of lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets}. Hence all but the last statement follow at once from the corresponding statements in $\Ab$. 
 	
 	Thus it remains to show the existence of compact projective generators. We claim that the collection of free condensed abelian groups $\Z[\associated S]$ for extremally disconnected sets $S$ forms such a collection. Indeed, let $M$ be any condensed abelian group. By adjointness and the Yoneda lemma we obtain natural isomorphisms
 	$$\Hom_\condensedAb(\Z[\associated S], M)\cong \Hom_\condensedSets(\associated S, M) \cong M(S).$$

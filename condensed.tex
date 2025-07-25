@@ -394,21 +394,21 @@ To this end, consider a variant of proposition \ref{proposition: transitioning b
 \begin{proposition}[Unbounded transitioning]
 	\label{proposition: unbounded transitioning}
 	
-	For each uncountable strong limit cardinal $\kappa$ there is a functor
-		$$(-)^\enlargementsymbol{\kappa}{\infty}\colon  \Sheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\Set} \to \Sheaves{\extremallyDisconnectedSets}{\Set}$$
-	from $\kappa$-condensed sets to \naive sheaves, such that
-		$$T \mapsto \left(\tilde S\mapsto \colimit_{\tilde S\to S} T(S)\right),$$
+	For each uncountable strong limit cardinal $\kappa$, denote by
+		$$T\mapsto T\resTo{\kappa}\ldef T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op}$$
+	the restriction of sheaves on the site $\extremallyDisconnectedSets$ to sheaves on the site $\boundedExtremallyDisconnectedSets{\kappa}$. This restriction admits a left adjoint
+		$$(-)^\enlargementsymbol{\kappa}{\infty}\colon\Sheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\Set} \to \Sheaves{\extremallyDisconnectedSets}{\Set},$$
+	such that for any $\kappa$-condensed set $T$ its image is
+		$$T^\enlargementsymbol{\kappa}{\infty} \ldef \left(\tilde S\mapsto \colimit_{\tilde S\to S} T(S)\right),$$
 	where the colimit is $\cofinality{\kappa}$-filtered and runs over all $\kappa$-small extremally disconnected $S$ with a map $\tilde S\to S$. This functor $(-)^\enlargementsymbol{\kappa}{\infty}$ is fully faithful, commutes with all colimits and all $\cofinality{\kappa}$-small limits.
-	
-	\begin{todo}
-		% TODO
-		Introduce notation for $T\mapsto T\vert_{\boundedExtremallyDisconnectedSets{\kappa}}$. It's rather unwieldy and occurs often.
-	\end{todo}
 \end{proposition}
 \begin{proof}
-	Observe that $(-)^\enlargementsymbol{\kappa}{\infty}$ is the inverse image of presheaves(!) -- along the map of sites $\extremallyDisconnectedSets\to\boundedExtremallyDisconnectedSets{\kappa}$ induced by the inclusion of the underlying categories -- restricted sheaves. Clearly for any $T$, its image $T^\enlargementsymbol{\kappa}{\infty}$ satisfies the simplified sheaf conditions from lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets} so already is a sheaf. In particular it is clear that $(-)^\enlargementsymbol{\kappa}{\infty}$ is left adjoint to the restriction of sheaves along this inclusion.
-	
-	The remaining proof is now analogous to the proof of proposition \ref{proposition: transitioning between different cardinals} after observing one does not need to change underlying sites.
+	Observe that $(-)^\enlargementsymbol{\kappa}{\infty}$ and $(-)\resTo{\kappa}$ are the inverse and direct image of presheaves(!) associated to the map of sites $\extremallyDisconnectedSets\to\boundedExtremallyDisconnectedSets{\kappa}$ induced by the inclusion of the underlying categories. 
+	\begin{todo}
+		% TODO:
+		For any $T$, its image $T^\enlargementsymbol{\kappa}{\infty}$ satisfies the simplified sheaf conditions from lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets} so already is a sheaf. 
+	\end{todo}
+	Thus there is no need to sheafify and the remaining proof is now analogous to the proof of proposition \ref{proposition: transitioning between different cardinals} after observing one does not need to change underlying sites.
 \end{proof}
 
 We can now give a working definition of unrestricted condensed sets. This is
@@ -416,13 +416,17 @@ We can now give a working definition of unrestricted condensed sets. This is
 	\label{definition: condensed sets}
 	
 	A \emph{condensed set} is a \naive sheaf $T\colon \extremallyDisconnectedSets^\op \to \Set$ such that there exists some uncountable strong limit cardinal $\kappa$ for which the induced morphism
-		$$(T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^{\enlargementsymbol{\kappa}{\infty}} \to T$$
+		$$(T\resTo{\kappa})^{\enlargementsymbol{\kappa}{\infty}} \to T$$
 	is an isomorphism. The category $\condensedSets$ then is the full subcategory of the \naive category of sheaves $\Sheaves{\extremallyDisconnectedSets}{\Set}$ with objects condensed sets.
 \end{definition}
 
 \begin{remark}[Local smallness]
 	\label{remark: local smallness}
 	
+	\begin{todo}
+		% TODO
+		Maybe do the actual calculation?
+	\end{todo}
 	We have now used precisely what we tried to avoid! The category of \naive sheaves $\Sheaves{\extremallyDisconnectedSets}{\Set}$ for which we can not guarantee that it is locally small! So is the full subcategory $\condensedSets$ locally small? It is! Indeed all transition maps $(-)^\enlargementsymbol{\kappa}{\kappa'}$ and $(-)^\enlargementsymbol{\kappa}{\infty}$ are fully faithful, so $\Hom$-sets between condensed sets can always be calculated in some $\boundedCondensedSets{\kappa}$, since by definition any condensed set is (up to isomorphism) induced from some $\kappa$-condensed set! But all the topoi $\boundedCondensedSets{\kappa}$ are locally small and so $\Hom$-sets in $\condensedSets$ must be small as well. The effort of approximating from below was not in vain!
 \end{remark}
 
@@ -434,8 +438,8 @@ We can now give a working definition of unrestricted condensed sets. This is
 
 We should now start to reinvestigate all properties and definitions familiar to $\kappa$-condensed sets and try to reimagine them in the glued world. However we have to consider the following
 \begin{remark}
-	Unfortunately, the natural functor $\Top \to \Sheaves{\extremallyDisconnectedSets}{\Set}, X\mapsto \associated{X}$ does not land in condensed sets. The problem are spaces that are not $\tOne$, \ie spaces in which there exist non-closed points. Consider for example the Sierpinski space $X=\{0, 1\}$ with topology $\topology{T} = \{\emptyset, \{1\}, X\}$. Then clearly $\{1\}$ is not a closed set, so $X$ is not $\tOne$. Consider the sheaf $\associated{X}$. For any $S$, the sections $\associated{X}(S)$ are in bijection with the closed subsets of $S$, let us call them $C(S)$. For a continuous map $g\colon S\to S'$, the map $\associated{X}(g)$ then corresponds to taking inverse images $g^{-1}\colon C(S')\to C(S)$. Thus as sheaves $\associated{X}\cong C$. Now suppose that $\associated{X}$ and hence $C$ is a condensed set. Then there is some $\kappa$ such that $(C\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty} \to C$ is an isomorphism. Now
-		$$(C\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}(S)=\colimit_{S\to S'} C(S')$$
+	Unfortunately, the natural functor $\Top \to \Sheaves{\extremallyDisconnectedSets}{\Set}, X\mapsto \associated{X}$ does not land in condensed sets. The problem are spaces that are not $\tOne$, \ie spaces in which there exist non-closed points. Consider for example the Sierpinski space $X=\{0, 1\}$ with topology $\topology{T} = \{\emptyset, \{1\}, X\}$. Then clearly $\{1\}$ is not a closed set, so $X$ is not $\tOne$. Consider the sheaf $\associated{X}$. For any $S$, the sections $\associated{X}(S)$ are in bijection with the closed subsets of $S$, let us call them $C(S)$. For a continuous map $g\colon S\to S'$, the map $\associated{X}(g)$ then corresponds to taking inverse images $g^{-1}\colon C(S')\to C(S)$. Thus as sheaves $\associated{X}\cong C$. Now suppose that $\associated{X}$ and hence $C$ is a condensed set. Then there is some $\kappa$ such that $(C\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty} \to C$ is an isomorphism. Now
+		$$(C\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}(S)=\colimit_{S\to S'} C(S')$$
 	where the colimit ranges over all $\kappa$-small extremely disconnected sets $S'$ and the map into $C(S)$ corresponds to choosing representatives $Z'$ in $C(S')$ for some $g\colon S\to S'$ and mapping them to $g^{-1}(Z')$ in $S$.
 	\begin{todo}
 		% TODO
@@ -568,10 +572,10 @@ Let us now consider some categorical properties of the category $\condensedSets$
 	Suppose $D\colon I\to \condensedSets$ is a diagram of condensed sets. For any $i\in I$ there is some uncountable strong limit cardinal $\kappa(i)$ such that
 		$$(D(i)\vert_{\boundedExtremallyDisconnectedSets{\kappa(i)}^\op})^\enlargementsymbol{\kappa(i)}{\infty} \isorightarrow D(i),$$
 	as all $D(i)$ are condensed sets. Choose some uncountable strong limit cardinal $\kappa$ such that $\kappa(i) < \kappa$ for all $i\in I$ and for which the indexing category $I$ is $\cofinality{\kappa}$-small. Then for each $i\in I$ also
-		$$(D(i)\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}\isorightarrow D(i),$$
+		$$(D(i)\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\isorightarrow D(i),$$
 	 as $(-)^\enlargementsymbol{\kappa}{\infty}\circ (-)^\enlargementsymbol{\kappa(i)}{\kappa} \cong (-)^\enlargementsymbol{\kappa(i)}{\infty}$ and the isomorphism is compatible with the counit.
 	
-	Now $\boundedCondensedSets{\kappa}$ is a topos, so is complete. Thus the restricted diagram $D'\ldef (i\mapsto D(i)\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})$ admits a limiting cone, with tip say $L$. As $(-)^\enlargementsymbol{\kappa}{\infty}$ commutes with $\cofinality{\kappa}$-small limits and $D'$ is $\cofinality{\kappa}$-small by definition of $\kappa$, the image cone with tip $L^\enlargementsymbol{\kappa}{\infty}$ is limiting as well. Thus $L^\enlargementsymbol{\kappa}{\infty}$ is a limit for the image diagram $(D')^\enlargementsymbol{\kappa}{\infty} = (i\mapsto D'(i)^\enlargementsymbol{\kappa}{\infty})$. But clearly $(D')^\enlargementsymbol{\kappa}{\infty}\isorightarrow D$, so $L^\enlargementsymbol{\kappa}{\infty}$ is also a limit for $D$. As $D$ was arbitrary, $\condensedSets$ is complete.
+	Now $\boundedCondensedSets{\kappa}$ is a topos, so is complete. Thus the restricted diagram $D'\ldef (i\mapsto D(i)\resTo{\kappa})$ admits a limiting cone, with tip say $L$. As $(-)^\enlargementsymbol{\kappa}{\infty}$ commutes with $\cofinality{\kappa}$-small limits and $D'$ is $\cofinality{\kappa}$-small by definition of $\kappa$, the image cone with tip $L^\enlargementsymbol{\kappa}{\infty}$ is limiting as well. Thus $L^\enlargementsymbol{\kappa}{\infty}$ is a limit for the image diagram $(D')^\enlargementsymbol{\kappa}{\infty} = (i\mapsto D'(i)^\enlargementsymbol{\kappa}{\infty})$. But clearly $(D')^\enlargementsymbol{\kappa}{\infty}\isorightarrow D$, so $L^\enlargementsymbol{\kappa}{\infty}$ is also a limit for $D$. As $D$ was arbitrary, $\condensedSets$ is complete.
 	
 %	Argument for why $\condensedSets$ has all \eg limits. This involves a few steps:
 %	
@@ -601,7 +605,7 @@ Indeed the category $\condensedSets$ behaves extremely well. This is the content
 		$$\mathcal G_\kappa\ldef \{\associated{S} \in \condensedSets \setseparator S\in E_\kappa\}.$$
 	In particular for any extremally disconnected $\kappa$-small $S$, there is some $S'\in E_\kappa$ with $S'\cong S$ and $\associated{S'}\cong \associated{S}$. Now the class of cardinals $\lambda < \kappa$ is small and for any given cardinal $\lambda$ the class of $S$ with underlying set $\lambda$ is small as well (a topology is just a certain subset of the powerset, so there are at most $\vert\powerset{\powerset{\lambda}}\vert$ many topologies on $\lambda$). Thus $E_\kappa$ and $\mathcal G_\kappa$ are small unions of smalls and hence small. 
 	
-	We will now show generation. So suppose that $f,g\colon T\to T'$ is a pair of parallel morphism. Take $\kappa$ large enough, such that $(T\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\vert_{\boundedExtremallyDisconnectedSets{\kappa}^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. Clearly the inclusion $E_\kappa \to \boundedExtremallyDisconnectedSets{\kappa}$ is an equivalence and thus gives rise to a dense subsite. Hence restricting further even yields $(T\vert_{E_\kappa^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\vert_{E_\kappa^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. Furthermore the morphisms $T\to T'$ are in natural bijection with morphisms $T\vert_{E_\kappa^\op} \to T'\vert_{E_\kappa^\op}$. Thus if for any $h\colon \associated{S}\to T$ with $\associated{S}\in \mathcal G_\kappa$ we have $f\circ h = g\circ h$ then also $f\vert_{\mathcal G_\kappa^\op}\circ h' = g\vert_{\mathcal G_\kappa^\op}\circ h'$ for any morphism $h'$ from a representable sheaf in $\Sheaves{E_\kappa}{\Set}$, as every such morphism is of the form $h\vert_{E_\kappa^\op}$ for some suitable $h$. But by Yoneda's lemma these morphism $h'$ from a representable, say $\Hom(-, S)$, are in bijection with sections $s\in \Gamma(S, T\vert_{E_\kappa^\op})$ and $f\vert_{E_\kappa^\op}\circ h'=g\vert_{E_\kappa^\op}\circ h'$ precisely corresponds to the equality $(f\vert_{E_\kappa^\op})_S(s)=(g\vert_{E_\kappa^\op})_S(s)$. As $S$ and $s$ were arbitrary this then gives $f\vert_{E_\kappa^\op} = g\vert_{E_\kappa^\op}$ so $f=g$. This shows generation.
+	We will now show generation. So suppose that $f,g\colon T\to T'$ is a pair of parallel morphism. Take $\kappa$ large enough, such that $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. Clearly the inclusion $E_\kappa \to \boundedExtremallyDisconnectedSets{\kappa}$ is an equivalence and thus gives rise to a dense subsite. Hence restricting further even yields $(T\vert_{E_\kappa^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\vert_{E_\kappa^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. Furthermore the morphisms $T\to T'$ are in natural bijection with morphisms $T\vert_{E_\kappa^\op} \to T'\vert_{E_\kappa^\op}$. Thus if for any $h\colon \associated{S}\to T$ with $\associated{S}\in \mathcal G_\kappa$ we have $f\circ h = g\circ h$ then also $f\vert_{\mathcal G_\kappa^\op}\circ h' = g\vert_{\mathcal G_\kappa^\op}\circ h'$ for any morphism $h'$ from a representable sheaf in $\Sheaves{E_\kappa}{\Set}$, as every such morphism is of the form $h\vert_{E_\kappa^\op}$ for some suitable $h$. But by Yoneda's lemma these morphism $h'$ from a representable, say $\Hom(-, S)$, are in bijection with sections $s\in \Gamma(S, T\vert_{E_\kappa^\op})$ and $f\vert_{E_\kappa^\op}\circ h'=g\vert_{E_\kappa^\op}\circ h'$ precisely corresponds to the equality $(f\vert_{E_\kappa^\op})_S(s)=(g\vert_{E_\kappa^\op})_S(s)$. As $S$ and $s$ were arbitrary this then gives $f\vert_{E_\kappa^\op} = g\vert_{E_\kappa^\op}$ so $f=g$. This shows generation.
 	
 	It remains to show that each $\associated{S}$ for $S$ extremally disconnected is compact projective. Suppose $D\colon I\to \condensedSets$ is any sifted diagram of condensed sets. Any colimit $\colimit_\preSheavesSymbol D$ of $D$ as a diagram of presheaves is calculated componentwise. In particular, using siftedness (\confer definition \ref{definition: siftedness}), it is easy to verify that $\colimit_\preSheavesSymbol D$ respects finite disjoint unions of extremally disconnected sets, so satisfies the simplified sheaf conditions from lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets}. Thus $\colimit_\preSheavesSymbol D$ is already a sheaf and the natural map
 		$$\colimit\nolimits_\preSheavesSymbol D \to \sheafification{\colimit\nolimits_\preSheavesSymbol D}\rdef \colimit D$$
