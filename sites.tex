@@ -287,15 +287,22 @@ A general topos might not have enough points, or those points are very inexplici
 \begin{definition}[Generation]
 	\label{definition: generation}
 	
-	Let $\category C$ be a category. A class $\mathcal G$ of objects of $\category C$ is called \emph{generating}, if for any parallel pair of morphisms $f,g \colon X\to Y$ in $\category C$ there is a set $\mathcal G'\subseteq \mathcal G$, such that if for any $h\colon G\to X$ with $G\in\mathcal G'$ the two morphisms $f\circ h = g\circ h$ agree, we already have $f=g$.
+	\begin{todo}
+		% TODO:
+		thank https://zll22.user.srcf.net/profile/ for this generalization to proper classes
+	\end{todo}
+	
+	Let $\category C$ be a category. A class $\mathcal G$ of objects of $\category C$ is called \emph{generating}, if for any object $X\in \category C$ there is a set $\mathcal G'\subseteq \mathcal G$, such that for any parallel pair of morphisms $f,g \colon X\to Y$ in $\category C$ with the property that $f\circ h = g\circ h$ for any map $h\colon G\to X$ from some $G\in\mathcal G'$, we already have $f=g$. Such a set $\mathcal G'$ is called \emph{separating for $X$}.
 \end{definition}
 
 \begin{remark}
-	Suppose that $\category C$ is a category and $\mathcal G$ a generating class of $\category C$. Much like stalks, this generating class can make statements about a morphism $f\colon X\to Y$ being an isomorphism. Indeed suppose we have a candidate morphism $g\colon Y\to X$ that we suspect is an inverse of $f$. This can be reformulated as asking the two questions $\id_X \overset{?}= g\circ f$ and $\id_Y\overset ? = f\circ g$, which can be answered using the generating class $\mathcal G$. Indeed by checking $(\id_X)_\ast\overset ? = (g\circ f)_\ast \colon \Hom(G, X)\to \Hom(G, X)$ and $(\id_Y)\overset ? = (f\circ g)_\ast\colon \Hom(G, Y)\to\Hom(G, Y)$ for any $G\in\mathcal G'$ in some suitable set $\mathcal G'\subseteq \mathcal G$, we can answer these two questions!
+	Suppose that $\category C$ is a category and $\mathcal G$ a generating class of $\category C$. Much like stalks, this generating class can make statements about a morphism $f\colon X\to Y$ being an isomorphism. Indeed suppose we have a candidate morphism $g\colon Y\to X$ that we suspect is an inverse of $f$. This can be reformulated as asking the two questions $\id_X \overset{?}= g\circ f$ and $\id_Y\overset ? = f\circ g$, which can be answered using the generating class $\mathcal G$. Indeed by checking $(\id_X)_\ast\overset ? = (g\circ f)_\ast \colon \Hom(G, X)\to \Hom(G, X)$ and $(\id_Y)\overset ? = (f\circ g)_\ast\colon \Hom(G, Y)\to\Hom(G, Y)$ for any $G\in\mathcal G'$ in some separating set $\mathcal G'\subseteq \mathcal G$, we can answer these two questions!
 \end{remark}
 
 In case the category in question carries more structure, definition \ref{definition: generation} can be reformulated in a manner of ways. One such reformulation is given in the following
-\begin{lemma}[Generating sets in abelian categories]
+\begin{lemma}[Generating classes in abelian categories]
+	\label{lemma: generating classes in abelian categories}
+	
 	% This is from: Compare to https://mathoverflow.net/questions/377324/compact-object-and-compact-generator-in-a-category
 	Let $\category A$ be a abelian category with arbitrary direct sums. Then for a class $\mathcal G$ of objects of $\category A$ the following are all equivalent:
 	\begin{enumerate}[(i)]
@@ -314,10 +321,10 @@ In case the category in question carries more structure, definition \ref{definit
 \end{lemma}
 \begin{proof}
 	\ref{generating sets in abelian categories: i} $\Rightarrow$ \ref{generating sets in abelian categories: epi}:\newline
-	Take a set $\mathcal G'\subseteq \mathcal G$ as in definition \ref{definition: generation}. Consider the morphism $p\colon \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$. We claim that this is an epimorphism. Indeed if $f,g\colon X\to Y$ is a pair of parallel morphism in $\category A$ for which $f\circ p = g\circ p$, then also $f\circ h = g\circ h$ for any $h\colon G\to X$ with $G\in\mathcal G'$ since $h$ admits a factorization $G\to \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$ by definition of the direct sum. Thus by choice of $\mathcal G'$, we must have $f=g$. Since $f$ and $g$ were arbitrary, $p$ must be epic.
+	Let $\mathcal G'\subseteq \mathcal G$ be a separating set for $X$. Consider the morphism $p\colon \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$. We claim that this is an epimorphism. Indeed if $f,g\colon X\to Y$ is a pair of parallel morphism in $\category A$ for which $f\circ p = g\circ p$, then also $f\circ h = g\circ h$ for any $h\colon G\to X$ with $G\in\mathcal G'$ since $h$ admits a factorization $G\to \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$ by definition of the direct sum. Thus by choice of $\mathcal G'$, we must have $f=g$. Since $f$ and $g$ were arbitrary, $p$ must be epic.
 	
 	\ref{generating sets in abelian categories: epi} $\Rightarrow$ \ref{generating sets in abelian categories: i}:\newline
-	Let $f,g\colon X\to Y$ be a pair of parallel morphisms in $\category A$. Choose an epimorphism $p\colon \bigoplus_{i\in I} G_i \twoheadrightarrow X$ and define $\mathcal G'\ldef \{G_i\setseparator i\in I\}$. Suppose that for any $h\colon G\to X$ with $G\in\mathcal G'$ we have $f\circ h=g\circ h$. Then in particular for $h_i\colon G_i \to \bigoplus_{i\in I} G_i \to X$ we have $f\circ h_i = g\circ h_i$ for all $i\in I$, so also $f\circ p = g\circ p$. But $p$ is epic, hence $f=g$.
+	Let $X$ be any object in $\category A$. Choose an epimorphism $p\colon \bigoplus_{i\in I} G_i \twoheadrightarrow X$ and define $\mathcal G'\ldef \{G_i\setseparator i\in I\}$. We claim that the set $\mathcal G'$ is separating for $X$. For this let $f,g\colon X\to Y$ be a pair of parallel morphisms in $\category A$ such that for any $h\colon G\to X$ with $G\in\mathcal G'$ we have $f\circ h=g\circ h$. Then in particular for $h_i\colon G_i \to \bigoplus_{i\in I} G_i \twoheadrightarrow X$ we have $f\circ h_i = g\circ h_i$ for all $i\in I$, so also $f\circ p = g\circ p$. But $p$ is epic, hence $f=g$.
 	
 	\ref{generating sets in abelian categories: epi} $\Rightarrow$ \ref{generating sets in abelian categories: presentable}:\newline
 	Consider an epimorphism $p\colon \bigoplus_{i\in I} G_i \twoheadrightarrow X$. Pick a similar epimorphism $p'\colon \bigoplus_{j\in J} G_j' \twoheadrightarrow \ker p$ and define $q=i\circ p'$ where $i$ is the inclusion of the kernel. We obtain the commutative diagram

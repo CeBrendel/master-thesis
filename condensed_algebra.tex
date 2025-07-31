@@ -11,10 +11,16 @@ We can now start to investigate how condensed sets synergize with algebraic stru
 	Equivalently this is the full subcategory of the \naive sheaf category $\Sheaves{\extremallyDisconnectedSets}{\category C}$ consisting of those sheaves $T\colon \extremallyDisconnectedSets^\op\to \category C$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the component of the counit $( T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\to T$ is an isomorphism.
 \end{definition}
 
+\begin{todo}
+	% TODO
+	discrete objects!
+\end{todo}
+
 Consider the following
 \begin{remark}[Condensed rings and modules]
 	In particular we obtain from definition \ref{definition: condensed groups/rings/...} the notions of \emph{condensed rings} and \emph{(condensed) modules} over such rings. Notice that given a condensed ring $A$, the pair $(\extremallyDisconnectedSets, A)$ is a ringed site and condensed modules are precisely sheaves of $A$-modules. Hence we will denote them by $\mod A$ as well.
 \end{remark}
+
 
 We thus obtain from general theory, for example the following
 \begin{lemma}[Free condensed abelian groups]
@@ -62,29 +68,38 @@ We thus obtain from general theory, for example the following
 	
 \end{proof}
 
-\begin{todo}
-	% TODO:
-	Sheafifications?
-\end{todo}
-
-\begin{lemma}[Tensor products and internal Homs of modules]
-	Let $A$ be a condensed ring. Then $\mod A$ admits a symmetric monoidal tensor product $-\otimes_A -$ and an internal Hom $\eHom_A$, such that there is an isomorphism
+\begin{lemma}[Tensor products and internal $\Hom$s of modules]
+	\label{lemma: tensor products and internal Homs of modules}
+	
+	Let $A$ be a condensed ring. Then $\mod A$ admits a symmetric monoidal tensor product $-\otimes_A -$ and an internal Hom, denoted by $\eHom_A$, such that there is an isomorphism
 		$$\eHom_A(L\otimes_A M, N)\cong \eHom_A(L, \eHom_A(M, N))$$
-	natural in the condensed $A$-modules $L$, $M$ and $N$. Taking global section we in particular obtain natural isomorphisms
-		$$\Hom_A(L\otimes_A M, N)\cong \Hom_A(L, \eHom_A(M, N)),$$
-	that is
-		$$-\otimes_A M \ladj \eHom_A(M, -)$$
-	for any condensed $A$-module $M$.
+	natural in the condensed $A$-modules $L$, $M$ and $N$.
 \end{lemma}
 \begin{proof}
 	This follows from proposition \ref{proposition: the abelian category of sheaves of modules} and lemma \ref{lemma: enriched tensor-Hom adjunction} in the $\kappa$-condensed case and extends via an argument analogous to lemma \ref{lemma: free condensed abelian groups}.
 \end{proof}
 
+\begin{remark}[Internal $\Hom$s are enriched]
+	Consider the setting of lemma \ref{lemma: tensor products and internal Homs of modules}. For any extremally disconnected $S$ the $S$-sections of $\eHom_A(M, N)$ can be described using Yoneda's lemma and some adjunctions. Indeed we obtain
+	\begin{align*}
+		\eHom_A(M, N)(S) &\cong \Hom(\associated{S}, \eHom_A(M, N))\\
+		&\cong \Hom_A(\free A {\associated{S}}, \eHom_A(M, N))\\
+		&\cong \Hom_A(\free A  {\associated S}\otimes_A M, N)
+	\end{align*}
+	and in particular the underlying set of $\eHom_A(M, N)$ is
+		$$\eHom_A(M, N)(\ast)\cong \Hom_A(M, N),$$
+	as $\free A  \ast \cong A$. Thus $\eHom_A$ provides a natural enrichment of $\Hom_A$. As a consequence of considering the underlying sets of the enriched adjunction, we obtain isomorphisms
+		$$\Hom_A(L\otimes_A M, N)\cong \Hom_A(L, \eHom_A(M, N)),$$
+	natural in the condensed $A$-modules $L$, $M$ and $N$, that is
+		$$-\otimes_A M \ladj \eHom_A(M, -)$$
+	for any condensed $A$-module $M$.
+\end{remark}
+
 \begin{lemma}[Change of rings]
 	\label{lemma: change of rings 2}
 	Let $\phi\colon A\to B$ be a morphism of condensed rings. There is an adjoint pair of functors
-		$$\mod B\xleftrightarrows{\phi_!}{\phi^\ast}\mod A$$
-	where $\phi_!M \ldef B\otimes_A M$. The functors $\phi_!$ and $\phi^\ast$ are called \emph{scalar extension} and \emph{scalar restriction} respectively.
+		$$\mod B\xleftrightarrows{\scalarExtension{\phi}}{\scalarRestriction{\phi}}\mod A$$
+	where $\scalarExtension{\phi}M \ldef B\otimes_A M$. The functors $\scalarExtension{\phi}$ and $\scalarRestriction{\phi}$ are called \emph{scalar extension} and \emph{scalar restriction} respectively.
 \end{lemma}
 \begin{proof}
 	This follows from corollary \ref{corollary: change of rings} in the $\kappa$-condensed case and extends via an argument analogous to lemma \ref{lemma: free condensed abelian groups}.
@@ -137,51 +152,62 @@ We thus obtain from general theory, for example the following
 \end{theorem}
 
 \begin{proof}
-	Via restriction we can identify $\condensedAb$ with the full subcategory of \naive sheaves $T\colon \extremallyDisconnectedSets^\op\to\Ab$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the counit $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}$ is an isomorphism of abelian groups. Limits and colimits of such sheaves are then computed pointwise (that is to say as presheaves) as follows from the simplified sheaf conditions of lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets}. Hence all but the last statement follow at once from the corresponding statements in $\Ab$. 
+	Observe that in $\Ab$ any finite product is already a direct sum, so a coproduct. Let $i\mapsto T_i$ be a diagram of condensed set of shape $I$ and denote by $T = \colimit_{\preSheavesSymbol, i} T_i$ the colimit of $i\mapsto T_i$ considered as a diagram of presheaves. Then for any finite disjoint union $S \ldef \coprod_{j\in J} S_j$, the natural map $T(\coprod_{j\in J} S_j) \to \prod_{j\in J} T(S_j)$ is precisely the map
+		$$(\colimit\nolimits_{\preSheavesSymbol, i} T_i)\left(\coprod\nolimits_{j\in J} S_j\right) \isorightarrow \colimit_i \bigoplus_j T_i(S_j) \isorightarrow \bigoplus_{j\in J} \colimit_i T_i(S_j)=\prod_{j\in J} (\colimit\nolimits_{\preSheavesSymbol, i} T_i)(S_j)$$
+	which is an isomorphism since each $T_i$ satisfies the simplified sheaf condition from lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets} and colimits commute with coproducts. In particular $T$ already satisfies the same simplified sheaf condition so is already a colimit of $i\mapsto T_i$ of sheaves. That is to say both limits and colimits in $\condensedAb$ are calculated pointwise. Hence all but the last statement follow at once from the corresponding statements in $\Ab$. 
 	
-	Thus it remains to show the existence of compact projective generators. We claim that the collection of free condensed abelian groups $\Z[\associated S]$ for extremally disconnected sets $S$ forms such a collection. Indeed, let $M$ be any condensed abelian group. By adjointness and the Yoneda lemma we obtain natural isomorphisms
-	$$\Hom_\condensedAb(\Z[\associated S], M)\cong \Hom_\condensedSets(\associated S, M) \cong M(S).$$
-	Consider the functor $M\mapsto M(S)$. As previously mentioned, limits and colimit of such sheaves can be computed pointwise, which results in the functor $M\mapsto M(S)$ commuting with all limits and colimits -- in particular the objects $\Z[\associated S]$ are compact projective. It remains to show that they generate. Equivalently we will show that any non-zero condensed abelian group $M$ admits a non-zero map from a $\Z[\associated S]$. Let $M'$ be a maximal sub-object of $M$ admitting such a map and assume $M/M'\ne 0$. Then certainly there is some extremally disconnected set $S$ with a non-zero map $\Z[\associated S]\to M/M'$ as otherwise all $(M/M')(S)\cong \Hom(Z[\associated S], M/M')$ (and hence $M/M'$) would be trivial. Using the projectivity of $\Z[\associated S]$ produce a commutative diagram
-	\begin{center}
-		\begin{tikzcd}[column sep=15]
-			&M\\
-			\Z[\associated S]	&M/M'
-			\ar[from=2-1, to=2-2]
-			\ar[from=1-2, to=2-2, two heads]
-			\ar[from=2-1, to=1-2, dashed]
-		\end{tikzcd}
-	\end{center}
-	where the map $\Z[\associated S]\to M$ cannot be zero as otherwise the map $\Z[\associated S]\to M/M'$ must be zero as well. This contradicts the maximality of $M'$, finally yielding $M=M'$ which finalizes the proof.
+	Thus it remains to show the existence of compact projective generators. We claim that the collection of free condensed abelian groups $\Z[\associated S]$ for extremally disconnected sets $S$ forms such a collection. By adjointness and the Yoneda lemma we obtain natural isomorphisms
+		$$\Hom_\condensedAb(\freeAbelian{\associated{S}}, M)\cong \Hom_\condensedSets(\associated S, M) \cong M(S).$$
+	Consider the functor $M\mapsto M(S)$. As previously mentioned, limits and colimit of condensed abelian groups can be computed pointwise, which results in the functor $M\mapsto M(S)$ commuting with all limits and colimits -- in particular the objects $\Z[\associated S]$ are compact projective. 
+	
+	It remains to show that they generate.
+	
+	For this, let $M$ be any condensed abelian group. By theorem \ref{theorem: the pretopos of condensed sets}, associated condensed set of extremally disconnected sets generate the pretopos of condensed sets. Choose a separating set $\mathcal G'$ for the condensed set $M$. Consider the morphism of condensed abelian groups
+		$$p\colon \hat M\ldef \bigoplus_{\substack{\associated{S}\to M\\\associated{S}\in\mathcal G'}} \freeAbelian{\associated{S}}\to M$$
+	where any $\associated{S}\to M$ induces a morphism $\freeAbelian{\associated{S}} \to M$ by adjointness. Since $\mathcal G'$ is small and the morphisms $\associated{S}\to M$ are (by Yoneda) in bijection with the set $M(S)$, this direct sum is small. If we can show that $p$ is an epimorphism, then by lemma \ref{lemma: generating classes in abelian categories} generation follows.
+	
+	Suppose that $f, g\colon M\to M'$ are morphisms such that $f\circ p = g\circ p$. Observe that for any $\associated{S}\in\mathcal G'$ and $h\colon \associated{S}\to M$ we have the commuting triangle
+	$$\begin{tikzcd}
+		\associated{S}\ar[rr, "\eta_S"]\ar[dr, "h", swap] &[-1em]&[-1em] \freeAbelian{\associated{S}}\ar[dl, "\freeAbelian{h}"]\\
+		&M
+	\end{tikzcd}$$	
+	where $\eta$ is the unit of the adjunction between $\freeAbelian{-}$ and the forgetful functor $\condensedAb\to\condensedSets$. Denote by $i\colon \freeAbelian{\associated{S}}\to \hat M$ the inclusion of $\freeAbelian{\associated{S}}$ into the direct sum given by $h$. Then by definition of $p$ the triangle
+	$$\begin{tikzcd}
+		\freeAbelian{\associated{S}}\ar[rr, "i"]\ar[dr, "\freeAbelian{h}", swap] &[-1em]&[-1em] \hat M\ar[dl, "p"]\\
+		&M
+	\end{tikzcd}$$
+	commutes as well. Overall we thus have
+		$$f\circ h = f\circ \freeAbelian{h}\circ \eta_S=f\circ p \circ i \circ \eta_S = g\circ p \circ i \circ \eta_S = g\circ \freeAbelian{h}\circ \eta_S = g\circ h.$$
+	But as $h\colon \associated{S}\to M$ and $\associated{S}\in\mathcal G'$ were arbitrary, we must have $f=g$ since $\mathcal G'$ is separating for $M$. Hence for any parallel pair $f, g$ with $f\circ p = g\circ p$ we already have $f=g$, so $p$ is an epimorphism.
 \end{proof}
 
-\begin{lemma}[The tensor product, the internal $\Hom$ and their adjunction]
-	The category $\condensedAb$ of condensed abelian groups admits a symmetric monoidal tensor product $-\otimes -$ which has a partial right adjoint $\eHom(-,-)$ providing a natural enrichment of $\Hom$. Concretely for condensed abelian groups $M$ and $N$ we have
-	$$M\otimes N \ldef \sheafification{S\mapsto M(S)\otimes N(S)}$$
-	and $\eHom$ is determined up to unique isomorphism, by enforcing that for any third condensed abelian group $L$ there is natural isomorphism
-	$$\Hom(L\otimes M, N) \cong \Hom(L, \eHom(M, N))$$
-	natural in $L$ and $N$. Using Yoneda's lemma this requires
-	$$\eHom(M, N)(S) \iso \Hom(\Z[\associated S]\otimes M, N)$$
-	and in particular the underlying set of $\eHom(M, N)$ is
-	$$\eHom(M, N)(\ast)\cong \Hom(M, N).$$
+\begin{todo}
+	% TODO
+	Tensor product represents bilinear maps
+	
+	$\Z[-]$ is monoidal
+	
+	$\Z[T]$ is flat, ie $\Z[T] \otimes -$ exact, ie enough flat objects -> derived tensor product
+\end{todo}
+
+\newpage
+\subsection{Homological Condensed Algebra}
+
+\begin{todo}
+	% TODO:
+	thank https://staff.fnwi.uva.nl/z.mao/ for makign me aware of Spaltensteins paper and the covered good semi-projective resolutions
+\end{todo}
+
+\begin{lemma}
+	Let $A$ be a condensed ring. Write $D(A)$ for the derived category of $\mod A$. Both the left derived tensor product $-\Dotimes_A -$ and the right derived $\RightD\eHom_A$ exists and there is an isomorphism
+		$$\RightD\eHom_A(L^\bullet\Dotimes_A M^\bullet, N^\bullet)\cong \RightD\eHom_A(L^\bullet, \RightD\eHom_A(M^\bullet, N^\bullet))$$
+	natural in the complexes $L^\bullet$, $M^\bullet$ and $N^\bullet$.
 \end{lemma}
-
 \begin{proof}
-	% TODO: Give proof
-	% TODO: Split this up into two things: \otimes symmetric monoidal and existence of \eHom with definition through adjunction.
-	% TODO: Tensor product represents bilinear maps
-	% TODO: \Z[-] is monoidal
-	% TODO: \Z[T] is flat, ie \Z[T] \otimes - exact
-\end{proof}
-
-\begin{lemma}[Enough projectives \& the derived category]
-	The category of condensed abelian groups has enough projectives, hence one can form the derived category $D(\condensedAb)$. Using projective resolutions we obtain the (left) derived tensor product $-\Dotimes -$ and the (right) derived internal Hom $\RightD\eHom$ on $D(\condensedAb)$ and we still have an isomorphism
-	$$\Hom(L \otimes^\LeftD M, N) \cong \Hom(L,\RightD\eHom(M, N))$$
-	natural in complexes $L$, $M$ and $N$ of condensed abelian groups.
-\end{lemma}
-
-\begin{proof}
-	% TODO: Proof
-	% TODO: As stable infinity categories, or traditional?
+	\begin{todo}
+		% TODO
+		Spaltensteins special systems and exactness of filtered colimits
+	\end{todo}
 \end{proof}
 
 

@@ -3,18 +3,18 @@
 \section{Analytic rings \& Completeness}
 \label{section: analytic rings and completeness}
 
-% TODO: Dont really wanna use \phi^\ast here, just makes it less clear
+% TODO: Dont really wanna use \scalarRestriction{\phi} here, just makes it less clear
 
 \begin{definition}[Pre-analytic rings]
 	\label{definition: pre-analytic rings}
 	
 	A \emph{pre-analytic ring} $\preAnaRing A$ is a triple $(\underlying A, \pfree A -, \eta)$, where $\underlying A$ is a condensed ring, called the \emph{underlying ring}, $\pfree A - \colon \extremallyDisconnectedSets \to \mod{\underlying A}$ is a functor preserving finite disjoint unions, called the \emph{free completion} and $\eta$ is a natural transformation, containing the datum of a morphism $\eta_S\colon \associated{S} \to \pfree A S$ of condensed sets for every $S\in \extremallyDisconnectedSets$.
 	
-	A \emph{map of pre-analytic rings} $\preAnaRing{A} \to \preAnaRing{B}$ is a map of underlying rings $\phi\colon \underlying A \to \underlying B$ together with a natural transformation $\pfree A - \Rightarrow \phi^\ast\pfree B -$ consisting of maps of $\underlying A$-modules, such that for all extremally disconnected $S$ the induced diagram
+	A \emph{map of pre-analytic rings} $\preAnaRing{A} \to \preAnaRing{B}$ is a map of underlying rings $\phi\colon \underlying A \to \underlying B$ together with a natural transformation $\pfree A - \Rightarrow \scalarRestriction{\phi}\pfree B -$ consisting of maps of $\underlying A$-modules, such that for all extremally disconnected $S$ the induced diagram
 	\begin{center}
 		\begin{tikzcd}[column sep=0.75em]
 								&S\ar[dl]\ar[dr]	&\\
-			\pfree A S\ar[rr]	&					&\phi^\ast\pfree B S
+			\pfree A S\ar[rr]	&					&\scalarRestriction{\phi}\pfree B S
 		\end{tikzcd}
 	\end{center}
 	of condensed sets commutes.
@@ -81,27 +81,26 @@
 \begin{definition}[Maps of analytic rings]
 	\label{definition: maps of analytic rings}
 	
-	Let $\preAnaRing A=(\underlying{A}, \pfree{A}{-}, \eta)$ and $\preAnaRing{B}=(\underlying{B}, \pfree{B}{-}, \eta')$ be pre-analytic rings. A \emph{map of pre-analytic rings} $\preAnaRing{A}\to\preAnaRing B$ is a map of the underlying condensed rings $\phi\colon \underlying{A}\to \underlying{B}$ such that for each extremally disconnected $S$ the free module $\pfree B S$ considered as an $\underlying{A}$-module is $\preAnaRing{A}$-complete, \ie the scalar restriction $\phi^\ast \pfree B S$ is $\preAnaRing{A}$-complete.
+	Let $\preAnaRing A=(\underlying{A}, \pfree{A}{-}, \eta)$ and $\preAnaRing{B}=(\underlying{B}, \pfree{B}{-}, \eta')$ be pre-analytic rings. A \emph{map of analytic rings} $\preAnaRing{A}\to\preAnaRing B$ is a map of the underlying condensed rings $\phi\colon \underlying{A}\to \underlying{B}$ such that for each extremally disconnected $S$ the free module $\pfree B S$ considered as an $\underlying{A}$-module is $\preAnaRing{A}$-complete, \ie the scalar restriction $\scalarRestriction{\phi} \pfree B S$ is $\preAnaRing{A}$-complete.
 \end{definition}
 
 \begin{remark}[Maps of analytic rings induce maps of pre-analytic rings]
-	In the setting of definition \ref{definition: maps of analytic rings}, since $\phi^\ast\pfree B S$ is $\preAnaRing{A}$-complete, the map of condensed sets $\associated S\to \phi^\ast\pfree B S$ factors through $\associated S\to \pfree A S$ via a unique map $\pfree A S \to \phi^\ast \pfree B S$. Hence a map of analytic rings induces a map of corresponding pre-analytic rings. Under mild hypotheses the converse holds true as well, that is any map of pre-analytic rings between analytic rings, gives rise to a map of analytic rings. This is the content of \cite[Appendix to Lec. VII]{condenseddotpdf}.
+	In the setting of definition \ref{definition: maps of analytic rings}, since $\scalarRestriction{\phi}\pfree B S$ is $\preAnaRing{A}$-complete, the map of condensed sets $\associated S\to \scalarRestriction{\phi}\pfree B S$ factors through $\associated S\to \pfree A S$ via a unique map $\pfree A S \to \scalarRestriction{\phi} \pfree B S$. Hence a map of analytic rings induces a map of corresponding pre-analytic rings. Under mild hypotheses the converse holds true as well, that is any map of pre-analytic rings between analytic rings, gives rise to a map of analytic rings. This is the content of \cite[Appendix to Lec. VII]{condenseddotpdf}.
 \end{remark}
 
 \begin{proposition}[The category of complete $\preAnaRing{A}$-modules]
-	% TODO: Add here that Pres = Comp? Maybe remove freeness...
 	
 	Let $\preAnaRing{A}$ be an analytic ring.
 	\begin{enumerate}
 		\item
-		The category $\completeMod{A}$ of complete $\preAnaRing{A}$-modules is an abelian category stable under all limits, colimits and extensions in $\mod{\preAnaRing{A}}$. The objects $\pfree A S$ for $S$ extremally disconnected form a (proper) class of compact projective generators of $\completeMod{A}$. The inclusion $\completeMod{A} \to \mod{\preAnaRing{A}}$ admits a left adjoint
+		The category $\completeMod{A}$ of complete $\preAnaRing{A}$-modules is an abelian category stable under all limits, colimits and extensions in $\mod{\underlying{A}}$. The objects $\pfree A S$ for $S$ extremally disconnected form a (proper) class of compact projective generators of $\completeMod{A}$. The inclusion $\completeMod{A} \to \mod{\underlying{A}}$ admits a left adjoint
 			$$\preAnaRing{A}\otimes_{\underlying A} -\colon\mod{\preAnaRing{A}} \to \completeMod{A}$$
-		which is the unique colimit preserving extension of the functor $\ufree A S \mapsto \pfree A S$ from TODO \ref{TODO} and is called the \emph{completion}. If $\underlying{A}$ is commutative, there is a unique symmetric monoidal tensor product $\otimes_\preAnaRing{A}$ on $\completeMod{A}$ for which the completion $\preAnaRing{A}\otimes_\underlying{A} -$ is symmetric monoidal.
+		which is the unique colimit preserving extension of the functor $\ufree A S \mapsto \pfree A S$ from TODO \ref{TODO} and is called the \emph{$\preAnaRing{A}$-completion} or simply \emph{completion}. If $\underlying{A}$ is commutative, there is a unique symmetric monoidal tensor product $\otimes_\preAnaRing{A}$ on $\completeMod{A}$ for which the completion $\preAnaRing{A}\otimes_\underlying{A} -$ is symmetric monoidal. Furthermore $\presentableMod{A}=\completeMod{A}$, that is $\preAnaRing{A}$-presentability and  $\preAnaRing{A}$-completeness agree.
 		
 		\item
 		The functor
-			$$\derived{\completeMod{A}} \to \derived{\mod{\underlying{A}}}$$
-		induced by the inclusion $\completeMod{A} \to \mod{\underlying A}$ is fully faithful. Its essential image is stable under all limits and colimits in $\derived{\mod{\underlying{A}}}$ and is given by those complexes $C^\bullet \in \derived{\mod{\underlying{A}}}$ for which one of the two equivalent conditions is met:
+			$$\derived{\completeMod{A}} \to \derived{\underlying{A}}$$
+		induced by the inclusion $\completeMod{A} \to \mod{\underlying A}$ is fully faithful. Its essential image is stable under all limits and colimits in $\derived{\underlying{A}}$ and is given by those complexes $C^\bullet \in \derived{\underlying{A}}$ for which one of the two equivalent conditions is met:
 		\begin{itemize}
 			\item
 			For all extremally disconnected $S$, the induced map
@@ -118,14 +117,17 @@
 \end{proposition}
 
 \begin{notation}
-	Suppose $A$ is a condensed ring and $\preAnaRing{A}$ is an analytic ring. We will abbreviate
-		$$\derived{A}\ldef \derived{\mod A}\text{ and }\derived{\preAnaRing{A}}\ldef \derived{\completeMod{A}}$$
-	and refer to these categories as the \emph{derived category of $A$-modules} and the \emph{derived category of $\preAnaRing{A}$-modules} respectively.
+	If $\preAnaRing{A}$ is an analytic ring we will abbreviate
+		$$\mod{\preAnaRing{A}}\ldef \completeMod{\preAnaRing{A}}\text{ and }\derived{\preAnaRing{A}}\ldef \derived{\completeMod{A}}$$
+	and refer to these categories as the \emph{category of $\preAnaRing{A}$-modules} and the \emph{derived category of $\preAnaRing{A}$-modules} respectively.
 \end{notation}
 
 \begin{remark}[$\Dotimes_\underlying A$ and $\Dotimes_\preAnaRing{A}$]
 	Not always the derived functor! But in all cases Scholze and Clausen know!
-	% TODO (7.6 I think)
+	\begin{todo}
+		% TODO
+		This is 7.6 I think.
+	\end{todo}
 \end{remark}
 
 Now knowing, that complete modules give rise to extremally well behaved abelian categories, we should also investigate how one can transport complete modules along a map of analytic rings. This is the content of
@@ -134,17 +136,16 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 	\begin{enumerate}
 		\item
 		Scalar extension along $\phi\colon \underlying{A}\to \underlying B$ followed by $\preAnaRing{B}$-completion gives rise to a functor
-			$$\mod{\underlying{A}} \longxrightarrow{\phi_!} \mod{\underlying{B}} \longxrightarrow{\preAnaRing{B}\otimes_{\underlying B} -} \completeMod{\preAnaRing{B}}$$
-		which factors over $\completeMod{\preAnaRing{A}}$ via a functor denoted 
-			$$\preAnaRing{B}\otimes_\preAnaRing{A} -\colon \completeMod{A}\to\completeMod{B},$$
-		called the \emph{scalar extension}.
+			$$\mod{\underlying{A}} \longxrightarrow{\scalarExtension{\phi}} \mod{\underlying{B}} \longxrightarrow{\preAnaRing{B}\otimes_{\underlying B} -} \mod{\preAnaRing{B}}$$
+		which factors over the $\preAnaRing{A}$-completion $\mod{\underlying{A}}\to\mod{\preAnaRing{A}}$ via a functor denoted 
+			$$\preAnaRing{B}\otimes_\preAnaRing{A} -\colon \mod{A}\to\mod{B},$$
+		and called the \emph{scalar extension}.
 		
 		\item
 		The composite functor
-			$$D(\mod{\underlying{A}}) \longxrightarrow{\LeftD\phi_!} D(\mod{\underlying{B}}) \longxrightarrow{\preAnaRing{B}\Dotimes_{\underlying B} -} D(\completeMod{\preAnaRing{B}})$$
-		factors over $D(\completeMod{\preAnaRing{A}})$ via a functor denoted 
-			$$\preAnaRing{B}\Dotimes_\preAnaRing{A} -\colon D(\completeMod{A})\to D(\completeMod{B}),$$
-		which is the left derived functor of the scalar extension $\preAnaRing{B}\otimes_\preAnaRing{A}-$.
+			$$\derived{\underlying{A}} \longxrightarrow{\LeftD\scalarExtension{\phi}} \derived{\underlying{B}} \longxrightarrow{\preAnaRing{B}\Dotimes_{\underlying B} -} \derived{\preAnaRing{B}}$$
+		factors over $\derived{\preAnaRing{A}}$ via the left derived scalar extension, denoted
+			$$\preAnaRing{B}\Dotimes_\preAnaRing{A} -\colon \derived{\preAnaRing{A}}\to \derived{\preAnaRing{B}}.$$
 	\end{enumerate}
 \end{proposition}
 
@@ -171,15 +172,49 @@ Using \ref{definition: absolute pre-analytic ring non fg} we can now construct t
 \begin{definition}[The pre-analytic ring $(A, R)_\blacksquare$]
 	\label{definition: relative pre-analytic ring non fg}
 	
-	Let $R\to A$ be a morphism of $\Z$ algebras. Define a pre-analytic ring $(A, R)_\blacksquare$ with underlying ring $A$, free-completion
-		$$S\mapsto A\otimes_R  \free{R_\blacksquare} S$$
+	Let $\phi\colon R\to A$ be a morphism of $\Z$-algebras. Define a pre-analytic ring $(A, R)_\blacksquare$ with underlying ring $A$, free-completion
+		$$S\mapsto \scalarExtension{\phi}\free{R_\blacksquare}S\ldef A\otimes_R  \free{R_\blacksquare} S$$
 	and natural maps $S\to \free{(A, R)_\blacksquare} S$ induced by the maps $S\to \free{R_\blacksquare} S$.
 	
 \end{definition}
 
 \begin{proposition}[Analyticity]
+	\label{proposition: analyticity}
+	
 	The rings $A_\blacksquare$ and $(A, R)_\blacksquare$ from definition \ref{definition: absolute pre-analytic ring non fg} and \ref{definition: relative pre-analytic ring non fg} respectively are analytic.
 \end{proposition}
 \begin{proof}
-	% TODO: check out https://arxiv.org/pdf/2105.12591, Prop.2.11, 3.15, 3.16, 3.17
+	\begin{todo}
+		% TODO
+		check out https://arxiv.org/pdf/2105.12591, Prop.2.11, 3.15, 3.16, 3.17
+	\end{todo}
 \end{proof}
+
+\begin{lemma}[Relative completeness]
+	\label{lemma: relative completeness}
+	
+	Let $\phi\colon R\to A$ be a morphism of $\Z$-algebras. 
+	\begin{enumerate}[(i)]
+		\item
+		Every $A_\blacksquare$-complete module is also $(A, R)_\blacksquare$-complete.
+		
+		\item
+		For every $(A, R)_\blacksquare$-complete $M$ the scalar restriction $\scalarRestriction{\phi} M$ is $R_\blacksquare$-complete.
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+	\begin{todo}
+		% TODO
+	\end{todo}
+\end{proof}
+
+\begin{corollary}[Some maps of analytic rings]
+	\begin{todo}
+		% TODO
+		Looks a bit ugly.
+	\end{todo}
+	Let $\phi\colon R\to A$ be a morphism of $\Z$-algebras. Then the morphisms of underlying rings $\phi\colon R\to A$ and $\id_A\colon A\to A$ are maps of analytic rings $R_\blacksquare\to (A, R)_\blacksquare$ and $(A,R)_\blacksquare \to A_\blacksquare$ respectively.
+\end{corollary}
+\begin{shortproof}
+	Clear.
+\end{shortproof}

@@ -162,6 +162,9 @@
 \newcommand{\free}[2]{{#1[#2]}}
 \newcommand{\freeAbelian}[1]{{\free {\associated{\Z}} {#1}}}
 
+\newcommand{\scalarRestriction}[1]{{#1^\ast}}
+\newcommand{\scalarExtension}[1]{{#1_!}}
+
 \newcommand{\ringedSpaces}{{\categoryname{RingSp}}}
 \newcommand{\locallyRingedSpaces}{{\categoryname{LocRingSp}}}
 \newcommand{\ringedSites}{{\categoryname{RingSit}}}
@@ -183,16 +186,16 @@
 
 
 % ANALYTIC RINGS
-\newcommand{\preAnaRing}[1]{{\mathcal{#1}}}
+\newcommand{\preAnaRing}[1]{{\mathfrak{#1}}}
 \newcommand{\underlying}[1]{{\underline{\preAnaRing{#1}}}}
 \newcommand{\ufree}[2]{{\free {\underlying{#1}} {#2}}}
 \newcommand{\pfree}[2]{{\free {\preAnaRing{#1}} {#2}}}
 \newcommand{\presentableMod}[1]{{\categoryname{Pres}(\preAnaRing{#1})}}
 \newcommand{\completeMod}[1]{{\categoryname{Comp}(\preAnaRing{#1})}}
 
-\newcommand{\derived}[1]{{\categoryname{D}(#1)}}
 
 % DERIVED ALGEBRA
+\newcommand{\derived}[1]{{\categoryname{D}(#1)}}
 %\newcommand{\Injectives}{\mathcal{I}}
 %\newcommand{\Projectives}{\mathcal{P}}
 \newcommand{\RightD}{\mathcal{R}}
@@ -204,6 +207,33 @@
 \newcommand{\eExt}{{\operatorname{\underline{Ext}}}}
 \newcommand{\shExt}{{\operatorname{\mathscr{E}xt}}}
 \newcommand{\Dotimes}{\otimes^\LeftD }
+
+
+\newcommand{\simplicial}[1]{{\categoryname{Simp}(#1)}}
+\newcommand{\simplicialSets}{{\categoryname{s}\Set}}
+\newcommand{\largeSimplicialSets}{{\categoryname{s\underline{\mathfrak{S}}et}}}
+\newcommand{\horn}[2]{{\Lambda^{#1}_{#2}}}  % TODO: The spacing is a bit weird
+
+\DeclareMathOperator{\totalComplex}{Tot}
+
+\newcommand{\nerveSymbol}{{\mathcal N}}
+\newcommand{\nerve}[1]{{\nerveSymbol(#1)}}
+\newcommand{\homotopyCategory}[1]{{h(#1)}}
+\newcommand{\categoryOfSmallCategories}{{\categoryname{Cat}}}
+\newcommand{\categoryOfCategories}{{\categoryname{CAT}}}
+\newcommand{\categoryOfInftyCategories}{{\categoryname{CAT}_\infty}}
+\newcommand{\constantFunctor}[1]{{1_{#1}}}  % TODO: Want this to be mathbb
+\newcommand{\mappingSpace}{{\operatorname{Map}}}
+\newcommand{\complexes}[1]{{\categoryname{Ch}(#1)}}
+\newcommand{\connectiveComplexes}[1]{{\categoryname{Ch}_{\ge 0}(#1)}}
+
+\newcommand{\blownUpSimplex}{{\mathfrak{C}}}
+\newcommand{\simpliciallyEnrichedSmallCategories}{\categoryOfSmallCategories_\simplicialSets}
+\newcommand{\simpliciallyEnrichedCategories}{{\categoryOfCategories_\simplicialSets}}
+\newcommand{\homotopyCoherentNerve}[1]{{\nerveSymbol_\mathrm{hcoh}(#1)}}
+
+\newcommand{\cTruncation}[1]{{\tau_{#1}}}
+\newcommand{\homotopyCategoryOfComplexes}[1]{{K(#1)}}
 
 \newcommand{\inftyD}{{\mathcal D}}
 

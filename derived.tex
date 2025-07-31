@@ -1,28 +1,4 @@
 
-\newcommand{\simplicial}[1]{{\categoryname{Simp}(#1)}}
-\newcommand{\simplicialSets}{{\categoryname{s}\Set}}
-\newcommand{\largeSimplicialSets}{{\categoryname{s\underline{\mathfrak{S}}et}}}
-\newcommand{\horn}[2]{{\Lambda^{#1}_{#2}}}  % TODO: The spacing is a bit weird
-
-\newcommand{\nerveSymbol}{{\mathcal N}}
-\newcommand{\nerve}[1]{{\nerveSymbol(#1)}}
-\newcommand{\homotopyCategory}[1]{{h(#1)}}
-\newcommand{\categoryOfSmallCategories}{{\categoryname{Cat}}}
-\newcommand{\categoryOfCategories}{{\categoryname{CAT}}}
-\newcommand{\categoryOfInftyCategories}{{\categoryname{CAT}_\infty}}
-\newcommand{\constantFunctor}[1]{{1_{#1}}}  % TODO: Want this to be mathbb
-\newcommand{\mappingSpace}{{\operatorname{Map}}}
-\newcommand{\complexes}[1]{{\categoryname{Ch}(#1)}}
-\newcommand{\connectiveComplexes}[1]{{\categoryname{Ch}_{\ge 0}(#1)}}
-
-\newcommand{\blownUpSimplex}{{\mathfrak{C}}}
-\newcommand{\simpliciallyEnrichedSmallCategories}{\categoryOfSmallCategories_\simplicialSets}
-\newcommand{\simpliciallyEnrichedCategories}{{\categoryOfCategories_\simplicialSets}}
-\newcommand{\homotopyCoherentNerve}[1]{{\nerveSymbol_\mathrm{hcoh}(#1)}}
-
-\newcommand{\cTruncation}[1]{{\tau_{#1}}}
-\newcommand{\homotopyCategoryOfComplexes}[1]{{K(#1)}}
-
 
 \section{Derived categories}
 
@@ -70,6 +46,25 @@ Recall that homotopic chain maps induce the same morphisms in cohomology, that i
 		\end{tikzcd}
 	\end{center}
 	Then $\cTruncation{\ge n}$ is called the \emph{canonical truncation (in degree $n$)} and there is a natural chain map $C^\bullet \to \cTruncation{\ge n} C^\bullet$ for any complex $C^\bullet$. Clearly for $k< n$ we have $H^k(\cTruncation{\ge n} C^\bullet) \cong 0$ while for $k\ge n$ the map $C^\bullet \to \cTruncation{\ge n}$ induces an isomorphism $H^k(C^\bullet)\cong H^k(\cTruncation{\ge n} C^\bullet)$.
+\end{definition}
+
+\begin{definition}[Total complexes]
+	Let $\category A$ be an abelian category with arbitrary direct sums. There is a functor $\totalComplex^\bullet\colon \complexes{\complexes{\category A}}\to\complexes{\category{A}}$ such that for any double complex $(C^{\bullet, \bullet}, d_1^{\bullet, \bullet}, d_2^{\bullet, \bullet})$ its \emph{total complex} $\totalComplex^\bullet(C^{\bullet, \bullet})$ is given in degree $n\in \Z$ by
+		$$\totalComplex^n(C^{\bullet, \bullet})= \bigoplus_{p+q=n} C^{p, q}$$
+	and whose differential is given by
+		$$d^n \ldef \sum_{p+q = n} d_1^{p,q} + (-1)^p\cdot d_2^{p, q}.$$
+\end{definition}
+
+\begin{definition}[Internal Homs and Tensor products]
+	Let $\category A$ be an abelian category.
+	
+	There is a functor $\Hom^\bullet\colon \complexes{\category A}^\op \times \complexes{\category A}\to \complexes{\Ab}$ such that for any two complexes $C^\bullet, D^\bullet$ the complex $\Hom^\bullet(C^\bullet, D^\bullet)$ is given in degree $n\in \Z$ by the $\Z$-graded abelian group
+		$$\Hom^n(C^\bullet, D^\bullet) \ldef \prod_{k\in \Z} \Hom_{\category A}(C^k, D^{k + n})$$
+	and whose differential $d$ is given by
+		$$d(f)\ldef d_D^{k+n}\circ f + (-1)^{n+1}\cdot (f\circ d_C^{k-1})$$
+	for any $f\in \Hom^n(C^\bullet, D^\bullet)$ homogeneous in degree $k$.
+	
+	Suppose that $\category A$ is monoidal with arbitrary direct sums. Then there is a functor $-\otimes^\bullet -\colon \complexes{\category A} \times \complexes{\category A}\to \complexes{\category A}$ such that for any two complexes $C^\bullet, D^\bullet$ the complex $C^\bullet \otimes^\bullet D^\bullet$ is the total complex $\totalComplex(C^\bullet\otimes D^\bullet)$.
 \end{definition}
 
 \begin{definition}[Internal Homs and mapping complexes]

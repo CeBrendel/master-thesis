@@ -589,8 +589,10 @@ Let us now consider some categorical properties of the category $\condensedSets$
 \end{remark}
 
 Indeed the category $\condensedSets$ behaves extremely well. This is the content of
-\begin{theorem}[The pretopos of condensed set]
-	The category $\condensedSets$ is a pretopos that admits a class of compact projective generators.
+\begin{theorem}[The pretopos of condensed sets]
+	\label{theorem: the pretopos of condensed sets}
+	
+	The category $\condensedSets$ is a pretopos for which $\mathcal G\ldef \{\associated{S}\setseparator S\in \extremallyDisconnectedSets\}$ forms a class of compact projective generators.
 \end{theorem}
 \begin{proof}
 	By remark \ref{remark: local smallness}, $\condensedSets$ is locally small. By remark \ref{remark: the category of condensed sets is complete}, $\condensedSets$ is complete and by a similar argument it is also cocomplete. To show that $\condensedSets$ is a pretopoi it thus remains to show the five conditions in definition \ref{definition: pretopoi}.
@@ -599,13 +601,22 @@ Indeed the category $\condensedSets$ behaves extremely well. This is the content
 	
 	Analogously, $\condensedSets$ satisfies conditions \ref{definition: pretopoi, every epimorphism is a coequalizer}, \ref{definition: pretopoi, every equivalence relation is a kernel pair} and \ref{definition: pretopoi, every exact fork is stably exact} of definition \ref{definition: pretopoi}.
 	
-	Thus we have shown all but condition \ref{definition: pretopoi, existence of a generating class} -- the existence of a generating class -- for being a pretopoi.  Denote by $\mathcal G$ the class of associated sheaves $\associated{S}$ for $S$ extremally disconnected. Notice that by Yoneda's lemma $\Hom(\associated{S}, -)\cong \Gamma(S, -)$ is the $S$-valued section functor. We will now show that $\mathcal G$ is a generating class. Observe that any topological space is homeomorphic to a topological space whose underlying set is a cardinal, \ie a well-ordered set. With this in mind, define for each $\kappa$ the class $E_\kappa$ given by
+	Thus we have shown all but condition \ref{definition: pretopoi, existence of a generating class} -- the existence of a generating class -- for being a pretopoi.  Denote by $\mathcal G$ the class of associated sheaves $\associated{S}$ for $S$ extremally disconnected. We will now show that $\mathcal G$ is a generating class. Observe that any topological space is homeomorphic to a topological space whose underlying set is a cardinal, \ie a well-ordered set. With this in mind, define for each $\kappa$ the class $E_\kappa$ given by
 		$$E_\kappa \ldef \{S \in \boundedExtremallyDisconnectedSets{\kappa}\setseparator \text{$S$ has underlying set a cardinal $\lambda < \kappa$}\}$$
 	and the subclass $\mathcal G_\kappa\subsetneq \mathcal G$ given by
 		$$\mathcal G_\kappa\ldef \{\associated{S} \in \condensedSets \setseparator S\in E_\kappa\}.$$
-	In particular for any extremally disconnected $\kappa$-small $S$, there is some $S'\in E_\kappa$ with $S'\cong S$ and $\associated{S'}\cong \associated{S}$. Now the class of cardinals $\lambda < \kappa$ is small and for any given cardinal $\lambda$ the class of $S$ with underlying set $\lambda$ is small as well (a topology is just a certain subset of the powerset, so there are at most $\vert\powerset{\powerset{\lambda}}\vert$ many topologies on $\lambda$). Thus $E_\kappa$ and $\mathcal G_\kappa$ are small unions of smalls and hence small. 
+	In particular for any extremally disconnected $\kappa$-small $S$, there is some $S'\in E_\kappa$ with $S'\cong S$ and $\associated{S'}\cong \associated{S}$. Now the class of cardinals $\lambda < \kappa$ is of size $\vert\powerset{\lambda}\vert$, hence small. Similarly for any given cardinal $\lambda$ the class of $S$ with underlying set $\lambda$ is small as well, as a topology is just a certain subset of the powerset, so there are at most $\vert\powerset{\powerset{\lambda}}\vert$ many topologies on the set $\lambda$. Thus $E_\kappa$ and $\mathcal G_\kappa$ are small unions of smalls and hence small. 
 	
-	We will now show generation. So suppose that $f,g\colon T\to T'$ is a pair of parallel morphism. Take $\kappa$ large enough, such that $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. Clearly the inclusion $E_\kappa \to \boundedExtremallyDisconnectedSets{\kappa}$ is an equivalence and thus gives rise to a dense subsite. Hence restricting further even yields $(T\vert_{E_\kappa^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\vert_{E_\kappa^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. Furthermore the morphisms $T\to T'$ are in natural bijection with morphisms $T\vert_{E_\kappa^\op} \to T'\vert_{E_\kappa^\op}$. Thus if for any $h\colon \associated{S}\to T$ with $\associated{S}\in \mathcal G_\kappa$ we have $f\circ h = g\circ h$ then also $f\vert_{\mathcal G_\kappa^\op}\circ h' = g\vert_{\mathcal G_\kappa^\op}\circ h'$ for any morphism $h'$ from a representable sheaf in $\Sheaves{E_\kappa}{\Set}$, as every such morphism is of the form $h\vert_{E_\kappa^\op}$ for some suitable $h$. But by Yoneda's lemma these morphism $h'$ from a representable, say $\Hom(-, S)$, are in bijection with sections $s\in \Gamma(S, T\vert_{E_\kappa^\op})$ and $f\vert_{E_\kappa^\op}\circ h'=g\vert_{E_\kappa^\op}\circ h'$ precisely corresponds to the equality $(f\vert_{E_\kappa^\op})_S(s)=(g\vert_{E_\kappa^\op})_S(s)$. As $S$ and $s$ were arbitrary this then gives $f\vert_{E_\kappa^\op} = g\vert_{E_\kappa^\op}$ so $f=g$. This shows generation.
+	We will now show generation. Let $T$ be a condensed set and $\kappa$ such that $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$. Then for any second condensed set $T'$ we have
+		$$\Hom(T, T')\cong \Hom((T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}, T')\cong \Hom(T\resTo{\kappa}, T'\resTo{\kappa}),$$
+	and any $\kappa$-condensed set is of the form $T'\resTo{\kappa}$ for a suitable $T'$. Thus $\mathcal G_\kappa$ is separating for $T$ if and only if $\mathcal G_\kappa\resTo{\kappa}=\{\associated{S}\in \boundedCondensedSets{\kappa}\setseparator S\in E_\kappa\}$ is separating for $T\resTo{\kappa}$. Clearly the inclusion $E_\kappa \to \boundedExtremallyDisconnectedSets{\kappa}$ is an equivalence and thus gives rise to a dense subsite. By the comparison lemma \ref{lemma: comparison lemma}, restricting even further from $\boundedExtremallyDisconnectedSets{\kappa}$ to $E_\kappa$ hence is an equivalence of topoi. Thus the section functors $\Gamma(S, -)$ for $S\in E_\kappa$ are jointly faithful, both for $\Sheaves{E_\kappa}{\Set}$ and $\boundedCondensedSets{\kappa}=\Sheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\Set}$. As $\Hom(\associated{S}, -)\cong \Gamma(S, -)$ by Yoneda's lemma, we thus have that the functors $\Hom(\associated{S}, -)$ are jointly faithful and hence that $\mathcal G_\kappa\resTo{\kappa}$ is a separating set for all $\kappa$-condensed sets, in particular for $T\resTo{\kappa}$. Then $\mathcal G_\kappa$ is separating for $T$ and as $T$ was arbitrary, $\mathcal G$ is a generating class.
+	
+%	Hence restricting further even yields $(T\vert_{E_\kappa^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\vert_{E_\kappa^\op})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. Furthermore the morphisms $T\to T'$ are in natural bijection with morphisms $T\vert_{E_\kappa^\op} \to T'\vert_{E_\kappa^\op}$. 
+%	
+%	 Suppose that $f,g\colon T\to T'$ is any pair of parallel morphism such t. Then
+%	$$\Hom(T, T')$$
+%	
+%	Thus if for any $h\colon \associated{S}\to T$ with $\associated{S}\in \mathcal G_\kappa$ we have $f\circ h = g\circ h$ then also $f\vert_{\mathcal G_\kappa^\op}\circ h' = g\vert_{\mathcal G_\kappa^\op}\circ h'$ for any morphism $h'$ from a representable sheaf in $\Sheaves{E_\kappa}{\Set}$, as every such morphism is of the form $h\vert_{E_\kappa^\op}$ for some suitable $h$. But by Yoneda's lemma these morphism $h'$ from a representable, say $\Hom(-, S)$, are in bijection with sections $s\in \Gamma(S, T\vert_{E_\kappa^\op})$ and $f\vert_{E_\kappa^\op}\circ h'=g\vert_{E_\kappa^\op}\circ h'$ precisely corresponds to the equality $(f\vert_{E_\kappa^\op})_S(s)=(g\vert_{E_\kappa^\op})_S(s)$. As $S$ and $s$ were arbitrary this then gives $f\vert_{E_\kappa^\op} = g\vert_{E_\kappa^\op}$ so $f=g$. This shows generation.
 	
 	It remains to show that each $\associated{S}$ for $S$ extremally disconnected is compact projective. Suppose $D\colon I\to \condensedSets$ is any sifted diagram of condensed sets. Any colimit $\colimit_\preSheavesSymbol D$ of $D$ as a diagram of presheaves is calculated componentwise. In particular, using siftedness (\confer definition \ref{definition: siftedness}), it is easy to verify that $\colimit_\preSheavesSymbol D$ respects finite disjoint unions of extremally disconnected sets, so satisfies the simplified sheaf conditions from lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets}. Thus $\colimit_\preSheavesSymbol D$ is already a sheaf and the natural map
 		$$\colimit\nolimits_\preSheavesSymbol D \to \sheafification{\colimit\nolimits_\preSheavesSymbol D}\rdef \colimit D$$
@@ -616,3 +627,17 @@ Indeed the category $\condensedSets$ behaves extremely well. This is the content
 		Proving at some point that filtered colimits and reflexive coequalizers are sifted.
 	\end{todo}
 \end{proof}
+
+
+
+
+
+\begin{todo}
+	% TODO:
+	Sheafification?
+\end{todo}
+\begin{lemma}[Sheafification of small presheaves]
+	A presheaf $T\colon \extremallyDisconnectedSets^\op\to \Set$ is called \emph{small} if there is some $\kappa$ such that the natural $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\to T$ is an isomorphism. Denote by $\smallPresheaves{\extremallyDisconnectedSets}{\Set}$ the full subcategory of $\Sheaves{\extremallyDisconnectedSets}{\kappa}$ of small presheaves.
+	
+	The forgetful functor $\condensedSets \to \smallPresheaves{\extremallyDisconnectedSets}{\Set}$ admits a left adjoint $\sheafification{-}\colon$, called \emph{sheafification}
+\end{lemma}

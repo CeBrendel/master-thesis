@@ -72,27 +72,30 @@ If $X$ is an $k$-scheme for some field $k$ and $f\colon X\to \Spec k$ is the pro
 
 \subsection{Local duality for finite type $\Z$-schemes}
 
-Suppose $A$ is a finitely generated ring. View $A$ as a discrete ring and consider the (restricted) Yoneda embedding $\mod A \to \mod {\associated A}$ from $A$-modules to (condensed) $\associated A$-modules. The image of this functor lies in $\completeMod{A_\blacksquare}$, the category of $A_\blacksquare$-complete modules: Indeed for an $A$-module $M$, choose a presentation $A^J\to A^I\to M\to 0$. Then $\associated A^J\to\associated A^I \to \associated M \to 0$ is a presentation of $\associated M$. Now $\associated A\cong A_\blacksquare[\ast]$ is $A_\blacksquare$-free, hence $A_\blacksquare$-complete. Thus both $\associated A^J$ and $\associated A^I$ are $A_\blacksquare$-complete and so is $M$ as a cokernel between $A_\blacksquare$-completes. We thus obtain a functor
-	$$\mod A\to \completeMod{A_\blacksquare},$$
-that is discrete $A$-modules naturally embed into complete $A_\blacksquare$-modules.
-
-\begin{definition}
-	Let $R\to A$ be a map of finitely generated rings. Then $(A, R)_\blacksquare$ is the pre-analytic ring with underlying ring $A$, with free completion $(A, R)_\blacksquare[S] \ldef \free {R_\blacksquare}S \otimes_R A$ and with the natural map $S\to (A, R)_\blacksquare[S]$ induced by $S\to \free {R_\blacksquare} S$.
-\end{definition}
+\begin{lemma}
+	Let $A$ be a finitely generated ring. If $M$ is an $A$-module then the discrete condensed $\associated{A}$-module $\associated{M}$ is $A_\blacksquare$-complete. We thus have a natural inclusion
+		$$\mod{A}\to\mod{A_\blacksquare}.$$
+\end{lemma}
+\begin{proof}
+	Choose a presentation $A^J\to A^I\to M\to 0$ of $M$. Then $\associated A^J\to\associated A^I \to \associated M \to 0$ is a presentation of $\associated M$. Now $\associated A\cong A_\blacksquare[\ast]$ is $A_\blacksquare$-free, so $A_\blacksquare$-complete. Thus both $\associated A^J$ and $\associated A^I$ are $A_\blacksquare$-complete and so is $M$ as a cokernel between $A_\blacksquare$-completes.
+\end{proof}
 
 \begin{proposition}
 	\begin{itemize}
 		\item
 		For any morphism $R\to A$ of finitely generated rings, the pre-analytic ring $(A, R)_\blacksquare$ is analytic.
+		\begin{todo}
+			Remove this, this is already stated earlier (but technically references this proposition in condensed.pdf)
+		\end{todo}
 		
 		\item
 		Let $R\to S\to A$ be any two morphisms of finitely generated rings. Then any $(A,S)_\blacksquare$-complete module is $(A,R)_\blacksquare$-complete and the forgetful functor
-		$$j_\ast\colon D((A, S))_\blacksquare \to D((A, R)_\blacksquare)$$
-		admits a left adjoint $j^\ast \ldef - \otimes^\LeftD_{(A, R)_\blacksquare} (A, S)_\blacksquare$ which in turn admits a left adjoint
-		$$j_!\colon D((A, S)_\blacksquare) \to D((A, R)_\blacksquare).$$
+			$$j_\ast\colon \derived{(A, S)_\blacksquare} \to \derived{(A, R)_\blacksquare}$$
+		admits a left adjoint $j^\ast \ldef (A, S)_\blacksquare \otimes^\LeftD_{(A, R)_\blacksquare}  -$ which in turn admits a left adjoint
+			$$j_!\colon\derived{(A, S)_\blacksquare} \to \derived{(A, R)_\blacksquare}.$$
 		Then $j_!$ and $j^\ast$ satisfy
-		$$j_!j^\ast M = M\otimes_{(A, R)_\blacksquare} j_! A$$
-		for all $M\in D((A, R)_\blacksquare)$.
+			$$j_!j^\ast M =j_! A  \otimes_{(A, R)_\blacksquare} M$$
+		for all $M\in \derived{(A, R)_\blacksquare}$.
 	\end{itemize}
 \end{proposition}
 \begin{proof}
@@ -102,13 +105,13 @@ that is discrete $A$-modules naturally embed into complete $A_\blacksquare$-modu
 \begin{theorem}
 	\label{theorem: existience of upper shriek for affines}
 	
-	Let $f\colon \Spec A\to\Spec R$ be a map of affine, finite type $\Z$-schemes.
+	Let $f\colon \Spec A\to\Spec R$ be a map of affine, finite type $\Z$-schemes corresponding to the morphism of rings $\phi\colon R\to A$.
 	\begin{itemize}
 		\item
-		The functor
-			$$f_!\colon D(A_\blacksquare) \xrightarrow{j_!} D((A, R)_\blacksquare)\to D(R_\blacksquare)$$
-		commutes with all direct sums and satisfies the \emph{projection formula}
-			$$f_!((M \otimes^\LeftD_{R_\blacksquare} A_\blacksquare)\otimes^\LeftD_{A_\blacksquare} N) \cong M\otimes^\LeftD_{R_\blacksquare} f_!N$$
+		The map of analytic rings $R_\blacksquare\to (A, R)_\blacksquare \to A_\blacksquare$ with underlying map of rings $R\xrightarrow{\phi} A\xrightarrow{\id}A$ induces a functor
+			$$f_!\colon \derived{A_\blacksquare} \xrightarrow{j_!} \derived{(A, R)_\blacksquare}\to \derived{R_\blacksquare}$$
+		which commutes with all direct sums and satisfies the \emph{projection formula}
+			$$f_!(N \otimes^\LeftD_{A_\blacksquare} (A_\blacksquare\otimes^\LeftD_{R_\blacksquare} M)) \cong M\otimes^\LeftD_{R_\blacksquare} f_!N$$
 		for all $M\in D(R_\blacksquare)$ and all $N\in D(A_\blacksquare)$. If $f$ is of finite Tor-dimension, then $f_!$ preserves compact objects. Furthermore $(g\circ f)_! \cong g_!\circ f_!$ if $g$ is another map of affine, finite type $\Z$-schemes.
 		
 		% TODO: What is Tor dimension of f? That A has finite Tor dimension as R module?

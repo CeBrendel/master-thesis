@@ -26,13 +26,20 @@ Let us introduce some terminology in this abstracted setting.
 	An object $X\in\category A$ is called \emph{$F$-presentable} if there is an exact sequence
 	$$\bigoplus_{i\in I} F(G'_i) \to \bigoplus_{j\in J} F(G_j)\to X\to 0$$
 	presenting $X$ in $\category A$ via $F$-free modules. Write $\presentableMod F$ for the (full) subcategory of $\category A$ of $F$-presentable modules.
+	
+	\begin{todo}
+		% TODO:
+		presentableMod should not make F caligraphic
+		
+		same for completeMod
+	\end{todo}
 \end{definition}
 
 \begin{definition}[$F$-Completeness]
-	An object $X\in\category A$ is called \emph{$F$-complete} if for any generator $G\in\category A_0$ the natural map
-	$$\Hom(F(G), X) \to \Hom(G, X)$$
+	An object $X\in\category A$ is called \emph{$F$-complete} if for any generator $G\in\category A_0$ the natural map of abelian groups
+		$$\Hom(F(G), X) \to \Hom(G, X)$$
 	induced by $\eta_G\colon G\to F(G)$ is an isomorphism. Write $\completeMod F$ for the (full) subcategory of $\category A$ of $F$-complete modules. Similarly a complex $C^\bullet \in \derived{\category A}$ is called \emph{$F$-complete} if for any generator $G\in\category A_0$ the induced map
-	$$\RightD\Hom(F(G), C^\bullet) \to \RightD\Hom(G, C^\bullet)$$
+		$$\RightD\Hom(F(G), C^\bullet) \to \RightD\Hom(G, C^\bullet)$$
 	is an isomorphism. Write $\categoryname{D}_F(\category A)$ for the (full) subcategory of all $F$-complete complexes.
 \end{definition}
 
@@ -40,7 +47,6 @@ Let us introduce some terminology in this abstracted setting.
 With these definitions we are well equipped to state the first main result of this section. Under mild assumptions, it ensures that $F$-completeness and $F$-presentability agree and that the class of such modules behaves very well. Furthermore this well-behavedness passes to the derived setting as well. This is the content of
 \begin{lemma}[THE LEMMA]
 	\label{lemma: THE LEMMA}
-	% TODO: RHom only works if there is an internal Hom! What else is it supposed to be?? Maybe assume k-linear categories?
 	% TODO: Need to change the name and the label
 	
 	Assume that any object $X\in\presentableMod{F}$ viewed as a complex concentrated in degree $0$ is $F$-complete, that is for any generator $G\in\category A_0$ the morphism
