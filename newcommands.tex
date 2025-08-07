@@ -190,8 +190,10 @@
 \newcommand{\underlying}[1]{{\underline{\preAnaRing{#1}}}}
 \newcommand{\ufree}[2]{{\free {\underlying{#1}} {#2}}}
 \newcommand{\pfree}[2]{{\free {\preAnaRing{#1}} {#2}}}
-\newcommand{\presentableMod}[1]{{\categoryname{Pres}(\preAnaRing{#1})}}
-\newcommand{\completeMod}[1]{{\categoryname{Comp}(\preAnaRing{#1})}}
+\newcommand{\presentableMod}[1]{{\categoryname{Pres}(#1)}}
+\newcommand{\pPresentableMod}[1]{{\categoryname{Pres}(\preAnaRing{#1})}}
+\newcommand{\completeMod}[1]{{\categoryname{Comp}(#1)}}
+\newcommand{\pCompleteMod}[1]{{\categoryname{Comp}(\preAnaRing{#1})}}
 
 
 % DERIVED ALGEBRA

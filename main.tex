@@ -24,7 +24,11 @@
 \usepackage{mathrsfs}  % for cool L and R in derived functors (mathscr)
 %\usepackage{bbold}  % for \mathbb{1} ! Ugly bbs like N
 
-\usepackage{tikz-cd}
+\usepackage{tikz-cd}	
+\tikzcdset{scale cd/.style={
+	every label/.append style={scale=#1},
+	cells={nodes={scale=#1}}
+}}
 %\usepackage{quiver}
 
 %\usepackage[shortlabels]{enumitem} % letters in enumerate environment
