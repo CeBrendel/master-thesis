@@ -171,17 +171,22 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 \begin{todo}
 	$\Z_\blacksquare$ is analytic: Lecture 6, proof of theorem 5.8
 	
-	For every profinite set $S$ denote by $\continuous S \Z$ the discrete abelian group of integer-valued continuous maps $S\to \Z$. 
+	$\free{\Z_\blacksquare}{S}$ is technically only defined for $S$ extremally disconnected
 	
-	Define solidness
+	what is the topology on $\measures{S}{M}$
 \end{todo}
 
-In this subsection we will work towards the fact that $\Z_\blacksquare$ is an analytic ring. It plays an essential role in much of the algebraic theory of condensed mathematics. Condensed $\Z$-modules, that is condensed abelian groups that are $\Z_\blacksquare$-complete deserve a special name. Make the following
+In this subsection we will prove that $\Z_\blacksquare$ is an analytic ring. On the way we will try to develop an intuition for $\Z_\blacksquare$-completeness. The (pre-)analytic ring $\Z_\blacksquare$ plays an essential role in much of the algebraic theory of condensed mathematics, so much so, that $\Z_\blacksquare$-complete abelian groups deserve a special name. To this end, make the following
 \begin{definition}
 	A condensed abelian group is called \emph{solid} if it is $\Z_\blacksquare$-complete.
 \end{definition}
 
-Let us now try to work towards an understanding of what \emph{being solid} means for a (condensed) abelian group. Recall that \emph{solidness} is characterized by existence of certain additive maps from the condensed abelian groups $\free{\Z_\blacksquare}{S}$ with $S$ extremally disconnected. Consider a first result towards understanding the structure of these $\Z_\blacksquare$-free abelian groups in
+Let us now try to work towards an understanding of what \emph{being solid} means for a (condensed) abelian group. Recall that \emph{solidness} is characterized by existence of certain additive maps from the condensed abelian groups $\free{\Z_\blacksquare}{S}$ with $S$ extremally disconnected. It is thus a good idea to develop an understanding of these $\Z_\blacksquare$-free abelian groups. For this we will need the following
+\begin{definition}[The abelian group of continuous maps]
+	For any profinite set $S$ and any discrete abelian group $M$ denote by $\continuous{S}{M}$ the discrete topological abelian group given by pointwise addition.
+\end{definition}
+
+We can now prove a first result regarding the structure of $\Z_\blacksquare$-free abelian groups in
 \begin{lemma}[Finitely-free $\Z_\blacksquare$-complete modules as $\Z$-duals]
 	\label{lemma: finitely-free solid modules as Z-duals}
 	
@@ -197,7 +202,7 @@ Let us now try to work towards an understanding of what \emph{being solid} means
 	This shows the first isomorphism. As both $\continuous S \Z$ and $\Z$ are discrete, additive maps $\continuous S \Z\to \Z$ as abelian groups and as topological abelian groups agree, so the second isomorphism follows as well.
 \end{proof}
 
-Thus these $\Z_\blacksquare$-free modules are $\Z$-duals of certain (discrete) abelian groups of continuous maps. Identifying Borel-subsets $U$ of a profinite set $S$ with their indicator functions $1_U\colon S\to \Z$ we observe the following
+Thus these $\Z_\blacksquare$-free modules are $\Z$-duals of abelian groups of continuous maps. Identifying Borel-subsets $U$ of a profinite set $S$ with their indicator functions $1_U\colon S\to \Z$ we observe the following
 \begin{lemma}[Finitely-free $\Z_\blacksquare$-modules as spaces of measures]
 	For any profinite set $S$ there is a natural isomorphism of abelian groups
 		$$\eHom_\Ab(\continuous S \Z, \Z) \cong \measures S \Z$$
@@ -211,6 +216,7 @@ Thus these $\Z_\blacksquare$-free modules are $\Z$-duals of certain (discrete) a
 	so are inverse of each other.
 \end{proof}
 
+With this interpretation of $\Z_\blacksquare$-free abelian groups at hand, we can try to understand solidness. For this consider
 \begin{remark}[Interpreting $\Z_\blacksquare$-completeness]
 	Suppose that the discrete $\Z$-module $\associated{A}$ is $\Z_\blacksquare$-complete. If $f\colon S\to A$ is a map from a profinite set, then we obtain by completeness a commuting triangle
 	$$\begin{tikzcd}[column sep=1pt]
@@ -235,7 +241,7 @@ A rather important result on the structure of $\continuous S \Z$, due to Nöblin
 \begin{theorem}[Specker's theorem]
 	\label{theorem: speckers theorem}
 	
-	For any profinite set $S$, the discrete abelian group $\continuousZero{S}{\Z}$ of continuous integer valued functions on $S$ is free with rank at most $2^{\vert S\vert}$.
+	For any profinite set $S$, the discrete abelian group $\continuous{S}{\Z}$ of continuous integer valued functions on $S$ is free with rank at most $2^{\vert S\vert}$.
 	
 	In particular there is some set $I$ with $\vert I\vert\le 2^{\vert S\vert}$ and an isomorphism of condensed $\Z$-modules
 	$$\free{\Z_\blacksquare}{S} \cong \prod_I \associated{\Z}.$$
@@ -274,6 +280,8 @@ A rather important result on the structure of $\continuous S \Z$, due to Nöblin
 
 We are now well-equipped to prove that $\Z_\blacksquare$ is indeed analytic. This is the content of
 \begin{theorem}[Analyticity of $\Z_\blacksquare$]
+	\label{theorem: analyticity of Zblack}
+	
 	The pre-analytic ring $\Z_\blacksquare$ is analytic.
 \end{theorem}
 \begin{proof}
@@ -294,6 +302,26 @@ We are now well-equipped to prove that $\Z_\blacksquare$ is indeed analytic. Thi
 \end{proof}
 
 
+\begin{proposition}
+	Let $M=\prod_I \associated{\Z}$ and $N=\prod_J \associated{\Z}$, then
+		$$M\Dotimes_{\Z_\blacksquare} N = \prod_{I\times J} \associated{\Z}.$$
+\end{proposition}
+\begin{proof}
+	\begin{todo}
+		% TODO
+		proposition 6.3
+	\end{todo}
+\end{proof}
+
+\begin{example}
+	\begin{itemize}
+		\item $\Z_p \Dotimes_{\Z_\blacksquare} \R \cong 0$
+		\item $\Z_p \Dotimes_{\Z_\blacksquare} \Z_\ell \cong 0$
+		\item $\Z_p \Dotimes_{\Z_\blacksquare} \Z_p \cong \Z_p$
+		\item $\Z_p \Dotimes_{\Z_\blacksquare} \series{\Z}{T} \cong \series{\Z_p}{T}$
+		\item $\series{Z}{U} \Dotimes_{\Z_\blacksquare} \series{\Z}{T} \cong \series{\Z}{U, T}$
+	\end{itemize}
+\end{example}
 
 
 \newpage
@@ -322,23 +350,74 @@ Using \ref{definition: absolute pre-analytic ring non fg} we can now construct t
 \begin{definition}[The pre-analytic ring $(A, R)_\blacksquare$]
 	\label{definition: relative pre-analytic ring non fg}
 	
+	\begin{todo}
+		% TODO
+		Is this the correct definition in the non fg case?
+	\end{todo}
+	
 	Let $\phi\colon R\to A$ be a morphism of $\Z$-algebras. Define a pre-analytic ring $(A, R)_\blacksquare$ with underlying ring $A$, free-completion
 		$$S\mapsto \scalarExtension{\phi}\free{R_\blacksquare}S\ldef A\otimes_R  \free{R_\blacksquare} S$$
 	and natural maps $S\to \free{(A, R)_\blacksquare} S$ induced by the maps $S\to \free{R_\blacksquare} S$.
-	
 \end{definition}
+
+\begin{lemma}[Partial analyticity of $(A, R)_\blacksquare$]
+	\label{lemma: partial analyticity of (A, R)black}
+	
+	Let $\phi\colon R\to A$ be a morphism of $\Z$-algebras. If $R_\blacksquare$ is analytic, so is $(A, R)_\blacksquare$.
+\end{lemma}
+\begin{proof}
+	\begin{todo}
+		% TODO
+	\end{todo}
+	Let $S$ be any extremally disconnected set and $C^\bullet$ a complex of $(A, R)_\blacksquare$-free modules, concentrated in non-positive degrees. Then formally
+		$$\RightD\eHom_A(\free{(A,R)_\blacksquare}{S}, C^\bullet)\cong \RightD\eHom_A(\scalarExtension{\phi}\free{R_\blacksquare}{S}, C^\bullet)\cong \RightD\eHom_R(\free{R_\blacksquare}{S}, \scalarRestriction{\phi}C^\bullet)$$
+	by adjointness of $\scalarExtension{\phi}$ and $\scalarRestriction{\phi}$.
+	
+	We observe that $\scalarRestriction{\phi}C^\bullet$ is $R_\blacksquare$-complete.
+	\begin{todo}
+		% TODO: Show this
+		For this write $C^i = \bigoplus_{j\in J_i} \free{(A, R)_\blacksquare}{S_{i,j}}$ for sets $J_i$ and $S_{i, j}$ extremally disconnected. We thus have
+		$$C^\bullet = \bigoplus_{j\in J_i} \scalarExtension{\phi}\free{R_\blacksquare}{S_{i, j}} \cong \scalarExtension{\phi}\bigoplus_{j\in J_i} \free{R_\blacksquare}{S_{i, j}}$$
+		since $\scalarExtension{\phi}$ -- as a left adjoint -- commutes with arbitrary direct sums. Now each $\bigoplus$
+	\end{todo}
+	
+	As $R$-modules we have $A\Dotimes_{R_\blacksquare} \free{R_\blacksquare}[S] \cong \free{(A, R)_\blacksquare}[S]$. Henc
+	\begin{align*}
+		\RightD\eHom_A(\free{(A, R)_\blacksquare}[S], C^\bullet) &=\RightD\eHom_R(\scalarRestriction{\phi})
+	\end{align*}
+		
+\end{proof}
+
+\begin{corollary}[Analyticity of $(A, \Z)_\blacksquare$]
+	For every $\Z$-algebra $A$ the ring $(A,\Z)_\blacksquare$ is analytic.
+\end{corollary}
+\begin{shortproof}
+	Since $\Z_\blacksquare$ is analytic by \ref{theorem: analyticity of Zblack}, this is a direct consequence of lemma \ref{lemma: partial analyticity of (A, R)black}.
+\end{shortproof}
 
 \begin{proposition}[Analyticity]
 	\label{proposition: analyticity}
 	
-	The rings $A_\blacksquare$ and $(A, R)_\blacksquare$ from definition \ref{definition: absolute pre-analytic ring non fg} and \ref{definition: relative pre-analytic ring non fg} respectively are analytic.
+	For every $\Z$-algebra $A$, the ring $A_\blacksquare$ is analytic.
 \end{proposition}
 \begin{proof}
 	\begin{todo}
 		% TODO
 		check out https://arxiv.org/pdf/2105.12591, Prop.2.11, 3.15, 3.16, 3.17
+		
+		Steps:
+		1. show that $\Z[T_1, \dots, T_n]_\blacksquare$ is analytic
+		2. show that any fg A is analytic via a surjection $\Z[T_1,\dots, T_n]\twoheadrightarrow A$.
+		3. show that any A is analytic, ie that analyticity is stable under colimits of pre-analytic rings
 	\end{todo}
 \end{proof}
+
+\begin{corollary}
+	For every map $R\to A$ of $\Z$-algebras, the ring $(A, R)_\blacksquare$ is analytic.
+\end{corollary}
+\begin{shortproof}
+	This immediately follows from proposition \ref{proposition: analyticity} together with lemma \ref{lemma: partial analyticity of (A, R)black}.
+\end{shortproof}
 
 \begin{lemma}[Relative completeness]
 	\label{lemma: relative completeness}
