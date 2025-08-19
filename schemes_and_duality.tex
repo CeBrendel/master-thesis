@@ -157,7 +157,7 @@ for all $k\in \Z$.
 \begin{lemma}
 \label{lemma: sheaf hom for vector bundles}
 Let $X$ be a scheme. If $\sheaf L$ is locally free of finite rank and $\sheaf G$ is any sheaf of $\struct X$-modules, then
-$$\shHom_{\struct X}(\sheaf L, \sheaf G) \iso \sheaf L^\dual \structTensor{X} \sheaf G.$$
+$$\intHom_{\struct X}(\sheaf L, \sheaf G) \iso \sheaf L^\dual \structTensor{X} \sheaf G.$$
 If $X$ is a scheme over $\Spec K$ for some field $K$, then this isomorphism is $K$-linear.
 \end{lemma}
 \begin{proof}
@@ -169,7 +169,7 @@ MyBA Prop 5.1
 \begin{corollary}
 \label{corollary: Ext of vector bundle}
 In the setting of lemma \ref{lemma: sheaf hom for vector bundles} we obtain that
-$$\Ext^\bullet_{\struct X} (\sheaf L, -) \ldef \RightD\structHom{X}(\sheaf L, -) \iso \RightD \Gamma(X, \sheaf L^\dual \structTensor{X} -) \rdef H^\bullet(X, \sheaf L^\dual \structTensor{X} -)$$
+$$\Ext^\bullet_{\struct X} (\sheaf L, -) \ldef \eStructRHom{X}(\sheaf L, -) \iso \RightD \Gamma(X, \sheaf L^\dual \structTensor{X} -) \rdef H^\bullet(X, \sheaf L^\dual \structTensor{X} -)$$
 in $D(\structMod{X})$. If $X$ is a scheme over $\Spec K$ for some field $K$ then this is an isomorphism in $D(\lmod K)$ as well.
 \end{corollary}
 \begin{proof}
@@ -178,13 +178,13 @@ in $D(\structMod{X})$. If $X$ is a scheme over $\Spec K$ for some field $K$ then
 % TODO: Check K-linearity
 We have
 \begin{align*}
-	\structHom{X}(\sheaf L, -)&\iso \structHom{X}(\sheaf L\structTensor{X} \struct X, -)\\
-	&\iso \structHom{X}(\struct X, \shHom_{\struct X}(\sheaf L, -))\\
-	& \iso \structHom{X}(\struct X, \sheaf L^\dual\structTensor{X} -)\\
+	\eStructHom{X}(\sheaf L, -)&\iso \eStructHom{X}(\sheaf L\structTensor{X} \struct X, -)\\
+	&\iso \eStructHom{X}(\struct X, \intHom_{\struct X}(\sheaf L, -))\\
+	& \iso \eStructHom{X}(\struct X, \sheaf L^\dual\structTensor{X} -)\\
 	&\iso \Gamma(X, \sheaf L^\dual \structTensor{X} -).
 \end{align*}
 hence also
-$$\RightD \structHom{X}(\sheaf L, -) \iso \RightD \Gamma(X, \sheaf L^\dual\structTensor{X} -).$$
+$$\eStructRHom{X}(\sheaf L, -) \iso \RightD\Gamma(X, \sheaf L^\dual\structTensor{X} -).$$
 \end{proof}
 
 \begin{remark}
@@ -199,14 +199,14 @@ for all $k\in \Z$, where $\sheaf F$ is some locally free sheaf of finite rank. I
 \label{theorem: Serre duality for Cohen-Macaualay schemes}
 If $X$ is a proper Cohen-Macaulay scheme over some field $K$ of relative dimension $n$, then there exists a coherent sheaf $\canonical_X$ such that there are natural isomorphisms
 $$\Ext_{\struct X}^k(\sheaf F, \canonical_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
-for all $k\in \Z$, natural in the coherent sheaf $\sheaf F$. If $i\colon X\to Y$ is a closed immersion into some smooth scheme $Y$ proper over $K$ such that $X$ is of codimension $r$ in $Y$, then $\canonical_X = i^\ast\shExt_{\struct Y}^r(i_\ast\struct X, \canonical_Y)$. If additionally $X$ is a complete intersection then $\canonical_X = \canonical_Y\restriction_X \structTensor{X} \exterior^r N_{X/Y}$ where $N_{X/Y}$ is the normal bundle of $X$ in $Y$, a locally free $\struct X$-module of rank $r$.
+for all $k\in \Z$, natural in the coherent sheaf $\sheaf F$. If $i\colon X\to Y$ is a closed immersion into some smooth scheme $Y$ proper over $K$ such that $X$ is of codimension $r$ in $Y$, then $\canonical_X = i^\ast\intExt_{\struct Y}^r(i_\ast\struct X, \canonical_Y)$. If additionally $X$ is a complete intersection then $\canonical_X = \canonical_Y\restriction_X \structTensor{X} \exterior^r N_{X/Y}$ where $N_{X/Y}$ is the normal bundle of $X$ in $Y$, a locally free $\struct X$-module of rank $r$.
 \end{theorem}
 
 
 \begin{theorem}[Coherent duality]
 If $X\to\Spec K$ is proper and of finite type over some field $K$, then there is an object $\canonical_X^\bullet \in D^\flat(\Coh X)$ called the \emph{dualizing complex} such that for any $E^\bullet \in D^\flat(\Coh X)$ there is a natural isomorphism
-$$\RightD\Hom(E^\bullet, \canonical_X^\bullet)\iso \Hom(\struct X, E^\bullet)^\dual$$
-of $K$-vector spaces.
+$$\eStructRHom{X}(E^\bullet, \canonical_X^\bullet)\iso \eStructRHom{X}(\struct X, E^\bullet)^\dual$$
+in $\derived{K}$.
 \end{theorem}
 
 

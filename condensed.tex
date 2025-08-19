@@ -637,7 +637,41 @@ Indeed the category $\condensedSets$ behaves extremely well. This is the content
 	Sheafification?
 \end{todo}
 \begin{lemma}[Sheafification of small presheaves]
-	A presheaf $T\colon \extremallyDisconnectedSets^\op\to \Set$ is called \emph{small} if there is some $\kappa$ such that the natural $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\to T$ is an isomorphism. Denote by $\smallPresheaves{\extremallyDisconnectedSets}{\Set}$ the full subcategory of $\Sheaves{\extremallyDisconnectedSets}{\kappa}$ of small presheaves.
+	A presheaf $T\colon \extremallyDisconnectedSets^\op\to \Set$ is called \emph{small} if there is some $\kappa$ such that the natural $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\to T$ is an isomorphism. Denote by $\smallPresheaves{\extremallyDisconnectedSets}{\Set}$ the full subcategory of $\Presheaves{\extremallyDisconnectedSets}{\Set}$ of small presheaves.
 	
 	The forgetful functor $\condensedSets \to \smallPresheaves{\extremallyDisconnectedSets}{\Set}$ admits a left adjoint $\sheafification{-}\colon$, called \emph{sheafification}
 \end{lemma}
+
+\begin{todo}
+	% TODO
+	Distinguish this notion from the Mike's notion
+\end{todo}
+\begin{proof}
+	For a small presheaf $T$ consider the smallest cardinal $\kappa(T)$ such that $(T\resTo{\kappa(T)})^\enlargementsymbol{\kappa(T)}{\infty} \shortisorightarrow T$. Define the condensed set
+	$$T^\sheafificationsymbol\ldef \left(\sheafification{T\resTo{\kappa(T)}}\right)^\enlargementsymbol{\kappa(T)}{\infty},$$
+	observing that $T^\sheafificationsymbol\resTo{\kappa(T)}^\enlargementsymbol{\kappa(T)}{\infty} \isorightarrow T^\sheafificationsymbol$.
+	
+	For any two small presheaves $T$ and $T'$ consider the smallest $\kappa$ such that both $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. 
+	
+	Since $\kappa \ge \kappa(T)$ and $\kappa\ge \kappa(T')$ we have that
+	$$(-)\resTo{\kappa}\colon \Hom(T,T') \to \Hom(T \resTo{\kappa}, T'\resTo{\kappa})$$
+	is a bijection.	Using this, define
+	$$\Hom(T, T')\to \Hom(T^\sheafificationsymbol, (T')^\sheafificationsymbol)$$
+	by mapping any $f\colon T\to T'$ to the unique map $f^\sheafificationsymbol\colon T^\sheafificationsymbol \to (T')^\sheafificationsymbol$ such that its restriction $f^\sheafificationsymbol\resTo{\kappa}\colon T^\sheafificationsymbol\resTo{\kappa}\to (T')^\sheafificationsymbol\resTo{\kappa}$ corresponds -- under the isomorphisms $T^\sheafificationsymbol \resTo{\kappa} \cong \sheafification{T\resTo{\kappa}}$ and $(T')^\sheafificationsymbol \resTo{\kappa} \cong \sheafification{T'\resTo{\kappa}}$ -- to the map $\sheafification{f\resTo{\kappa}}\colon \sheafification{T\resTo{\kappa}}\to \sheafification{T'\resTo{\kappa}}$.
+	
+	It is clear that $\sheafification{\id_T} = \id_{T^\sheafificationsymbol}$ for any small presheaf $T$. Compatibility with composition of maps $T\to T' \to T''$ can be shown by choosing a cardinal $\kappa$ such that $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$, $(T'\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$ and $(T''\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T''$ and using the full faithfulness of the various functors $(-)^\enlargementsymbol{-}{-}$.
+	
+	\begin{todo}
+		% TODO
+		Show compatibility
+		
+		
+	\end{todo}
+	
+	We have thus defined a functor $\sheafification{-}\colon \smallPresheaves{\extremallyDisconnectedSets}{\Set}\to\condensedSets$. 
+	
+	\begin{todo}
+		% TODO
+		Show the chain of isos that give adjointness to inclusion
+	\end{todo}
+\end{proof}

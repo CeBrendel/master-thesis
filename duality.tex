@@ -13,7 +13,7 @@ For us, the geometric objects and their morphism are of course schemes and schem
 	the (derived) tensor products $-\otimes^\LeftD_{\struct X} -$ making $D(X)$ symmetric monoidal
 	
 	\item
-	and their (partial) left adjoints $\RightD\shHom_{\struct X}(-, -)$, the (derived) sheaf-$\Hom$.
+	and their (partial) left adjoints $\RightD\intHom_{\struct X}$, the (derived) sheaf-$\Hom$.
 \end{enumerate}
 %Indeed tensor products and sheaf-$\Hom$s of coherent sheaves are again coherent by \cite[\href{https://stacks.math.columbia.edu/tag/01CE}{Tag 01CE}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/01CQ}{Tag 01CQ}]{stacks-project} respectively, so the two functors restrict to coherent sheaves.
 The next $2$ classes of functors associate to any well-behaved morphism $f\colon X\to Y$ of schemes the
@@ -64,13 +64,13 @@ If $X$ is an $k$-scheme for some field $k$ and $f\colon X\to \Spec k$ is the pro
 
 \begin{theorem}[Coherent Duality, {\cite[Chapter VII, Corollary 3.4 (c)]{residues}}]
 	If $f\colon X\to Y$ is a proper morphism of finite type between noetherian schemes of finite Krull dimension admitting a dualizing complex, then the natural morphism
-		$$\RightD f_\ast \RightD \eHom_{\struct X}^\bullet(F^\bullet, f^! G^\bullet) \to \RightD \eHom_{\struct Y}^\bullet(\RightD f_\ast F^\bullet, G^\bullet)$$
+		$$\RightD f_\ast \RightD\intHom_{\struct X}^\bullet(F^\bullet, f^! G^\bullet) \to \RightD\intHom_{\struct Y}^\bullet(\RightD f_\ast F^\bullet, G^\bullet)$$
 	is a (quasi)isomorphism for all complexes $F^\bullet \in D_{qc}^-(X)$ and $G^\bullet \in D_C^+(Y)$.
 \end{theorem}
 
 
 
-\subsection{Local duality for finite type $\Z$-schemes}
+\subsection[Local duality for finite type arithmetic schemes]{Local duality for finite type $\Z$-schemes}
 
 \begin{lemma}
 	Let $A$ be a finitely generated ring. If $M$ is an $A$-module then the discrete condensed $\associated{A}$-module $\associated{M}$ is $A_\blacksquare$-complete. We thus have a natural inclusion
@@ -135,11 +135,11 @@ If $X$ is an $k$-scheme for some field $k$ and $f\colon X\to \Spec k$ is the pro
 % TODO: Define perfect complexes
 
 \begin{remark}
-	The definition of $f^!$ as a right-adjoint to $f_!$ naturally enriches to a natural isomorphism $\eHom_R(f_!-, -)\cong \eHom_A(-, f^!-)$ of condensed $R$-modules. This then formally implies that for any $M\in D(A_\blacksquare)$ one has
-		$$\RightD\eHom_R(f_!M,R)\cong \RightD\eHom_A(M, f^!R),$$
-	using the construction of $\RightD\eHom$ by means of $\eHom^\bullet$. If $f$ is a complete intersection the complex $\omega_A\ldef f^!R$ is invertible. If $P$ is a finite projective $A$-module (or more generally a perfect complex of $A$-modules), then for $M=\RightD\eHom_R(P, \omega_A)\cong P^\dual\otimes_A \omega_A$ this gives an isomorphism
-		$$\RightD\eHom_R(f_!(P^\dual\otimes_A \omega_A), R)\cong \RightD\eHom_A(M, \omega_A) \cong P$$
-	of $A$-modules.
+	The definition of $f^!$ as a right-adjoint to $f_!$ enriches to a natural isomorphism $\intHom_{\associated{R}}(f_!-, -)\cong \intHom_{\associated{A}}(-, f^!-)$ of condensed $R$-modules. This then formally implies that for any $M\in D(A_\blacksquare)$ one has
+		$$\RightD\intHom_{\associated{R}}(f_!M,R)\cong \RightD\intHom_{\associated{A}}(M, f^!R),$$
+	using the construction of $\RightD\intHom$ by means of $\intHom^\bullet$. If $f$ is a complete intersection the complex $\omega_A\ldef f^!R$ is invertible. If $P$ is a finite projective $A$-module (or more generally a perfect complex of $A$-modules), then for $M=\RightD\intHom_{\associated{R}}(P, \omega_A)\cong P^\dual\otimes_A \omega_A$ this gives an isomorphism
+		$$\RightD\intHom_{\associated{R}}(f_!(P^\dual\otimes_A \omega_A), R)\cong \RightD\intHom_{\associated{A}}(M, \omega_A) \cong P$$
+	in $\derived{{\associated{R}}}$.
 \end{remark}
 
 
@@ -172,11 +172,16 @@ This allows us to replace $R$ by e.g. its integral closure in $A$, showing that 
 % TODO: Discrete modules, ie quasi-coherent sheaves embedd fully faithfully in this category
 
 \begin{theorem}
-	Let $f\colon X\to \Spec R$ be a separated smooth map of finite type, of dimension $d$. Let $\canonical_{X/R}=\exterior^d \cotangent_{X/R}^1$ be the $d$the exterior power of the cotangent sheaf of $X$ over $R$. There is a canonical functor
+	Let $f\colon X\to \Spec R$ be a separated smooth map of finite type, of dimension $d$. Let $\canonical_{X/R}=\exterior^d \cotangent_{X/R}^1$ be the $d$-th exterior power of the cotangent sheaf of $X$ over $R$. There is a canonical functor
 		$$f_!\colon D(\struct{X,\blacksquare}) \to D(R_\blacksquare)$$
 	that preserves compact objects and agrees with $\RightD\Gamma(X, -)$ in case $f$ is proper. There is a natural trace map
 		$$f_!\canonical_{X/R}[d] \to R$$
 	such that for all $C^\bullet\in D(\struct{X,\blacksquare})$ the natural map
 		$$\RightD\Hom_{\struct X}(C, \canonical_{X/R})[d] \to \RightD\Hom_R(f_!C^\bullet, R)$$
 	is an isomorphism.
+	
+	\begin{todo}
+		% TODO:
+		Is this isomorphism of $\eHom$s or of $\intHom$s?
+	\end{todo}
 \end{theorem}

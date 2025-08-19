@@ -6,9 +6,15 @@
 We can now start to investigate how condensed sets synergize with algebraic structures. If $X$ is a topological group/ring/..., \ie an internal group/ring/... in the category $\Top$, then $\associated X$ naturally is an internal group/ring/... in $\condensedSets$, as the functor $X\mapsto \associated{X}$ has a left adjoint, hence commutes with all limits (and internal objects are most commonly given by certain maps from limits). Now since condensed sets are sheaves on the site $\extremallyDisconnectedSets$, internal groups/rings/... precisely correspond to sheaves of groups/rings/... on the same site, that is: each $\associated{X}(S)$ for suitable $S$ is a group/ring/... as well. This leads us to make the following
 \begin{definition}[Condensed groups/rings/...]
 	\label{definition: condensed groups/rings/...}
-	For $\category C$ the category of groups/rings/..., the category of \emph{condensed groups/rings/...} $\condensed{\category C}$ is the category of internal group/ring/... objects of $\condensedSets$ where the morphism are those of the underlying condensed sets, that are compatible with the internal structures.
+	For $\category C$ the category of groups/rings/\dots, the category of \emph{condensed groups/rings/\dots} $\condensed{\category C}$ is the category of internal group/ring/\dots objects of $\condensedSets$ where the morphism are those of the underlying condensed sets, that are compatible with the internal structures.
 	
 	Equivalently this is the full subcategory of the \naive sheaf category $\Sheaves{\extremallyDisconnectedSets}{\category C}$ consisting of those sheaves $T\colon \extremallyDisconnectedSets^\op\to \category C$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the component of the counit $( T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\to T$ is an isomorphism.
+\end{definition}
+
+\begin{definition}[Discrete objects]
+	If $X$ is a group/ring/\dots, then $X$ viewed as a discrete space is naturally a topological group/ring/\dots. Thus the associated condensed set $\associated{X}$ to this discrete space is naturally a condensed group/ring/\dots. 
+	
+	Any condensed group/ring/\dots isomorphic to such a condensed object will be called \emph{discrete}.
 \end{definition}
 
 \begin{todo}
@@ -23,85 +29,55 @@ Consider the following
 
 
 We thus obtain from general theory, for example the following
-\begin{lemma}[Free condensed abelian groups]
+\begin{lemma}[Free condensed abelian groups and modules]
 	\label{lemma: free condensed abelian groups}
 	
 	The forgetful functor $\condensedAb \to \condensedSets$ admits a left adjoint $\free {\constantSheaf \Z} -$. For any condensed set $T$, we call $\free {\constantSheaf \Z} T$ the \emph{free condensed abelian group on $T$}.
 \end{lemma}
 \begin{proof}
-	Restricting to some uncountable strong limit cardinal $\kappa$, this is precisely lemma \ref{lemma: free sheaves}.
-	
-	\begin{todo}
-		% TODO
-		Define this $\kappa(T)$ globally
+	Consider the functor $\Presheaves{\extremallyDisconnectedSets}{\Set} \to \Presheaves{\extremallyDisconnectedSets}{\Ab}, T\mapsto \widetilde{T}$ such that for $\tilde T$ we have $S\mapsto \free \Z {T(S)}$. Define a similar functors of sheaves on $\boundedExtremallyDisconnectedSets{\kappa}$ for each $\kappa$.
 		
-		Call $(-)^\enlargementsymbol{\kappa}{\infty}$ \quote{induction}
-	\end{todo}
-	
-	% TODO: Spell this out more
-	In the general case, consider for some condensed set $T$ the smallest cardinal $\kappa(T)$ such that $(T\resTo{\kappa(T)})^\enlargementsymbol{\kappa(T)}{\infty} \shortisorightarrow T$ and define the condensed abelian group
-	$$\free {\constantSheaf{\Z}} T \ldef \free {\constantSheaf{\Z}} {T\resTo{\kappa(T)}}^\enlargementsymbol{\kappa(T)}{\infty},$$
-	observing that $(-)^\enlargementsymbol{\kappa(T)}{\infty}$ always commutes with finite products, so $A^\enlargementsymbol{\kappa(T)}{\infty}$ naturally is an abelian group object for any abelian group object $A$ in $\kappa(T)$-condensed sets.
-	
-	For any two $T$ and $T'$ consider the smallest $\kappa$ such that both $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$ and $(T'\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$. 
-	
-	\begin{todo}
-		Full faithfulness of $(-)^\enlargementsymbol{\kappa}{\infty}$ and the definition of $\kappa$ give that the components of both the unit and the counit at $T$ are isomorphisms, which implies $\freeAbelian T \resTo{\kappa} \cong \freeAbelian {T\resTo{\kappa}}$ and $\freeAbelian {T'} \resTo{\kappa} \cong \freeAbelian {T'\resTo{\kappa}}$.
-	\end{todo}
-	%	Observe that
-	%		$$\freeAbelian T \resTo{\kappa} = \left(\freeAbelian {T\resTo{\kappa(T)}}\right)^\enlargementsymbol{\kappa(T)}{\infty}\resTo{\kappa} \cong \freeAbelian {T\resTo{\kappa(T)}}^\enlargementsymbol{\kappa(T)}{\kappa} \cong \freeAbelian{(T\resTo{\kappa(T)})\enlargementsymbol{\kappa(T)}{\kappa}}\cong\freeAbelian {T\resTo{\kappa}}$$
-	
-	Since $\kappa \ge \kappa(T)$ and $\kappa\ge \kappa(T')$ we have that
-	$$(-)\resTo{\kappa}\colon \Hom(\freeAbelian T, \freeAbelian {T'}) \to \Hom(\freeAbelian T \resTo{\kappa}, \freeAbelian {T'} \resTo{\kappa})$$
-	is a bijection.	Using this, define
-	$$\Hom(T, T')\to \Hom(\freeAbelian T, \freeAbelian {T'})$$
-	by mapping any $f\colon T\to T'$ to the unique map $\freeAbelian f\colon \freeAbelian T \to \freeAbelian {T'}$ such that its restriction $\freeAbelian f \resTo{\kappa}\colon \freeAbelian{T}\resTo{\kappa}\to \freeAbelian {T'}\resTo{\kappa}$ corresponds -- under the isomorphisms $\freeAbelian T \resTo{\kappa} \cong \freeAbelian {T\resTo{\kappa}}$ and $\freeAbelian {T'} \resTo{\kappa} \cong \freeAbelian {T'\resTo{\kappa}}$ -- the map $\freeAbelian {f_\kappa}\colon \freeAbelian {T\resTo{\kappa}}\to \freeAbelian {T'\resTo{\kappa}}$.
-	
-	It is clear that $\freeAbelian{\id_T} = \id_{\freeAbelian{T}}$ for any condensed set $T$. Compatibility with composition of maps $T\to T' \to T''$ can be shown by choosing a cardinal $\kappa$ such that $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T$, $(T'\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T'$ and $(T''\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\shortisorightarrow T''$ and using the full faithfulness of the various functors $(-)^\enlargementsymbol{-}{-}$.
-	
-	We have thus defined a functor $\freeAbelian{-}\colon \condensedSets\to\condensedAb$. 
-	
-	\begin{todo}
-		% TODO
-		Show the chain of isos that give adjointness to forget
-	\end{todo}
-	
+	Let $T$ be a condensed set such that $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\isorightarrow T$. Observe that the $\tilde T$ considered as a presheaf of sets is small, more precisely that
+		$$(\widetilde T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}=(\widetilde{T\resTo{\kappa}})^\enlargementsymbol{\kappa}{\infty} \cong \widetilde{(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}}\cong \widetilde T,$$
+	where the last isomorphism follows since $(-)^\enlargementsymbol{\kappa}{\infty}$ commutes with finite products. Thus $\widetilde T$ admits a sheafification and hence we can define a functor
+		$$\sheafification{-}\colon \condensedSets \to \condensedAb$$
+	given as the composition of $\widetilde{(-)}$ and sheafification of small sheaves. The remaining proof is then analogous to the case of essentially small sites.
 \end{proof}
 
 \begin{lemma}[Tensor products and internal $\Hom$s of modules]
 	\label{lemma: tensor products and internal Homs of modules}
 	
-	Let $A$ be a condensed ring. Then $\mod A$ admits a symmetric monoidal tensor product $-\otimes_A -$ and an internal Hom, denoted by $\eHom_A$, such that there is an isomorphism
-		$$\eHom_A(L\otimes_A M, N)\cong \eHom_A(L, \eHom_A(M, N))$$
+	Let $A$ be a condensed ring. Then $\mod A$ admits a symmetric monoidal tensor product $-\otimes_A -$ and an internal Hom, denoted by $\intHom_A$, such that there is an isomorphism
+		$$\intHom_A(L\otimes_A M, N)\cong \intHom_A(L, \intHom_A(M, N))$$
 	natural in the condensed $A$-modules $L$, $M$ and $N$.
 \end{lemma}
 \begin{proof}
-	This follows from proposition \ref{proposition: the abelian category of sheaves of modules} and lemma \ref{lemma: enriched tensor-Hom adjunction} in the $\kappa$-condensed case and extends via an argument analogous to lemma \ref{lemma: free condensed abelian groups}.
+	This follows from an argument analogous to lemma \ref{lemma: free condensed abelian groups} adapting the arguments of the proofs of proposition \ref{proposition: the abelian category of sheaves of modules} and lemma \ref{lemma: enriched tensor-Hom adjunction} which give the statement in case of an essentially small site.
 \end{proof}
 
 \begin{remark}[Internal $\Hom$s are enriched]
-	Consider the setting of lemma \ref{lemma: tensor products and internal Homs of modules}. For any extremally disconnected $S$ the $S$-sections of $\eHom_A(M, N)$ can be described using Yoneda's lemma and some adjunctions. Indeed we obtain
+	Consider the setting of lemma \ref{lemma: tensor products and internal Homs of modules}. For any extremally disconnected $S$ the $S$-sections of $\intHom_A(M, N)$ can be described using Yoneda's lemma and some adjunctions. Indeed we obtain
 	\begin{align*}
-		\eHom_A(M, N)(S) &\cong \Hom(\associated{S}, \eHom_A(M, N))\\
-		&\cong \Hom_A(\free A {\associated{S}}, \eHom_A(M, N))\\
+		\intHom_A(M, N)(S) &\cong \Hom(\associated{S}, \intHom_A(M, N))\\
+		&\cong \Hom_A(\free A {\associated{S}}, \intHom_A(M, N))\\
 		&\cong \Hom_A(\free A  {\associated S}\otimes_A M, N)
 	\end{align*}
-	and in particular the underlying set of $\eHom_A(M, N)$ is
-		$$\eHom_A(M, N)(\ast)\cong \Hom_A(M, N),$$
-	as $\free A  \ast \cong A$. Thus $\eHom_A$ provides a natural enrichment of $\Hom_A$. As a consequence of considering the underlying sets of the enriched adjunction, we obtain isomorphisms
-		$$\Hom_A(L\otimes_A M, N)\cong \Hom_A(L, \eHom_A(M, N)),$$
+	and in particular the underlying set of $\intHom_A(M, N)$ is
+		$$\intHom_A(M, N)(\ast)\cong \Hom_A(M, N),$$
+	as $\free A  \ast \cong A$. Thus $\intHom_A$ provides a natural enrichment of $\Hom_A$. As a consequence of considering the underlying sets of the enriched adjunction, we obtain isomorphisms
+		$$\Hom_A(L\otimes_A M, N)\cong \Hom_A(L, \intHom_A(M, N)),$$
 	natural in the condensed $A$-modules $L$, $M$ and $N$, that is
-		$$-\otimes_A M \ladj \eHom_A(M, -)$$
+		$$-\otimes_A M \ladj \intHom_A(M, -)$$
 	for any condensed $A$-module $M$.
 \end{remark}
 
 \begin{lemma}[Internal $\Hom$ -- but explicit]
 	\label{lemma: internal hom -- but explicit}
 	
-	Let $A$ and $B$ be topological abelian groups and endow the abelian group $\eHom_\Z(A, B)$ with the compact open topology.
+	Let $A$ and $B$ be topological abelian groups and endow the abelian group $\eHom_\Z(A, B)$ with the compact open topology. Denote the resulting topological abelian group by $\intHom_\Z(A, B)$.
 	
 	If $A$ and $B$ are Hausdorff and $A$ is compactly generated, then there is a natural isomorphism 
-		$$\eHom_{\associated{\Z}}(\associated{A}, \associated{B}) \cong \associated{\eHom_\Z(A, B)}$$
+		$$\intHom_{\associated{\Z}}(\associated{A}, \associated{B}) \cong \associated{\intHom_\Z(A, B)}$$
 	of condensed abelian groups.
 \end{lemma}
 \begin{proof}
@@ -124,7 +100,7 @@ We thus obtain from general theory, for example the following
 	where $\scalarExtension{\phi}M \ldef B\otimes_A M$. The functors $\scalarExtension{\phi}$ and $\scalarRestriction{\phi}$ are called \emph{scalar extension} and \emph{scalar restriction} respectively.
 \end{lemma}
 \begin{proof}
-	This follows from corollary \ref{corollary: change of rings} in the $\kappa$-condensed case and extends via an argument analogous to lemma \ref{lemma: free condensed abelian groups}.
+	This follows from an argument analogous to lemma \ref{lemma: free condensed abelian groups} adapting the arguments of the proofs of corollary \ref{corollary: change of rings} which gives the statement in case of an essentially small site.
 \end{proof}
 
 \begin{corollary}[Existence of free condensed modules]
@@ -137,9 +113,7 @@ We thus obtain from general theory, for example the following
 \end{shortproof}
 
 \begin{theorem}[Condensed modules form an abelian category]
-	Suppose that $A$ is a condensed ring.
-	
-	The category $\mod{A}$ of condensed $A$-modules is abelian and satisfies Grothendieck's axioms 
+	Suppose that $A$ is a condensed ring. The category $\mod{A}$ of condensed $A$-modules is abelian and satisfies Grothendieck's axioms 
 	\begin{todo}
 		% TODO
 		Which axioms does it satisfy? \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$}, \grothendieckaxiom{$4$} \grothendieckaxiom{$4^\ast$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$6$}. That is, in order:
@@ -154,26 +128,19 @@ We thus obtain from general theory, for example the following
 			is an isomorphism.
 		\end{itemize}
 	\end{todo}
-	Furthermore, $\condensedAb$ admits a collection of compact projective generators.
+	Furthermore, $\mod{A}$ admits a collection of compact projective generators.
+	
+	In the case of $A=\constantSheaf{\Z}$, the module category $\mod{A} = \condensedAb$ additionally satisfies 
+	\begin{todo}
+		% TODO
+		Whatever axioms not satisfied in general.
+	\end{todo}
 \end{theorem}
-
-
-\begin{theorem}[$\condensedAb$ is abelian]
-	The category $\condensedAb$ of condensed abelian groups is abelian and satisfies Grothendieck's axioms \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$}, \grothendieckaxiom{$4$} \grothendieckaxiom{$4^\ast$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$6$}. That is, in order:
-	\begin{itemize}
-		\item all colimits exist,
-		\item all limits exist,
-		\item arbitrary direct sums exist,
-		\item arbitrary products exist,
-		\item filtered colimits are exact,
-		\item and for any set $J$, filtered categories $I_j$ for $j\in J$ and diagrams $i\mapsto M_i$ in $\condensedAb$ the natural map
-		$$\colimit_{i\in\prod_{j\in J} I_j} \prod_{j\in J} M_{i_j} \to \prod_{j\in J} \colimit_{i_j \in I_j} M_{i_j}$$
-		is an isomorphism.
-	\end{itemize}
-	Furthermore, $\condensedAb$ admits a collection of compact projective generators.
-\end{theorem}
-
 \begin{proof}
+	\begin{todo}
+		% TODO
+		This proof is still for the special case of condensed abelian groups
+	\end{todo}
 	Observe that in $\Ab$ any finite product is already a direct sum, so a coproduct. Let $i\mapsto T_i$ be a diagram of condensed set of shape $I$ and denote by $T = \colimit_{\preSheavesSymbol, i} T_i$ the colimit of $i\mapsto T_i$ considered as a diagram of presheaves. Then for any finite disjoint union $S \ldef \coprod_{j\in J} S_j$, the natural map $T(\coprod_{j\in J} S_j) \to \prod_{j\in J} T(S_j)$ is precisely the map
 		$$(\colimit\nolimits_{\preSheavesSymbol, i} T_i)\left(\coprod\nolimits_{j\in J} S_j\right) \isorightarrow \colimit_i \bigoplus_j T_i(S_j) \isorightarrow \bigoplus_{j\in J} \colimit_i T_i(S_j)=\prod_{j\in J} (\colimit\nolimits_{\preSheavesSymbol, i} T_i)(S_j)$$
 	which is an isomorphism since each $T_i$ satisfies the simplified sheaf condition from lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets} and colimits commute with coproducts. In particular $T$ already satisfies the same simplified sheaf condition so is already a colimit of $i\mapsto T_i$ of sheaves. That is to say both limits and colimits in $\condensedAb$ are calculated pointwise. Hence all but the last statement follow at once from the corresponding statements in $\Ab$. 
@@ -221,8 +188,8 @@ We thus obtain from general theory, for example the following
 \end{todo}
 
 \begin{lemma}
-	Let $A$ be a condensed ring. Write $\derived{A}$ for the derived category of $\mod A$. Both the left derived tensor product $-\Dotimes_A -$ and the right derived $\RightD\eHom_A$ exists and there is an isomorphism
-		$$\RightD\eHom_A(L^\bullet\Dotimes_A M^\bullet, N^\bullet)\cong \RightD\eHom_A(L^\bullet, \RightD\eHom_A(M^\bullet, N^\bullet))$$
+	Let $A$ be a condensed ring. Write $\derived{A}$ for the derived category of $\mod A$. Both the left derived tensor product $-\Dotimes_A -$ and the right derived $\intRHom_A$ exist and there is an isomorphism
+		$$\intRHom_A(L^\bullet\Dotimes_A M^\bullet, N^\bullet)\cong \intRHom_A(L^\bullet, \intRHom_A(M^\bullet, N^\bullet))$$
 	natural in the complexes $L^\bullet$, $M^\bullet$ and $N^\bullet$.
 \end{lemma}
 \begin{proof}
@@ -235,7 +202,7 @@ We thus obtain from general theory, for example the following
 
 \begin{definition}[Cohomology internal to a pretopos \& condensed cohomology]
 	Let $\category T$ be a pretopos, such that $\Ab(\category T)$ is an abelian categories where $\Ext$s exist and such that $\Ab(\category T)\to \category T$ admits a left-adjoint $\Z[-]$. For an object $X\in\category T$ and an abelian group objects $M\in\Ab(\category T)$, define
-	$$H_\category T^\bullet(X, M) \ldef \Ext^\bullet_{\Ab(\category T)}(\Z[X], M),$$
+	$$H_\category T^\bullet(X, M) \ldef \Ext^\bullet_{\Ab(\category T)}(\Z[X], M) \in \derived{\Ab},$$
 	the \emph{cohomology of $X$ with coefficients in $M$}. This applies verbatim to condensed sets. Thus for a condensed set $X$ and a condensed abelian group $M$, define
 	$$H_\text{cond}^\bullet(X, M)\ldef H_\condensedSets^\bullet(X, M),$$
 	the \emph{condensed cohomology of $X$ with coefficients in $M$}.
@@ -243,8 +210,8 @@ We thus obtain from general theory, for example the following
 
 \begin{theorem}[Comparing condensed and sheaf cohomology]
 	Let $M$ be a discrete topological abelian group. There is a isomorphism
-		$$H_\text{sheaf}^\bullet(S, \associated{M}) \ldef \RightD\Gamma(S, M)\cong \RightD\Hom_{\associated{\Z}}(\freeAbelian{\associated{S}}, \associated{M}) \rdef H_\text{cond}^\bullet(\associated S, \associated M)$$
-	natural in $S\in\CHaus$. After the theorem we will drop suffixes and simply write $H^\bullet(-, -)$ for condensed cohomology.
+		$$H_\text{sheaf}^\bullet(S, \associated{M}) \ldef \RightD\Gamma(S, \associated{M})\cong \eRHom_{\associated{\Z}}(\freeAbelian{\associated{S}}, \associated{M}) \rdef H_\text{cond}^\bullet(\associated S, \associated M)$$
+	natural in $S\in\CHaus$. After the theorem we will drop suffixes and simply write $H^\bullet$ for condensed cohomology.
 \end{theorem}
 
 \begin{proof}
@@ -275,8 +242,8 @@ We thus obtain from general theory, for example the following
 
 \begin{proposition}
 	Let $I$ be any set. Then for any discrete abelian group $M$ there is a natural isomorphism
-		$$\RightD\eHom_{\associated{\Z}}\left(\bigoplus\nolimits_I S^1, M\right) \cong \bigoplus_I M[-1]$$
-	in $\derived{\condensedAb}$. Furthermore $\RightD\eHom_{\associated{\Z}}(\bigoplus_I S^1, \R) = 0$.
+		$$\intRHom_{\associated{\Z}}\left(\bigoplus\nolimits_I S^1, M\right) \cong \bigoplus_I M[-1]$$
+	in $\derived{\condensedAb}$. Furthermore $\intRHom_{\associated{\Z}}(\bigoplus_I S^1, \R) = 0$.
 \end{proposition}
 \begin{proof}
 	\begin{todo}

@@ -1,6 +1,6 @@
 
 
-\section{Analytic rings \& Completeness}
+\section{Analytic Rings \& Completeness}
 \label{section: analytic rings and completeness}
 
 % TODO: Dont really wanna use \scalarRestriction{\phi} here, just makes it less clear
@@ -65,8 +65,8 @@
 	A pre-analytic ring $\preAnaRing{A}$ is called \emph{analytic} if for any complex
 		$$C^\bullet = \left(\dots \to C^{-2} \to C^{-1} \to C^0 \to 0\right)$$
 	of $\preAnaRing{A}$-free modules and any extremally disconnected $S$ the induced morphism
-		$$\RightD\eHom_\underlying{A}(\preAnaRing A[S], C^\bullet) \to \RightD\eHom_\underlying A(\underlying A[S], C^\bullet)$$
-	of condensed abelian groups is an isomorphism.
+		$$\eRHom_\underlying{A}(\preAnaRing A[S], C^\bullet) \to \eRHom_\underlying A(\underlying A[S], C^\bullet)$$
+	in $\derived{\condensedAb}$ is an isomorphism.
 \end{definition}
 
 \begin{definition}[Complete modules]
@@ -111,8 +111,8 @@
 		\begin{itemize}
 			\item
 			For all extremally disconnected $S$, the induced map
-				$$\RightD\Hom_{\underlying A}(\pfree A S, C^\bullet) \to \RightD\Hom_{\underlying A}(\ufree A S, C^\bullet)$$
-			is an isomorphism. In this case, also the $\RightD\eHom$'s agree.
+				$$\eRHom_{\underlying A}(\pfree A S, C^\bullet) \to \eRHom_{\underlying A}(\ufree A S, C^\bullet)$$
+			in $\derived{\condensedAb}$ is an isomorphism. In this case, also the $\intRHom_{\underlying{A}}$'s agree.
 			
 			\item
 			For all $i\in\Z$ the $\underlying A$-module $H^i(C^\bullet)$ is $\preAnaRing{A}$-complete.
@@ -191,21 +191,21 @@ We can now prove a first result regarding the structure of $\Z_\blacksquare$-fre
 	\label{lemma: finitely-free solid modules as Z-duals}
 	
 	For any profinite set $S$ there are natural isomorphisms
-		$$\free{\Z_\blacksquare}{S} \cong \associated{\eHom_\Ab(\continuous S \Z, \Z)}\cong \eHom_\condensedAb(\associated{\continuous{S}{\Z}}, \associated{\Z})$$
+		$$\free{\Z_\blacksquare}{S} \cong \associated{\intHom_\Ab(\continuous S \Z, \Z)}\cong \intHom_\condensedAb(\associated{\continuous{S}{\Z}}, \associated{\Z})$$
 	of condensed abelian groups.
 \end{lemma}
 \begin{proof}
 	Write $S\cong \limit_i S_i$ where each $S_i$ is finite and discrete. Then $\continuous{S_i}{\Z}\cong \bigoplus_{S_i} \Z$ is free of finite rank and hence the is a natural isomorphism
-	$$\free {\Z} {S_i}\cong \eHom_\Ab(\continuous{S_i}{\Z}, \Z).$$
+	$$\free {\Z} {S_i}\cong \intHom_\Ab(\continuous{S_i}{\Z}, \Z).$$
 	As $\free{\Z_\blacksquare}{S} \ldef \limit_i \free{\associated{\Z}}{S_i}$, we in particular obtain
-	$$\free{\Z_\blacksquare}{S}\cong \limit_i \associated{\eHom_\Ab(\continuous{S_i}{\Z}, \Z)}\cong \associated{\eHom_\Ab(\continuous{S}{\Z}, \Z)}.$$
+	$$\free{\Z_\blacksquare}{S}\cong \limit_i \associated{\intHom_\Ab(\continuous{S_i}{\Z}, \Z)}\cong \associated{\intHom_\Ab(\continuous{S}{\Z}, \Z)}.$$
 	This shows the first isomorphism. As both $\continuous S \Z$ and $\Z$ are discrete, additive maps $\continuous S \Z\to \Z$ as abelian groups and as topological abelian groups agree, so the second isomorphism follows as well.
 \end{proof}
 
 Thus these $\Z_\blacksquare$-free modules are $\Z$-duals of abelian groups of continuous maps. Identifying Borel-subsets $U$ of a profinite set $S$ with their indicator functions $1_U\colon S\to \Z$ we observe the following
 \begin{lemma}[Finitely-free $\Z_\blacksquare$-modules as spaces of measures]
 	For any profinite set $S$ there is a natural isomorphism of abelian groups
-		$$\eHom_\Ab(\continuous S \Z, \Z) \cong \measures S \Z$$
+		$$\intHom_\Ab(\continuous S \Z, \Z) \cong \measures S \Z$$
 	between the dual of $\continuous S \Z$ and the integer-valued measures on $S$. In particular
 		$$\free{\Z_\blacksquare}{S} \cong \associated{\measures S \Z}$$
 	is the condensed set associated to the space of integer-valued measures on $S$ by lemma \ref{lemma: finitely-free solid modules as Z-duals}.
@@ -270,7 +270,7 @@ A rather important result on the structure of $\continuous S \Z$, due to Nöblin
 	\end{todo}
 	
 	For the second claim follows by choosing an isomorphism $\continuous{S}{\Z}\cong \bigoplus_I \Z$ of abelian groups. Then
-	$$\free{\Z_\blacksquare}S \cong \associated{\eHom_\Ab(\continuous{S}{\Z}, \Z)} \cong \associated{\eHom_\Ab(\bigoplus\nolimits_I \Z, \Z)}=\prod_I \associated{\Z}.$$
+	$$\free{\Z_\blacksquare}S \cong \associated{\intHom_\Ab(\continuous{S}{\Z}, \Z)} \cong \associated{\intHom_\Ab(\bigoplus\nolimits_I \Z, \Z)}=\prod_I \associated{\Z}.$$
 	
 	\begin{todo}
 		% TODO
@@ -288,12 +288,12 @@ We are now well-equipped to prove that $\Z_\blacksquare$ is indeed analytic. Thi
 	Due to Specker's theorem \ref{theorem: speckers theorem} any finitely $\Z_\blacksquare$-free module $\free{\Z_\blacksquare}T$ for some extremally disconnected $T$ is of the form $\prod_I \associated{\Z}$ for some set $I$. Instead of considering a complex $C^\bullet = (\dots \to C^{-1} \to C^0 \to 0)$ where each $C^i$ is a $\Z_\blacksquare$-free modules, allow more generally that each $C^i$ is a direct sums of products of the form $\prod_I \associated{\Z}$ for various sets $I$.
 	
 	We will show that for each extremally disconnected set $S$ the induced morphism
-		$$\RightD\eHom_{\associated{\Z}}(\free{\Z_\blacksquare}{S}, C^\bullet)\to \RightD\eHom_{\associated{\Z}}(\free{\Z}{S}, C^\bullet)$$
+		$$\eRHom_{\associated{\Z}}(\free{\Z_\blacksquare}{S}, C^\bullet)\to \eRHom_{\associated{\Z}}(\free{\Z}{S}, C^\bullet)$$
 	is an isomorphism, implying analyticity.
 	
-	Again by Specker's theorem \ref{theorem: speckers theorem} there is some set $I$ such that $\continuous S \Z \cong \bigoplus_I \Z$. An immediate consequence was that $\free{\Z_\blacksquare}{S}$ is the condensed abelian group associated to the space of measures $\eHom_\Ab(\continuous{S}{\Z}, \Z)\cong \measures{S}{\Z}$. Consider analogously $\measures{S}{\R} \cong \eHom_\Ab(\continuous{S}{\Z}, \R)$ and $\measures{S}{\R/\Z} \cong \eHom_\Ab(\continuous{S}{\Z}, \R/\Z)$, the spaces of $\R$-valued and $\R/\Z$-valued measures on $S$ respectively. Akin to $\measures S \Z \cong \prod_I \Z$ we then have $\measures S \R \cong \prod_I \R$ and $\measures{S}{\R/\Z}\cong \prod_I \R/\Z$. Now $\continuous{S}{\Z}\cong\bigoplus_I \Z$ is free, hence projective, so the image
+	Again by Specker's theorem \ref{theorem: speckers theorem} there is some set $I$ such that $\continuous S \Z \cong \bigoplus_I \Z$. An immediate consequence was that $\free{\Z_\blacksquare}{S}$ is the condensed abelian group associated to the space of measures $\intHom_\Ab(\continuous{S}{\Z}, \Z)\cong \measures{S}{\Z}$. Consider analogously $\measures{S}{\R} \cong \intHom_\Ab(\continuous{S}{\Z}, \R)$ and $\measures{S}{\R/\Z} \cong \intHom_\Ab(\continuous{S}{\Z}, \R/\Z)$, the spaces of $\R$-valued and $\R/\Z$-valued measures on $S$ respectively. Akin to $\measures S \Z \cong \prod_I \Z$ we then have $\measures S \R \cong \prod_I \R$ and $\measures{S}{\R/\Z}\cong \prod_I \R/\Z$. Now $\continuous{S}{\Z}\cong\bigoplus_I \Z$ is free, hence projective, so the image
 		$$0\to \measures S \Z \to \measures{S}{\R} \to \measures S {\R/\Z}\to 0$$
-	of $0\to \Z\to\R\to \R/\Z\to 0$ under $\eHom_\Ab(\continuous{S}{\Z}, -)$ is exact.
+	of $0\to \Z\to\R\to \R/\Z\to 0$ under $\intHom_\Ab(\continuous{S}{\Z}, -)$ is exact.
 	
 	\begin{todo}
 		% TODO
@@ -370,7 +370,7 @@ Using \ref{definition: absolute pre-analytic ring non fg} we can now construct t
 		% TODO
 	\end{todo}
 	Let $S$ be any extremally disconnected set and $C^\bullet$ a complex of $(A, R)_\blacksquare$-free modules, concentrated in non-positive degrees. Then formally
-		$$\RightD\eHom_A(\free{(A,R)_\blacksquare}{S}, C^\bullet)\cong \RightD\eHom_A(\scalarExtension{\phi}\free{R_\blacksquare}{S}, C^\bullet)\cong \RightD\eHom_R(\free{R_\blacksquare}{S}, \scalarRestriction{\phi}C^\bullet)$$
+		$$\eRHom_{\associated{A}}(\free{(A,R)_\blacksquare}{S}, C^\bullet)\cong \eRHom_{\associated{A}}(\scalarExtension{\phi}\free{R_\blacksquare}{S}, C^\bullet)\cong \eRHom_{\associated{R}}(\free{R_\blacksquare}{S}, \scalarRestriction{\phi}C^\bullet)$$
 	by adjointness of $\scalarExtension{\phi}$ and $\scalarRestriction{\phi}$.
 	
 	We observe that $\scalarRestriction{\phi}C^\bullet$ is $R_\blacksquare$-complete.
@@ -381,9 +381,9 @@ Using \ref{definition: absolute pre-analytic ring non fg} we can now construct t
 		since $\scalarExtension{\phi}$ -- as a left adjoint -- commutes with arbitrary direct sums. Now each $\bigoplus$
 	\end{todo}
 	
-	As $R$-modules we have $A\Dotimes_{R_\blacksquare} \free{R_\blacksquare}[S] \cong \free{(A, R)_\blacksquare}[S]$. Henc
+	As $R$-modules we have $A\Dotimes_{R_\blacksquare} \free{R_\blacksquare}S \cong \free{(A, R)_\blacksquare}S$. Hence
 	\begin{align*}
-		\RightD\eHom_A(\free{(A, R)_\blacksquare}[S], C^\bullet) &=\RightD\eHom_R(\scalarRestriction{\phi})
+		\eRHom_{\associated{A}}(\free{(A, R)_\blacksquare}S, C^\bullet) &=\eRHom_{\associated{R}}(\scalarRestriction{\phi}...)
 	\end{align*}
 		
 \end{proof}
@@ -484,8 +484,8 @@ Using \ref{definition: absolute pre-analytic ring non fg} we can now construct t
 \end{lemma}
 
 \begin{lemma}
-	Let $C^\bullet \in \derived{\associated{A}}$ be any complexes all of whose terms are direct sums of products of copies of $A$. Then
-		$$\RightD \eHom_A(A_\infty, A) = 0.$$
+	Let $C^\bullet \in \derived{\associated{A}}$ be any complex all of whose terms are direct sums of products of copies of $A$. Then
+		$$\RightD \eHom_{\associated{A}}(A_\infty, A) = 0.$$
 \end{lemma}
 
 \begin{lemma}
@@ -508,7 +508,7 @@ Using \ref{definition: absolute pre-analytic ring non fg} we can now construct t
 \end{lemma}
 \begin{proof}
 	Let $C^\bullet$ be a connective complex of condensed $\Z$-modules all of whose terms are sums of products of copies of $A=\Z[T]$. As $C^\bullet\in\derived{(A,\Z)_\blacksquare}$ we already know that
-		$$\RightD\eHom_A(\free A S, C^\bullet)\cong \RightD\eHom_A(\free{(A, \Z)_\blacksquare}{S}, C^\bullet).$$
+		$$\eRHom_{\associated{A}}(\free A S, C^\bullet)\cong \eRHom_{\associated{A}}(\free{(A, \Z)_\blacksquare}{S}, C^\bullet).$$
 	Now by Specker's theorem, there is some set $I$ such that $\free {\Z_\blacksquare}{S}\cong \prod_I \Z$, so $\free {(A, \Z)_\blacksquare}{S}\cong A\otimes_\Z \prod_I \Z$ and $\free{A_\blacksquare}{S}=\prod_I A$.
 \end{proof}
 

@@ -103,7 +103,7 @@ There is a straightforward generalization (once one is comfortable with replacin
 	Let $(\site C, \structsymbol)$ be an essentially small ringed site. The category $\mod\structsymbol$ of sheaves of $\structsymbol$-modules is an abelian category with enough injectives, satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$}, that is, $\mod\structsymbol$ has all colimits, all limits and filtered colimits are exact. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Ab}$ is exact, hence kernels, cokernels and exactness of sheaves of $\structsymbol$-modules agree with the corresponding notions of abelian sheaves. Moreover $\mod\structsymbol$ admits a symmetric monoidal tensor product and an internal Hom, given by
 		$$\sheaf F \otimes_\structsymbol \sheaf G \ldef \sheafification{U\mapsto \sheaf F(U)\otimes_{\structsymbol(U)}\sheaf G(U)}$$
 	 and
-	 	$$\shHom_\structsymbol(\sheaf F, \sheaf G)\ldef \left(U\mapsto \Hom_\structsymbol(\sheaf F\restriction_U, \sheaf G\restriction_U)\right)$$
+	 	$$\intHom_\structsymbol(\sheaf F, \sheaf G)\ldef \left(U\mapsto \Hom_\structsymbol(\sheaf F\restriction_U, \sheaf G\restriction_U)\right)$$
 	 for modules $\sheaf F, \sheaf G \in \mod\structsymbol$. The \emph{\naive tensor product} $U\mapsto \sheaf F(U)\otimes_{\structsymbol(U)}\sheaf G(U)$ is a presheaf of $\structsymbol$-modules and is denoted by $\sheaf F\otimes_{p,\structsymbol} \sheaf G$.
 \end{proposition}
 \begin{proof}
@@ -117,7 +117,7 @@ There is a straightforward generalization (once one is comfortable with replacin
 	\label{lemma: enriched tensor-Hom adjunction}
 	
 	Let $(\site C, \structsymbol)$ be an essentially small ringed site. There are isomorphisms
-		$$\shHom_\structsymbol(\sheaf F\otimes_\structsymbol\sheaf G, \sheaf H) \cong \shHom_\structsymbol(\sheaf F, \shHom_\structsymbol(\sheaf G, \sheaf H))$$
+		$$\intHom_\structsymbol(\sheaf F\otimes_\structsymbol\sheaf G, \sheaf H) \cong \intHom_\structsymbol(\sheaf F, \intHom_\structsymbol(\sheaf G, \sheaf H))$$
 	natural in the sheaves $\sheaf F$, $\sheaf G$ and $\sheaf H$ of $\structsymbol$-modules.
 	
 	\begin{todo}
@@ -125,9 +125,9 @@ There is a straightforward generalization (once one is comfortable with replacin
 		Does the non-enriched adjunction hold generally? Cant always take global sections...
 	\end{todo}
 	If $(\site C, \structsymbol)$ is a ringed space $(X,\struct X)$, then by taking global section we in particular obtain isomorphisms
-		$$\Hom_{\struct{X}}(\sheaf F\otimes_{\struct{X}}\sheaf G, \sheaf H) \cong \Hom_{\struct{X}}(\sheaf F, \shHom_{\struct{X}}(\sheaf G, \sheaf H))$$
+		$$\Hom_{\struct{X}}(\sheaf F\otimes_{\struct{X}}\sheaf G, \sheaf H) \cong \Hom_{\struct{X}}(\sheaf F, \intHom_{\struct{X}}(\sheaf G, \sheaf H))$$
 	that is
-		$$-\otimes_{\struct{X}} \sheaf G \ladj \shHom_{\struct{X}}(\sheaf G, -)$$
+		$$-\otimes_{\struct{X}} \sheaf G \ladj \intHom_{\struct{X}}(\sheaf G, -)$$
 	for any sheaf $\sheaf G$ of $\struct{X}$-modules.
 \end{lemma}
 \begin{shortproof}

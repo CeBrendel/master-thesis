@@ -44,8 +44,14 @@
 \newcommand{\categoryname}[1]{{\mathbf{#1}}}
 
 \newcommand{\Hom}{{\operatorname{Hom}}}
-%\newcommand{\eHom}{{\underline{\operatorname{Hom}}}}
-\newcommand{\eHom}{\shHom}
+\newcommand{\eHom}{{\underline{\operatorname{Hom}}}}
+\newcommand{\intHom}{{\operatorname{\mathscr{H}\!om}}}
+\newcommand{\structHom}[1]{\Hom_{\struct{#1}}}
+\newcommand{\eStructHom}[1]{\eHom_{\struct{#1}}}
+\newcommand{\eRHom}{\RightD\eHom}
+\newcommand{\intRHom}{\RightD\intHom}
+\newcommand{\eStructRHom}[1]{\eRHom_{\struct{#1}}}
+
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\shortisorightarrow}{\stackrel{\sim\;\;}{\smash{\to}\rule{0pt}{0.2ex}}}
 \newcommand{\isorightarrow}{\stackrel{\sim\;\;\;\;\;}{\smash{\longrightarrow}\rule{0pt}{0.2ex}}}
@@ -130,7 +136,6 @@
 \newcommand{\sheafificationsymbol}{\sharp}
 \newcommand{\sheafification}[1]{{\left(#1\right)^\sheafificationsymbol}}
 \renewcommand{\restriction}{\vert}
-\newcommand{\shHom}{{\operatorname{\mathscr{H}\!om}}}
 
 % CARDINALS & ORDINALS
 \newcommand{\Ordinals}{{\categoryname{Ord}}}
@@ -155,7 +160,6 @@
 \newcommand{\stalkStruct}[2]{{\structsymbol_{#1, #2}}}
 
 \newcommand{\structTensor}[1]{\otimes_{\struct{#1}}}
-\newcommand{\structHom}[1]{\Hom_{\struct{#1}}}
 \newcommand{\associatedSheaf}[1]{\widetilde{#1}}
 
 \newcommand{\constantSheaf}[1]{{\underline{#1}}}
@@ -207,7 +211,7 @@
 
 \newcommand{\Ext}{{\operatorname{Ext}}}
 \newcommand{\eExt}{{\operatorname{\underline{Ext}}}}
-\newcommand{\shExt}{{\operatorname{\mathscr{E}xt}}}
+\newcommand{\intExt}{{\operatorname{\mathscr{E}xt}}}
 \newcommand{\Dotimes}{\otimes^\LeftD }
 
 

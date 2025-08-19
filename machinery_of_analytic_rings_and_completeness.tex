@@ -32,12 +32,12 @@ Let us introduce some terminology in this abstracted setting.
 	An object $X\in\category A$ is called \emph{$F$-complete} if for any generator $G\in\category A_0$ the natural map of abelian groups
 		$$\Hom(F(G), X) \to \Hom(G, X)$$
 	induced by $\eta_G\colon G\to F(G)$ is an isomorphism. Write $\completeMod F$ for the (full) subcategory of $\category A$ of $F$-complete modules. Similarly a complex $C^\bullet \in \derived{\category A}$ is called \emph{$F$-complete} if for any generator $G\in\category A_0$ the induced map
-		$$\RightD\Hom(F(G), C^\bullet) \to \RightD\Hom(G, C^\bullet)$$
-	is an isomorphism. Write $\categoryname{D}_F(\category A)$ for the (full) subcategory of all $F$-complete complexes.
+		$$\eRHom(F(G), C^\bullet) \to \eRHom(G, C^\bullet)$$
+	in $\derived(\Z)$ is an isomorphism. Write $\categoryname{D}_F(\category A)$ for the (full) subcategory of all $F$-complete complexes.
 \end{definition}
 
 \begin{remark}[$F$-complete objects vs. $F$-complete complexes]
-	Suppose that $X\in\category{A}$ is an object such that the complex $X[0]$ concentrated in degree $0$ is $F$-complete. Then $X$ itself is $F$-complete, since $H^0$ clearly preserves isomorphisms and there is a natural isomorphism $\RightD^0\Hom(-, X[0]) \cong \Hom(-, X)$ of functors $\category{A}^\op \to \Ab$.
+	Suppose that $X\in\category{A}$ is an object such that the complex $X[0]$ concentrated in degree $0$ is $F$-complete. Then $X$ itself is $F$-complete, since $H^0$ clearly preserves isomorphisms and there is a natural isomorphism $\RightD^0\eHom(-, X[0]) \cong \eHom(-, X)$ of functors $\category{A}^\op \to \Ab$.
 \end{remark}
 
 With these definitions we are well equipped to state the first main result of this section. Under mild assumptions, it ensures that $F$-completeness and $F$-presentability agree and that the class of such modules behaves very well. Furthermore this well-behavedness passes to the derived setting as well. This is the content of
@@ -46,8 +46,8 @@ With these definitions we are well equipped to state the first main result of th
 	% TODO: Need to change the name and the label
 	
 	Assume that any object $X\in\presentableMod{F}$ viewed as a complex concentrated in degree $0$ is $F$-complete, that is for any generator $G\in\category A_0$ the morphism
-	$$\RightD\Hom(F(G), X) \to \RightD\Hom(G, X)$$
-	is an isomorphism. Then the following properties hold true:
+	$$\eRHom(F(G), X) \to \eRHom(G, X)$$
+	in $\derived{\Z}$ is an isomorphism. Then the following properties hold true:
 	\begin{itemize}
 		\item
 		The category $\completeMod{F}$ is an abelian subcategory stable under all limits, colimits and extensions in $\category A$ and the objects $F(G)$ for $G\in\category A_0$ form a family of compact projective generators. The inclusion $\completeMod F\subseteq \category A$ admits a left-adjoint $\tilde F\colon \category A\to\completeMod{F}$ that is the unique colimit preserving extension of $F\colon \category A_0\to \category A$. Additionally $\presentableMod{F} = \completeMod{F}$, that is $F$-presentability and $F$-completeness agree.
@@ -59,11 +59,11 @@ With these definitions we are well equipped to state the first main result of th
 	\end{itemize}
 \end{lemma}
 \begin{proof}
-	Suppose $X=\limit_{i\in I} X_i \in\category A$ is a limit (in $\category A$) of objects $X_i\in\completeMod F$. Since for any generator $G\in\category A_0$, the functors $\Hom(F(G), -)$ and $\Hom(G, -)$ map limits to limits, we obtain the commutative square
+	Suppose $X=\limit_{i\in I} X_i \in\category A$ is a limit (in $\category A$) of objects $X_i\in\completeMod F$. Since for any generator $G\in\category A_0$, the functors $\eHom(F(G), -)$ and $\eHom(G, -)$ map limits to limits, we obtain the commutative square
 	\begin{center}
 		\begin{tikzcd}
-			\Hom(F(G), X) 						&\Hom(G, X)\\
-			\limit_{i\in I} \Hom(F(G), X_i) 	&\limit_{i\in I}\Hom(G, X_i)
+			\eHom(F(G), X) 						&\eHom(G, X)\\
+			\limit_{i\in I} \eHom(F(G), X_i) 	&\limit_{i\in I}\eHom(G, X_i)
 			\ar[from=1-1, to=1-2]
 			\ar[from=1-1, to=2-1, "\sim", sloped]
 			\ar[from=1-2, to=2-2, "\sim", sloped]
@@ -72,7 +72,7 @@ With these definitions we are well equipped to state the first main result of th
 	\end{center}
 	where the bottom morphism is an isomorphism by $F$-completeness of the $X_i$. Hence the top morphism is an isomorphism and $X$ is $F$-complete, so $\completeMod{F}$ is stable under limits in $\category A$.
 	
-	We will now show that $\completeMod{F}$ is complete under cokernels from $\category A$. For this let $f\colon X\to Y$ be any morphism in $\completeMod{F}$, we will show that the cokernel $\coKernel f$ in $\category A$ is $F$-complete. By generation, choose an epimorphism $p\colon \bigoplus_{i\in I} G_i \to Y$ with $G_i\in\category A_0$ for $i\in I$. Since $Y$ is $F$-complete we have that $\eta_{G_i}^\ast\colon\Hom(F(G_i), Y)\to \Hom(G_i, Y)$ is an isomorphism for each $i\in I$. Hence we obtain a morphism $p'\colon\bigoplus_{i\in I} F(G_i) \to Y$ for which $p = p'\circ (\eta_{G_i}^\ast)_{i\in I}$. Since $p$ was an epimorphism, so must be $p'$. Write $\widetilde Y\ldef \bigoplus_{i\in I}F(G_i)$. Then since $p'$ is an epimorphism, by lemma \cite[\href{https://stacks.math.columbia.edu/tag/08N4}{Tag 08N4}]{stacks-project}, the pullback square
+	We will now show that $\completeMod{F}$ is complete under cokernels from $\category A$. For this let $f\colon X\to Y$ be any morphism in $\completeMod{F}$, we will show that the cokernel $\coKernel f$ in $\category A$ is $F$-complete. By generation, choose an epimorphism $p\colon \bigoplus_{i\in I} G_i \to Y$ with $G_i\in\category A_0$ for $i\in I$. Since $Y$ is $F$-complete we have that $\eta_{G_i}^\ast\colon\eHom(F(G_i), Y)\to \eHom(G_i, Y)$ is an isomorphism for each $i\in I$. Hence we obtain a morphism $p'\colon\bigoplus_{i\in I} F(G_i) \to Y$ for which $p = p'\circ (\eta_{G_i}^\ast)_{i\in I}$. Since $p$ was an epimorphism, so must be $p'$. Write $\widetilde Y\ldef \bigoplus_{i\in I}F(G_i)$. Then since $p'$ is an epimorphism, by lemma \cite[\href{https://stacks.math.columbia.edu/tag/08N4}{Tag 08N4}]{stacks-project}, the pullback square
 	\begin{center}
 		\begin{tikzcd}
 			\tilde X 	&\widetilde Y\\
@@ -83,11 +83,11 @@ With these definitions we are well equipped to state the first main result of th
 			\ar[from=2-1, to=2-2, "f"]
 		\end{tikzcd}
 	\end{center}
-	is also a pushout. Hence by lemma \cite[\href{https://stacks.math.columbia.edu/tag/08N3}{Tag 08N3}]{stacks-project} the induced map $\coKernel{\tilde f}\to \coKernel f$ is an isomorphism. By replacing $f$ by $\tilde f$, we now assume without loss of generality that $Y$ is $F$-free. One can choose a similar epimorphism $q\colon\bigoplus_{j\in J}F(G'_j)\to X$ and argue that the cokernels of $f$ and $f\circ q$ agree (since $q$ is epic). Thus $X$ can be chosen $F$-free as well. Hence the cokernel is $F$-presentable so $F$-complete both as a complex concentrated in degree $0$ (by assumption) and as an object in $\category A$ (as $\RightD^0\Hom \cong \Hom$).
+	is also a pushout. Hence by lemma \cite[\href{https://stacks.math.columbia.edu/tag/08N3}{Tag 08N3}]{stacks-project} the induced map $\coKernel{\tilde f}\to \coKernel f$ is an isomorphism. By replacing $f$ by $\tilde f$, we now assume without loss of generality that $Y$ is $F$-free. One can choose a similar epimorphism $q\colon\bigoplus_{j\in J}F(G'_j)\to X$ and argue that the cokernels of $f$ and $f\circ q$ agree (since $q$ is epic). Thus $X$ can be chosen $F$-free as well. Hence the cokernel is $F$-presentable so $F$-complete both as a complex concentrated in degree $0$ (by assumption) and as an object in $\category A$ (as $\RightD^0\eHom \cong \eHom$).
 	
 	In particular we now obtain $\presentableMod{F}=\completeMod{F}$, since on the one hand $\presentableMod{F}\subseteq\completeMod{F}$ by assumption and on the other hand, every $X\in \completeMod{F}$ can be realized as the cokernel of $0\to X$, which by the above argument is $F$-presentable. In particular it is clear that $\completeMod{F}=\presentableMod{F}$ is closed under arbitrary direct sums from $\category A$. Hence $\completeMod{F}$ is closed under all colimits from $\category A$, as it is closed under arbitrary direct sums and cokernels.
 	
-	Now since any reflexive coequalizer and any filtered colimit in $\completeMod{F}$ agree with their colimit in $\category A$ we obtain that the objects $F(G)$ for $G\in\category{A}_0$ are compact projective as $\Hom_{\completeMod{F}}(F(G), -) \cong \Hom_{\category{A}}(G, -)$ by $F$-completes and the $G$ are themselves compact-projective, so commute with the posited colimits. As $\completeMod{F} = \presentableMod{F}$ these objects surely generate as well.
+	Now since any reflexive coequalizer and any filtered colimit in $\completeMod{F}$ agree with their colimit in $\category A$ we obtain that the objects $F(G)$ for $G\in\category{A}_0$ are compact projective as $\eHom_{\completeMod{F}}(F(G), -) \cong \eHom_{\category{A}}(G, -)$ by $F$-completes and the $G$ are themselves compact-projective, so commute with the posited colimits. As $\completeMod{F} = \presentableMod{F}$ these objects surely generate as well.
 	
 	\begin{todo}
 		% TODO:
@@ -124,7 +124,7 @@ With these definitions we are well equipped to state the first main result of th
 	
 	Suppose any complex
 		$$C^\bullet = \left(\dots \to C^{-2} \to C^{-1} \to C^0 \to 0\right) \in \derived{\category A}$$
-	of $F$-free modules is already $F$-complete, \ie for any generator $G\in\category A_0$ the induced $\RightD\Hom(F(G), C^\bullet) \to \RightD\Hom(G,C^\bullet)$ is an isomorphism. Then any kernel of a morphism between $F$-presentable objects viewed as a complex concentrated in degree $0$ is already $F$-complete.
+	of $F$-free modules is already $F$-complete, \ie for any generator $G\in\category A_0$ the induced $\eRHom(F(G), C^\bullet) \to \eRHom(G,C^\bullet)$ in $\derived(\Z)$ is an isomorphism. Then any kernel of a morphism between $F$-presentable objects viewed as a complex concentrated in degree $0$ is already $F$-complete.
 \end{lemma}
 \begin{proof}
 	
@@ -137,19 +137,19 @@ With these definitions we are well equipped to state the first main result of th
 	
 	By generation we can choose a resolution of $K$, that is choose a quasi-isomorphism $\epsilon\colon P^\bullet \to K$ where $P^\bullet = (\dots\to G^{-2} \to G^{-1} \to G^0 \to 0)$ is a complex such that each $P^i$ is of the form $\bigoplus_{j\in J_i} G_{i, j}$ where $J_i$ is some set and each $G_{i, j}\in\category A_0$ is a compact projective generator. Denote by $F(P^\bullet)$ the induced complex with $F(G^i) = \bigoplus_{j\in J_i} F(G_{i, j})$. Then $F(P^\bullet)$ is a complex consisting of $F$-free objects and there is a natural map $\tilde \eta\colon P^\bullet\to F(P^\bullet)$ induced by the natural morphisms $\eta_{G_{i, j}}\colon G_{i,j}\to F(G_{i, j})$.
 	
-	By assumption the complexes $X[0]$ and $Y[0]$ are $F$-complete, so for any $G_{i,j}$ we obtain isomorphisms $\RightD\Hom(F(G_{i,j}), X)\isorightarrow \RightD\Hom(G_{i,j}, X)$ and $\RightD\Hom(F(G_{i,j}), Y)\isorightarrow \RightD\Hom(G_{i,j}, Y)$.
+	By assumption the complexes $X[0]$ and $Y[0]$ are $F$-complete, so for any $G_{i,j}$ we obtain isomorphisms $\eRHom(F(G_{i,j}), X)\isorightarrow \eRHom(G_{i,j}, X)$ and $\eRHom(F(G_{i,j}), Y)\isorightarrow \eRHom(G_{i,j}, Y)$.
 	
 	\begin{todo}
 		% TODO
-		In particular we obtain natural isomorphism $\RightD\Hom(F(P^\bullet), X)\isorightarrow \RightD\Hom(P^\bullet, X)$ and $\RightD\Hom(F(P^\bullet), Y)\isorightarrow \RightD\Hom(P^\bullet, Y)$.
+		In particular we obtain natural isomorphism $\eRHom(F(P^\bullet), X)\isorightarrow \eRHom(P^\bullet, X)$ and $\eRHom(F(P^\bullet), Y)\isorightarrow \eRHom(P^\bullet, Y)$.
 	\end{todo}
 	
-	Consider the map $i\circ\epsilon \colon P^\bullet\to K \to X$. By the isomorphism of $\RightD\Hom$s for $X$ this map extends to a map $\widehat{i\circ\epsilon}\colon F(P^\bullet) \to X$ such that the diagram
+	Consider the map $i\circ\epsilon \colon P^\bullet\to K \to X$. By the isomorphism of $\eRHom$s for $X$ this map extends to a map $\widehat{i\circ\epsilon}\colon F(P^\bullet) \to X$ such that the diagram
 	$$\begin{tikzcd}
 		&P^\bullet\ar[d, "\epsilon"]\ar[r, "\tilde\eta", swap] &F(P^\bullet)\ar[d, "\widehat{i\circ \epsilon}", dotted, swap]\\
 		0\ar[r]&K\ar[r, "i"] &X \ar[r, "f"] &Y
 	\end{tikzcd}$$
-	commutes. Now $g\ldef f\circ \widehat{i\circ \epsilon}$ is a map $F(P^\bullet)\to Y$ such that $g\circ \tilde\eta = f\circ i\circ \epsilon$. By the isomorphism of $\RightD\Hom$s for $Y$ this map must then be the unique extension $\widehat{f\circ i \circ \epsilon}$. But $f\circ i\circ\epsilon = 0$ so its extension $g$ is $0$ as well. Hence $f\circ \widehat{i\circ \epsilon} = 0$, so by the universal property of the kernel $\widehat{i\circ \epsilon}$ must factor along the kernel $i$ along some map $h\colon F(P^\bullet)\to K$. Thus we have a commuting triangle
+	commutes. Now $g\ldef f\circ \widehat{i\circ \epsilon}$ is a map $F(P^\bullet)\to Y$ such that $g\circ \tilde\eta = f\circ i\circ \epsilon$. By the isomorphism of $\eRHom$s for $Y$ this map must then be the unique extension $\widehat{f\circ i \circ \epsilon}$. But $f\circ i\circ\epsilon = 0$ so its extension $g$ is $0$ as well. Hence $f\circ \widehat{i\circ \epsilon} = 0$, so by the universal property of the kernel $\widehat{i\circ \epsilon}$ must factor along the kernel $i$ along some map $h\colon F(P^\bullet)\to K$. Thus we have a commuting triangle
 	$$\begin{tikzcd}[column sep=1em]
 		P^\bullet\ar[rr, "\tilde\eta"]\ar[dr, "\epsilon", swap] &&[-.3em] F(P^\bullet)\ar[dl, "h"]\\
 		&K
@@ -158,8 +158,8 @@ With these definitions we are well equipped to state the first main result of th
 	$$h\circ s = h\circ \tilde\eta\circ \epsilon^{-1} = \epsilon\circ\epsilon^{-1}=\id_K$$
 	so $s$ is a section of $h$ and $K$ is a retract of $F(P^\bullet)$ in the derived category. Thus the two embedded squares in the diagram
 	$$\begin{tikzcd}
-		\RightD\Hom(F(G), K)\ar[r]\ar[d, "s_\ast", shift left=3pt] &\RightD\Hom(G, K)\ar[d, shift left=3pt, "s_\ast"]\\
-		\RightD\Hom(F(G), F(P^\bullet))\ar[r]\ar[u, "h_\ast", shift left=3pt] &\RightD\Hom(G, F(G^\bullet))\ar[u, "h_\ast", shift left=3pt]
+		\eRHom(F(G), K)\ar[r]\ar[d, "s_\ast", shift left=3pt] &\eRHom(G, K)\ar[d, shift left=3pt, "s_\ast"]\\
+		\eRHom(F(G), F(P^\bullet))\ar[r]\ar[u, "h_\ast", shift left=3pt] &\eRHom(G, F(G^\bullet))\ar[u, "h_\ast", shift left=3pt]
 	\end{tikzcd}$$
 	obtained by choosing either both $s_\ast$ or both $h_\ast$ are commutative. By functoriality we still have $h_\ast\circ s_\ast = (h\circ s)_\ast = \id$. Now since $F(P^\bullet)$ is a complex of $F$-free objects, concentrated in non-positive degrees the bottom map is an isomorphism by assumption. But then also the top map is an isomorphism as well with the obvious inverse.
 \end{proof}
@@ -168,7 +168,7 @@ We can now ask, when the assumption of \ref{lemma: THE LEMMA} is met. Indeed thi
 \begin{lemma}
 	Suppose any complex
 		$$C^\bullet = \left(\dots \to C^{-2} \to C^{-1} \to C^0 \to 0\right) \in \derived{\category A}$$
-	of $F$-free modules is already $F$-complete, \ie for any generator $G\in\category A_0$ the induced $\RightD\Hom(F(G), C^\bullet) \to \RightD\Hom(G,C^\bullet)$ is an isomorphism. Then any $F$-presentable object viewed as a complex concentrated in degree $0$ is already $F$-complete and hence lemma \ref{lemma: THE LEMMA} applies.
+	of $F$-free modules is already $F$-complete, \ie for any generator $G\in\category A_0$ the induced $\eRHom(F(G), C^\bullet) \to \eRHom(G,C^\bullet)$ in $\derived(\Z)$ is an isomorphism. Then any $F$-presentable object viewed as a complex concentrated in degree $0$ is already $F$-complete and hence lemma \ref{lemma: THE LEMMA} applies.
 \end{lemma}
 \begin{proof}
 	Suppose that $Q$ is $F$-representable with associated right exact sequence 
@@ -183,7 +183,7 @@ We can now ask, when the assumption of \ref{lemma: THE LEMMA} is met. Indeed thi
 		\Ext_{\category{A}}^n(G, K)\ar[r] &\Ext_{\category{A}}^n(G, X)\ar[r] &\Ext_{\category{A}}^n(G, \image f)\ar[r, "\delta^n"] &\Ext_{\category{A}}^{n+1}(G, K)\ar[r] &\Ext_{\category{A}}^{n+1}(G, X)
 	\end{tikzcd}$$
 	with exact rows, where all but the middle vertical morphisms are isomorphisms, since $K[0]$ and $X[0]$ are $F$-complete. Thus by the $5$-lemma also the fifth vertical morphism is an isomorphism. Hence for any degree $n\in \Z$ the morphism in cohomology induced by
-		$$\eta_G^\ast\colon\RightD\Hom(F(G), \image f) \to \RightD\Hom(G, \image f)$$
+		$$\eta_G^\ast\colon\eRHom(F(G), \image f) \to \eRHom(G, \image f)$$
 	is an isomorphism, making $\eta_G^\ast$ a quasi-isomorphism, that is $\image(f)[0]$ is $F$-complete.
 	
 	Since we now know that $\image(f)[0]$ is $F$-complete, we obtain with a similar argument applied to the second short exact sequence $0\to \image f\to Y\to Q \to 0$ that $Q[0]$ is $F$-complete as well.
