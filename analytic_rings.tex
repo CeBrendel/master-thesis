@@ -24,53 +24,26 @@
 
 \begin{example}
 	We have the following list of examples of pre-analytic rings:
-	\begin{todo}
-		Remove $\Z_p$
-		
-		Different notation for free completions
-	\end{todo}
 	\begin{itemize}
-		\item
-		The pre-analytic ring $\Z_\blacksquare$ with underlying ring $\Z$ and free completion $S=\limit_i S_i\mapsto \Z[S]^\blacksquare\ldef \limit_i \free{\Z}{S_i}$ along with the natural map $S\to \Z[S]^\blacksquare$.
-		
 		\item 
-		For some prime $p$ the pre-analytic ring $\Z_{p, \blacksquare}$ with underlying ring $\Z_p$ and free completion $S=\limit_i S_i \mapsto \Z_p[S]^\blacksquare \ldef \limit_i \Z_p[S_i]$ along with the natural map $S\to \Z_p[S]^\blacksquare$.
+		For any condensed ring $A$ the pre-analytic ring with underlying ring $A$, free completion $\free{A}{-}$ and natural map $S\to \free{A}{S}$ given by adjointness.
 		
 		\item
-		In general for any (finitely generated, discrete) $\Z$-algebra $A$ the pre-analytic ring $A_\blacksquare$ with underlying ring $A$ and free completion $S=\limit_i S_i \mapsto \limit_i A[S_i]$ along with the natural map $S\mapsto A_\blacksquare[S]$.
+		The pre-analytic ring $\Z_\blacksquare$ with underlying ring $\Z$ and free completion $S=\limit_i S_i\mapsto \free{\Z_\blacksquare}{S}\ldef \limit_i \free{\Z}{S_i}$ along with the natural map $S\to \free{\Z_\blacksquare}{S}$ induced by the cone $S_i\to \free{\Z}{S_i}$.
 		
 		\item
-		For any discrete ring $A$ the pre-analytic ring $(A, \Z)_\blacksquare$ with underlying ring $A$ and free completion $S\mapsto \Z[S]_\blacksquare\otimes_\Z A$ and natural map $S\to \Z[S]_\blacksquare \otimes_\Z A$ induced by $S\to \Z[S]_\blacksquare$.
+		In general for any (finitely generated, discrete) $\Z$-algebra $A$ the pre-analytic ring $A_\blacksquare$ with underlying ring $A$ and free completion $S=\limit_i S_i \mapsto \limit_i \free A {S_i}$ along with the natural map $S\mapsto \free{A_\blacksquare}{S}$ induced by the cone $S_i\to \free{A}{S_i}$.
+		
+		\item
+		For any discrete ring $A$ the pre-analytic ring $(A, \Z)_\blacksquare$ with underlying ring $A$ and free completion $S\mapsto A\otimes_Z \free{\Z_\blacksquare}{S}$ and natural map $S\to A\otimes_\Z\free{\Z_\blacksquare}{S}$ induced by $S\to \free{\Z_\blacksquare}{S}$.
 		
 	\end{itemize}
 \end{example}
 
-\begin{definition}[Free and finitely free complete modules]
-	Let $\preAnaRing{A}$ be a pre-analytic ring. An $\underlying{A}$-module $M$ is called \emph{finitely-$\preAnaRing{A}$-free} if there is an isomorphism $M\cong \pfree A S$, for some extremally disconnected set $S$. If $M$ is a direct sum of finitely-$\preAnaRing{A}$-free modules, then $M$ is called \emph{$\preAnaRing{A}$-free}.
-\end{definition}
-
-\begin{definition}[Presentable modules]
-	Let $\preAnaRing{A}$ be a pre-analytic ring. An $\underlying{A}$-module $M$ is called \emph{$\preAnaRing{A}$-presentable} if there is an exact sequence
-		$$\bigoplus_{i\in I} \pfree A {S'_i} \to \bigoplus_{j\in J} \pfree A {S_j}\to M\to 0$$
-	presenting $M$ in $\mod{\underlying A}$ via $\preAnaRing{A}$-free modules. Write $\pPresentableMod A$ for the (full) subcategory of $\mod{\underlying{A}}$ of $\preAnaRing{A}$-presentable modules.
-\end{definition}
-
-\begin{remark}
-	Let $\preAnaRing{A}=(\underlying{A}, \pfree A -, \eta)$ be a pre-analytic ring. Since the functor $\ufree A -$ giving free $\underlying A$-modules is left adjoint to the forgetful functor $\mod{\underlying{A}} \to \extremallyDisconnectedSets$, the natural map $\eta$ gives rise to morphisms $\ufree A S\to \pfree A S$ of $\underlying{A}$-modules, natural in the extremally disconnected set $S$.
-\end{remark}
-
-\begin{definition}[Analytic rings]
-	\label{definition: analytic rings}
-	
-	A pre-analytic ring $\preAnaRing{A}$ is called \emph{analytic} if for any complex
-		$$C^\bullet = \left(\dots \to C^{-2} \to C^{-1} \to C^0 \to 0\right)$$
-	of $\preAnaRing{A}$-free modules and any extremally disconnected $S$ the induced morphism
-		$$\eRHom_\underlying{A}(\preAnaRing A[S], C^\bullet) \to \eRHom_\underlying A(\underlying A[S], C^\bullet)$$
-	in $\derived{\condensedAb}$ is an isomorphism.
-\end{definition}
-
 \begin{definition}[Complete modules]
-	Let $\preAnaRing{A}$ be an analytic ring. An $\underlying{A}$-module $M$ is called \emph{$\preAnaRing{A}$-complete}, if for any extremally disconnected set $S$, the natural map
+	\label{definition: completeness}
+	
+	Let $\preAnaRing{A}$ be a pre-analytic ring. An $\underlying{A}$-module $M$ is called \emph{$\preAnaRing{A}$-complete}, if for any extremally disconnected set $S$, the natural map
 		$$\Hom_{\underlying{A}}(\pfree A S, M) \to \Hom(\associated{S}, M)$$
 	induced by $\associated{S}\to \pfree A S$, is an isomorphism. That is, 
 	\begin{center}
@@ -85,24 +58,67 @@
 	commutes. Write $\pCompleteMod A$ for the (full) subcategory of $\mod{\underlying{A}}$ of $\preAnaRing{A}$-complete modules.
 \end{definition}
 
+\begin{remark}
+	Let $\preAnaRing{A}=(\underlying{A}, \pfree A -, \eta)$ be a pre-analytic ring. Since the functor $\ufree A -$ giving free $\underlying A$-modules is left adjoint to the forgetful functor $\mod{\underlying{A}} \to \condensedSets$, the natural map $\eta$ gives rise to morphisms $\ufree A S\to \pfree A S$ of $\underlying{A}$-modules, natural in the extremally disconnected set $S$.
+	
+	An $\underlying{A}$-module $M$ is then $\preAnaRing{A}$-complete if and only if the induced morphism
+		$$\Hom_\underlying{A}(\pfree{A}{S}, M) \to \Hom_\underlying{A}(\ufree{A}{S}, M)$$
+	is an isomorphism for all extremally disconnected $S$.
+\end{remark}
+
+We will now start to investigate when the category $\completeMod{\preAnaRing{A}}$ of $\preAnaRing{A}$-complete modules is well-behaved. Informally, if one is able to show that the free completions $\pfree{A}{S}$ are $\preAnaRing{A}$-complete (which is not clear!), then one can argue that all modules presentable by such free completes are $\preAnaRing{A}$-complete as well. For this consider the following
+\begin{definition}[Free and finitely free complete modules]
+	Let $\preAnaRing{A}$ be a pre-analytic ring. An $\underlying{A}$-module $M$ is called \emph{finitely-$\preAnaRing{A}$-free} if there is an isomorphism $M\cong \pfree A S$, for some extremally disconnected set $S$. If $M$ is a direct sum of finitely-$\preAnaRing{A}$-free modules, then $M$ is called \emph{$\preAnaRing{A}$-free}.
+\end{definition}
+
+This now allows us to make the
+\begin{definition}[Presentable modules]
+	Let $\preAnaRing{A}$ be a pre-analytic ring. An $\underlying{A}$-module $M$ is called \emph{$\preAnaRing{A}$-presentable} if there is an exact sequence
+	$$\bigoplus_{i\in I} \pfree A {S'_i} \to \bigoplus_{j\in J} \pfree A {S_j}\to M\to 0$$
+	presenting $M$ in $\mod{\underlying A}$ via $\preAnaRing{A}$-free modules. Write $\pPresentableMod A$ for the (full) subcategory of $\mod{\underlying{A}}$ of $\preAnaRing{A}$-presentable modules.
+\end{definition}
+
+We can now state the definition for an analytic ring. As mentioned before it roughly translates to the free completions $\pfree{A}{S}$ being $\preAnaRing{A}$-complete. Solely imposing this condition is however not enough to build a good (derived) theory. Instead one makes the following
+\begin{definition}[Analytic rings]
+	\label{definition: analytic rings}
+	
+	A pre-analytic ring $\preAnaRing{A}$ is called \emph{analytic} if for any complex
+	$$C^\bullet = \left(\dots \to C^{-2} \to C^{-1} \to C^0 \to 0\right)$$
+	of $\preAnaRing{A}$-free modules and any extremally disconnected $S$ the induced morphism
+	$$\eRHom_\underlying{A}(\preAnaRing A[S], C^\bullet) \to \eRHom_\underlying A(\underlying A[S], C^\bullet)$$
+	in $\derived{\condensedAb}$ is an isomorphism.
+\end{definition}
+
+\begin{remark}[Free completions are complete]
+	If $\preAnaRing{A}$ is analytic and $S$ is extremally disconnected, then $\pfree{A}{S}$ is indeed $\preAnaRing{A}$-complete! Indeed by analyticity we obtain an isomorphism of $\eRHom_\underlying{A}$s which then induces the desired isomorphism of $\Hom_\underlying{A}$s as $H^0 \circ \eRHom_\underlying{A} \cong \eHom_\underlying{A}$.
+\end{remark}
+
+
+
+As per usual we need a good notion of map between analytic rings. Such a map should not(!) simply be a map of the underlying pre-analytic rings. Instead consider
 \begin{definition}[Maps of analytic rings]
 	\label{definition: maps of analytic rings}
 	
 	Let $\preAnaRing A=(\underlying{A}, \pfree{A}{-}, \eta)$ and $\preAnaRing{B}=(\underlying{B}, \pfree{B}{-}, \eta')$ be pre-analytic rings. A \emph{map of analytic rings} $\preAnaRing{A}\to\preAnaRing B$ is a map of the underlying condensed rings $\phi\colon \underlying{A}\to \underlying{B}$ such that for each extremally disconnected $S$ the free module $\pfree B S$ considered as an $\underlying{A}$-module is $\preAnaRing{A}$-complete, \ie the scalar restriction $\scalarRestriction{\phi} \pfree B S$ is $\preAnaRing{A}$-complete.
 \end{definition}
 
+The following remark shows how maps of analytic and pre-analytic rings relate.
 \begin{remark}[Maps of analytic rings induce maps of pre-analytic rings]
 	In the setting of definition \ref{definition: maps of analytic rings}, since $\scalarRestriction{\phi}\pfree B S$ is $\preAnaRing{A}$-complete, the map of condensed sets $\associated S\to \scalarRestriction{\phi}\pfree B S$ factors through $\associated S\to \pfree A S$ via a unique map $\pfree A S \to \scalarRestriction{\phi} \pfree B S$. Hence a map of analytic rings induces a map of corresponding pre-analytic rings. Under mild hypotheses the converse holds true as well, that is any map of pre-analytic rings between analytic rings, gives rise to a map of analytic rings. This is the content of \cite[Appendix to Lec. VII]{condenseddotpdf}.
+	
+	This extra condition on $\preAnaRing{A}$ is called \emph{completeness} and essentially asserts that the unique map $\underlying{A}\to\pfree{A}{\ast}$ is an isomorphism. In the case the underlying $\underlying{A}$ is discrete this condition is automatic, see \cite[Rem. 7.15]{condenseddotpdf}.
 \end{remark}
 
-\begin{proposition}[The category of complete $\preAnaRing{A}$-modules]
+We can now state the main result of this section. The category of $\preAnaRing{A}$-complete modules is a well-behaved subcategory of $\mod{\preAnaRing{A}}$ and its derived category is extremely well behaved as well. For this consider
+\begin{theorem}[The category of complete $\preAnaRing{A}$-modules]
+	\label{theorem: properties of the category of complete modules} 
 	
 	Let $\preAnaRing{A}$ be an analytic ring.
 	\begin{enumerate}
 		\item
 		The category $\pCompleteMod{A}$ of complete $\preAnaRing{A}$-modules is an abelian category stable under all limits, colimits and extensions in $\mod{\underlying{A}}$. The objects $\pfree A S$ for $S$ extremally disconnected form a (proper) class of compact projective generators of $\pCompleteMod{A}$. The inclusion $\pCompleteMod{A} \to \mod{\underlying{A}}$ admits a left adjoint
 			$$\preAnaRing{A}\otimes_{\underlying A} -\colon\mod{\preAnaRing{A}} \to \pCompleteMod{A}$$
-		which is the unique colimit preserving extension of the functor $\ufree A S \mapsto \pfree A S$ from TODO \ref{TODO} and is called the \emph{$\preAnaRing{A}$-completion} or simply \emph{completion}. If $\underlying{A}$ is commutative, there is a unique symmetric monoidal tensor product $\otimes_\preAnaRing{A}$ on $\pCompleteMod{A}$ for which the completion $\preAnaRing{A}\otimes_\underlying{A} -$ is symmetric monoidal. Furthermore $\pPresentableMod{A}=\pCompleteMod{A}$, that is $\preAnaRing{A}$-presentability and  $\preAnaRing{A}$-completeness agree.
+		which is the unique colimit preserving extension of the functor $\ufree A S \mapsto \pfree A S$ defined on the image of $\ufree{A}{-}\colon \extremallyDisconnectedSets\to \mod{\underlying{A}}$ and is called the \emph{$\preAnaRing{A}$-completion} or simply \emph{completion}. If $\underlying{A}$ is commutative, there is a unique symmetric monoidal tensor product $\otimes_\preAnaRing{A}$ on $\pCompleteMod{A}$ for which the completion $\preAnaRing{A}\otimes_\underlying{A} -$ is (strong) symmetric monoidal. Furthermore $\pPresentableMod{A}=\pCompleteMod{A}$, that is $\preAnaRing{A}$-presentability and  $\preAnaRing{A}$-completeness agree.
 		
 		\item
 		The functor
@@ -119,9 +135,16 @@
 		\end{itemize}
 		Furthermore the inclusion $\derived{\pCompleteMod{A}} \to \derived{\mod{\underlying{A}}}$ admits a left adjoint
 			$$\preAnaRing{A} \Dotimes_\underlying{A} -\colon \derived{\mod{\underlying{A}}}\to\derived{\pCompleteMod{A}}$$
-		which is the left-derived functor of $\preAnaRing{A}\otimes_\underlying A -$. If $\underlying{A}$ is commutative, then $\derived{\pCompleteMod{A}}$ admits a unique symmetric monoidal tensor product $\Dotimes_\underlying A$ for which $\preAnaRing{A}\Dotimes_\preAnaRing A -$ is symmetric monoidal.
+		which is the left-derived functor of $\preAnaRing{A}\otimes_\underlying A -$. If $\underlying{A}$ is commutative, then $\derived{\pCompleteMod{A}}$ admits a unique symmetric monoidal tensor product $\Dotimes_\preAnaRing{A}$ for which $\preAnaRing{A}\Dotimes_\preAnaRing A -$ is (strong) symmetric monoidal.
 	\end{enumerate}
-\end{proposition}
+\end{theorem}
+\begin{shortproof}
+\begin{todo}
+	% TODO
+	Need to argue some additional things here. E.g. THE LEMMA only requires eRHoms as abelian groups, while this is much stronger and requires condensed(!) abelian groups. Also need to argue why $\intRHom$s agree
+\end{todo}
+As this proof is rather technical, we will devote to it subsection \ref{subsection: the underlying machinery}.
+\end{shortproof}
 
 \begin{notation}
 	If $\preAnaRing{A}$ is an analytic ring we will abbreviate
@@ -129,24 +152,32 @@
 	and refer to these categories as the \emph{category of $\preAnaRing{A}$-modules} and the \emph{derived category of $\preAnaRing{A}$-modules} respectively.
 \end{notation}
 
-\begin{remark}[$\Dotimes_\underlying A$ and $\Dotimes_\preAnaRing{A}$]
-	Not always the derived functor! But in all cases Scholze and Clausen know!
+\begin{remark}[$\Dotimes_\preAnaRing{A}$ and $\otimes_\preAnaRing{A}$]
+	There is a notational subtlety: For a general analytic ring $\preAnaRing{A}$ the functor $\Dotimes_\preAnaRing{A}$ might not be the left derived functor of $\otimes_\preAnaRing{A}$!
+	
+	Clausen and Scholze state in \cite[Warning 7.6]{condenseddotpdf}, that this however holds true in any instance know to them. Furthermore they state that one might equivalently check that for any two extremally disconnected sets $S$ and $T$ the complex of $\underlying{A}$-modules $\pfree{A}{S\times T}\ldef \pfree{A}{\nerve{S^\bullet}}$ (obtained by simplicially resolving the non-extremally disconnected set $S\times T$ by extremally disconnecteds, \ie choosing a simplicial hypercover $S^\bullet$ of $S\times T$ of extremally disconnected sets $S^n$ and attach to it -- under the Dold-Kan correspondence a connective complex $\nerve{S^\bullet}$) is concentrated in degree $0$.
+		
 	\begin{todo}
 		% TODO
-		This is 7.6 I think.
+		Argue why this holds for $A_\blacksquare$, $(A, R)_\blacksquare$.
 	\end{todo}
 \end{remark}
 
 Now knowing, that complete modules give rise to extremally well behaved abelian categories, we should also investigate how one can transport complete modules along a map of analytic rings. This is the content of
 \begin{proposition}
 	Let $\phi\colon \preAnaRing{A}\to \preAnaRing{B}$ be a map of analytic rings.
+	
+	\begin{todo}
+		% TODO
+		Statement is ugly
+	\end{todo}
 	\begin{enumerate}
 		\item
-		Scalar extension along $\phi\colon \underlying{A}\to \underlying B$ followed by $\preAnaRing{B}$-completion gives rise to a functor
+		Scalar restriction $\scalarRestriction{\phi}\colon \mod{\underlying{B}}\to\mod{\underlying{A}}$ restricts to a functor $\mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Scalar extension $\scalarExtension{\phi}\colon \mod{\underlying{A}}\to\mod{\underlying{B}}$ gives rise to a functor
 			$$\mod{\underlying{A}} \longxrightarrow{\scalarExtension{\phi}} \mod{\underlying{B}} \longxrightarrow{\preAnaRing{B}\otimes_{\underlying B} -} \mod{\preAnaRing{B}}$$
 		which factors over the $\preAnaRing{A}$-completion $\mod{\underlying{A}}\to\mod{\preAnaRing{A}}$ via a functor denoted 
-			$$\preAnaRing{B}\otimes_\preAnaRing{A} -\colon \mod{A}\to\mod{B},$$
-		and called the \emph{scalar extension}.
+			$$\completedScalarExtension{\phi}{\preAnaRing{B}}\ldef\preAnaRing{B}\otimes_\preAnaRing{A} -\colon \mod{\preAnaRing{A}}\to\mod{\preAnaRing{B}},$$
+		that is the unique colimit preserving extension of $\pfree{A}{S}\mapsto \pfree{B}{S}$ and is called the \emph{scalar extension}. Furthermore $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is left adjoint to $\scalarRestriction{\phi}\colon \mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$.
 		
 		\item
 		The composite functor
@@ -155,361 +186,32 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 			$$\preAnaRing{B}\Dotimes_\preAnaRing{A} -\colon \derived{\preAnaRing{A}}\to \derived{\preAnaRing{B}}.$$
 	\end{enumerate}
 \end{proposition}
-
-
-\subsection{The analytic ring $\Z_\blacksquare$ \& solid modules}
-
-
-% TODO: Move these to the proper place
-\newcommand{\continuous}[2]{{C(#1, #2)}}
-\newcommand{\continuousZero}[2]{{C_0(#1, #2)}}
-\newcommand{\measures}[2]{{\mathcal{M}(#1, #2)}}
-\renewcommand{\d}{\,\mathrm{d}}
-\newcommand{\laurent}[2]{{#1(\!(#2)\!)}}
-\newcommand{\series}[2]{{#1[\![#2]\!]}}
-
-\begin{todo}
-	$\Z_\blacksquare$ is analytic: Lecture 6, proof of theorem 5.8
-	
-	$\free{\Z_\blacksquare}{S}$ is technically only defined for $S$ extremally disconnected
-	
-	what is the topology on $\measures{S}{M}$
-\end{todo}
-
-In this subsection we will prove that $\Z_\blacksquare$ is an analytic ring. On the way we will try to develop an intuition for $\Z_\blacksquare$-completeness. The (pre-)analytic ring $\Z_\blacksquare$ plays an essential role in much of the algebraic theory of condensed mathematics, so much so, that $\Z_\blacksquare$-complete abelian groups deserve a special name. To this end, make the following
-\begin{definition}
-	A condensed abelian group is called \emph{solid} if it is $\Z_\blacksquare$-complete.
-\end{definition}
-
-Let us now try to work towards an understanding of what \emph{being solid} means for a (condensed) abelian group. Recall that \emph{solidness} is characterized by existence of certain additive maps from the condensed abelian groups $\free{\Z_\blacksquare}{S}$ with $S$ extremally disconnected. It is thus a good idea to develop an understanding of these $\Z_\blacksquare$-free abelian groups. For this we will need the following
-\begin{definition}[The abelian group of continuous maps]
-	For any profinite set $S$ and any discrete abelian group $M$ denote by $\continuous{S}{M}$ the discrete topological abelian group given by pointwise addition.
-\end{definition}
-
-We can now prove a first result regarding the structure of $\Z_\blacksquare$-free abelian groups in
-\begin{lemma}[Finitely-free $\Z_\blacksquare$-complete modules as $\Z$-duals]
-	\label{lemma: finitely-free solid modules as Z-duals}
-	
-	For any profinite set $S$ there are natural isomorphisms
-		$$\free{\Z_\blacksquare}{S} \cong \associated{\intHom_\Ab(\continuous S \Z, \Z)}\cong \intHom_\condensedAb(\associated{\continuous{S}{\Z}}, \associated{\Z})$$
-	of condensed abelian groups.
-\end{lemma}
 \begin{proof}
-	Write $S\cong \limit_i S_i$ where each $S_i$ is finite and discrete. Then $\continuous{S_i}{\Z}\cong \bigoplus_{S_i} \Z$ is free of finite rank and hence the is a natural isomorphism
-	$$\free {\Z} {S_i}\cong \intHom_\Ab(\continuous{S_i}{\Z}, \Z).$$
-	As $\free{\Z_\blacksquare}{S} \ldef \limit_i \free{\associated{\Z}}{S_i}$, we in particular obtain
-	$$\free{\Z_\blacksquare}{S}\cong \limit_i \associated{\intHom_\Ab(\continuous{S_i}{\Z}, \Z)}\cong \associated{\intHom_\Ab(\continuous{S}{\Z}, \Z)}.$$
-	This shows the first isomorphism. As both $\continuous S \Z$ and $\Z$ are discrete, additive maps $\continuous S \Z\to \Z$ as abelian groups and as topological abelian groups agree, so the second isomorphism follows as well.
-\end{proof}
-
-Thus these $\Z_\blacksquare$-free modules are $\Z$-duals of abelian groups of continuous maps. Identifying Borel-subsets $U$ of a profinite set $S$ with their indicator functions $1_U\colon S\to \Z$ we observe the following
-\begin{lemma}[Finitely-free $\Z_\blacksquare$-modules as spaces of measures]
-	For any profinite set $S$ there is a natural isomorphism of abelian groups
-		$$\intHom_\Ab(\continuous S \Z, \Z) \cong \measures S \Z$$
-	between the dual of $\continuous S \Z$ and the integer-valued measures on $S$. In particular
-		$$\free{\Z_\blacksquare}{S} \cong \associated{\measures S \Z}$$
-	is the condensed set associated to the space of integer-valued measures on $S$ by lemma \ref{lemma: finitely-free solid modules as Z-duals}.
-\end{lemma}
-\begin{proof}
-	As stated above, this follows from identifying Borel-subsets $U$ of $S$ with their indicator functions $1_U$. More precisely map an $f\colon \continuous S \Z \to \Z$ to the measure $\mu_f\colon U\mapsto f(1_U)$ and map every measure $\mu$ to the additive function $f_\mu$ such that $1_U\mapsto \mu(U)$ for every Borel-subset $U$ of $S$. Clearly $\mu_{-}$ and $f_{-}$ are additive. Furthermore they satisfy
-	$$\mu_{f_\mu} = \mu\text{ and }f_{\mu_f}=f$$
-	so are inverse of each other.
-\end{proof}
-
-With this interpretation of $\Z_\blacksquare$-free abelian groups at hand, we can try to understand solidness. For this consider
-\begin{remark}[Interpreting $\Z_\blacksquare$-completeness]
-	Suppose that the discrete $\Z$-module $\associated{A}$ is $\Z_\blacksquare$-complete. If $f\colon S\to A$ is a map from a profinite set, then we obtain by completeness a commuting triangle
-	$$\begin{tikzcd}[column sep=1pt]
-		S\ar[rr, "f"]\ar[dr] &&A\\
-		&\measures{S}{\Z}\ar[ur, "\hat f", dotted, swap]
-	\end{tikzcd}$$
-	Now if $\mu\in \measures S \Z$ is any measure, then we can define $\int f\d \mu\ldef \hat f(f_\mu)$.
-	
-	Consider the profinite set $\hat \N=\N\cup\{\infty\}$ obtained by means of the one-point-compactification of $\N$. Then a continuous map $f\colon \hat \N\to A$ corresponds precisely to a convergent sequence $(a_n)_{n\in \N}$ in $A$ with limit $a_\infty = f(\infty)$. Denoting by $\continuousZero{\N}{\Z}$ the null-sequences on $\N$, we obtain a decomposition $\continuous {\hat \N} \Z \cong \continuousZero {\N} \Z\oplus \Z$ by mapping $f\mapsto (f\vert_\N-f(\infty), \infty)$. Similarly we obtain a decomposition $\measures{\hat\N}{\Z} \cong \measures{\N}{\Z}\oplus \Z$ of measures, by means of $\mu\mapsto (\mu\vert_\N, \mu(\infty))$. 
-	
-	\begin{todo}
-		Do more of this interpretation.
-	\end{todo}
-	
-\end{remark}
-
-A rather important result on the structure of $\continuous S \Z$, due to Nöbling in \cite{noebling} based on results of Specker in \cite{specker}, is given in
-\begin{todo}
-	% TODO
-	get references
-\end{todo}
-\begin{theorem}[Specker's theorem]
-	\label{theorem: speckers theorem}
-	
-	For any profinite set $S$, the discrete abelian group $\continuous{S}{\Z}$ of continuous integer valued functions on $S$ is free with rank at most $2^{\vert S\vert}$.
-	
-	In particular there is some set $I$ with $\vert I\vert\le 2^{\vert S\vert}$ and an isomorphism of condensed $\Z$-modules
-	$$\free{\Z_\blacksquare}{S} \cong \prod_I \associated{\Z}.$$
-\end{theorem}
-\begin{proof}
-	\begin{todo}
-		% TODO
-		why can we pick such an injection
-	\end{todo}
-	Pick an injection $S\to \prod_\lambda \{0, 1\}$ onto a closed subset, where $\lambda$ is suitably large and assumed an ordinal. In particular the elements $\mu \in \lambda$ correspond to ordinals $\mu < \lambda$. For such a $\mu < \lambda$ consider the idempotent $e_\mu \in \continuous S \Z$ given by $S\to\prod_\lambda \{0, 1\}\to \{0, 1\}\subseteq \Z$ induced by the projection onto the $\mu$-th factor. For $r\in \N_0$, order the products $e_{\mu_1}\cdot (\cdots) \cdot e_{\mu_r}$ with $\mu_1 > \dots > \mu_r$ lexicographically. Denote by $E$ the set of such products that cannot be written as a linear combination of smaller such products. We claim that $E$ is a basis of $\continuous{S}{\Z}$. We will proceed by induction on the ordinal $\lambda$. Denote by $\tilde S$ the image of $S$ and for any $\mu <\lambda$ denote by $\tilde S_\mu$ the image of $S$ in $\prod_{\mu'<\mu} \{0, 1\}$ after projecting from $\prod_\lambda \{0, 1\}$. 
-	
-	If $\lambda = 0$ then $S=\{\ast\}$ and the claim is trivial.
-	
-	If $\lambda$ is a limit ordinal, \ie $\lambda = \bigcup_{\mu < \lambda} \mu$, then $\tilde S \cong \colimit_{\mu < \lambda} \tilde S_\mu$ is the union of the $\tilde S_\mu$. Denoting by $E_\mu$ the analogous subsets of $\continuous{\tilde S_\mu}{\Z}$ -- which are bases by induction, we observe that $E \cong \colimit_{\mu < \lambda} E_\mu$ is a basis for $\continuous{\tilde S}{\Z}$.
-	\begin{todo}
-		% TODO
-		This is way to wishy washy
-	\end{todo}
-	
-	Finally assume that $\lambda = \rho + 1$ is a successor ordinal. Then the above map identifies with the map $S \hookrightarrow \tilde S_\rho \times \{0, 1\}$. Denote by $\tilde S_0$ and $\tilde S_1$ the intersections $\tilde S\cap (\tilde S_\rho \times \{0\})$ and $\tilde S\cap (\tilde S_\rho \times \{1\})$ respectively. As intersections of closed subsets, these are closed. Furthermore we have $\tilde S = \tilde S_0 \cup \tilde S_1$. Denote by $\tilde S'$ the intersection of the images of $\tilde S_0$ and $\tilde S_1$ under the projection $\tilde S_\rho\times\{0, 1\}\to \tilde S_\rho$. We thus have the short exact sequence
-		$$0\to \continuous{\tilde S_\rho}\Z\to \continuous {\tilde S} \Z \to \continuous{\tilde S'}{\Z}\to 0$$
-	where the left morphism maps $f\colon \tilde S_\rho\to\Z$ to the continuous function $(s, b)\mapsto f(s)$, and the right morphism maps $g\colon \tilde S\to \Z$ to the difference of restrictions $s\mapsto f(s,0) - f(s, 1)$.
-	\begin{todo}
-		% TODO:
-		finish argument
-	\end{todo}
-	
-	For the second claim follows by choosing an isomorphism $\continuous{S}{\Z}\cong \bigoplus_I \Z$ of abelian groups. Then
-	$$\free{\Z_\blacksquare}S \cong \associated{\intHom_\Ab(\continuous{S}{\Z}, \Z)} \cong \associated{\intHom_\Ab(\bigoplus\nolimits_I \Z, \Z)}=\prod_I \associated{\Z}.$$
-	
-	\begin{todo}
-		% TODO
-		Finish this
-	\end{todo}
-\end{proof}
-
-We are now well-equipped to prove that $\Z_\blacksquare$ is indeed analytic. This is the content of
-\begin{theorem}[Analyticity of $\Z_\blacksquare$]
-	\label{theorem: analyticity of Zblack}
-	
-	The pre-analytic ring $\Z_\blacksquare$ is analytic.
-\end{theorem}
-\begin{proof}
-	Due to Specker's theorem \ref{theorem: speckers theorem} any finitely $\Z_\blacksquare$-free module $\free{\Z_\blacksquare}T$ for some extremally disconnected $T$ is of the form $\prod_I \associated{\Z}$ for some set $I$. Instead of considering a complex $C^\bullet = (\dots \to C^{-1} \to C^0 \to 0)$ where each $C^i$ is a $\Z_\blacksquare$-free modules, allow more generally that each $C^i$ is a direct sums of products of the form $\prod_I \associated{\Z}$ for various sets $I$.
-	
-	We will show that for each extremally disconnected set $S$ the induced morphism
-		$$\eRHom_{\associated{\Z}}(\free{\Z_\blacksquare}{S}, C^\bullet)\to \eRHom_{\associated{\Z}}(\free{\Z}{S}, C^\bullet)$$
-	is an isomorphism, implying analyticity.
-	
-	Again by Specker's theorem \ref{theorem: speckers theorem} there is some set $I$ such that $\continuous S \Z \cong \bigoplus_I \Z$. An immediate consequence was that $\free{\Z_\blacksquare}{S}$ is the condensed abelian group associated to the space of measures $\intHom_\Ab(\continuous{S}{\Z}, \Z)\cong \measures{S}{\Z}$. Consider analogously $\measures{S}{\R} \cong \intHom_\Ab(\continuous{S}{\Z}, \R)$ and $\measures{S}{\R/\Z} \cong \intHom_\Ab(\continuous{S}{\Z}, \R/\Z)$, the spaces of $\R$-valued and $\R/\Z$-valued measures on $S$ respectively. Akin to $\measures S \Z \cong \prod_I \Z$ we then have $\measures S \R \cong \prod_I \R$ and $\measures{S}{\R/\Z}\cong \prod_I \R/\Z$. Now $\continuous{S}{\Z}\cong\bigoplus_I \Z$ is free, hence projective, so the image
-		$$0\to \measures S \Z \to \measures{S}{\R} \to \measures S {\R/\Z}\to 0$$
-	of $0\to \Z\to\R\to \R/\Z\to 0$ under $\intHom_\Ab(\continuous{S}{\Z}, -)$ is exact.
-	
-	\begin{todo}
-		% TODO
-		finish this
-	\end{todo}
-\end{proof}
-
-
-\begin{proposition}
-	Let $M=\prod_I \associated{\Z}$ and $N=\prod_J \associated{\Z}$, then
-		$$M\Dotimes_{\Z_\blacksquare} N = \prod_{I\times J} \associated{\Z}.$$
-\end{proposition}
-\begin{proof}
-	\begin{todo}
-		% TODO
-		proposition 6.3
-	\end{todo}
-\end{proof}
-
-\begin{example}
-	\begin{itemize}
-		\item $\Z_p \Dotimes_{\Z_\blacksquare} \R \cong 0$
-		\item $\Z_p \Dotimes_{\Z_\blacksquare} \Z_\ell \cong 0$
-		\item $\Z_p \Dotimes_{\Z_\blacksquare} \Z_p \cong \Z_p$
-		\item $\Z_p \Dotimes_{\Z_\blacksquare} \series{\Z}{T} \cong \series{\Z_p}{T}$
-		\item $\series{Z}{U} \Dotimes_{\Z_\blacksquare} \series{\Z}{T} \cong \series{\Z}{U, T}$
-	\end{itemize}
-\end{example}
-
-
-\newpage
-\subsection{The analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$}
-
-Let us now introduce the two classes of analytic rings, that we will need in this thesis. Recall that for a finitely generated $\Z$-algebra $A$ and for some morphism $R\to A$ of finitely generated $\Z$-algebras we introduced the pre-analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$. We will need to generalize their construction to the non-finitely generated case. The general pre-analytic ring $A_\blacksquare$ is introduced in
-\begin{definition}[The pre-analytic ring $A_\blacksquare$]
-	\label{definition: absolute pre-analytic ring non fg}
-	% TODO: Should distinguish the fg case notationally. This is a bit unclean. Maybe _{\text{fin}, \blacksquare}
-	
-	Let $A$ be a discrete $\Z$-algebra. Define a pre-analytic ring $A_\blacksquare$ with underlying ring $A$, free completion given by the assignment $S\mapsto \colimit_{A'\subseteq A} \free{A'_\blacksquare} S$, where the colimit runs over all finitely generated subalgebras $A'$ of $A$, and natural maps $S\to \free {A_\blacksquare} S$ given as follows: Suppose $S=\limit_{i\in I} S_i$ where all $S_i$ are finite and discrete, so by definition
-	$$\free{A_\blacksquare} S = \colimit_{A'\subseteq A} \free{A'_\blacksquare}{S_i}=\colimit_{A'\subseteq A} \limit_{i\in I} \free{A'}{S_i}.$$
-	Observe that there is a natural (in both $i\in I$ and $A'\subseteq A$) inclusion $S_i\to \free {A'}{S_i}$. This map of diagrams then extends to a map
-	$$S \cong \colimit_{A'\subseteq A} S = \colimit_{A'\subseteq A} \limit_{i\in I} S_i \to \colimit_{A'\subseteq A} \limit_{i\in I} \free{A'}{S_i} = \free{A_\blacksquare} S,$$
-	by functoriality of $\colimit$ and $\limit$, giving the desired natural morphism $S\to \free{A_\blacksquare} S$.
-	% TODO: Once I is chosen functorially in S this makes everything natural
-\end{definition}
-
-\begin{remark}
-	Suppose that in the setting of definition \ref{definition: absolute pre-analytic ring non fg} the $\Z$-algebra $A$ is a finitely generated. Then clearly $A'\ldef A$ is cofinal in the partially ordered indexing set of the colimit, ensuring that the natural map
-		$$\free{A_\blacksquare^{\text{old}}} S \cong \colimit_{A' = A} \free{A'_\blacksquare} S \to \colimit_{A'\subseteq A} \free{A'_\blacksquare} S \rdef \free{A_\blacksquare} S$$
-	is an isomorphism, recovering the definition of the finitely generated case.
-\end{remark}
-
-Using \ref{definition: absolute pre-analytic ring non fg} we can now construct the relative version. This is
-\begin{definition}[The pre-analytic ring $(A, R)_\blacksquare$]
-	\label{definition: relative pre-analytic ring non fg}
-	
-	\begin{todo}
-		% TODO
-		Is this the correct definition in the non fg case?
-	\end{todo}
-	
-	Let $\phi\colon R\to A$ be a morphism of $\Z$-algebras. Define a pre-analytic ring $(A, R)_\blacksquare$ with underlying ring $A$, free-completion
-		$$S\mapsto \scalarExtension{\phi}\free{R_\blacksquare}S\ldef A\otimes_R  \free{R_\blacksquare} S$$
-	and natural maps $S\to \free{(A, R)_\blacksquare} S$ induced by the maps $S\to \free{R_\blacksquare} S$.
-\end{definition}
-
-\begin{lemma}[Partial analyticity of $(A, R)_\blacksquare$]
-	\label{lemma: partial analyticity of (A, R)black}
-	
-	Let $\phi\colon R\to A$ be a morphism of $\Z$-algebras. If $R_\blacksquare$ is analytic, so is $(A, R)_\blacksquare$.
-\end{lemma}
-\begin{proof}
-	\begin{todo}
-		% TODO
-	\end{todo}
-	Let $S$ be any extremally disconnected set and $C^\bullet$ a complex of $(A, R)_\blacksquare$-free modules, concentrated in non-positive degrees. Then formally
-		$$\eRHom_{\associated{A}}(\free{(A,R)_\blacksquare}{S}, C^\bullet)\cong \eRHom_{\associated{A}}(\scalarExtension{\phi}\free{R_\blacksquare}{S}, C^\bullet)\cong \eRHom_{\associated{R}}(\free{R_\blacksquare}{S}, \scalarRestriction{\phi}C^\bullet)$$
-	by adjointness of $\scalarExtension{\phi}$ and $\scalarRestriction{\phi}$.
-	
-	We observe that $\scalarRestriction{\phi}C^\bullet$ is $R_\blacksquare$-complete.
-	\begin{todo}
-		% TODO: Show this
-		For this write $C^i = \bigoplus_{j\in J_i} \free{(A, R)_\blacksquare}{S_{i,j}}$ for sets $J_i$ and $S_{i, j}$ extremally disconnected. We thus have
-		$$C^\bullet = \bigoplus_{j\in J_i} \scalarExtension{\phi}\free{R_\blacksquare}{S_{i, j}} \cong \scalarExtension{\phi}\bigoplus_{j\in J_i} \free{R_\blacksquare}{S_{i, j}}$$
-		since $\scalarExtension{\phi}$ -- as a left adjoint -- commutes with arbitrary direct sums. Now each $\bigoplus$
-	\end{todo}
-	
-	As $R$-modules we have $A\Dotimes_{R_\blacksquare} \free{R_\blacksquare}S \cong \free{(A, R)_\blacksquare}S$. Hence
-	\begin{align*}
-		\eRHom_{\associated{A}}(\free{(A, R)_\blacksquare}S, C^\bullet) &=\eRHom_{\associated{R}}(\scalarRestriction{\phi}...)
-	\end{align*}
-		
-\end{proof}
-
-\begin{corollary}[Analyticity of $(A, \Z)_\blacksquare$]
-	For every $\Z$-algebra $A$ the ring $(A,\Z)_\blacksquare$ is analytic.
-\end{corollary}
-\begin{shortproof}
-	Since $\Z_\blacksquare$ is analytic by \ref{theorem: analyticity of Zblack}, this is a direct consequence of lemma \ref{lemma: partial analyticity of (A, R)black}.
-\end{shortproof}
-
-\begin{proposition}[Analyticity]
-	\label{proposition: analyticity}
-	
-	For every $\Z$-algebra $A$, the ring $A_\blacksquare$ is analytic.
-\end{proposition}
-\begin{proof}
-	\begin{todo}
-		% TODO
-		check out https://arxiv.org/pdf/2105.12591, Prop.2.11, 3.15, 3.16, 3.17
-		
-		Steps:
-		1. show that $\Z[T_1, \dots, T_n]_\blacksquare$ is analytic
-		2. show that any fg A is analytic via a surjection $\Z[T_1,\dots, T_n]\twoheadrightarrow A$.
-		3. show that any A is analytic, ie that analyticity is stable under colimits of pre-analytic rings
-	\end{todo}
-\end{proof}
-
-\begin{corollary}
-	For every map $R\to A$ of $\Z$-algebras, the ring $(A, R)_\blacksquare$ is analytic.
-\end{corollary}
-\begin{shortproof}
-	This immediately follows from proposition \ref{proposition: analyticity} together with lemma \ref{lemma: partial analyticity of (A, R)black}.
-\end{shortproof}
-
-\begin{lemma}[Relative completeness]
-	\label{lemma: relative completeness}
-	
-	Let $\phi\colon R\to A$ be a morphism of $\Z$-algebras. 
-	\begin{enumerate}[(i)]
+	\begin{enumerate}
 		\item
-		Every $A_\blacksquare$-complete module is also $(A, R)_\blacksquare$-complete.
+		Consider the inclusions $i_\preAnaRing{A}\colon \mod{\preAnaRing{A}}\to\mod{\underlying{A}}$ and $i_\preAnaRing{B}\colon \mod{\preAnaRing{B}}\to\mod{\underlying{B}}$. By definition of maps of analytic rings, for any extremally disconnected $S$, the scalar restriction $\scalarRestriction{\phi}\pfree{B}{S}$ is $\preAnaRing{A}$-complete. As scalar restriction commutes with arbitrary colimits and $\mod{\preAnaRing{B}}$ is generated, under colimits, by such $\pfree{B}{S}$, we obtain that scalar restriction restricts to a functor $\mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Hence we obtain the commutative square
+		$$\begin{tikzcd}
+			\mod{\preAnaRing{B}} \ar[r, "\scalarRestriction{\phi}", swap]\ar[d, "i_\preAnaRing{B}"] &\mod{\preAnaRing{A}}\ar[d, "i_\preAnaRing{A}", swap]\\
+			\mod{\underlying{B}}\ar[r, "\scalarRestriction{\phi}"]&\mod{\underlying{A}}.
+		\end{tikzcd}$$
+		Observe that the inclusions $i_\preAnaRing{A}$ and $i_\preAnaRing{B}$ as well as the scalar restriction $\scalarRestriction{\phi}\colon \mod{\underlying{B}}\to \mod{\underlying{A}}$ admit left adjoints given by the completions $\preAnaRing{A}\otimes_\underlying{A} -$ and $\preAnaRing{B}\otimes_\underlying{B} -$ as well as scalar extension $\scalarExtension{\phi}\colon \mod{\underlying{A}}\to\mod{\underlying{B}}$. Define the functor
+			$$\completedScalarExtension{\phi}{\preAnaRing{B}}\colon \mod{\preAnaRing{A}}\to\mod{\preAnaRing{B}}$$
+		as the composition $M\mapsto \preAnaRing{B}\otimes_\underlying{B} (\scalarExtension{\phi} i_\preAnaRing{A}M)$. Observe that for any $\preAnaRing{A}$-complete module $M$ and any $\preAnaRing{B}$-complete module $N$ we have a natural isomorphism
+			$$\Hom(\completedScalarExtension{\phi}{\preAnaRing{B}}M, N) \cong \Hom(i_\preAnaRing{A}M, \scalarRestriction{\phi}i_\preAnaRing{B} N) = \Hom(i_\preAnaRing{A}M, i_\preAnaRing{A}\scalarRestriction{\phi} N) \cong \Hom(M, \scalarRestriction{\phi} N)$$
+		by adjointness, by commutativity of the above square and by full faithfulness of $i_\preAnaRing{A}$. In particular $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is the unique (up to unique isomorphism) left adjoint of $\scalarRestriction{\phi}\colon \mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Thus all functors in the above commutative square admit a left adjoint and the induced diagram
+		$$\begin{tikzcd}
+			\mod{\preAnaRing{B}} &\mod{\preAnaRing{A}}\ar[l, "\completedScalarExtension{\phi}{\preAnaRing{B}}", swap]\\
+			\mod{\underlying{B}}\ar[ur, Rightarrow, "\sim" {sloped, near start}]\ar[u, "{\preAnaRing{B}\otimes_\underlying{B} -}"] &\mod{\underlying{A}}\ar[l, "\scalarExtension{\phi}"]\ar[u, "{\preAnaRing{A}\otimes_\underlying{A} -}", swap].
+		\end{tikzcd}$$
+		of left adjoints must commute up to unique isomorphism as well, as the composition of two left adjoints is a left adjoint of the composition of the original functors. In particular
+			$$\completedScalarExtension{\phi}{\preAnaRing{B}}\pfree{A}{S} \cong \scalarExtension{\phi}(\preAnaRing{A}\otimes_\underlying{A} \ufree{A}{S})\cong \preAnaRing{B}\otimes_\underlying{B}\scalarExtension{\phi}\ufree{A}{S} \cong \preAnaRing{B}\otimes_\underlying{B} \ufree{B}{S} \cong \pfree{B}{S},$$
+		so $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is the unique colimit preserving extension of $\pfree{A}{S} \mapsto \pfree{B}{S}$ as claimed.
 		
-		\item
-		For every $(A, R)_\blacksquare$-complete $M$ the scalar restriction $\scalarRestriction{\phi} M$ is $R_\blacksquare$-complete.
+		\item 
+		Observe that $i_\preAnaRing{A}$ and $i_\preAnaRing{B}$ are exact, since $\mod{\preAnaRing{A}}$ and $\mod{\preAnaRing{B}}$ are abelian subcategories of $\mod{\underlying{A}}$ and $\mod{\underlying{B}}$ respectively. Furthermore $\scalarRestriction{\phi}$ admits both a left adjoint (scalar extension) and a right adjoint (scalar coextension) and hence is exact as well. Recall that for an analytic ring, a complex in the derived category if complete if and only if all of its cohomology groups are complete. Thus if $C^\bullet\in\derived{\preAnaRing{B}}$ then for each $n\in \Z$ the module $H^nC^\bullet$ is $\preAnaRing{B}$-complete. But as $\scalarRestriction{\phi}$ is exact we obtain that $H^n\scalarRestriction{\phi}C^\bullet = \scalarRestriction{\phi}H^nC^\bullet$ is $\preAnaRing{A}$-complete by the first part and hence $\scalarRestriction{\phi}C^\bullet \in \derived{\preAnaRing{A}}$, that is $\scalarRestriction{\phi}$ restricts to a functor $\derived{\preAnaRing{B}}\to\derived{\preAnaRing{A}}$.
+		
+		\begin{todo}
+			% TODO
+		\end{todo}
 	\end{enumerate}
-\end{lemma}
-\begin{proof}
-	\begin{todo}
-		% TODO
-	\end{todo}
 \end{proof}
-
-\begin{corollary}[Some maps of analytic rings]
-	\begin{todo}
-		% TODO
-		Looks a bit ugly.
-	\end{todo}
-	Let $\phi\colon R\to A$ be a morphism of $\Z$-algebras. Then the morphisms of underlying rings $\phi\colon R\to A$ and $\id_A\colon A\to A$ are maps of analytic rings $R_\blacksquare\to (A, R)_\blacksquare$ and $(A,R)_\blacksquare \to A_\blacksquare$ respectively.
-\end{corollary}
-\begin{shortproof}
-	Clear.
-\end{shortproof}
-
-
-\newpage
-
-\begin{lemma}
-	Let $R$ be a ring. Consider the ring of Laurent series $A_\infty\ldef \laurent R {T^{-1}}$ with its $T^{-1}$-adic topology. Denote by $A\ldef R[T]$ the ring of polynomials. Then $A_\infty$ naturally is a condensed $A$-algebra and its underlying condensed $R$-module is $R_\blacksquare$-complete and $A_\infty$ is $(A, R)_\blacksquare$-complete.
-\end{lemma}
-
-\begin{lemma}
-	The object $A_\infty \in \derived{(A, R)_\blacksquare}$ is compact (in the general sense of triangulated categories: $\Hom(A_\infty, -)$ commutes with all direct sums). Indeed the sequence
-		$$0\to A \otimes_R \series R U \xrightarrow{UT - 1} \series R U \otimes_R A \to A_\infty\to 0$$
-	is exact and the first two terms are compact projectives of $\mod{(A, R)_\blacksquare}$. Furthermore, $A_\infty$ is idempotent, by which we mean that there is an induced isomorphism
-		$$A_\infty\Dotimes_{(A, R)_\blacksquare} A_\infty \to A_\infty.$$
-\end{lemma}
-\begin{proof}
-	Observe that $A \otimes_R \series R U \cong \series A U = \series {R[T]} U$. 
-	
-	Denote by $P^\bullet$ the complex $0\to\series {R[T]} U \to \series {R[T]} U \to 0$ and by $\epsilon\colon P^\bullet \to A_\infty$ the induced quasi-isomorphism. Each term  of $P^\bullet$ is compact projective in $\mod{(A, R)_\blacksquare}$, so $P^\bullet$ is a projective resolution of $A_\infty$ and the natural map
-		$$\totalComplex(P^\bullet \otimes_{(A, R)_\blacksquare} P^\bullet) \overset{?}{=} P^\bullet \Dotimes_{(A,R)_\blacksquare} P^\bullet \to A_\infty\Dotimes_{(A,R)_\blacksquare} A_\infty$$
-	is an isomorphism.
-	
-	Then the natural map $P^\bullet\to A_\infty$ is a quasi-isomorphism As $A_\infty = \laurent R {T^{-1}} = $
-	$$\begin{tikzcd}
-		(\series {R[T]} U)^{\otimes 2} \ar[r, "\id\otimes l"]\ar[d, "l\otimes \id"] &(\series {R[T]} U)^{\otimes 2} \ar[d, "l\otimes \id"]\\
-		(\series {R[T]} U)^{\otimes 2}\ar[r, "\id\otimes l"] &(\series {R[T]} U)^{\otimes 2}
-	\end{tikzcd}$$
-\end{proof}
-
-\begin{lemma}
-	Denote the inclusion $A\subseteq A_\infty$ by $i$.
-	
-	Then scalar restriction $i^\ast$ is a fully faithful functor $\mod{\associated{A_\infty}}\to \mod{\associated{A}}$. In particular any condensed $A$-module admits at most one $A_\infty$-module structure.
-	
-	Furthermore a condensed $A$-module $M$ admits such an $A_\infty$-module structure if and only if $A_\infty \Dotimes_{(A, \Z)_\blacksquare} M \to M$ is an isomorphism.
-\end{lemma}
-
-\begin{lemma}
-	Let $C^\bullet \in \derived{\associated{A}}$ be any complex all of whose terms are direct sums of products of copies of $A$. Then
-		$$\RightD \eHom_{\associated{A}}(A_\infty, A) = 0.$$
-\end{lemma}
-
-\begin{lemma}
-	For any set $I$, the cokernel of the injective map
-		$$A\otimes_R \prod_I A \to \prod_I A$$
-	is an $A_\infty$-module.
-\end{lemma}
-\begin{proof}
-	Observe that the image of $A\otimes_R \prod_I A$ is generated by families $(a\cdot r_i)_{i\in I}$ with $a\in A$ and $r_i\in R$. Consider the map
-		$$\laurent{R}{T^{-1}}\otimes_{\series R {T^{-1}}} \prod_I \series{R}{T^{-1}} \to \prod_I \laurent{R}{T^{-1}}.$$
-	Its image is generated by families of the form $()$
-\end{proof}
-
-\begin{todo}
-	Specker's theorem!
-\end{todo}
-
-\begin{lemma}
-	The pre-analytic ring $\Z[T]_\blacksquare$ is analytic.
-\end{lemma}
-\begin{proof}
-	Let $C^\bullet$ be a connective complex of condensed $\Z$-modules all of whose terms are sums of products of copies of $A=\Z[T]$. As $C^\bullet\in\derived{(A,\Z)_\blacksquare}$ we already know that
-		$$\eRHom_{\associated{A}}(\free A S, C^\bullet)\cong \eRHom_{\associated{A}}(\free{(A, \Z)_\blacksquare}{S}, C^\bullet).$$
-	Now by Specker's theorem, there is some set $I$ such that $\free {\Z_\blacksquare}{S}\cong \prod_I \Z$, so $\free {(A, \Z)_\blacksquare}{S}\cong A\otimes_\Z \prod_I \Z$ and $\free{A_\blacksquare}{S}=\prod_I A$.
-\end{proof}
-
-

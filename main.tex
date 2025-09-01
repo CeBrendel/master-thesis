@@ -250,6 +250,12 @@
 		\begin{itemize}
 			\item
 			make clear which proofs are mine
+			
+			\item
+			adjunctions extend to the derived category, even on enriched or internal Homs. See eg \url{https://stacks.math.columbia.edu/tag/0FNC}
+			
+			\item 
+			For rings $A$, $R$, we have that $\Dotimes_{(A,R)_\blacksquare}$ is the left derived functor of $\otimes_{(A,R)_\blacksquare}$
 		\end{itemize}
 	\end{todo}
 
@@ -267,14 +273,22 @@
 	\label{setion rings, modules and condensed algebra}
 		
 	Having now introduced condensed sets -- the foundational object of condensed mathematics -- we can start to build algebra on top of them. For this we will first discuss the general theory of abelian sheaves, sheaves of rings and sheaves of modules over such a ring in \ref{subsection: abelian sheaves}, \ref{subsection: rings and modules}. Then afterwards we will start to build the theory of condensed algebra in \ref{subsection: condensed algebra}.
+	\begin{todo}
+		% TODO
+		Mention that the general theory is just for essentially small sites!
+		
+		Just mention that all problems that arise from a site being not essentially small care void once one has a suitable subcategory with sheafification defined on it.
+	\end{todo}
 	\include{rings_and_modules.tex}
 	\include{condensed_algebra.tex}
-
-	\newpage
-	\include{schemes_and_duality.tex}
 	
 	\newpage
 	\include{analytic_rings.tex}
+	\include{machinery_of_analytic_rings_and_completeness.tex}
+	\include{solid_modules.tex}
+	
+	\newpage
+	\include{schemes_and_duality.tex}
 	
 	\newpage
 	\include{duality.tex}
@@ -293,9 +307,6 @@
 	
 	\newpage
 	\include{general_topology.tex}
-	
-	\newpage
-	\include{machinery_of_analytic_rings_and_completeness.tex}
 	
 	% BIBLIOGRAPHY
 	\bibliographystyle{plain}

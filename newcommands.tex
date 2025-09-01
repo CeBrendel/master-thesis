@@ -55,6 +55,7 @@
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\shortisorightarrow}{\stackrel{\sim\;\;}{\smash{\to}\rule{0pt}{0.2ex}}}
 \newcommand{\isorightarrow}{\stackrel{\sim\;\;\;\;\;}{\smash{\longrightarrow}\rule{0pt}{0.2ex}}}
+\newcommand{\isoleftarrow}{\stackrel{\;\;\;\;\;\sim}{\smash{\longleftarrow}\rule{0pt}{0.2ex}}}
 
 % CATEGORY SCHEMAS
 \newcommand{\op}{{\mathrm{op}}}
@@ -89,9 +90,10 @@
 
 % LIMITS & COLIMITS
 \newcommand{\ConstantFunctor}[1]{{{\mathbf 1}_{#1}}}
-\newcommand{\limit}{\varprojlim }
-\newcommand{\colimit}{\varinjlim }
-\newcommand{\homotopyLimit}{{\mathrm{h}\!\limit}}
+\newcommand{\limit}{\varprojlim}
+\newcommand{\colimit}{\varinjlim}
+\newcommand{\homotopyLimit}{\mathrm{h}\!\limit}
+%\DeclareMathOperator{\homotopyLimit}{definition}
 \newcommand{\homotopyColimit}{{\mathrm{h}\!\colimit}}
 
 \DeclareMathOperator{\equalizer}{Eq}
@@ -198,6 +200,7 @@
 \newcommand{\pPresentableMod}[1]{{\categoryname{Pres}(\preAnaRing{#1})}}
 \newcommand{\completeMod}[1]{{\categoryname{Comp}(#1)}}
 \newcommand{\pCompleteMod}[1]{{\categoryname{Comp}(\preAnaRing{#1})}}
+\newcommand{\completedScalarExtension}[2]{{#1_{!, #2}}}
 
 
 % DERIVED ALGEBRA
@@ -238,6 +241,7 @@
 \newcommand{\simpliciallyEnrichedCategories}{{\categoryOfCategories_\simplicialSets}}
 \newcommand{\homotopyCoherentNerve}[1]{{\nerveSymbol_\mathrm{hcoh}(#1)}}
 
+\newcommand{\sTruncation}[1]{{\sigma_{#1}}}
 \newcommand{\cTruncation}[1]{{\tau_{#1}}}
 \newcommand{\homotopyCategoryOfComplexes}[1]{{K(#1)}}
 

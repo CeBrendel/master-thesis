@@ -12,15 +12,10 @@ We can now start to investigate how condensed sets synergize with algebraic stru
 \end{definition}
 
 \begin{definition}[Discrete objects]
-	If $X$ is a group/ring/\dots, then $X$ viewed as a discrete space is naturally a topological group/ring/\dots. Thus the associated condensed set $\associated{X}$ to this discrete space is naturally a condensed group/ring/\dots. 
+	If $X$ is a group/ring/\dots, then $X$ viewed as a discrete space is naturally a topological group/ring/\dots. Thus the associated condensed set $\associated{X}$ to this discrete space is naturally a condensed group/ring/\dots. If no confusion is possible we will simply write $X$ for its condensed analogue $\associated{X}$.
 	
 	Any condensed group/ring/\dots isomorphic to such a condensed object will be called \emph{discrete}.
 \end{definition}
-
-\begin{todo}
-	% TODO
-	discrete objects!
-\end{todo}
 
 Consider the following
 \begin{remark}[Condensed rings and modules]
@@ -71,6 +66,7 @@ We thus obtain from general theory, for example the following
 	for any condensed $A$-module $M$.
 \end{remark}
 
+A useful result that allows us to understand many internal $\Hom$s of condensed abelian group is given in
 \begin{lemma}[Internal $\Hom$ -- but explicit]
 	\label{lemma: internal hom -- but explicit}
 	
@@ -80,18 +76,17 @@ We thus obtain from general theory, for example the following
 		$$\intHom_{\associated{\Z}}(\associated{A}, \associated{B}) \cong \associated{\intHom_\Z(A, B)}$$
 	of condensed abelian groups.
 \end{lemma}
-\begin{proof}
-	\begin{todo}
-		% TODO
-		Proposition 4.2
-		
-		I think I just want to reference this
-	\end{todo}
-\end{proof}
+\begin{shortproof}
+	This is \cite[Prop. 4.2]{condenseddotpdf}.	
+\end{shortproof}
 
 \begin{remark}[Internal $\Hom$s of locally compact Hausdorff abelian groups]
 	Recall that a topological space $X$ is called \emph{locally compact} if any point $x\in X$ has a basis of compact Hausdorff neighborhoods. If $A$ and $B$ are locally compact and Hausdorff topological abelian groups, the requirements of lemma \ref{lemma: internal hom -- but explicit} are satisfied, as any locally compact space is compactly generated. This is in particular the case if $A$ and $B$ are discrete, as any discrete space is locally compact and Hausdorff.
 \end{remark}
+
+\begin{notation}[Simplifying notation]
+	Akin to writing $T$ for the the condensed set $\associated{T}$ associated to some topological space or topological abelian group, due to lemma \ref{lemma: internal hom -- but explicit} we are justified in simply writing $\intHom_\Z(A, B)$ instead of $\intHom_{\associated{\Z}}(\associated{A}, \associated{B})$ or $\associated{\intHom_\Z(A, B)}$ when no confusion is possible.
+\end{notation}
 
 \begin{lemma}[Change of rings]
 	\label{lemma: change of rings 2}
@@ -177,6 +172,8 @@ We thus obtain from general theory, for example the following
 	$\Z[-]$ is monoidal
 	
 	$\Z[T]$ is flat, ie $\Z[T] \otimes -$ exact, ie enough flat objects -> derived tensor product
+	
+	no non zero injectives! In particular there really is a difference when looking only at small sheaves!
 \end{todo}
 
 \newpage

@@ -288,6 +288,10 @@ We can generalize this construction to any $\kappa$-condensed set.
 	This shows the claimed adjunction. One easily checks that $\eta$ is the unit and $\epsilon$ is the counit. Now indeed for any $X$ we have $\epsilon_X\colon \topologizedUnderlying{\associated{X}}\to X$ which agrees with the counit $X^\boundedkificationsymbol{\kappa}\to X$. In particular it is always epic (even more it is always a bimorphism) and even an isomorphism if $X$ is $\kappa$-compactly generated, proving the claimed faithfulness and full faithfulness respectively.
 \end{proof}
 
+\begin{notation}[Simplifying notation]
+	Let $X$ be a $\kappa$-compactly generated space. As a consequence of proposition \ref{proposition: adjointness and faithfulness} we will, if no confusion is possible, simply write $X$ for the associated $\kappa$-condensed set $\associated{X}$.
+\end{notation}
+
 Through trying to understand how topological spaces map to condensed sets, we have now seen three important (types of) classes of spaces. The classes of ($\kappa$-small) compact Hausdorff spaces, profinite sets and extremally disconnected sets -- each class being more restrictive then the last. In proposition \ref{proposition: equivalent characterizations of compact generation} we have shown that each of theses classes leads to the same notion of topology under generation. Similarly we will now see that the site of $\kappa$-small profinite sets is only one of several different sites that can be used to define $\kappa$-condensed sets. More precisely, the site $\boundedProFiniteSets{\kappa}$ in definition \ref{definition: the topos of kappa-condensed sets} can be replaced by either the site $\boundedCHaus{\kappa}$ of compact Hausdorff spaces or by the site $\boundedExtremallyDisconnectedSets{\kappa}$ of extremely disconnected set, where in both cases all spaces are $\kappa$-small and covers are given again by finite, jointly surjective families of maps. These equivalences are the content of the following
 \begin{proposition}[Independence to the defining site]
 	\label{proposition: independence to the defining site}
@@ -547,6 +551,8 @@ This adjunction now gives rise to several correspondences of certain sub-classes
 
 We can now state these correspondences in
 \begin{theorem}[Some correspondences]
+	\label{theorem: some correspondences}
+	
 	Under the adjunction from lemma \ref{lemma: T1-spaces and quascompact points} we obtain the following statements:
 	\begin{enumerate}[(i)]
 		\item
@@ -564,6 +570,10 @@ We can now state these correspondences in
 		On the one hand: Maybe not very interesting, so just reference. On the other hand: One of the main theorems ...
 	\end{todo}
 \end{proof}
+
+\begin{notation}[Simplifying notation]
+	Let $X$ be CGWH space. Due to theorem \ref{theorem: some correspondences} we are thus justified in simply writing $X$ for the associated condensed set $\associated{X}$, if no confusion is possible.
+\end{notation}
 
 Let us now consider some categorical properties of the category $\condensedSets$ of condensed sets. As a first exposition, let us show that it admits all small limits. This is
 \begin{remark}[$\condensedSets$ is complete]
@@ -629,14 +639,9 @@ Indeed the category $\condensedSets$ behaves extremely well. This is the content
 \end{proof}
 
 
-
-
-
-\begin{todo}
-	% TODO:
-	Sheafification?
-\end{todo}
 \begin{lemma}[Sheafification of small presheaves]
+	\label{lemma: sheafification of small presheaves}
+	
 	A presheaf $T\colon \extremallyDisconnectedSets^\op\to \Set$ is called \emph{small} if there is some $\kappa$ such that the natural $(T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\to T$ is an isomorphism. Denote by $\smallPresheaves{\extremallyDisconnectedSets}{\Set}$ the full subcategory of $\Presheaves{\extremallyDisconnectedSets}{\Set}$ of small presheaves.
 	
 	The forgetful functor $\condensedSets \to \smallPresheaves{\extremallyDisconnectedSets}{\Set}$ admits a left adjoint $\sheafification{-}\colon$, called \emph{sheafification}
