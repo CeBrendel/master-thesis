@@ -20,23 +20,22 @@
 		\end{tikzcd}
 	\end{center}
 	of condensed sets commutes.
+	
+	Denote the category of pre-analytic rings by $\preAnalyticRings$.
 \end{definition}
 
 \begin{example}
+	\label{example: examples for pre-analytic rings}
 	We have the following list of examples of pre-analytic rings:
 	\begin{itemize}
 		\item 
-		For any condensed ring $A$ the pre-analytic ring with underlying ring $A$, free completion $\free{A}{-}$ and natural map $S\to \free{A}{S}$ given by adjointness.
+		Any condensed ring $A$ naturally admits the structure of a pre-analytic with underlying ring $A$, free completion $\free{A}{-}$ and natural map $S\to \free{A}{S}$ given by adjointness. This pre-analytic ring will be denoted by $A$ as well. We obtain a faithful embedding of condensed rings into $\preAnalyticRings$.
 		
 		\item
 		The pre-analytic ring $\Z_\blacksquare$ with underlying ring $\Z$ and free completion $S=\limit_i S_i\mapsto \free{\Z_\blacksquare}{S}\ldef \limit_i \free{\Z}{S_i}$ along with the natural map $S\to \free{\Z_\blacksquare}{S}$ induced by the cone $S_i\to \free{\Z}{S_i}$.
 		
 		\item
-		In general for any (finitely generated, discrete) $\Z$-algebra $A$ the pre-analytic ring $A_\blacksquare$ with underlying ring $A$ and free completion $S=\limit_i S_i \mapsto \limit_i \free A {S_i}$ along with the natural map $S\mapsto \free{A_\blacksquare}{S}$ induced by the cone $S_i\to \free{A}{S_i}$.
-		
-		\item
-		For any discrete ring $A$ the pre-analytic ring $(A, \Z)_\blacksquare$ with underlying ring $A$ and free completion $S\mapsto A\otimes_Z \free{\Z_\blacksquare}{S}$ and natural map $S\to A\otimes_\Z\free{\Z_\blacksquare}{S}$ induced by $S\to \free{\Z_\blacksquare}{S}$.
-		
+		More general we will define for any discrete $\Z$-algebra $A$ the pre-analytic ring $A_\blacksquare$ with underlying ring $A$ in subsection \ref{subsection: the analytic rings Ablack and (A,R)black}. For any $R$-algebra $A$ we will also define a relative version $(A, R)_\blacksquare$.
 	\end{itemize}
 \end{example}
 
@@ -90,7 +89,7 @@ We can now state the definition for an analytic ring. As mentioned before it rou
 \end{definition}
 
 \begin{remark}[Free completions are complete]
-	If $\preAnaRing{A}$ is analytic and $S$ is extremally disconnected, then $\pfree{A}{S}$ is indeed $\preAnaRing{A}$-complete! Indeed by analyticity we obtain an isomorphism of $\eRHom_\underlying{A}$s which then induces the desired isomorphism of $\Hom_\underlying{A}$s as $H^0 \circ \eRHom_\underlying{A} \cong \eHom_\underlying{A}$.
+	If $\preAnaRing{A}$ is analytic and $S$ is extremally disconnected, then $\pfree{A}{S}$ is indeed $\preAnaRing{A}$-complete: By analyticity we obtain an isomorphism of $\eRHom_\underlying{A}$s which then induces the desired isomorphism of $\Hom_\underlying{A}$s as $H^0 \circ \eRHom_\underlying{A} \cong \eHom_\underlying{A}$.
 \end{remark}
 
 
@@ -99,7 +98,7 @@ As per usual we need a good notion of map between analytic rings. Such a map sho
 \begin{definition}[Maps of analytic rings]
 	\label{definition: maps of analytic rings}
 	
-	Let $\preAnaRing A=(\underlying{A}, \pfree{A}{-}, \eta)$ and $\preAnaRing{B}=(\underlying{B}, \pfree{B}{-}, \eta')$ be pre-analytic rings. A \emph{map of analytic rings} $\preAnaRing{A}\to\preAnaRing B$ is a map of the underlying condensed rings $\phi\colon \underlying{A}\to \underlying{B}$ such that for each extremally disconnected $S$ the free module $\pfree B S$ considered as an $\underlying{A}$-module is $\preAnaRing{A}$-complete, \ie the scalar restriction $\scalarRestriction{\phi} \pfree B S$ is $\preAnaRing{A}$-complete.
+	Let $\preAnaRing A=(\underlying{A}, \pfree{A}{-}, \eta)$ and $\preAnaRing{B}=(\underlying{B}, \pfree{B}{-}, \eta')$ be analytic rings. A \emph{map of analytic rings} $\preAnaRing{A}\to\preAnaRing B$ is a map of the underlying condensed rings $\phi\colon \underlying{A}\to \underlying{B}$ such that for each extremally disconnected $S$ the free module $\pfree B S$ considered as an $\underlying{A}$-module is $\preAnaRing{A}$-complete, \ie the scalar restriction $\scalarRestriction{\phi} \pfree B S$ is $\preAnaRing{A}$-complete.
 \end{definition}
 
 The following remark shows how maps of analytic and pre-analytic rings relate.
@@ -109,7 +108,7 @@ The following remark shows how maps of analytic and pre-analytic rings relate.
 	This extra condition on $\preAnaRing{A}$ is called \emph{completeness} and essentially asserts that the unique map $\underlying{A}\to\pfree{A}{\ast}$ is an isomorphism. In the case the underlying $\underlying{A}$ is discrete this condition is automatic, see \cite[Rem. 7.15]{condenseddotpdf}.
 \end{remark}
 
-We can now state the main result of this section. The category of $\preAnaRing{A}$-complete modules is a well-behaved subcategory of $\mod{\preAnaRing{A}}$ and its derived category is extremely well behaved as well. For this consider
+We can now state the main result of this section: The category of $\preAnaRing{A}$-complete modules is an extremely well-behaved subcategory of $\mod{\preAnaRing{A}}$. For this consider
 \begin{theorem}[The category of complete $\preAnaRing{A}$-modules]
 	\label{theorem: properties of the category of complete modules} 
 	
@@ -153,43 +152,46 @@ As this proof is rather technical, we will devote to it subsection \ref{subsecti
 \end{notation}
 
 \begin{remark}[$\Dotimes_\preAnaRing{A}$ and $\otimes_\preAnaRing{A}$]
+	\label{remark: when is the tensor product the derived tensor product?}
+	
 	There is a notational subtlety: For a general analytic ring $\preAnaRing{A}$ the functor $\Dotimes_\preAnaRing{A}$ might not be the left derived functor of $\otimes_\preAnaRing{A}$!
 	
-	Clausen and Scholze state in \cite[Warning 7.6]{condenseddotpdf}, that this however holds true in any instance know to them. Furthermore they state that one might equivalently check that for any two extremally disconnected sets $S$ and $T$ the complex of $\underlying{A}$-modules $\pfree{A}{S\times T}\ldef \pfree{A}{\nerve{S^\bullet}}$ (obtained by simplicially resolving the non-extremally disconnected set $S\times T$ by extremally disconnecteds, \ie choosing a simplicial hypercover $S^\bullet$ of $S\times T$ of extremally disconnected sets $S^n$ and attach to it -- under the Dold-Kan correspondence a connective complex $\nerve{S^\bullet}$) is concentrated in degree $0$.
-		
-	\begin{todo}
-		% TODO
-		Argue why this holds for $A_\blacksquare$, $(A, R)_\blacksquare$.
-	\end{todo}
+	Clausen and Scholze state in \cite[Warning 7.6]{condenseddotpdf}, that this however holds true in any instance know to them. Furthermore they state that one might equivalently check that for any two extremally disconnected sets $S$ and $T$ the complex of $\underlying{A}$-modules $\pfree{A}{S\times T}\ldef \nerve{\pfree{A}{S_\bullet}}$ (obtained by simplicially resolving the non-extremally disconnected set $S\times T$ by extremally disconnecteds, \ie choosing a simplicial hypercover $S_\bullet$ of $S\times T$ of extremally disconnected sets $S_n$, giving a simplicial $\underlying{A}$-module $\pfree{A}{S_\bullet}$ and attaching to it by the Dold -- Kan correspondence a connective complex $\nerve{\pfree{A}{S^\bullet}}$) is concentrated in degree $0$.
 \end{remark}
 
 Now knowing, that complete modules give rise to extremally well behaved abelian categories, we should also investigate how one can transport complete modules along a map of analytic rings. This is the content of
-\begin{proposition}
-	Let $\phi\colon \preAnaRing{A}\to \preAnaRing{B}$ be a map of analytic rings.
+\begin{proposition}[Scalar restriction and extension of complete modules]
+	\label{proposition: scalar restriction and extension of complete modules}
 	
-	\begin{todo}
-		% TODO
-		Statement is ugly
-	\end{todo}
+	Let $\phi\colon \preAnaRing{A}\to \preAnaRing{B}$ be a map of analytic rings.
 	\begin{enumerate}
 		\item
-		Scalar restriction $\scalarRestriction{\phi}\colon \mod{\underlying{B}}\to\mod{\underlying{A}}$ restricts to a functor $\mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Scalar extension $\scalarExtension{\phi}\colon \mod{\underlying{A}}\to\mod{\underlying{B}}$ gives rise to a functor
-			$$\mod{\underlying{A}} \longxrightarrow{\scalarExtension{\phi}} \mod{\underlying{B}} \longxrightarrow{\preAnaRing{B}\otimes_{\underlying B} -} \mod{\preAnaRing{B}}$$
-		which factors over the $\preAnaRing{A}$-completion $\mod{\underlying{A}}\to\mod{\preAnaRing{A}}$ via a functor denoted 
-			$$\completedScalarExtension{\phi}{\preAnaRing{B}}\ldef\preAnaRing{B}\otimes_\preAnaRing{A} -\colon \mod{\preAnaRing{A}}\to\mod{\preAnaRing{B}},$$
-		that is the unique colimit preserving extension of $\pfree{A}{S}\mapsto \pfree{B}{S}$ and is called the \emph{scalar extension}. Furthermore $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is left adjoint to $\scalarRestriction{\phi}\colon \mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$.
+		The scalar restriction of any $\preAnaRing{B}$-complete module is $\preAnaRing{A}$-complete and the induced functor $\scalarRestriction{\phi}\colon \mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$ admits a left adjoint
+			$$\completedScalarExtension{\phi}{\preAnaRing{B}}\ldef \preAnaRing{B}\otimes_{\preAnaRing{A}}-\colon \mod{\preAnaRing{A}}\to\mod{\preAnaRing{B}}$$
+		that is the unique colimit preserving extension of $\pfree{A}{S}\mapsto \pfree{B}{S}$ and is called the \emph{completed scalar extension}.
+		
+%		Scalar restriction $\scalarRestriction{\phi}\colon \mod{\underlying{B}}\to\mod{\underlying{A}}$ restricts to a functor $\mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Scalar extension $\scalarExtension{\phi}\colon \mod{\underlying{A}}\to\mod{\underlying{B}}$ gives rise to a functor
+%			$$\mod{\underlying{A}} \longxrightarrow{\scalarExtension{\phi}} \mod{\underlying{B}} \longxrightarrow{\preAnaRing{B}\otimes_{\underlying B} -} \mod{\preAnaRing{B}}$$
+%		which factors over the $\preAnaRing{A}$-completion $\mod{\underlying{A}}\to\mod{\preAnaRing{A}}$ via a functor denoted 
+%			$$\completedScalarExtension{\phi}{\preAnaRing{B}}\ldef\preAnaRing{B}\otimes_\preAnaRing{A} -\colon \mod{\preAnaRing{A}}\to\mod{\preAnaRing{B}},$$
+%		that is the unique colimit preserving extension of $\pfree{A}{S}\mapsto \pfree{B}{S}$ and is called the \emph{scalar extension}. Furthermore $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is left adjoint to $\scalarRestriction{\phi}\colon \mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$.
 		
 		\item
-		The composite functor
-			$$\derived{\underlying{A}} \longxrightarrow{\LeftD\scalarExtension{\phi}} \derived{\underlying{B}} \longxrightarrow{\preAnaRing{B}\Dotimes_{\underlying B} -} \derived{\preAnaRing{B}}$$
-		factors over $\derived{\preAnaRing{A}}$ via the left derived scalar extension, denoted
-			$$\preAnaRing{B}\Dotimes_\preAnaRing{A} -\colon \derived{\preAnaRing{A}}\to \derived{\preAnaRing{B}}.$$
+		The scalar restriction of any complex in $\derived{\preAnaRing{B}}$ is $\preAnaRing{A}$-complete and the induced functor $\scalarRestriction{\phi}\colon \derived{\preAnaRing{B}}\to\derived{\preAnaRing{A}}$ admits a left adjoint
+			$$\LeftD\completedScalarExtension{\phi}{\preAnaRing{B}}\ldef \preAnaRing{B}\Dotimes_\preAnaRing{A} -\colon \derived{\preAnaRing{A}}\to\derived{\preAnaRing{B}}$$
+		that is the left derived functor of the completed scalar extension $\completedScalarExtension{\phi}{\preAnaRing{B}}$.
+		
+%		The composite functor
+%			$$\derived{\underlying{A}} \longxrightarrow{\LeftD\scalarExtension{\phi}} \derived{\underlying{B}} \longxrightarrow{\preAnaRing{B}\Dotimes_{\underlying B} -} \derived{\preAnaRing{B}}$$
+%		factors over $\derived{\preAnaRing{A}}$ via the left derived scalar extension, denoted
+%			$$\preAnaRing{B}\Dotimes_\preAnaRing{A} -\colon \derived{\preAnaRing{A}}\to \derived{\preAnaRing{B}}.$$
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
+	Denote by $i_\preAnaRing{A}\colon \mod{\preAnaRing{A}}\to\mod{\underlying{A}}$ and $i_\preAnaRing{B}\colon \mod{\preAnaRing{B}}\to\mod{\underlying{B}}$ the exact inclusions.
 	\begin{enumerate}
 		\item
-		Consider the inclusions $i_\preAnaRing{A}\colon \mod{\preAnaRing{A}}\to\mod{\underlying{A}}$ and $i_\preAnaRing{B}\colon \mod{\preAnaRing{B}}\to\mod{\underlying{B}}$. By definition of maps of analytic rings, for any extremally disconnected $S$, the scalar restriction $\scalarRestriction{\phi}\pfree{B}{S}$ is $\preAnaRing{A}$-complete. As scalar restriction commutes with arbitrary colimits and $\mod{\preAnaRing{B}}$ is generated, under colimits, by such $\pfree{B}{S}$, we obtain that scalar restriction restricts to a functor $\mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Hence we obtain the commutative square
+		By definition of maps of analytic rings, for any extremally disconnected $S$, the scalar restriction $\scalarRestriction{\phi}\pfree{B}{S}$ is $\preAnaRing{A}$-complete. As scalar restriction commutes with arbitrary colimits and $\mod{\preAnaRing{B}}$ is generated, under colimits, by such $\pfree{B}{S}$, we obtain that scalar restriction restricts to a functor $\mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Hence we obtain the commutative square
 		$$\begin{tikzcd}
 			\mod{\preAnaRing{B}} \ar[r, "\scalarRestriction{\phi}", swap]\ar[d, "i_\preAnaRing{B}"] &\mod{\preAnaRing{A}}\ar[d, "i_\preAnaRing{A}", swap]\\
 			\mod{\underlying{B}}\ar[r, "\scalarRestriction{\phi}"]&\mod{\underlying{A}}.
@@ -208,10 +210,16 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 		so $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is the unique colimit preserving extension of $\pfree{A}{S} \mapsto \pfree{B}{S}$ as claimed.
 		
 		\item 
-		Observe that $i_\preAnaRing{A}$ and $i_\preAnaRing{B}$ are exact, since $\mod{\preAnaRing{A}}$ and $\mod{\preAnaRing{B}}$ are abelian subcategories of $\mod{\underlying{A}}$ and $\mod{\underlying{B}}$ respectively. Furthermore $\scalarRestriction{\phi}$ admits both a left adjoint (scalar extension) and a right adjoint (scalar coextension) and hence is exact as well. Recall that for an analytic ring, a complex in the derived category if complete if and only if all of its cohomology groups are complete. Thus if $C^\bullet\in\derived{\preAnaRing{B}}$ then for each $n\in \Z$ the module $H^nC^\bullet$ is $\preAnaRing{B}$-complete. But as $\scalarRestriction{\phi}$ is exact we obtain that $H^n\scalarRestriction{\phi}C^\bullet = \scalarRestriction{\phi}H^nC^\bullet$ is $\preAnaRing{A}$-complete by the first part and hence $\scalarRestriction{\phi}C^\bullet \in \derived{\preAnaRing{A}}$, that is $\scalarRestriction{\phi}$ restricts to a functor $\derived{\preAnaRing{B}}\to\derived{\preAnaRing{A}}$.
+%		Observe that $i_\preAnaRing{A}$ and $i_\preAnaRing{B}$ are exact, since $\mod{\preAnaRing{A}}$ and $\mod{\preAnaRing{B}}$ are abelian subcategories of $\mod{\underlying{A}}$ and $\mod{\underlying{B}}$ respectively.
+		Scalar restriction $\scalarRestriction{\phi}$ admits both a left adjoint (scalar extension) and a right adjoint (scalar coextension) and hence is exact. Recall that for an analytic ring, a complex in the derived category if complete if and only if all of its cohomology groups are complete. Thus if $C^\bullet\in\derived{\preAnaRing{B}}$ then for each $n\in \Z$ the $\underlying{B}$-module $H^n(C^\bullet)$ is $\preAnaRing{B}$-complete. But as $\scalarRestriction{\phi}$ is exact we obtain that $H^n(\scalarRestriction{\phi}C^\bullet) \cong \scalarRestriction{\phi}H^n(C^\bullet)$ is $\preAnaRing{A}$-complete by the first part and hence $\scalarRestriction{\phi}C^\bullet \in \derived{\preAnaRing{A}}$, that is $\scalarRestriction{\phi}$ restricts to a functor $\derived{\preAnaRing{B}}\to\derived{\preAnaRing{A}}$. The proof is the analogous to the first part.
 		
 		\begin{todo}
 			% TODO
+			Is it really analogous?
 		\end{todo}
 	\end{enumerate}
 \end{proof}
+
+\begin{remark}
+	Recall that any condensed ring $A$ can be considered as a pre-analytic ring, denoted $A$ as well. This pre-analytic ring $A$ is clearly analytic and any module is automatically complete. Thus the notation $\mod{A}$ for complete modules, as well as the notation $\preAnaRing{A}\otimes_{A} -$ for any analytic ring $A\to \preAnaRing{A}$ over $A$ are compatible with this identification.
+\end{remark}

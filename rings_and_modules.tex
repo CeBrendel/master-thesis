@@ -105,19 +105,15 @@ There is a straightforward generalization (once one is comfortable with replacin
 
 \begin{proposition}[The abelian category of sheaves of modules]
 	\label{proposition: the abelian category of sheaves of modules}
-	% TODO: Need to define what \restriction is for general sites! See https://stacks.math.columbia.edu/tag/03EH and https://stacks.math.columbia.edu/tag/04TT
 	
-	% TODO: Remark about naive tensor product! Doesn't fit in here!
-	
-	Let $(\site C, \structsymbol)$ be an essentially small ringed site. The category $\mod\structsymbol$ of sheaves of $\structsymbol$-modules is an abelian category with enough injectives, satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$}, that is, $\mod\structsymbol$ has all colimits, all limits and filtered colimits are exact. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Ab}$ is exact, hence kernels, cokernels and exactness of sheaves of $\structsymbol$-modules agree with the corresponding notions of abelian sheaves. Moreover $\mod\structsymbol$ admits a symmetric monoidal tensor product and an internal Hom, given by
-		$$\sheaf F \otimes_\structsymbol \sheaf G \ldef \sheafification{U\mapsto \sheaf F(U)\otimes_{\structsymbol(U)}\sheaf G(U)}$$
-	 and
-	 	$$\intHom_\structsymbol(\sheaf F, \sheaf G)\ldef \left(U\mapsto \Hom_\structsymbol(\sheaf F\restriction_U, \sheaf G\restriction_U)\right)$$
-	 for modules $\sheaf F, \sheaf G \in \mod\structsymbol$. The \emph{\naive tensor product} $U\mapsto \sheaf F(U)\otimes_{\structsymbol(U)}\sheaf G(U)$ is a presheaf of $\structsymbol$-modules and is denoted by $\sheaf F\otimes_{p,\structsymbol} \sheaf G$.
+	Let $(\site C, \structsymbol)$ be an essentially small ringed site. The category $\mod\structsymbol$ of sheaves of $\structsymbol$-modules is an abelian category, satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$}, that is, $\mod\structsymbol$ has all colimits, all limits and filtered colimits are exact. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Ab}$ is exact, hence kernels, cokernels and exactness of sheaves of $\structsymbol$-modules agree with the corresponding notions of abelian sheaves. Moreover $\mod\structsymbol$ admits a symmetric monoidal tensor product and an internal Hom, given on modules $\sheaf F, \sheaf G \in \mod\structsymbol$ by
+		$$\sheaf F \otimes_\structsymbol \sheaf G \ldef \sheafification{U\mapsto \sheaf F(U)\otimes_{\structsymbol(U)}\sheaf G(U)},$$
+	the sheafification of the tensor product $\sheaf F\otimes_{p, \structsymbol} \sheaf G$ of presheaves, and
+	 	$$\intHom_\structsymbol(\sheaf F, \sheaf G)\ldef \left(U\mapsto \Hom_\structsymbol(\sheaf F\restriction_U, \sheaf G\restriction_U)\right),$$
+	where $\sheaf F\restriction_U$ and $\sheaf G\restriction_U$ are the induced sheaves on the site $\site{C}/U$.
 \end{proposition}
 \begin{proof}
 	That $\mod\structsymbol$ is abelian and that the forgetful functor is exact is \cite[\href{https://stacks.math.columbia.edu/tag/03DA}{Tag 03DA}]{stacks-project}. That $\structMod{X}$ satisfies \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$} is \cite[\href{https://stacks.math.columbia.edu/tag/03DB}{Tag 03DB}]{stacks-project}.
-	The existence of enough injectives is \cite[\href{https://stacks.math.columbia.edu/tag/01DH}{Tag 01DH}]{stacks-project}.
 	The existence of the tensor product and the internal Hom (as well as their properties)
 	can be found at \cite[\href{https://stacks.math.columbia.edu/tag/03EK}{Tag 03EK}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/04TT}{Tag 04TT}]{stacks-project} respectively.
 \end{proof}
@@ -133,7 +129,7 @@ There is a straightforward generalization (once one is comfortable with replacin
 		% TODO: 
 		Does the non-enriched adjunction hold generally? Cant always take global sections...
 	\end{todo}
-	If $(\site C, \structsymbol)$ is a ringed space $(X,\struct X)$, then by taking global section we in particular obtain isomorphisms
+	If $(\site C, \structsymbol)$ is a ringed space $(X,\struct X)$ or $\site{C}$ admits a terminal object $X$, then by applying the \quote{global} sections functor $\Gamma(-, X)$ we in particular obtain isomorphisms
 		$$\Hom_{\struct{X}}(\sheaf F\otimes_{\struct{X}}\sheaf G, \sheaf H) \cong \Hom_{\struct{X}}(\sheaf F, \intHom_{\struct{X}}(\sheaf G, \sheaf H))$$
 	that is
 		$$-\otimes_{\struct{X}} \sheaf G \ladj \intHom_{\struct{X}}(\sheaf G, -)$$

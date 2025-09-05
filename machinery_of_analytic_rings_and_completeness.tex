@@ -2,6 +2,11 @@
 \subsection{The Underlying Machinery}
 \label{subsection: the underlying machinery}
 
+\begin{todo}
+	% TODO
+	Assume there exists and internal Hom on $\category{A}$? Then we might get the extra isos for analytic rings for free...
+\end{todo}
+
 In this subsection we will prove the machinery underlying the main results of section \ref{section: analytic rings and completeness}. 
 \begin{notation}
 	Throughout this section, let $\category A$ be a cocomplete abelian category that admits a subcategory $i\colon \category A_0 \subseteq \category A$ of compact projective generators. Furthermore let $F\colon \category A_0\to \category A$ be a functor equipped with a natural transformation $\eta\colon i\Rightarrow F$.
@@ -124,41 +129,35 @@ With these definitions we are well equipped to state the first main result of th
 	of $F$-free modules is already $F$-complete, \ie for any generator $G\in\category A_0$ the induced $\eRHom(F(G), C^\bullet) \to \eRHom(G,C^\bullet)$ in $\derived{\Z}$ is an isomorphism. Then any kernel of a morphism between $F$-presentable objects viewed as a complex concentrated in degree $0$ is already $F$-complete.
 \end{lemma}
 \begin{proof}
-	
-	\begin{todo}
-		% TODO
-		Rename F(G) to $\tilde P$
-	\end{todo}
-	
 	Suppose that $i \colon K \hookrightarrow X$ is a kernel of the morphism $f\colon X\to Y$ between $F$-free objects $X$ and $Y$. We need show that $K[0]$ is $F$-free.
 	
-	By generation we can choose a resolution of $K$, that is choose a quasi-isomorphism $\epsilon\colon P^\bullet \to K$ where $P^\bullet = (\dots\to G^{-2} \to G^{-1} \to G^0 \to 0)$ is a complex such that each $P^i$ is of the form $\bigoplus_{j\in J_i} G_{i, j}$ where $J_i$ is some set and each $G_{i, j}\in\category A_0$ is a compact projective generator. Denote by $F(P^\bullet)$ the induced complex with $F(G^i) = \bigoplus_{j\in J_i} F(G_{i, j})$. Then $F(P^\bullet)$ is a complex consisting of $F$-free objects and there is a natural map $\tilde \eta\colon P^\bullet\to F(P^\bullet)$ induced by the natural morphisms $\eta_{G_{i, j}}\colon G_{i,j}\to F(G_{i, j})$.
+	By generation we can choose a resolution of $K$, that is choose a quasi-isomorphism $\epsilon\colon P^\bullet \to K$ where $P^\bullet = (\dots\to G^{-2} \to G^{-1} \to G^0 \to 0)$ is a complex such that each $P^i$ is of the form $\bigoplus_{j\in J_i} G_{i, j}$ where $J_i$ is some set and each $G_{i, j}\in\category A_0$ is a compact projective generator. Denote by $\tilde P^\bullet$ the induced complex with $\tilde P^i = \bigoplus_{j\in J_i} F(G_{i, j})$. Then $\tilde P^\bullet$ is a complex consisting of $F$-free objects and there is a natural map $\tilde \eta\colon P^\bullet\to \tilde P^\bullet$ induced by the natural morphisms $\eta_{G_{i, j}}\colon G_{i,j}\to F(G_{i, j})$.
 	
 	By assumption the complexes $X[0]$ and $Y[0]$ are $F$-complete, so for any $G_{i,j}$ we obtain isomorphisms $\eRHom(F(G_{i,j}), X)\isorightarrow \eRHom(G_{i,j}, X)$ and $\eRHom(F(G_{i,j}), Y)\isorightarrow \eRHom(G_{i,j}, Y)$.
 	
 	\begin{todo}
 		% TODO
-		In particular we obtain natural isomorphism $\eRHom(F(P^\bullet), X)\isorightarrow \eRHom(P^\bullet, X)$ and $\eRHom(F(P^\bullet), Y)\isorightarrow \eRHom(P^\bullet, Y)$.
+		In particular we obtain natural isomorphism $\eRHom(\tilde P^\bullet, X)\isorightarrow \eRHom(P^\bullet, X)$ and $\eRHom(\tilde P^\bullet, Y)\isorightarrow \eRHom(P^\bullet, Y)$.
 	\end{todo}
 	
-	Consider the map $i\circ\epsilon \colon P^\bullet\to K \to X$. By the isomorphism of $\eRHom$s for $X$ this map extends to a map $\widehat{i\circ\epsilon}\colon F(P^\bullet) \to X$ such that the diagram
+	Consider the map $i\circ\epsilon \colon P^\bullet\to K \to X$. By the isomorphism of $\eRHom$s for $X$ this map extends to a map $\widehat{i\circ\epsilon}\colon \tilde P^\bullet \to X$ such that the diagram
 	$$\begin{tikzcd}
-		&P^\bullet\ar[d, "\epsilon"]\ar[r, "\tilde\eta", swap] &F(P^\bullet)\ar[d, "\widehat{i\circ \epsilon}", dotted, swap]\\
+		&P^\bullet\ar[d, "\epsilon"]\ar[r, "\tilde\eta", swap] &\tilde P^\bullet\ar[d, "\widehat{i\circ \epsilon}", dotted, swap]\\
 		0\ar[r]&K\ar[r, "i"] &X \ar[r, "f"] &Y
 	\end{tikzcd}$$
-	commutes. Now $g\ldef f\circ \widehat{i\circ \epsilon}$ is a map $F(P^\bullet)\to Y$ such that $g\circ \tilde\eta = f\circ i\circ \epsilon$. By the isomorphism of $\eRHom$s for $Y$ this map must then be the unique extension $\widehat{f\circ i \circ \epsilon}$. But $f\circ i\circ\epsilon = 0$ so its extension $g$ is $0$ as well. Hence $f\circ \widehat{i\circ \epsilon} = 0$, so by the universal property of the kernel $\widehat{i\circ \epsilon}$ must factor along the kernel $i$ along some map $h\colon F(P^\bullet)\to K$. Thus we have a commuting triangle
+	commutes. Now $g\ldef f\circ \widehat{i\circ \epsilon}$ is a map $\tilde P^\bullet\to Y$ such that $g\circ \tilde\eta = f\circ i\circ \epsilon$. By the isomorphism of $\eRHom$s for $Y$ this map must then be the unique extension $\widehat{f\circ i \circ \epsilon}$. But $f\circ i\circ\epsilon = 0$ so its extension $g$ is $0$ as well. Hence $f\circ \widehat{i\circ \epsilon} = 0$, so by the universal property of the kernel $\widehat{i\circ \epsilon}$ must factor along the kernel $i$ along some map $h\colon \tilde P^\bullet\to K$. Thus we have a commuting triangle
 	$$\begin{tikzcd}[column sep=1em]
-		P^\bullet\ar[rr, "\tilde\eta"]\ar[dr, "\epsilon", swap] &&[-.3em] F(P^\bullet)\ar[dl, "h"]\\
+		P^\bullet\ar[rr, "\tilde\eta"]\ar[dr, "\epsilon", swap] &&[-.3em] \tilde P^\bullet\ar[dl, "h"]\\
 		&K
 	\end{tikzcd}$$
 	in both $\complexes{\category A}$ and $\derived{\category{A}}$. Recall that $\epsilon$ is a quasi-isomorphism, so is invertible in $\derived{\category{A}}$. Define $s\ldef \tilde\eta\circ\epsilon^{-1}$, then
 	$$h\circ s = h\circ \tilde\eta\circ \epsilon^{-1} = \epsilon\circ\epsilon^{-1}=\id_K$$
-	so $s$ is a section of $h$ and $K$ is a retract of $F(P^\bullet)$ in the derived category. Thus the two embedded squares in the diagram
+	so $s$ is a section of $h$ and $K$ is a retract of $\tilde P^\bullet$ in the derived category. Thus the two embedded squares in the diagram
 	$$\begin{tikzcd}
 		\eRHom(F(G), K)\ar[r]\ar[d, "s_\ast", shift left=3pt] &\eRHom(G, K)\ar[d, shift left=3pt, "s_\ast"]\\
-		\eRHom(F(G), F(P^\bullet))\ar[r]\ar[u, "h_\ast", shift left=3pt] &\eRHom(G, F(G^\bullet))\ar[u, "h_\ast", shift left=3pt]
+		\eRHom(F(G), \tilde P^\bullet)\ar[r]\ar[u, "h_\ast", shift left=3pt] &\eRHom(G, \tilde P^\bullet)\ar[u, "h_\ast", shift left=3pt]
 	\end{tikzcd}$$
-	obtained by choosing either both $s_\ast$ or both $h_\ast$ are commutative. By functoriality we still have $h_\ast\circ s_\ast = (h\circ s)_\ast = \id$. Now since $F(P^\bullet)$ is a complex of $F$-free objects, concentrated in non-positive degrees the bottom map is an isomorphism by assumption. But then also the top map is an isomorphism as well with the obvious inverse.
+	obtained by choosing either both $s_\ast$ or both $h_\ast$ are commutative. By functoriality we still have $h_\ast\circ s_\ast = (h\circ s)_\ast = \id$. Now since $\tilde P^\bullet$ is a complex of $F$-free objects, concentrated in non-positive degrees the bottom map is an isomorphism by assumption. But then also the top map is an isomorphism as well with the obvious inverse.
 \end{proof}
 
 We can now ask, when the assumption of \ref{lemma: THE LEMMA} is met. Indeed this is the case if the analogous property of \ref{definition: analytic rings} (for being an analytic ring) is satisfied. This is

@@ -86,14 +86,13 @@
 \newcommand{\Schemes}{{\categoryname{Schemes}}}
 \newcommand{\Ab}{{\categoryname{Ab}}}
 \newcommand{\TopAb}{{\categoryname{TopAb}}}
-\newcommand{\lmod}[1]{{\prescript{}{#1}{\categoryname{Mod}}}}
+\newcommand{\dmod}[1]{{\prescript{\delta}{#1}{\categoryname{Mod}}}}
 
 % LIMITS & COLIMITS
 \newcommand{\ConstantFunctor}[1]{{{\mathbf 1}_{#1}}}
 \newcommand{\limit}{\varprojlim}
 \newcommand{\colimit}{\varinjlim}
 \newcommand{\homotopyLimit}{\mathrm{h}\!\limit}
-%\DeclareMathOperator{\homotopyLimit}{definition}
 \newcommand{\homotopyColimit}{{\mathrm{h}\!\colimit}}
 
 \DeclareMathOperator{\equalizer}{Eq}
@@ -169,7 +168,7 @@
 \newcommand{\freeAbelian}[1]{{\free {\associated{\Z}} {#1}}}
 
 \newcommand{\scalarRestriction}[1]{{#1^\ast}}
-\newcommand{\scalarExtension}[1]{{#1_!}}
+\newcommand{\scalarExtension}[1]{{#1_{(!)}}}
 
 \newcommand{\ringedSpaces}{{\categoryname{RingSp}}}
 \newcommand{\locallyRingedSpaces}{{\categoryname{LocRingSp}}}
@@ -196,11 +195,21 @@
 \newcommand{\underlying}[1]{{\underline{\preAnaRing{#1}}}}
 \newcommand{\ufree}[2]{{\free {\underlying{#1}} {#2}}}
 \newcommand{\pfree}[2]{{\free {\preAnaRing{#1}} {#2}}}
+
+\newcommand{\preAnalyticRings}{\categoryname{PAnaRing}}
+\newcommand{\analyticRings}{\categoryname{AnaRing}}
 \newcommand{\presentableMod}[1]{{\categoryname{Pres}(#1)}}
 \newcommand{\pPresentableMod}[1]{{\categoryname{Pres}(\preAnaRing{#1})}}
 \newcommand{\completeMod}[1]{{\categoryname{Comp}(#1)}}
 \newcommand{\pCompleteMod}[1]{{\categoryname{Comp}(\preAnaRing{#1})}}
-\newcommand{\completedScalarExtension}[2]{{#1_{!, #2}}}
+\newcommand{\completedScalarExtension}[2]{{#1_{(!), #2}}}
+
+\newcommand{\continuous}[2]{{C(#1, #2)}}
+\newcommand{\continuousZero}[2]{{C_0(#1, #2)}}
+\newcommand{\measures}[2]{{\mathcal{M}(#1, #2)}}
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\laurent}[2]{{#1(\!(#2)\!)}}
+\newcommand{\series}[2]{{#1[\![#2]\!]}}
 
 
 % DERIVED ALGEBRA

@@ -108,9 +108,13 @@ A useful result that allows us to understand many internal $\Hom$s of condensed 
 \end{shortproof}
 
 \begin{theorem}[Condensed modules form an abelian category]
+	\label{theorem: condensed modules form an abelian category}
+	
 	Suppose that $A$ is a condensed ring. The category $\mod{A}$ of condensed $A$-modules is abelian and satisfies Grothendieck's axioms 
 	\begin{todo}
 		% TODO
+		WE NEEEEEED filtered colimits to be exact to control derived scalar extension!
+		
 		Which axioms does it satisfy? \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$}, \grothendieckaxiom{$4$} \grothendieckaxiom{$4^\ast$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$6$}. That is, in order:
 		\begin{itemize}
 			\item all colimits exist,
@@ -134,7 +138,7 @@ A useful result that allows us to understand many internal $\Hom$s of condensed 
 \begin{proof}
 	\begin{todo}
 		% TODO
-		This proof is still for the special case of condensed abelian groups
+		This proof is still for the special case of condensed abelian groups. I suppose for Mod(A) all of this follows formally once one knows it for CondAb.
 	\end{todo}
 	Observe that in $\Ab$ any finite product is already a direct sum, so a coproduct. Let $i\mapsto T_i$ be a diagram of condensed set of shape $I$ and denote by $T = \colimit_{\preSheavesSymbol, i} T_i$ the colimit of $i\mapsto T_i$ considered as a diagram of presheaves. Then for any finite disjoint union $S \ldef \coprod_{j\in J} S_j$, the natural map $T(\coprod_{j\in J} S_j) \to \prod_{j\in J} T(S_j)$ is precisely the map
 		$$(\colimit\nolimits_{\preSheavesSymbol, i} T_i)\left(\coprod\nolimits_{j\in J} S_j\right) \isorightarrow \colimit_i \bigoplus_j T_i(S_j) \isorightarrow \bigoplus_{j\in J} \colimit_i T_i(S_j)=\prod_{j\in J} (\colimit\nolimits_{\preSheavesSymbol, i} T_i)(S_j)$$
