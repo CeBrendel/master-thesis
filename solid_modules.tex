@@ -271,30 +271,39 @@ The next stepping stone will be showing analyticity for any finitely generated $
 %	as well, since $M$ is finitely presented.
 \end{proof}
 
-A further technical result one needs to verify is that the scalar restriction of any $(A, R)_\blacksquare$-free module is $R_\blacksquare$-complete. Later on we will need a host of analogous statements that we -- for sake of succinctness -- all bundle up in the following
+A further technical result one needs to verify is that the scalar restriction of any $(A, R)_\blacksquare$-free module is $R_\blacksquare$-complete.
+%Later on we will need a host of analogous statements that we -- for sake of succinctness -- all bundle up in the following
 \begin{lemma}[Relative completeness]
 	\label{lemma: relative completeness}
 	
-	\begin{todo}
-		% TODO
-		Continue version of enumerate
-	\end{todo}
 	
-	Let $R\to A$ be a morphism of discrete rings.
-	\begin{enumerate}[(i)]
-		\item
-		If $(A, R)_\blacksquare$ is analytic, then every $A_\blacksquare$-free module is $(A, R)_\blacksquare$-complete.
-		
-		\item
-		If $R_\blacksquare$ is analytic, then any $(A, R)_\blacksquare$-free module is $R_\blacksquare$-complete as an $R$-module. 
-	\end{enumerate}
-	Let $R\to R' \to A$ be two morphisms of discrete rings.
-	\begin{enumerate}[(iii)]
-		\item 
-		If $(A, R)_\blacksquare$ is analytic, then every $(A, R')_\blacksquare$-free modules is $(A, R)_\blacksquare$-complete.
-	\end{enumerate}
+	Let $R\to A$ be a morphism of discrete rings. If $R_\blacksquare$ is analytic, then any $(A, R)_\blacksquare$-free module is $R_\blacksquare$-complete as an $R$-module. 
+	
+%	\begin{todo}
+%		% TODO
+%		Continue version of enumerate
+%	\end{todo}
+%	
+%	Let $R\to A$ be a morphism of discrete rings.
+%	\begin{enumerate}[(i)]
+%		\item
+%		If $(A, R)_\blacksquare$ is analytic, then every $A_\blacksquare$-free module is $(A, R)_\blacksquare$-complete.
+%		
+%		\item
+%		If $R_\blacksquare$ is analytic, then any $(A, R)_\blacksquare$-free module is $R_\blacksquare$-complete as an $R$-module. 
+%	\end{enumerate}
+%	Let $R\to R' \to A$ be two morphisms of discrete rings.
+%	\begin{enumerate}[(iii)]
+%		\item 
+%		If $(A, R)_\blacksquare$ is analytic, then every $(A, R')_\blacksquare$-free modules is $(A, R)_\blacksquare$-complete.
+%	\end{enumerate}
 \end{lemma}
 \begin{proof}
+	
+	\begin{todo}
+		% TODO
+		First and third proofs are wrong! We cant choose such presentations! Only by XYZ[S]!! Is A[S] (A, R)-complete?
+	\end{todo}
 	All three proofs are rather similar and involve well-chosen presentations that one then translates to presentations by free modules of the (pre-)analytic ring in question.
 	\begin{enumerate}
 		\item
@@ -302,9 +311,15 @@ A further technical result one needs to verify is that the scalar restriction of
 		
 		Being $(A, R)_\blacksquare$-complete is stable under direct sums, hence we can without loss of generality assume that the module in question is finitely $A_\blacksquare$-free. Let $S$ be extremally disconnected, then
 			$$\free{A_\blacksquare}{S} = \colimit_{\phi\colon A'\subseteq A} \scalarExtension{\phi}\free{A'_\blacksquare}{S} = \colimit_{A'\subseteq A} A\otimes_{A'} \free{A'_\blacksquare}{S}$$
-		where the filtered colimit is taken over all finitely generated $\Z$-subalgebras of $A$. Choose an $A'$-presentation $\bigoplus_I A' \to \bigoplus_J A' \to \free{A'_\blacksquare}{S} \to 0$ of $\free{A'_\blacksquare}{S}$. As $A \otimes_{A'} - $ commutes with arbitrary colimits and is right-exact, the induced sequence
-			$$\bigoplus\nolimits_I A \to \bigoplus\nolimits_J A \to A\otimes_{A'} M' \to 0$$
-		is exact. But $A \cong A\otimes_R R \cong \free{(A, R)_\blacksquare}{\ast}$ is $(A, R)_\blacksquare$-free, implying that $A\otimes_{A'} M'$ is $(A, R)_\blacksquare$-presentable hence $(A, R)_\blacksquare$-complete. Thus $\free{A_\blacksquare}{S}$ is a filtered colimit of $(A, R)_\blacksquare$-complete modules, hence $(A, R)_\blacksquare$-complete as well.
+		where the filtered colimit is taken over all finitely generated $\Z$-subalgebras of $A$. Choose an $A'$-presentation $\bigoplus_{i\in I} \free{A'}{S_i} \to \bigoplus_{j\in J} \free{A'}{S_j'} \to \free{A'_\blacksquare}{S} \to 0$ of $\free{A'_\blacksquare}{S}$. As $A \otimes_{A'} - $ commutes with arbitrary colimits and is right-exact, the induced sequence
+			$$\bigoplus\nolimits_{i\in I} \free{A}{S_i} \to \bigoplus\nolimits_{j\in J} \free{A}{S_j'} \to A\otimes_{A'} M' \to 0$$
+		is exact.
+		
+		\begin{todo}
+			% TODO
+		\end{todo}
+		
+		But $A \cong A\otimes_R R \cong \free{(A, R)_\blacksquare}{\ast}$ is $(A, R)_\blacksquare$-free, implying that $A\otimes_{A'} M'$ is $(A, R)_\blacksquare$-presentable hence $(A, R)_\blacksquare$-complete. Thus $\free{A_\blacksquare}{S}$ is a filtered colimit of $(A, R)_\blacksquare$-complete modules, hence $(A, R)_\blacksquare$-complete as well.
 		
 %		Rewrite further
 %			$$A\otimes_{A'} \free{A'_\blacksquare}{S} \cong \colimit_{M'\subseteq \free{A'_\blacksquare}{S}} A\otimes_{A'} M'$$
@@ -330,9 +345,15 @@ A further technical result one needs to verify is that the scalar restriction of
 %		is a colimit of products of copies of discrete (hence $R_\blacksquare$-complete) $R$-modules and thus is $R_\blacksquare$-complete itself, as $\mod{R_\blacksquare}$ is bicomplete by analyticity of $R_\blacksquare$.
 
 	\item 
-	This is analogous to \ref{lemma: relative completeness, proof of (i)}. Indeed recall that $\free{(A, R')_\blacksquare}{S}= A\otimes_{R'} \free{R'_\blacksquare}{S}$. Choose an $R'$-presentation $\bigoplus_I R' \to \bigoplus_J R' \to \free{R'_\blacksquare}{S}\to 0$ of $\free{R'_\blacksquare}{S}$. Then
-		$$\bigoplus\nolimits_I A \to \bigoplus\nolimits_J A \to A\otimes_{R'}\free{R'_\blacksquare}{S} \to 0$$
-	is exact, hence a $(A, R)_\blacksquare$-presentation of $A\otimes_{R'} \free{R'_\blacksquare}{S}$, as $A\cong A\otimes_R \free{R_\blacksquare}{\ast}$ is $(A, R)_\blacksquare$-free. Hence $\free{(A, R')_\blacksquare}{S}$ is $(A, R)_\blacksquare$-complete.
+	This is analogous to \ref{lemma: relative completeness, proof of (i)}. Indeed recall that $\free{(A, R')_\blacksquare}{S}= A\otimes_{R'} \free{R'_\blacksquare}{S}$. Choose an $R'$-presentation $\bigoplus_{i \in I} \free{R'}{S_i} \to \bigoplus_{j\in J} \free{R'}{S_j'} \to \free{R'_\blacksquare}{S}\to 0$ of $\free{R'_\blacksquare}{S}$. Then
+		$$\bigoplus\nolimits_{i\in I} \free{A}{S_i} \to \bigoplus\nolimits_{j\in J} \free{A}{S_j'} \to A\otimes_{R'}\free{R'_\blacksquare}{S} \to 0$$
+	is exact, 
+	
+	\begin{todo}
+		% TODO
+	\end{todo}
+	
+	hence a $(A, R)_\blacksquare$-presentation of $A\otimes_{R'} \free{R'_\blacksquare}{S}$, as $A\cong A\otimes_R \free{R_\blacksquare}{\ast}$ is $(A, R)_\blacksquare$-free. Hence $\free{(A, R')_\blacksquare}{S}$ is $(A, R)_\blacksquare$-complete.
 	\end{enumerate}
 \end{proof}
 
@@ -448,6 +469,8 @@ This allows us to prove the final stage, namely that $A_\blacksquare$ is analyti
 
 We finally also obtain
 \begin{corollary}[Analyticity of $(A, R)_\blacksquare$]
+	\label{corollary: analyticity of (A, R)black}
+	
 	For any morphism of discrete rings $R\to A$ the pre-analytic ring $(A, R)_\blacksquare$ is analytic.
 \end{corollary}
 \begin{shortproof}
@@ -458,27 +481,72 @@ Now knowing that all rings $(A, R)_\blacksquare$ and $A_\blacksquare$ are analyt
 \begin{lemma}[Some maps of analytic rings]
 	\begin{todo}
 		% TODO
-		Continue version of enumerate
+		Should maybe do this sooner: "If these two are analytic then this is a map of analytic rings"?
+		
+		Formulation of statement is weird
 	\end{todo}
-	Let $\phi\colon R\to A$ be a morphism of discrete rings. Then
+	We have the following maps of analytic rings
+	\begin{enumerate}[(i)]
+		\item
+		For any ring $A$ the map $\id_A\colon A\to A_\blacksquare$.
+		
+		\item
+		\label{lemma: some maps of analytic rings, ii}
+		For any morphism of ring $\phi\colon R\to A$ the map $\phi\colon R_\blacksquare\to A_\blacksquare$.
+		
+		\item
+		For any morphism $R\to A$ of rings the map $\id_A\colon (A, R)_\blacksquare\to A_\blacksquare$.
+		
+		\item
+		For any commutative square
+		$$\begin{tikzcd}
+			R\ar[r]\ar[d] &A\ar[d, "\phi"]\\
+			R'\ar[r] & A'
+		\end{tikzcd}$$
+		or rings, the map $\phi\colon (A, R)_\blacksquare \to (A', R')_\blacksquare$.
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+	
+	Since all pre-analytic rings in question are analytic, by proposition \ref{proposition: Maps of analytic rings from maps of pre-analytic rings} it is enough to exhibit suitable maps of pre-analytic rings whose morphism of underlying rings is as desired.
+	\begin{todo}
+		% TODO
+		Show why all of the given natural trafos are compatible with the given maps of underlying rings (easily verififed by simply plugging in $S=\ast$ and observing that this is the desired map? It then has to be compatible with the given trafo, right?)
+	\end{todo}
 	
 	\begin{enumerate}[(i)]
 		\item
-		$\id_A\colon A\to A$ is a morphism of analytic rings $(A, R)_\blacksquare \to A_\blacksquare$
+		Suppose that the $\Z$-algebra $A$ is finitely generated and that $S \cong \limit_i S_i$. Then the projections $S\to S_i$ induce natural morphisms $\free{A}{S}\to \free{A}{S_i}$ which in turn induce a natural morphism $\free{A}{S} \to \limit_i \free{A}{S_i} \rdef \free{A_\blacksquare}{S}$, giving the desired $A\to A_\blacksquare$.
+		
+		Now suppose that $A$ is general. If $A'$ is any finitely generated $\Z$-subalgebra of $A$ then by the previous argument we have a morphism $A'\to A'_\blacksquare$. These induce $A$-linear maps
+		$$\free{A}{S} \cong \colimit_{A'\subseteq A} \free{A'}{S}\cong \colimit_{A'\subseteq A} A\otimes_{A'} \free{A'}{S} \to \colimit_{A'\subseteq A} A\otimes_{A'}\free{A'_\blacksquare}{S}$$
+		natural in the extremally disconnected $S$, giving the desired $A\to A_\blacksquare$.
 		
 		\item
-		$\phi\colon R\to A$ is a morphism of analytic rings $R_\blacksquare\to (A, R)_\blacksquare$.
-	\end{enumerate}
-	
-	If $R\to A \xrightarrow{\phi} A'$ are two morphisms of discrete rings, then
-	\begin{enumerate}[(iii)]
+		Suppose that the $\Z$-algebras $R$ and $A$ are finitely generated. If $S\cong \limit_i S_i$ then the natural maps $\free{R}{S_i} \to \free{A}{S_i}$ induce a natural $R$-linear map $\free{R_\blacksquare}{S} \ldef \limit_i \free{R}{S_i} \to \limit_i \free{A}{S_i} \rdef \free{A_\blacksquare}{S}$, giving the desired $R_\blacksquare\to A_\blacksquare$.
+		
+		Now suppose that $A$ is general, but $R$ is still finitely generated. Then the poset of $\Z$-finitely generated $R$-subalgebras of $A'$ is cofinal in the poset of finitely generated $\Z$-subalgebras of $A$, as any $\Z$-subalgebra $A'$ can be embedded in the still $\Z$-finitely generated $R$-algebra $\Z[A', R]$. Thus the natural morphism of colimits
+		$$\colimit_{R\to A''\subseteq A} A\otimes_{A''}\free{A''_\blacksquare}{S} \to \colimit_{A'\subseteq A} A\otimes_{A'}\free{A'_\blacksquare}{S}\rdef \free{A_\blacksquare}{S}$$
+		is an isomorphism. Then by the previous paragraph we have compatible $R$-linear maps $\free{R_\blacksquare}{S} \to \free{A''_\blacksquare}{S} \to A\otimes_{A''} \free{A''_\blacksquare}{S}$ that then induce a natural $R$-linear map into the first, hence into the second colimit which is $\free{A_\blacksquare}{S}$, giving the desired $R_\blacksquare \to A_\blacksquare$.
+		
+		Now if both $R$ and $A$ are general, then any finitely generated $\Z$-subalgebra $R'$ gives rise to a map $R'_\blacksquare \to A_\blacksquare$ by the previous paragraph. Hence we obtain an $R$-linear map
+		$$\free{R_\blacksquare}{S} \ldef \colimit_{R'\subseteq R} R\otimes_{R'}\free{R'_\blacksquare}{S} \to \free{A_\blacksquare}{S}$$
+		natural in the extremally disconnected $S$ from the compatible morphisms $R\otimes_{R'} \free{R'_\blacksquare}{S} \to R\otimes_{R'} \free{A_\blacksquare}{S} \to \free{A_\blacksquare}{S}$, giving the desired $R_\blacksquare \to A_\blacksquare$.
+		\begin{todo}
+			This map is maybe not so clear?
+		\end{todo}
+		
 		\item
-		$\phi\colon A\to A'$ is a morphism of analytic rings $(A, R)_\blacksquare\to(A', R)_\blacksquare.$
+		By \ref{lemma: some maps of analytic rings, ii} we have a map $R_\blacksquare\to A_\blacksquare$. For any extremally disconnected $S$ we thus obtain the $A$-linear map
+		$$\free{(A, R)_\blacksquare}{S}\ldef A\otimes_R \free{R_\blacksquare}{S} \to A\otimes_R \free{A_\blacksquare}{S} \to \free{A_\blacksquare}{S}$$
+		natural in $S$.
+		
+		\item 
+		By \ref{lemma: some maps of analytic rings, ii} there is a map $R_\blacksquare \to R'_\blacksquare$. Denote its corresponding natural transformation $\free{R_\blacksquare}{-}\Rightarrow \free{R'_\blacksquare}{-}$ by $\eta$. Observe that the morphism $R\to R'$ induces a natural transformation $\otimes_R \Rightarrow \otimes_{R'}$. Thus we obtain $A$-linear maps
+		$$\free{(A, R)_\blacksquare}{S} \ldef A\otimes_R \free{R_\blacksquare}{S} \xrightarrow{\phi\otimes \eta_S} A'\otimes_R \free{R'_\blacksquare}{S} \to A'\otimes_{R'} \free{R'_\blacksquare}{S} \rdef \free{(A', R')}{S}$$
+		natural in the extremally disconnected $S$, giving the desired $(A, R)_\blacksquare \to (A', R')_\blacksquare$.
 	\end{enumerate}
-\end{lemma}
-\begin{shortproof}
-	Clear by lemma \ref{lemma: relative completeness}
-\end{shortproof}
+\end{proof}
 
 
 
@@ -491,15 +559,41 @@ The goal of this chapter is provide a proof of theorem \ref{theorem: a kind of h
 \begin{convention}
 	Throughout this subsection let $R$ be a finitely generated discrete $\Z$-algebra. Denote by $A\ldef R[T]$ the ring of polynomials and by $A_\infty\ldef \laurent{R}{T^{-1}}$ the ring of Laurent series in $T^{-1}$ with its natural $\ideal{T^{-1}}$-adic topology.
 	
-	Assume that $R_\blacksquare$ is analytic. Then by lemma \ref{lemma: partial analyticity of (A, R)black} also $(A, R)_\blacksquare$ is analytic. Furthermore the identity $\id_A$ is a morphism of analytic rings $R_\blacksquare \to (A, R)_\blacksquare$ by lemma \ref{lemma: relative completeness}, implying that any $(A, R)_\blacksquare$-complete module is also $R_\blacksquare$-complete.
+	Assume that $R_\blacksquare$ is analytic. Then by lemma \ref{lemma: partial analyticity of (A, R)black} also $(A, R)_\blacksquare$ is analytic and the identity $\id_A$ is a morphism of analytic rings $R_\blacksquare \to (A, R)_\blacksquare$ by lemma \ref{lemma: some maps of analytic rings}, implying that any $(A, R)_\blacksquare$-complete module is also $R_\blacksquare$-complete by proposition \ref{proposition: scalar restriction and extension of complete modules}.
 \end{convention}
 
 \begin{lemma}
 	\label{lemma: Ainfty is A-flat}
+	
 	If $R$ is Noetherian, then $A_\infty$ is $A$-flat.
 \end{lemma}
 \begin{proof}
 	Observe that $A_\infty = \laurent{R}{T^{-1}} = \series{R[T]}{T^{-1}}$ is the $\ideal{T^{-1}}$-adic completion of the Noetherian ring $A'\ldef R[T, T^{-1}]$. Since $R$ is Noetherian, Hilbert's basis theorem asserts that $A'\cong R[T, U]/\ideal{UT - 1}$ is Noetherian as well. Thus by \cite[\href{https://stacks.math.columbia.edu/tag/00HT}{Tag 00HT}]{stacks-project}, the completion is $A'$-flat. But $A' = R[T, T^{-1}]\cong R[T]_T = A_T$ is a localization of $A$, hence $A$-flat by \cite[\href{https://stacks.math.columbia.edu/tag/00HT}{Tag 00HT}]{stacks-project}. As flatness is transitive by \cite[\href{https://stacks.math.columbia.edu/tag/00HT}{Tag 00HT}]{stacks-project}, we obtain that $A_\infty$ is $A$-flat.
+\end{proof}
+\begin{remark}[Any $A_\infty$-free module is $A$-flat]
+	\label{remark: any Ainfty free is A-flat}
+	
+	An immediate consequence of lemma \ref{lemma: Ainfty is A-flat} the $A_\infty$-free modules $\free{A_\infty}{S}\cong A_\infty\otimes_A \free{A}{S}$ are $A$-flat for any extremally disconnected $S$, as tensor products of flat modules are flat. 
+\end{remark}
+
+\begin{lemma}
+	The filtered colimit
+		$$A_\infty = \colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}\subseteq \laurent{R}{T^{-1}}$$ 
+	where $R'$ runs over all finitely generated discrete $\Z$-subalgebras of $R$ is an $A$-flat $A$-subalgebra of $\laurent{R}{T^{-1}}$.
+\end{lemma}
+\begin{proof}
+	If $x \in \laurent{R'}{T^{-1}}$ and $y \in \laurent{R''}{T^{-1}}$ then $x\cdot y\in \laurent{\Z[R', R'']}{T^{-1}}\subseteq A_\infty$, thus $A_\infty$ is a subring of $\laurent{R}{T^{-1}}$. If $f=a_nT^n + \cdots + a_0 \in A[T]$ is a polynomial, then $f\in \laurent{\Z[a_0, \dots, a_n]}{T^{-1}}$ and we obtain an inclusion $A\to A_\infty$, making $A_\infty$ an $A$-algebra.
+	
+	Observe that the natural morphism of $A$-modules
+		$$A_\infty = \colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}\isorightarrow \colimit_{R'\subseteq R} R\otimes_{R'} \laurent{R'}{T^{-1}}$$
+	is an isomorphism as it admits an inverse by mapping $r\otimes \sum_n r'_n T^{-n}$ in $R\otimes_{R'}\laurent{R'}{T^{-1}}$ to $\sum_n rr'_n T^{-n}$ in $\laurent{\Z[R', r]}{T^{-1}}$. Observe that
+		$$R\otimes_{R'}\laurent{R'}{T^{-1}} \cong R[T]\otimes_{R'[T]} \laurent{R'[T]}{T^{-1}}$$
+	is the base change of the $R'[T]$-module $\laurent{R'[T]}{T^{-1}} = \laurent{R'}{T^{-1}}$ along the inclusion $R'[T]\subseteq R[T]$. But this $R'[T]$-module is flat by the previous lemma, as $R'$ is finitely generated hence Noetherian, and so is its base change by this argument \cite{zhenlinbasechange} of Zhen Lin. Hence $A_\infty$ is a filtered colimit of flat $A$-modules hence flat as a consequence of \cite[\href{https://stacks.math.columbia.edu/tag/00DB}{Tag 00DB}]{stacks-project}.
+	
+	\begin{todo}
+		% TODO
+		The refs here are meh.
+	\end{todo}
 \end{proof}
 
 \begin{lemma}
@@ -509,6 +603,12 @@ The goal of this chapter is provide a proof of theorem \ref{theorem: a kind of h
 	where the first two terms are compact projectives of $\mod{(A, R)_\blacksquare}$. In particular $A_\infty$ is $(A, R)_\blacksquare$-complete, $R_\blacksquare$-complete and quasi-isomorphic to a perfect complex of $\derived{(A, R)_\blacksquare}$ hence compact (in the general sense of triangulated categories: $\Hom(A_\infty, -)$ commutes with all direct sums).
 \end{lemma}
 \begin{proof}
+	\begin{todo}
+		% TODO
+		This iso is false? Need better reason for exactness
+		
+		Show this for $\free{A_\infty}{S}$ as well?
+	\end{todo}
 	Observe that $A \otimes_R \series R U \cong \series A U = \series {R[T]} U$, hence exactness of the sequence immediately follows. It remains to show that $A\otimes_R \series{R}{U}$ is a compact projective object of $\mod{(A, R)_\blacksquare}$.
 	
 	Denote by $\hat \N$ the one-point-compactification of $\N$ and observe that the sequence of $R$-modules
@@ -519,6 +619,8 @@ The goal of this chapter is provide a proof of theorem \ref{theorem: a kind of h
 \end{proof}
 
 \begin{lemma}[$A_\infty$ is idempotent]
+	\label{lemma: Ainfty is idempotent}
+	
 	The $A$-algebra $A_\infty$ is idempotent, by which we mean that the multiplication map of $A_\infty$ gives rise to an isomorphism $A_\infty\Dotimes_{(A, R)_\blacksquare} A_\infty \to A_\infty$ in $\derived{(A, R)_\blacksquare}$.
 \end{lemma}
 \begin{proof}
@@ -527,7 +629,7 @@ The goal of this chapter is provide a proof of theorem \ref{theorem: a kind of h
 		% TODO
 		Maybe do the calculation
 	\end{todo}
-	As $A_\infty$ is $A$-flat by lemma \ref{lemma: Ainfty is A-flat} the natural isomorphism $A_\infty\Dotimes_A A_\infty \to A_\infty\otimes_A A_\infty$ is a quasi-isomorphism. In particular the derived multiplication $A_\infty\Dotimes_A A_\infty\to A_\infty$ is a quasi-isomorphism as well. Recall that the completion $(A,R)_\blacksquare\Dotimes_A -$ is symmetric monoidal for $\Dotimes_{(A,R)_\blacksquare}$. But $A_\infty$ and hence $A_\infty \Dotimes_A A_\infty$ are $(A, R)_\blacksquare$-complete by lemma \ref{lemma: Ainfty is Rblack complete and (A, R)black complete} and thus
+	As $A_\infty$ is $A$-flat by lemma \ref{lemma: Ainfty is A-flat} the natural isomorphism $A_\infty\Dotimes_A A_\infty \to A_\infty\otimes_A A_\infty$ is a quasi-isomorphism. In particular the derived multiplication $A_\infty\Dotimes_A A_\infty\to A_\infty$ is a quasi-isomorphism as well. Recall that the completion $(A,R)_\blacksquare\Dotimes_A -$ is symmetric monoidal for $\Dotimes_{(A,R)_\blacksquare}$. But $A_\infty$ and hence $A_\infty \Dotimes_A A_\infty$ are $(A, R)_\blacksquare$-complete by lemma \ref{lemma: resolution for Ainfty} and thus
 		$$A_\infty\Dotimes_{(A, R)_\blacksquare} A_\infty\cong A_\infty \Dotimes_A A_\infty$$
 	and the corresponding multiplication
 	$$A_\infty \Dotimes_{(A, R)_\blacksquare} A_\infty \to A_\infty$$
@@ -547,34 +649,39 @@ The goal of this chapter is provide a proof of theorem \ref{theorem: a kind of h
 
 \begin{lemma}[$A_\infty$-modules]
 	\label{lemma: Ainfty-modules}
-	Scalar restriction along the inclusion $A\subseteq A_\infty$ gives rise to a fully faithful functor $\derived{\associated{A_\infty}}\to \derived{(A, R)_\blacksquare}$. In particular any condensed $A$-module $M^\bullet$ admits at most one $A_\infty$-module structure and such an $A_\infty$-module structure exists if and only if $A_\infty \Dotimes_{(A, R)_\blacksquare} M^\bullet \to M^\bullet$ is an isomorphism.
+	Scalar restriction along the inclusion $A\subseteq A_\infty$ gives rise to a fully faithful functor $\derived{\associated{A_\infty}}\to \derived{(A, R)_\blacksquare}$. In particular any condensed $A$-module $M^\bullet$ admits at most one $A_\infty$-module structure and such an $A_\infty$-module structure exists if and only if the natural morphism $M^\bullet \to A_\infty \Dotimes_{(A, R)_\blacksquare} M^\bullet$ is an isomorphism.
 \end{lemma}
 \begin{proof}
 	\begin{todo}
 		% TODO
+		That any $A_\infty$-free module is complete is not clear.
+		
+		It would be much clearer to just show that any $A$-module only admits one honest/traditional $A_\infty$-module structure. Fullness is then clear as any A-linear map is also $A_\infty$-linear and faithfulness as scalar restriction is faithful already. The other statements then follow formally.
 	\end{todo}
-	Denote by $i\colon A\subseteq A_\infty$ the inclusion. The pre-analytic ring $A_\infty$ clearly is analytic. Recall that $A_\infty$-completion is the unique left-adjoint functor to the inclusion into modules over the underlying ring. As this inclusion is simply the identity, so is the completion. Now the morphism of rings $i$ is a morphism of analytic rings $(A, R)_\blacksquare\to A_\infty$ since for any extremally disconnected $S$ the $A_\infty$-free module $\free{A_\infty}{S}$ is $(A, R)_\blacksquare$-complete.
+	By lemma \ref{lemma: resolution for Ainfty} the scalar restriction of $A_\infty$ and hence of any $A_\infty$-free module to $A$ is $(A, R)_\blacksquare$-complete. Thus the inclusion $A \subseteq A_\infty$ is a map of analytic rings $i\colon (A, R)_\blacksquare \to A_\infty$. By proposition \ref{proposition: scalar restriction and extension of complete modules} we obtain that the scalar restriction of any $A_\infty$-module is $(A, R)_\blacksquare$-complete and that we have an adjunction
+		$$\derived{A_\infty} \xleftrightarrows{\LeftD\completedScalarExtension{i}{A_\infty}}{\scalarRestriction{i}} \derived{(A, R)_\blacksquare}.$$
+	As $A_\infty$-completion is trivial, we obtain that $\LeftD\completedScalarExtension{i}{A_\infty} \cong \LeftD\scalarExtension{i}$ is simply the left derived functor of ordinary scalar extension. In particular $\scalarRestriction{i}$ is fully faithful if and only if the counit $\LeftD\scalarExtension{i}\scalarRestriction{i}\Rightarrow \id$ is an isomorphism, that is for any $M^\bullet\in\derived{A_\infty}$ the natural morphism $A_\infty\Dotimes_A M^\bullet \to M^\bullet$ is an isomorphism.
+	
+	Observe that since multiplication $A_\infty\otimes_A A_\infty \to A_\infty$ is an isomorphism by lemma \ref{lemma: Ainfty is idempotent}, so is the natural morphism $A_\infty\otimes_A \free{A_\infty}{S} \to \free{A_\infty}{S}$ for any extremally disconnected $S$. Let $M^\bullet \in \derived{A_\infty}$ be arbitrary. As $\scalarRestriction{i}$ and $\scalarExtension{i}$ are exact (by flatness of $A_\infty$), both $\scalarRestriction{i}$ and $\LeftD\scalarExtension{i}$ commute with limits, we can assume $M^\bullet$ to be bounded above, by writing it as a limit of its stupid truncations $\sTruncation{n}M^\bullet$. We can then choose a resolution $F^\bullet\to M^\bullet$ of $M^\bullet$ by $A_\infty$-free modules. Then all terms of $F^\bullet$ are $A$-flat as any $\free{A_\infty}{S} \cong A_\infty\otimes_A \free{A}{S}$ is a tensor product of flat modules by lemma \ref{lemma: Ainfty is A-flat}, hence flat. Then $F^\bullet$ is an $A$-flat resolution of $M^\bullet$ and we find that $A_\infty\Dotimes_A M^\bullet \to A_\infty \otimes_A F^\bullet$ is an isomorphism. But clearly $A_\infty\otimes_A F^\bullet \to F^\bullet$ is an isomorphism by the previous calculation. Thus $A_\infty\Dotimes_A M^\bullet\to M^\bullet$ is an isomorphism for all $M^\bullet \in \derived{A_\infty}$, showing the full faithfulness.
+	
+	
+	Suppose that an $A$-module $M^\bullet$ admits two $A_\infty$-multiplications $\cdot_1^\bullet$ and $\cdot_2^\bullet$. By full faithfulness $\id_{M^\bullet}$ provides an isomorphism between the resulting $A_\infty$-modules. Then for any $a\in A_\infty$, any $n\in \Z$ and any $m\in M^n$ we have
+		$$a\cdot_1^n m = \id_{M^n}(a\cdot_1^n m) = a\cdot_2^n \id_{M^n}(m) = a\cdot_2^n m$$
+	giving the desired $\cdot_1^\bullet = \cdot_2^\bullet$.
+	
 	\begin{todo}
 		% TODO
-		Why is it complete?
+		This is ugly. Maybe also only need up to iso.
+		
+		"Exists if and only if this morphism is iso"
 	\end{todo}
-	
-	In particular by proposition \ref{proposition: scalar restriction and extension of complete modules} scalar restriction $\derived{\associated{A_\infty}} \to \derived{(A, R)_\blacksquare}$ admits a left adjoint $\derived{(A, R)_\blacksquare}\to \derived{\associated{A_\infty}}$ that is the left derived functor of the completed scalar extension $\mod{(A, R)_\blacksquare}\to\mod{\associated{A_\infty}}$. However as previously mentioned this completion is the identity, so these functors are simply scalar extension $\scalarExtension{i}$ and its left derived functor $\LeftD\scalarExtension{i}$.	
-	
-	Thus this $\scalarRestriction{i}$ is fully faithful if and only if the counit of the adjunction $\LeftD\scalarExtension{i}\ladj \scalarRestriction{i}$ is an isomorphism. To check this consider a condensed $A_\infty$-module $M^\bullet$, then the component of the counit is the natural map $\LeftD\scalarExtension{i}\scalarRestriction{i} M^\bullet = A_\infty\Dotimes_A M^\bullet \to M^\bullet$. But $A_\infty$ is $A$-flat by lemma \ref{lemma: Ainfty is A-flat} hence the natural map $A_\infty\Dotimes_A M^\bullet \to A_\infty\otimes_A M^\bullet$ is a quasi-isomorphism and under this quasi-isomorphism the above component corresponds to the morphism $A_\infty\otimes_A M^\bullet \to M^\bullet$. But $A_\infty\otimes_A -$ is exact by $A$-flatness of $A_\infty$, so this morphism is a quasi-isomorphism if and only if for each $n$ the induced morphism $A_\infty\otimes_A H^n(M^\bullet) \to H^n(M^\bullet)$ is an isomorphism. We will show more generally that for any $A_\infty$-module $M$ the natural morphism $A_\infty\otimes_A M\to M$ is an isomorphism.
-	
-	
-	
-	Let $F$ be $A_\infty$-free. As $A_\infty\Dotimes_A A_\infty \to A_\infty$ is a quasi-isomorphism, we obtain that $A_\infty\Dotimes_A F \to F$ is a quasi-isomorphism as well. As any $A_\infty$-module $M$ is a colimit of $A_\infty$-free modules and $A_\infty\Dotimes_A -$ commutes with arbitrary colimits, we obtain that $A_\infty\Dotimes_A M \to M$ is a quasi-isomorphism as well. 
-	
-	
 \end{proof}
 
 \begin{lemma}
 	\label{lemma: Ainfty-modules admit no extensions with A}
 	We have
-	$$\eRHom_R(A_\infty, A) \cong 0.$$
-	In particular if $C^\bullet \in \derived{\associated{A}}$ is any complex all of whose terms are direct sums of products of copies of $A$ and $M$ is any discrete $A_\infty$-module, then $\eRHom_A(M, C^\bullet)\cong 0$.
+	$$\eRHom_A(A_\infty, A) \cong 0.$$
+	In particular if $C^\bullet \in \derived{\associated{A}}$ is any complex all of whose terms are direct sums of products of copies of $A$ and $M$ is any $A_\infty$-module, then $\eRHom_A(M, C^\bullet)\cong 0$.
 \end{lemma}
 \begin{proof}
 	Using the quasi-isomorphism of $A$-modules from lemma \ref{lemma: resolution for Ainfty}, we obtain that the complex $\eRHom_A(A_\infty, A)$ is quasi-isomorphic to the complex
@@ -638,3 +745,35 @@ We can now finally state the proof of the analogue to Hilbert's Basis Theorem.
 	is an isomorphism. As any connective complex of $A_\blacksquare$-free modules $C^\bullet$ is of the required form we obtain that $A_\blacksquare$ is analytic.
 \end{proof}
 
+
+
+
+\begin{convention}
+	Denote by $j_\ast\colon \derived{A_\blacksquare} \to \derived{(A, R)_\blacksquare}$ scalar restriction of the map of analytic rings $\id_A\colon (A, R)_\blacksquare \to A_\blacksquare$ and by $j^\ast = A_\blacksquare\Dotimes_{(A, R)_\blacksquare} -$ its left adjoint, the completed scalar extension. Denote by $\hat A$ the completion $R_\blacksquare\Dotimes_R A$ of $A = R[T]$.
+\end{convention}
+
+\begin{lemma}
+	Completed scalar restriction $\derived{(A, R)_\blacksquare} \to \derived{A_\blacksquare}$ is an exact localization functor whose kernel is the full subcategory of $\derived{(A, R)_\blacksquare}$ of $A_\infty$-modules.
+\end{lemma}
+\begin{proof}
+	\begin{todo}
+		% TODO
+	\end{todo}
+\end{proof}
+
+\begin{lemma}
+	The endofunctor
+		$$e\colon \derived{(A, R)_\blacksquare}\to\derived{(A, R)_\blacksquare}, M^\bullet\to M^\bullet\otimes_{\hat A} (A_\infty/A)[-1]$$
+	factors uniquely over a fully faithful functor
+		$$j_!\colon \derived{A_\blacksquare}\to\derived{(A, R)_\blacksquare}$$
+	left adjoint to $j^\ast$.
+\end{lemma}
+\begin{proof}
+	Observe that if this left adjoint $j_!$ to $j^\ast$ exists, then $j^\ast\circ j_!$ will be left adjoint to $j^\ast \circ j_\ast$ which is the identity by full faithfulness of scalar restriction $j_\ast$. Thus $j^\ast\circ j_!$ is the identity as well and $j_!$ is fully faithful.
+	\begin{todo}
+		% TODO
+	\end{todo}
+	It suffices to see that for all $M^\bullet, N^\bullet \in \derived{(A, R)_\blacksquare}$ we have
+		$$\eRHom_A(eM^\bullet, N^\bullet)\isorightarrow \eRHom_A(eM^\bullet, A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet) \isoleftarrow \eRHom_A(M, A_\blacksquare \Dotimes_{(A, R)_\blacksquare} N^\bullet).$$
+	Then $\eRHom_A(eM^\bullet, -)$ only depends on the image of $M^\bullet$ in $\derived{A_\blacksquare}$
+\end{proof}

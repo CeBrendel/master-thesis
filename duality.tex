@@ -80,26 +80,33 @@ If $X$ is an $k$-scheme for some field $k$ and $f\colon X\to \Spec k$ is the pro
 	Choose a presentation $A^J\to A^I\to M\to 0$ of $M$. Then $\associated A^J\to\associated A^I \to \associated M \to 0$ is a presentation of $\associated M$. Now $\associated A\cong A_\blacksquare[\ast]$ is $A_\blacksquare$-free, so $A_\blacksquare$-complete. Thus both $\associated A^J$ and $\associated A^I$ are $A_\blacksquare$-complete and so is $M$ as a cokernel between $A_\blacksquare$-completes.
 \end{proof}
 
+We will need the following powerful adjoint functor theorem due to Neeman \cite[Thm. 4.1]{neeman} that is a direct consequence of Brown's representability theorem. We state a slight variation that can be found in \cite[\href{https://stacks.math.columbia.edu/tag/0A8G}{Tag 0A8G}]{stacks-project}.
+\begin{proposition}[An Adjoint Functor Theorem via Brown representability]
+	Let $\category{D}$ be a compactly generated triangulated category with all direct sums. If $L\colon \category D \to \category D'$ is an exact functor of triangulated categories which preserves direct sums, then $L$ has a right adjoint functor.
+\end{proposition}
+\begin{proofsketch}
+	\begin{todo}
+		% TODO
+		Need a version that allows for a class of generators!
+	\end{todo}
+	
+	Let $Y$ be any object of $\category{D}'$ and consider the contravariant functor $\category{D}\to \Ab, X\mapsto \Hom_{\category{D'}}(F(X), Y)$. After verification of some formal properties, Brown's representability theorem guarantees that this functor is representable, \ie that there exists some object $R(Y)\in\category{D}$ such that $\Hom_\category{D}(-, R(Y)) \cong \Hom_{\category{D'}}(F(-), Y)$. These objects $R(Y)$ then assemble into a functor $R\colon \category{D'}\to \category{D}$.
+\end{proofsketch}
+
 \begin{proposition}
-	\begin{itemize}
-		\item
-		For any morphism $R\to A$ of finitely generated rings, the pre-analytic ring $(A, R)_\blacksquare$ is analytic.
-		\begin{todo}
-			Remove this, this is already stated earlier (but technically references this proposition in condensed.pdf)
-		\end{todo}
-		
-		\item
-		Let $R\to S\to A$ be any two morphisms of finitely generated rings. Then any $(A,S)_\blacksquare$-complete module is $(A,R)_\blacksquare$-complete and the forgetful functor
-			$$j_\ast\colon \derived{(A, S)_\blacksquare} \to \derived{(A, R)_\blacksquare}$$
-		admits a left adjoint $j^\ast \ldef (A, S)_\blacksquare \otimes^\LeftD_{(A, R)_\blacksquare}  -$ which in turn admits a left adjoint
-			$$j_!\colon\derived{(A, S)_\blacksquare} \to \derived{(A, R)_\blacksquare}.$$
-		Then $j_!$ and $j^\ast$ satisfy
-			$$j_!j^\ast M =j_! A  \otimes_{(A, R)_\blacksquare} M$$
-		for all $M\in \derived{(A, R)_\blacksquare}$.
-	\end{itemize}
+	Let $R\to S\to A$ be any two morphisms of finitely generated discrete $\Z$-algebras. The scalar restriction of the morphism of analytic rings $\id_A\colon (A, R)_\blacksquare\to (A, S)_\blacksquare$ is a functor
+		$$j_\ast\colon \derived{(A, S)_\blacksquare} \to \derived{(A, R)_\blacksquare}$$
+	that admits a left adjoint $j^\ast \ldef (A, S)_\blacksquare \otimes^\LeftD_{(A, R)_\blacksquare}  -$ which in turn admits a left adjoint
+		$$j_!\colon\derived{(A, S)_\blacksquare} \to \derived{(A, R)_\blacksquare}.$$
+	Then $j_!$ and $j^\ast$ satisfy
+		$$j_!j^\ast M = j_! A  \otimes_{(A, R)_\blacksquare} M$$
+	for all $M\in \derived{(A, R)_\blacksquare}$.
 \end{proposition}
 \begin{proof}
 	% TODO
+	
+	
+	Since $(A, R)_\blacksquare$ and $(A, S)_\blacksquare$ are analytic by corollary \ref{corollary: analyticity of (A, R)black}, the map of (pre-)analytic rings $\id_A\colon (A, R)_\blacksquare\to(A, S)_\blacksquare$ induces by proposition \ref{proposition: scalar restriction and extension of complete modules} the desired functors $j_\ast$ and $j^\ast$, the scalar restriction and (completed) scalar extension of derived modules respectively
 \end{proof}
 
 \begin{theorem}
@@ -109,7 +116,7 @@ If $X$ is an $k$-scheme for some field $k$ and $f\colon X\to \Spec k$ is the pro
 	\begin{itemize}
 		\item
 		The map of analytic rings $R_\blacksquare\to (A, R)_\blacksquare \to A_\blacksquare$ with underlying map of rings $R\xrightarrow{\phi} A\xrightarrow{\id}A$ induces a functor
-			$$f_!\colon \derived{A_\blacksquare} \xrightarrow{j_!} \derived{(A, R)_\blacksquare}\to \derived{R_\blacksquare}$$
+			$$f_!\colon \derived{A_\blacksquare} \xrightarrow{j_!} \derived{(A, R)_\blacksquare}\xrightarrow{\scalarRestriction{\phi}} \derived{R_\blacksquare}$$
 		which commutes with all direct sums and satisfies the \emph{projection formula}
 			$$f_!(N \otimes^\LeftD_{A_\blacksquare} (A_\blacksquare\otimes^\LeftD_{R_\blacksquare} M)) \cong M\otimes^\LeftD_{R_\blacksquare} f_!N$$
 		for all $M\in D(R_\blacksquare)$ and all $N\in D(A_\blacksquare)$. If $f$ is of finite Tor-dimension, then $f_!$ preserves compact objects. Furthermore $(g\circ f)_! \cong g_!\circ f_!$ if $g$ is another map of affine, finite type $\Z$-schemes.
@@ -119,7 +126,7 @@ If $X$ is an $k$-scheme for some field $k$ and $f\colon X\to \Spec k$ is the pro
 		\item
 		The functor $f_!$ admits a right adjoint
 		$$f^!\colon D(R_\blacksquare)\to D(A_\blacksquare).$$
-		The object $f^!R$ is a discrete and bounded to left complex of finitely generated $A$-modules. If $f$ is of finite Tor dimension, then $f^!R$ is bounded, $f^!$ commutes with all direct sums and is given by
+		The object $f^!R$ is a discrete and bounded to the left complex of finitely generated $A$-modules. If $f$ is of finite Tor dimension, then $f^!R$ is bounded, $f^!$ commutes with all direct sums and is given by
 		$$f^!M = (M\otimes^\LeftD_{R_\blacksquare} A_\blacksquare)\otimes^\LeftD_{A_\blacksquare} f^!R.$$
 		If $f$ is a complete intersection, then $f^!R\in D(A)$ is an invertible object, \ie locally a line bundle concentrated in some degree. Furthermore $(g\circ f)^! \iso f^!\circ g^!$ if $g$ is another map of affine, finite type $\Z$-schemes.
 	\end{itemize}

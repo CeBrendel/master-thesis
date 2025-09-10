@@ -101,12 +101,19 @@ As per usual we need a good notion of map between analytic rings. Such a map sho
 	Let $\preAnaRing A=(\underlying{A}, \pfree{A}{-}, \eta)$ and $\preAnaRing{B}=(\underlying{B}, \pfree{B}{-}, \eta')$ be analytic rings. A \emph{map of analytic rings} $\preAnaRing{A}\to\preAnaRing B$ is a map of the underlying condensed rings $\phi\colon \underlying{A}\to \underlying{B}$ such that for each extremally disconnected $S$ the free module $\pfree B S$ considered as an $\underlying{A}$-module is $\preAnaRing{A}$-complete, \ie the scalar restriction $\scalarRestriction{\phi} \pfree B S$ is $\preAnaRing{A}$-complete.
 \end{definition}
 
-The following remark shows how maps of analytic and pre-analytic rings relate.
+The following remark shows how any map of analytic rings induces a map of pre-analytic rings.
 \begin{remark}[Maps of analytic rings induce maps of pre-analytic rings]
-	In the setting of definition \ref{definition: maps of analytic rings}, since $\scalarRestriction{\phi}\pfree B S$ is $\preAnaRing{A}$-complete, the map of condensed sets $\associated S\to \scalarRestriction{\phi}\pfree B S$ factors through $\associated S\to \pfree A S$ via a unique map $\pfree A S \to \scalarRestriction{\phi} \pfree B S$. Hence a map of analytic rings induces a map of corresponding pre-analytic rings. Under mild hypotheses the converse holds true as well, that is any map of pre-analytic rings between analytic rings, gives rise to a map of analytic rings. This is the content of \cite[Appendix to Lec. VII]{condenseddotpdf}.
+	\label{remark: maps of analytic rings induce maps of pre-analytic rings}
 	
-	This extra condition on $\preAnaRing{A}$ is called \emph{completeness} and essentially asserts that the unique map $\underlying{A}\to\pfree{A}{\ast}$ is an isomorphism. In the case the underlying $\underlying{A}$ is discrete this condition is automatic, see \cite[Rem. 7.15]{condenseddotpdf}.
+	In the setting of definition \ref{definition: maps of analytic rings}, since $\scalarRestriction{\phi}\pfree B S$ is $\preAnaRing{A}$-complete, the map of condensed sets $\associated S\to \scalarRestriction{\phi}\pfree B S$ factors through $\associated S\to \pfree A S$ via a unique map $\pfree A S \to \scalarRestriction{\phi} \pfree B S$. Hence a map of analytic rings induces a corresponding map of pre-analytic rings.
 \end{remark}
+
+Now to define a map of analytic rings $\preAnaRing{A} \to \preAnaRing{B}$ one has to give a map of underlying rings $\phi\colon \underlying{A}\to\underlying{B}$ and ensure that for any extremally disconnected $S$ the scalar restriction $\scalarRestriction{\phi}\pfree{B}{S}$ is $\preAnaRing{A}$-complete -- this is potentially quite inconvenient. In practice however it is often good enough to specify a map of pre-analytic rings instead. To see this will state a weakened version of \cite[Prop. 7.14]{condenseddotpdf} keeping in mind \cite[Rem. 7.15]{condenseddotpdf} that is essentially a converse to remark \ref{remark: maps of analytic rings induce maps of pre-analytic rings}.
+\begin{proposition}[Maps of analytic rings from maps of pre-analytic rings]
+	\label{proposition: Maps of analytic rings from maps of pre-analytic rings}
+	
+	Suppose that $\preAnaRing{A}$ and $\preAnaRing{B}$ are analytic rings and that $(\phi, \epsilon)\colon \preAnaRing{A}\to \preAnaRing{B}$ is a map of pre-analytic rings. If either $\underlying{A}$ is discrete or $\scalarRestriction{\phi}\pfree{B}{\ast}$ is $\preAnaRing{A}$-complete, then $\phi\colon \underlying{A}\to\underlying{B}$ is a map of analytic rings $\preAnaRing{A}\to\preAnaRing{B}$.
+\end{proposition}
 
 We can now state the main result of this section: The category of $\preAnaRing{A}$-complete modules is an extremely well-behaved subcategory of $\mod{\preAnaRing{A}}$. For this consider
 \begin{theorem}[The category of complete $\preAnaRing{A}$-modules]
@@ -221,5 +228,5 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 \end{proof}
 
 \begin{remark}
-	Recall that any condensed ring $A$ can be considered as a pre-analytic ring, denoted $A$ as well. This pre-analytic ring $A$ is clearly analytic and any module is automatically complete. Thus the notation $\mod{A}$ for complete modules, as well as the notation $\preAnaRing{A}\otimes_{A} -$ for any analytic ring $A\to \preAnaRing{A}$ over $A$ are compatible with this identification.
+	Recall that any condensed ring $A$ can be considered as a pre-analytic ring, denoted $A$ as well. This pre-analytic ring $A$ is clearly analytic and any module is automatically complete. Thus the notation $\mod{A}$ for complete modules, as well as the notation $\preAnaRing{A}\otimes_{A} -$ for any analytic ring $A\to \preAnaRing{A}$ over $A$ and $A\otimes_\preAnaRing{A}-$ for any analytic ring $\preAnaRing{A}\to A$ under $A$ are compatible with this identification.
 \end{remark}
