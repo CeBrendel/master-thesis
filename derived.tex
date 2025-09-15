@@ -30,6 +30,84 @@ Recall that homotopic chain maps induce the same morphisms in cohomology, that i
 	% TODO: Does this pass to the limit? The property might not be stable when acyclic complexes for larger and larger \kappa come around.
 \end{remark}
 
+\newpage
+In this thesis we will need to work with unbounded derived categories. While in the bounded case its is enough to work with bounded projective resolutions, in the unbounded case one has to be more careful. This leads to the notions of $K$-projective and semi-projective complexes, originally introduced by Spaltenstein in \cite{spaltenstein}. The author wants to thank \href{https://zmao-math.github.io/}{Zhouhang Mao} for introducing him to Spaltenstein's work. We will mainly follow the Stack Project \cite{stacks-project} and only reference Spaltenstein's \cite{spaltenstein} if necessary. Furthermore we state the result for projective objects as these are -- in contrast to injective objects -- ubiquitous in a condensed world. Indeed in \cite[this answer on MathOverflow]{condensed-injectives?}, Scholze asserts that there are no nonzero injective condensed abelian groups.
+\begin{definition}[K-projectivity, {\cite[\href{https://stacks.math.columbia.edu/tag/070H}{Tag 070H}]{stacks-project}}]
+	
+	A complex $P^\bullet$ is called \emph{$K$-projective} if for any acyclic complex $N^\bullet$ we have $\Hom_\homotopyCategoryOfComplexes{\category{A}}(P^\bullet, N^\bullet)\cong 0$.
+\end{definition}
+
+We obtain the following very useful characterization of K-projectivity.
+\begin{lemma}[{\cite[\href{https://stacks.math.columbia.edu/tag/070I}{Tag 070I}]{stacks-project}}]
+	\label{lemma: morphism out of a $K$-projective complex}
+	
+	A complex $P^\bullet$ is $K$-projective if and only if for all complexes $N^\bullet$ the natural morphism
+		$$\Hom_\homotopyCategoryOfComplexes{\category{A}}(P^\bullet, N^\bullet) \to \Hom_\derived{\category{A}}(P^\bullet, N^\bullet)$$
+	is an isomorphism.
+\end{lemma}
+
+If one \quote{has enough $K$-projective resolutions} then one obtains that the derived category $\derived{\category{A}}$ is locally small.
+\begin{corollary}[Local smallness of the derived category]
+	If every complex admits a left resolution by a $K$-projective complex then $\derived{\category{A}}$ is locally small.
+\end{corollary}
+\begin{proof}
+	Let $M^\bullet$ and $N^\bullet$ be arbitrary complexes. By assumption there is a left resolution $P^\bullet \to M^\bullet$ of $M^\bullet$ by a $K$-projective complex $P^\bullet$. Then by lemma \ref{lemma: morphism out of a $K$-projective complex} we obtain that
+		$$\Hom_\derived{\category{A}}(M^\bullet, N^\bullet) \isorightarrow \Hom_\derived{\category{A}}(P^\bullet, N^\bullet) \isoleftarrow \Hom_\homotopyCategoryOfComplexes{\category{A}}(P^\bullet, N^\bullet)$$
+	and thus that $\Hom_\derived{\category{A}}(M^\bullet, N^\bullet)$ is small.
+\end{proof}
+
+Furthermore $K$-projective complexes allow to define left derived functors.
+\begin{lemma}[Existence of left derived functors {\cite[\href{https://stacks.math.columbia.edu/tag/070K}{Tag 070K}]{stacks-project}}]
+	Suppose that every complex admits a left resolution by a $K$-projective complex. 
+	
+	Let $F\colon \homotopyCategoryOfComplexes{\category{A}} \to \category{D}'$ be an exact functor of triangulated categories (\eg the natural extension of an additive functor $F\colon \category{A} \to \category{B}$ to a functor $\homotopyCategoryOfComplexes{\category{A}}\to\derived{\category{B}}$). Then $\LeftD F\colon \derived{\category{A}} \to \category{D}'$ exists and for any $K$-projective complex $P^\bullet$ we obtain that the natural morphism $\LeftD F(P^\bullet) \to F(P^\bullet)$ is a quasi-isomorphism.
+\end{lemma}
+
+Spaltenstein now gives the following very important proposition.
+\begin{proposition}[Enough projectives on steroids]
+	If $\category{A}$ has enough projectives then every complex in $\category{A}$ admits a $K$-projective left resolution that is a filtered colimit of bounded to the right complexes which are term-wise projective.
+\end{proposition}
+\begin{proof}
+	By \cite[Example. 3.2 (a)]{spaltenstein} every bounded to the right complex in $\category{A}$ admits a left resolution by projectives and any such complex of projectives is $K$-projective. Denote by $\mathfrak P$ the class of bounded to the right complexes of projectives. Denote further the closure of $\mathfrak{P}$ under \emph{special direct limits} (\cite[Def. 2.6]{spaltenstein}) by $\mathfrak P^\rightarrow$.
+	
+	Now since filtered colimits are exact, theorem \ref{theorem: condensed modules form an abelian category} theorem \cite[Thm. 3.4]{spaltenstein} and its corollary \cite[Cor. 3.5]{spaltenstein} assert that every complex of $\category{A}$ admits a left $\mathfrak P^\rightarrow$-resolution and such a resolution is $K$-projective.
+\end{proof}
+
+A useful result is the following.
+\begin{lemma}[Preservation of $K$-projectivity, {\cite[\href{https://stacks.math.columbia.edu/tag/08BJ}{Tag 08BJ}]{stacks-project}}]
+	\label{lemma: preservation of K-projectivity}
+	
+	Let $F\colon \category{A} \to \category{B}$ and $G\colon \category{B} \to \category{A}$ be a pair additive functors such that $F$ is left adjoint to $G$ and exact. Then $G$ preserves $K$-projectivity, \ie for any $K$-projective complex $P^\bullet$ the complex $G(P^\bullet)$ is $K$-projective as well.
+\end{lemma}
+
+This has a direct application to the morphism of derived functors underlying Grothendieck's spectral sequence.
+\begin{lemma}[Grothendieck's isomorphism]
+	\label{lemma: grothendieck's isomorphism}	
+	
+	Let $F\colon \category{A}\to \category{B}$ and $G\colon \category{B}\to\category{C}$ be right exact functors such that over $\category{A}$ and $\category{B}$ every complex admits a $K$-projective left resolution.
+	
+	The following are equivalent
+	\begin{enumerate}
+		\item
+		$F(P^\bullet)$ computes $\LeftD G(F(P^\bullet))$ (\ie $\LeftD G(F(P^\bullet))\to G(F(P^\bullet))$ is an isomorphism) for any $K$-projective complex $P^\bullet$ in $\category{A}$.
+		
+		\item 
+		The canonical $\LeftD G \circ \LeftD F \to \LeftD(G\circ F)$ is an isomorphism of (unbounded) derived functors.
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+	This is essentially \cite[\href{https://stacks.math.columbia.edu/tag/015M}{Tag 015M}]{stacks-project}.
+	\begin{todo}
+		% TODO
+		Check again.
+	\end{todo}
+\end{proof}
+
+\begin{corollary}
+	In the setting of lemma \ref{lemma: grothendieck's isomorphism} if $F$ admits an exact left adjoint, then $F$ preserves $K$-projective complexes by lemma \ref{lemma: preservation of K-projectivity}. Then every such $F(P^\bullet)$ is $K$-projective as well and thus computes $\LeftD G(F(P^\bullet))$, implying that $\LeftD G\circ \LeftD F\to \LeftD(G\circ F)$ is an isomorphism.
+\end{corollary}
+
+\newpage
 % TODO: triangulated categories
 % TODO: shift functors
 % TODO: derived functors, Ext, Hom_DA(A, B[i]) = Ext^i(A, B)

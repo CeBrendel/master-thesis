@@ -12,7 +12,7 @@
 	
 	A \emph{pre-analytic ring} $\preAnaRing A$ is a triple $(\underlying A, \pfree A -, \eta)$, where $\underlying A$ is a condensed ring, called the \emph{underlying ring}, $\pfree A - \colon \extremallyDisconnectedSets \to \mod{\underlying A}$ is a functor preserving finite disjoint unions, called the \emph{free completion} and $\eta$ is a natural transformation, containing the datum of a morphism $\eta_S\colon \associated{S} \to \pfree A S$ of condensed sets for every $S\in \extremallyDisconnectedSets$.
 	
-	A \emph{map of pre-analytic rings} $\preAnaRing{A} \to \preAnaRing{B}$ is a map of underlying rings $\phi\colon \underlying A \to \underlying B$ together with a natural transformation $\pfree A - \Rightarrow \scalarRestriction{\phi}\pfree B -$ consisting of maps of $\underlying A$-modules, such that for all extremally disconnected $S$ the induced diagram
+	A \emph{map of pre-analytic rings} $\preAnaRing{A} \to \preAnaRing{B}$ is a pair $(\phi \epsilon)$ where $\phi$ is a map of underlying rings $\underlying A \to \underlying B$ and $\epsilon$ is a natural transformation $\pfree A - \Rightarrow \scalarRestriction{\phi}\pfree B -$ consisting of maps of $\underlying A$-modules, such that for all extremally disconnected $S$ the induced diagram
 	\begin{center}
 		\begin{tikzcd}[column sep=0.75em]
 								&S\ar[dl]\ar[dr]	&\\
@@ -35,7 +35,7 @@
 		The pre-analytic ring $\Z_\blacksquare$ with underlying ring $\Z$ and free completion $S=\limit_i S_i\mapsto \free{\Z_\blacksquare}{S}\ldef \limit_i \free{\Z}{S_i}$ along with the natural map $S\to \free{\Z_\blacksquare}{S}$ induced by the cone $S_i\to \free{\Z}{S_i}$.
 		
 		\item
-		More general we will define for any discrete $\Z$-algebra $A$ the pre-analytic ring $A_\blacksquare$ with underlying ring $A$ in subsection \ref{subsection: the analytic rings Ablack and (A,R)black}. For any $R$-algebra $A$ we will also define a relative version $(A, R)_\blacksquare$.
+		More general we will define for any discrete $\Z$-algebra $A$ the pre-analytic ring $A_\blacksquare$ with underlying ring $A$ in subsection \ref{subsection: the pre-analytic rings Ablack and (A,R)black}. For any $R$-algebra $A$ we will also define a relative version $(A, R)_\blacksquare$.
 	\end{itemize}
 \end{example}
 
@@ -110,7 +110,7 @@ The following remark shows how any map of analytic rings induces a map of pre-an
 
 Now to define a map of analytic rings $\preAnaRing{A} \to \preAnaRing{B}$ one has to give a map of underlying rings $\phi\colon \underlying{A}\to\underlying{B}$ and ensure that for any extremally disconnected $S$ the scalar restriction $\scalarRestriction{\phi}\pfree{B}{S}$ is $\preAnaRing{A}$-complete -- this is potentially quite inconvenient. In practice however it is often good enough to specify a map of pre-analytic rings instead. To see this will state a weakened version of \cite[Prop. 7.14]{condenseddotpdf} keeping in mind \cite[Rem. 7.15]{condenseddotpdf} that is essentially a converse to remark \ref{remark: maps of analytic rings induce maps of pre-analytic rings}.
 \begin{proposition}[Maps of analytic rings from maps of pre-analytic rings]
-	\label{proposition: Maps of analytic rings from maps of pre-analytic rings}
+	\label{proposition: maps of analytic rings from maps of pre-analytic rings}
 	
 	Suppose that $\preAnaRing{A}$ and $\preAnaRing{B}$ are analytic rings and that $(\phi, \epsilon)\colon \preAnaRing{A}\to \preAnaRing{B}$ is a map of pre-analytic rings. If either $\underlying{A}$ is discrete or $\scalarRestriction{\phi}\pfree{B}{\ast}$ is $\preAnaRing{A}$-complete, then $\phi\colon \underlying{A}\to\underlying{B}$ is a map of analytic rings $\preAnaRing{A}\to\preAnaRing{B}$.
 \end{proposition}
@@ -227,6 +227,6 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 	\end{enumerate}
 \end{proof}
 
-\begin{remark}
+\begin{remark}[Notational compatibility]
 	Recall that any condensed ring $A$ can be considered as a pre-analytic ring, denoted $A$ as well. This pre-analytic ring $A$ is clearly analytic and any module is automatically complete. Thus the notation $\mod{A}$ for complete modules, as well as the notation $\preAnaRing{A}\otimes_{A} -$ for any analytic ring $A\to \preAnaRing{A}$ over $A$ and $A\otimes_\preAnaRing{A}-$ for any analytic ring $\preAnaRing{A}\to A$ under $A$ are compatible with this identification.
 \end{remark}

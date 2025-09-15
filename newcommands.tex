@@ -55,12 +55,13 @@
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\shortisorightarrow}{\stackrel{\sim\;\;}{\smash{\to}\rule{0pt}{0.2ex}}}
 \newcommand{\isorightarrow}{\stackrel{\sim\;\;\;\;\;}{\smash{\longrightarrow}\rule{0pt}{0.2ex}}}
-\newcommand{\isoleftarrow}{\stackrel{\;\;\;\;\;\sim}{\smash{\longleftarrow}\rule{0pt}{0.2ex}}}
+\newcommand{\shortisoleftarrow}{\stackrel{\;\;\sim\,}{\smash{\leftarrow}\rule{0pt}{0.2ex}}}
+\newcommand{\isoleftarrow}{\stackrel{\;\;\;\;\,\sim\,}{\smash{\longleftarrow}\rule{0pt}{0.2ex}}}
 
 % CATEGORY SCHEMAS
 \newcommand{\op}{{\mathrm{op}}}
 \newcommand{\Overcategory}[2]{{#1\categoryname{/}#2}}
-\newcommand{\functorCategory}[2]{{\operatorname{Func}\left(#1, #2\right)}}  % TODO: Fix the left(right) spacing!
+\newcommand{\functorCategory}[2]{{\categoryname{Func}\left(#1, #2\right)}}  % TODO: Fix the left(right) spacing!
 
 \newcommand{\preSheavesSymbol}{{\categoryname{PSh}}}
 \newcommand{\sheavesSymbol}{{\categoryname{Sh}}}
@@ -202,7 +203,7 @@
 \newcommand{\pPresentableMod}[1]{{\categoryname{Pres}(\preAnaRing{#1})}}
 \newcommand{\completeMod}[1]{{\categoryname{Comp}(#1)}}
 \newcommand{\pCompleteMod}[1]{{\categoryname{Comp}(\preAnaRing{#1})}}
-\newcommand{\completedScalarExtension}[2]{{#1_{(!), #2}}}
+\newcommand{\completedScalarExtension}[2]{{#1_{(!)}^{#2}}}
 
 \newcommand{\continuous}[2]{{C(#1, #2)}}
 \newcommand{\continuousZero}[2]{{C_0(#1, #2)}}
