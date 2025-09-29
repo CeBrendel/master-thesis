@@ -31,6 +31,8 @@
 }}
 %\usepackage{quiver}
 
+\usepackage{mleftright}
+
 %\usepackage[shortlabels]{enumitem} % letters in enumerate environment
 %\usepackage{enumitem}  % resume for enumerate environment
 \usepackage{enumerate}  % for roman numerals in enumerate
@@ -100,6 +102,11 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% FOOTNOTES SHOULD BE NUMBERS
+\renewcommand{\thefootnote}{\arabic{footnote}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 % TITLE, DATE AND AUTHOR
 \title{
 	A Proof of Coherent Duality\\
@@ -159,76 +166,7 @@
 	% Glossary of notation
 	\section*{Symbols \& Notations}
 	\addcontentsline{toc}{section}{Symbols and Notations}
-	
-	\newcommand{\unit}{\eta}
-	\newcommand{\coUnit}{\epsilon}
-	
-	\begin{tabbing}
-		\hspace*{3.6cm} \= \kill
-		
-		% algebraic geometry
-		$\Spec R$ \> The spectrum (as a ringed space) of a ring $R$\\
-		$\struct{X}$ \> The structure sheaf of $X$ (\eg a ringed space or a ringed site)\\
-		$f_\ast$ \> The direct image of sheaves\\
-		$f^\ast$ \> The inverse image of sheaves\\
-		$\open{X}$ \> The category/site of open sets of the topological space $X$\\
-		
-		$\ringedSpaces$ \> The category of ringed spaces\\
-		$\locallyRingedSpaces$ \> The category of locally ringed spaces\\
-		$\ringedSites$ \> The category of ringed sites\\
-		
-		$\pMod{A}$ \> The category of presheaves of modules over the ring $A$\\
-		$\mod{A}$ \> The category of (sheaves of) modules over the ring $A$\\
-		
-		$\intHom$ \> The internal Hom functor of the category in question\\
-		$\eHom$ \> An enrichment of the Hom functor of the category in question\\
-				
-		% generic category theory
-		$\category C$, $\category D$, ... \> Categories\\
-		$\limit D = \limit_{i\in I} D(i)$ \> The limit of the diagram $D\colon I\to \category C$\\
-		$\colimit D = \colimit_{i\in I} D(i)$ \> The colimit of the diagram $D\colon I \to \category C$\\
-		$F\ladj G$ \> The functor $F$ is left-adjoint to the functor $G$\\
-		$\unit$ \> The unit of an adjunction\\
-		$\coUnit$ \> The counit of an adjunction\\
-		$\category C/X$ \> The over category of $\category C$ and $X\in\category C$\\
-		$X/\category C$ \> The under category of $\category C$ and $X\in\category C$\\
-		
-		$\ast$ \> A point, suitably interpreted, \eg a one-point topological space, a category with one element, ...\\
-		$\kappa$ \> An uncountable strong limit cardinal\\
-		$(-)^\kificationsymbol{}$ \> The ($\kappa$-)k-ification\\
-		$\stonecech{-}$ \> The Stone-\v Cech-compactification\\
-		
-		% categories
-		$\Set$ \> The category of sets\\
-		$\set$ \> The category of finite sets\\
-		$\Top$ \> The category of topological spaces\\
-		$\TopAb$ \> The category of topological abelian groups\\
-		$\CHaus$ \> The category/site of compact Hausdorff spaces\\
-		$\proFiniteSets$ \> The category/site of profinite sets\\
-		$\extremallyDisconnectedSets$ \> The category/site of extremally disconnected sets\\
-		
-		% cardinals
-		$\cofinality{\lambda}$ \> The cofinality of the cardinal $\lambda$\\
-		
-		$\site C$, $\site D$, ... \> Sites\\
-		$\Presheaves{\site C}{\category D}$ \> The category of $\category D$-valued sheaves on the site $\site C$\\
-		$\Sheaves{\site C}{\category D}$ \> The category of $\category D$-valued sheaves on the site $\site C$\\
-		$\sheafification{-}$ \> Sheafification\\
-		
-		$\associated{X}$ \> The associated ($\kappa$-)condensed set of some space $X$\\
-		$T(\ast)$ \> The underlying set of a ($\kappa$-)condensed set $T$\\
-		$\topologizedUnderlying{T}$ \> The underlying space of a ($\kappa$-)condensed set $T$\\
-		$(-)\resTo{\kappa}$ \> Restriction of sheaves to the site $\boundedExtremallyDisconnectedSets{\kappa}$\\
-		$(-)^\enlargementsymbol{\kappa}{\kappa'}$/$(-)^\enlargementsymbol{\kappa}{\infty}$ \> The transition functors between different cardinal cutoffs\\
-		$\boundedCondensedSets{\kappa}$/$\condensedSets$ \> The category of ($\kappa$-)condensed sets\\
-		$\condensedAb$ \> The category of condensed abelian groups\\
-		$\condensed{\category C}$ \> The category of condensed objects of $\category C$\\
-		
-		$\preAnaRing{A}$, $\preAnaRing{B}$, ... \> (pre-)analytic rings\\
-		$\underlying{A}$ \> The underlying condensed ring of the (pre-)analytic ring $\preAnaRing{A}$\\
-		
-	\end{tabbing}	
-	
+	\input{glossary.tex}
 	\cleardoublepage
 
 %	% Roadmap
@@ -249,13 +187,27 @@
 			\item 
 			For rings $A$, $R$, we have that $\Dotimes_{(A,R)_\blacksquare}$ is the left derived functor of $\otimes_{(A,R)_\blacksquare}$
 			
-			Does scalar coextension exist? Maybe not. Then we need to talk about scalar restriction being exact.
-			
 			Read through everything once and see what terms or concepts are undefined. Then find suitable references
 			
 			Define continuity?
+			
+			Define finite morphism, tor dimension of morphism, ...
+			
+			define cones and acyclicity?
+			
+			exactness properties of direct and inverse image
+			
+			All rings are assumed commutative and unitary
+			
+			Never use naive (kill the command)
+			
+			make clear that we try to generalize local duality
 		\end{itemize}
 	\end{todo}
+	
+	\newpage
+	\section*{Conventions}
+	\input{conventions.tex}
 
 	\newpage
 	\section{Sites, Sheaves, Topoi \& Condensed Sets}
@@ -270,15 +222,14 @@
 	\section{Rings, Modules \& Condensed Algebra}
 	\label{setion rings, modules and condensed algebra}
 		
-	Having now introduced condensed sets -- the foundational object of condensed mathematics -- we can start to build algebra on top of them. For this we will first discuss the general theory of abelian sheaves, sheaves of rings and sheaves of modules over such a ring in \ref{subsection: abelian sheaves}, \ref{subsection: rings and modules}. Then afterwards we will start to build the theory of condensed algebra in \ref{subsection: condensed algebra}.
+	Having now introduced condensed sets -- the foundational object of condensed mathematics -- we can start to build algebra on top of them. For this we will first discuss the general theory of abelian sheaves, sheaves of rings and sheaves of modules over such rings in \ref{subsection: rings, ringed spaces and ringed sites} and \ref{subsection: modules under morphisms}. Then afterwards we will start to build the theory of condensed algebra in \ref{subsection: condensed algebraic structures}. We will study the surrounding derived theory in \ref{subsection: cohomology and derived condensed algebra}.
 	\begin{todo}
-		% TODO
-		Mention that the general theory is just for essentially small sites!
-		
-		Just mention that all problems that arise from a site being not essentially small care void once one has a suitable subcategory with sheafification defined on it.
+		% TODO: Content
+		Blend these two introductions
 	\end{todo}
-	\include{rings_and_modules.tex}
-	\include{condensed_algebra.tex}
+	\input{rings_and_modules.tex}
+	\input{condensed_algebra.tex}
+	\input{derived_condensed_algebra.tex}
 	
 	\newpage
 	\include{analytic_rings.tex}

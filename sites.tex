@@ -31,7 +31,7 @@ Much of this section follows Johnstone's \emph{Sketches of an Elephant, Volume I
 \end{remark}
 
 \begin{remark}
-	The existence condition in definition \ref{definition: coverages and sites} essentially asserts, that a kind of base change is possible -- for every cover of $U$ and any morphism $g\colon V\to U$, there is a cover of $V$ compatible with $g$. Indeed if $\site C$ admits fiber products such that pullbacks of covers are covers, then this condition is met immediately.
+	The existence condition in definition \ref{definition: coverages and sites} essentially asserts that a kind of base change is possible -- for every cover of $U$ and any morphism $g\colon V\to U$, there is a cover of $V$ compatible with $g$. Indeed if $\site C$ admits fiber products such that pullbacks of covers are covers, then this condition is met immediately.
 \end{remark}
 
 \begin{example}[Examples of sites]
@@ -43,13 +43,13 @@ Much of this section follows Johnstone's \emph{Sketches of an Elephant, Volume I
 		\item	
 		The \emph{(small) Étale site} $\etalesite X$ of a scheme $X$:
 		
-		As a category, $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A cover of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective.
+		As a category, $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A cover of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective \ie the images of the $f_i$ cover $U$.
 	\end{enumerate}
 \end{example}
 
 It is often important to consider sub-sites, that is subcategories of the underlying category equipped with the induced coverage. This is the content of the following
 \begin{definition}[Sub-sites]
-	Let $\site C$ be a site and $\site C'$ be a subcategory. Declare a family $(U_i\to U)_{i\in I}$ in $\site C'$ to be a cover if it is one in $\site C$. Then $\site C'$ equipped with this coverage is called a \emph{sub-site of $\site C$}.
+	Let $\site C$ be a site and $\site C'$ be a subcategory. Declare a family $(U_i\to U)_{i\in I}$ in $\site C'$ to be a cover if it is one in $\site C$. Then $\site C'$ equipped with this coverage is called a \emph{sub-site of $\site C$}. If $\site{C'}$ is a full subcategory, then $\site{C}'$ is called a \emph{full sub-site of $\site{C}$}.
 \end{definition}
 
 We can now define presheaves and sheaves on a site. Inspired by the example of a topological space and its category of open sets, a presheaf should map each object of the underlying site (\ie an open set) to an object of a certain category (\eg $\Set$) while morphisms (\ie inclusions of open sets) should be mapped to morphisms in a contravariant manner (\ie to \emph{restrictions} between these associated objects). Hence presheaves should be contravariant functors on the site. This gives rise to
@@ -71,13 +71,25 @@ A presheaf of sets is now called a sheaf if it respects covers. In essence if $(
 	of sheaves of sets on $\site C$.
 \end{definition}
 
-We will also consider sheaves with values in categories other than sets -- however only in the special case where values are sets with extra structure. What this should mean we shall formalize now.
+We will also consider sheaves with values in categories other than sets -- however only in the special case where values are sets with extra structure. What this should mean we shall formalize in the following definition.
 \begin{definition}[Very concrete categories]
-	A category $\category{D}$ is called \emph{very concrete} if there is a continuous and faithful functor $\category{D} \to \Set$. Thus every object $X \in \category{D}$ has an underlying set and the underlying set of any limit of some diagram $D$ in $\category{D}$ is simply the limit of the underlying sets of $D$.
+	\label{definition: very concrete categories}
+	
+	\begin{todo}
+		% TODO:
+		Do we like the definition like this? I added conservative and commutation with filtered colimits
+		
+		Also check out the non-example in the next example
+	\end{todo}
+	A category $\category{D}$ is called \emph{very concrete} if it admits all filtered colimits and there is a continuous, faithful and conservative functor $\category{D} \to \Set$ that commutes with filtered colimits.
 \end{definition}
 
+\begin{remark}
+	Definition \ref{definition: very concrete categories} has two purposes: First, it allows for the general theory of sheaves of sets to translate well to sheaves with values in the very concrete category. Secondly, it provides a rigid setting such that remark \ref{remark: transitioning in general} will apply, that is the general idea of approximating sheaves of sets from below (which is indispensable from the approach to condensed mathematics chosen in \cite{condenseddotpdf} and hence to the approach chosen in this thesis) will translate well to sheaves with values in the very concrete category.
+\end{remark}
+
 \begin{example}[Some very concrete categories]
-	Examples of very concrete categories are for example the category of groups, its subcategory of abelian groups, the category of rings and the category of topological spaces.
+	Examples of very concrete categories are for example the category of groups, its subcategory of abelian groups, the category of rings but not the category of topological spaces (\eg $[0, 2\pi) \to S^1$ is bijective but not a homeomorphism, so the forgetful functor is not conservative).
 \end{example}
 
 We obtain the following straightforward generalization of definition \ref{definition: compatible families and sheaves of sets}.
@@ -123,14 +135,14 @@ As we are used to, there exists a well behaved notion of turning a presheaf of s
 	
 	For a small site $\site C$ the inclusion $\Sheaves{\site C}{\Set} \to \Presheaves{\site C}{\Set}$ of sheaves into presheaves admits a left adjoint
 		$$\sheafification{-}\colon \Presheaves{\site C}{\Set} \to \Sheaves{\site C}{\Set}$$
-	called \emph{sheafification}.
+	that commutes with finite limits, called \emph{sheafification}.
 \end{definition}
-\begin{shortproof}
-	This follows from \cite[Prop. C2.2.6]{elephant2}.
-\end{shortproof}
+\begin{proof}
+	This follows from \cite[Prop. C2.2.6]{elephant2} after observing that the colimits in the definition of the \emph{separation} $\sheaf F\mapsto\sheaf F^+$ (and of the sheafification $\sheafification{-}\colon \sheaf{F}\mapsto \sheaf{F}^{++}$) are filtered and hence commute with finite limits.
+\end{proof}
 
 \begin{remark}[Complications of sheafification in a general setting]
-	We will see more general versions of definition \ref{definition: sheafification} later on. One is often interested in sheaves with values is some category $\category D$ that is not $\Set$. This in general turns out to be somewhat problematic and one needs to impose some conditions on the category $\category D$. A sufficient (but rather technical, hence we will not untangle them) set of conditions on $\category D$ asks, that $\category D$ is bicomplete, that in $\category D$ small filtered colimits are exact and that $\category D$ satisfies the so-called \emph{IPC-property}.
+	We will see more general versions of definition \ref{definition: sheafification} later on. One is often interested in sheaves with values in some category $\category D$ that is not $\Set$. This in general turns out to be somewhat problematic and one needs to impose some conditions on the category $\category D$. A sufficient (but rather technical, hence we will not untangle them) set of conditions on $\category D$ asks, that $\category D$ is bicomplete, that in $\category D$ small filtered colimits are exact and that $\category D$ satisfies the so-called \emph{IPC-property}.
 	
 	We will not need that kind of generality as we will only consider (pre)sheaves of sets, abelian groups and rings. It is not very hard to see that presheaves of abelian groups/rings are equivalent to abelian/ring objects internal to the category of presheaves of sets. Since sheafification preserves finite limits (using the usual construction, sheafification is given by a filtered colimit) one naturally obtains the structure of an abelian group/ring on the sheafification of the underlying presheaf.
 \end{remark}
@@ -252,9 +264,9 @@ As mentioned in remark \ref{remark: giraud's theorem}, we will need to study the
 
 If one imposes certain regularity on the two sheaves, then one can biject the morphisms between any two regular sheaves to a set. Hence the full subcategory of such regular sheaves turns out to be locally small a posteriori. Condensed sets indeed will be defined as regular sheaves on a large site!
 
-The question now remains: What are the properties of this new category of sheaves? It turns out that for the category of condensed sets the answer is rather satisfactory! It satisfies all but one of Giraud's axioms: It does not admit a set of generators, but instead there is a proper class of them! Such a category will be called a \emph{pretopos} -- we will introduce pretopoi in \ref{subsection: pretopoi}. 
+The question now remains: What are the properties of this new category of sheaves? It turns out that for the category of condensed sets the answer is rather satisfactory! It satisfies all but one of Giraud's axioms: It does not admit a set of generators, but instead one obtains only a proper class of them! Such a category will be called a \emph{pretopos} -- we will introduce pretopoi in \ref{subsection: pretopoi}. 
 
-Let us now work towards the notion of generation. A natural starting point is the theory of stalks. Recall that for any point $x$ of a topological space $X$, one obtains the stalk $(-)_x\colon \Sheaves{X}\Set\to \Set$. Let us model this in the setting of topoi. The inclusion $\ast \to X$ of the point induces a morphism of sites $i\colon\open{\ast} \to \open{X}$ which in turn induces a morphism of topoi $$\Set \iso \Sheaves{\ast}{\Set} \xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{X}{\Set}.$$
+Let us now work towards the notion of generation. A natural starting point is the theory of stalks. Recall that for any point $x$ of a topological space $X$, one obtains the stalk functor $(-)_x\colon \Sheaves{X}\Set\to \Set$. Let us model this in the setting of topoi. The inclusion $\ast \to X$ of the point induces a morphism of sites $i\colon\open{\ast} \to \open{X}$ which in turn induces a morphism of topoi $$\Set \iso \Sheaves{\ast}{\Set} \xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{X}{\Set}.$$
 Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ recovers the stalk of $\sheaf F$ at $x$. Such a geometric morphism will be called a \emph{point} of the topos. Recall that a morphism $f\colon \sheaf F\to\sheaf F'$ is an isomorphism if and only if $f_x\colon \sheaf F_x\to\sheaf F'_x$ is an isomorphism for all points $x\in X$. While in a general topos this will not be true, it is still instructive to consider points and stalks for a general topos. This is the content of the following
 \begin{definition}[(Having enough) points in a topos]
 	\label{definition: points in a topos}
@@ -383,7 +395,7 @@ We will need a few additional concepts to state Giraud's theorem. These properti
 \begin{definition}[Stably exact forks]
 	Let $\category T$ be a category with all finite limits and all small colimits.
 	
-	A diagram of the form
+	A diagram in $\category{T}$ of the form
 		$$\begin{tikzcd}
 			R\ar[r, "p_1", shift left=.25em]\ar[r, "p_2", shift right=.25em, swap] &X \ar[r, "q"] &Q
 		\end{tikzcd}$$

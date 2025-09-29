@@ -1,0 +1,80 @@
+
+\subsection{Cohomology \& Derived Condensed Algebra}
+\label{subsection: cohomology and derived condensed algebra}
+
+\begin{todo}
+	% TODO:
+	Move all of the appendix stuff here
+	thank https://staff.fnwi.uva.nl/z.mao/ for makign me aware of Spaltensteins paper and the covered good semi-projective resolutions
+\end{todo}
+
+\begin{lemma}
+	Let $A$ be a condensed ring. Write $\derived{A}$ for the derived category of $\mod A$. Both the left derived tensor product $-\Dotimes_A -$ and the right derived $\intRHom_A$ exist and there is an isomorphism
+	$$\intRHom_A(L^\bullet\Dotimes_A M^\bullet, N^\bullet)\cong \intRHom_A(L^\bullet, \intRHom_A(M^\bullet, N^\bullet))$$
+	natural in the complexes $L^\bullet$, $M^\bullet$ and $N^\bullet$.
+\end{lemma}
+\begin{proof}
+	\begin{todo}
+		% TODO
+		Spaltensteins special systems and exactness of filtered colimits
+	\end{todo}
+\end{proof}
+
+
+\begin{todo}
+	% TODO
+	Maybe we should only define cohomology internal to a pretopos if the pretopos has enough projectives.
+\end{todo}
+\begin{definition}[Cohomology internal to a pretopos \& condensed cohomology]
+	Let $\category T$ be a pretopos, such that $\Ab(\category T)$ is an abelian categories where $\Ext$s exist and such that $\Ab(\category T)\to \category T$ admits a left-adjoint $\Z[-]$. For an object $X\in\category T$ and an abelian group objects $M\in\Ab(\category T)$, define
+	$$H_\category T^\bullet(X, M) \ldef \Ext^\bullet_{\Ab(\category T)}(\Z[X], M) \in \derived{\Ab},$$
+	the \emph{cohomology of $X$ with coefficients in $M$}. This applies verbatim to condensed sets. Thus for a condensed set $X$ and a condensed abelian group $M$, define
+	$$H_\text{cond}^\bullet(X, M)\ldef H_\condensedSets^\bullet(X, M),$$
+	the \emph{condensed cohomology of $X$ with coefficients in $M$}.
+\end{definition}
+
+\begin{theorem}[Comparing condensed and sheaf cohomology]
+	Let $M$ be a discrete topological abelian group. There is a isomorphism
+	$$H_\text{sheaf}^\bullet(S, \associated{M}) \ldef \RightD\Gamma(S, \associated{M})\cong \eRHom_{\associated{\Z}}(\freeAbelian{\associated{S}}, \associated{M}) \rdef H_\text{cond}^\bullet(\associated S, \associated M)$$
+	natural in $S\in\CHaus$. After the theorem we will drop suffixes and simply write $H^\bullet$ for condensed cohomology.
+\end{theorem}
+
+\begin{proof}
+	There is a functor $\alpha^t\colon\open{S}\to \CHaus/S$ such that $U\mapsto (\overline{U} \to S$), giving rise to a map of sites $\alpha\colon \CHaus/S \to \open{S}$. Indeed if $U$ is an open subset of the compact Hausdorff space $S$, then $\overline U$ is compact Hausdorff so the inclusion $\overline U\to S$ is in $\CHaus/S$. Furthermore the functor $\alpha^t$ commutes with finite limits (\ie finite intersections of open sets) and maps covers to covers (it doesnt), since if $U=\bigcup_{i\in I} U_i$ is any cover of $U$
+	
+	Define the functor $\Gamma_\text{cond}(S, -)\ldef \Gamma(S\xrightarrow{\id}S, -)\colon \Sheaves{\CHaus/S}{\Ab} \to \Ab$, to obtain the commuting triangle
+	\begin{center}
+		\begin{tikzcd}
+			\Sheaves{\CHaus/S}{\Ab} &&\Sheaves S \Ab\\
+			&\Ab
+			\ar[from=1-1, to=1-3, "\alpha_\ast"]
+			\ar[from=1-1, to=2-2, "{\Gamma_\text{cond}(S, -)}", swap]
+			\ar[from=1-3, to=2-2, "{\Gamma(S, -)}"]
+		\end{tikzcd}
+	\end{center}
+	where $\alpha_\ast\sheaf F$ is the sheaf mapping $U\in \open{S}$ to $\sheaf F(U\to S)$ and $\Gamma_\text{cond}(S, \sheaf F)=\Gamma(S\to S,\sheaf F)$. Notice how $\alpha_\ast$ is part of a geometric morphism $(\alpha_\ast, \alpha^{-1})$ induced by inclusion of categories $\open{S}\to\CHaus/S$, hence is left-exact. As global sections, also $\Gamma_\text{cond}(S, -)$ and $\Gamma(S, -)$ are left exact. Hence we can form right derived functors and there is a natural morphism
+	$$\RightD \Gamma_\text{cond}(S, -) \longrightarrow \RightD \Gamma(S, -) \circ \RightD \alpha_\ast$$
+	% TODO: This argument is wrong. Stacks assumes enough injectives. We have none.
+	by the general theory surrounding the Grothendieck spectral sequence \cite[\href{https://stacks.math.columbia.edu/tag/015L}{Tag 015L}]{stacks-project}.	Since $\alpha^{-1}\ladj \alpha_\ast$ is an adjunction between abelian categories, where the left adjoint is exact, the right adjoint preserves injective objects, by \cite[\href{https://stacks.math.columbia.edu/tag/015Z}{Tag 015Z}]{stacks-project}. In particular $\alpha_\ast$ sends injective sheaves to injective (hence $\Gamma(S, -)$-acyclic) sheaves and the above morphism is a natural isomorphism, again by the general theory.
+	
+	Now both $\Sheaves{\CHaus/S}{\Ab}$ and $\Sheaves S \Ab$ admit a constant sheaf $\Z$ by means of the assignments $\Z(X\to S)\ldef\Hom_\Top(X, \Z)$ and $\Z(U)\ldef\Hom_\Top(U, \Z)$ respectively. By definition $\RightD \Gamma(S, \Z)$ gives rise to sheaf cohomology $H_\text{sheaf}^\bullet(S, \Z)$, while $\RightD\Gamma_\text{cond}(S, \Z)$ (is quasi-isomorphic to the complex that) gives rise to the condensed cohomology $H^\bullet_\text{cond}(\associated{S}, \associated{\Z})$ by virtue of the natural isomorphisms
+	$$\Gamma_\text{cond}(S, -)\ldef\Hom_\Top(S, -) \cong \Gamma(S, -) \cong  \Hom_\condensedSets(\associated{S}, -) \cong \Hom_\condensedAb(\Z[\associated{S}], -)$$
+	of abelian groups (where the abelian group structure in each case is pointwise on the domain). If we can show that $(\RightD \alpha_\ast)(\Z) \cong \Z$ in $D(\Ab)$, then
+	$$\RightD \Gamma_\text{cond}(S, \Z) \isorightarrow \RightD \Gamma(S, (\RightD \alpha_\ast)(\Z)) \cong \RightD \Gamma(S, \Z)$$
+	which proves the claim.
+\end{proof}
+
+
+\begin{proposition}
+	Let $I$ be any set. Then for any discrete abelian group $M$ there is a natural isomorphism
+	$$\intRHom_{\associated{\Z}}\left(\bigoplus\nolimits_I S^1, M\right) \cong \bigoplus_I M[-1]$$
+	in $\derived{\condensedAb}$. Furthermore $\intRHom_{\associated{\Z}}(\bigoplus_I S^1, \R) = 0$.
+\end{proposition}
+\begin{proof}
+	\begin{todo}
+		% TODO
+		Remove this
+		
+		Reference this? This needs the whole functorial resolution thing... Maybe just reference that instead and try to prove this.
+	\end{todo}
+\end{proof}

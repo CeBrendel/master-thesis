@@ -10,9 +10,9 @@
 \begin{definition}[Pre-analytic rings]
 	\label{definition: pre-analytic rings}
 	
-	A \emph{pre-analytic ring} $\preAnaRing A$ is a triple $(\underlying A, \pfree A -, \eta)$, where $\underlying A$ is a condensed ring, called the \emph{underlying ring}, $\pfree A - \colon \extremallyDisconnectedSets \to \mod{\underlying A}$ is a functor preserving finite disjoint unions, called the \emph{free completion} and $\eta$ is a natural transformation, containing the datum of a morphism $\eta_S\colon \associated{S} \to \pfree A S$ of condensed sets for every $S\in \extremallyDisconnectedSets$.
+	A \emph{pre-analytic ring} $\preAnaRing A$ is a triple $(\underlying A, \pfree A -, \eta)$, where $\underlying A$ is a condensed ring, called the \emph{underlying ring}, $\pfree A - \colon \extremallyDisconnectedSets \to \mod{\underlying A}$ is a functor preserving finite disjoint unions, called the \emph{free completion} and $\eta$ is a natural transformation, containing the datum of a morphism $\eta_S\colon S \to \pfree A S$ of condensed sets for every $S\in \extremallyDisconnectedSets$.
 	
-	A \emph{map of pre-analytic rings} $\preAnaRing{A} \to \preAnaRing{B}$ is a pair $(\phi \epsilon)$ where $\phi$ is a map of underlying rings $\underlying A \to \underlying B$ and $\epsilon$ is a natural transformation $\pfree A - \Rightarrow \scalarRestriction{\phi}\pfree B -$ consisting of maps of $\underlying A$-modules, such that for all extremally disconnected $S$ the induced diagram
+	A \emph{map of pre-analytic rings} $\preAnaRing{A} \to \preAnaRing{B}$ is a pair $(\phi, \epsilon)$ where $\phi$ is a map of underlying rings $\underlying A \to \underlying B$ and $\epsilon$ is a natural transformation $\pfree A - \Rightarrow \scalarRestriction{\phi}\pfree B -$ consisting of maps of $\underlying A$-modules, such that for all extremally disconnected $S$ the induced diagram
 	\begin{center}
 		\begin{tikzcd}[column sep=0.75em]
 								&S\ar[dl]\ar[dr]	&\\
@@ -123,8 +123,8 @@ We can now state the main result of this section: The category of $\preAnaRing{A
 	\begin{enumerate}
 		\item
 		The category $\pCompleteMod{A}$ of complete $\preAnaRing{A}$-modules is an abelian category stable under all limits, colimits and extensions in $\mod{\underlying{A}}$. The objects $\pfree A S$ for $S$ extremally disconnected form a (proper) class of compact projective generators of $\pCompleteMod{A}$. The inclusion $\pCompleteMod{A} \to \mod{\underlying{A}}$ admits a left adjoint
-			$$\preAnaRing{A}\otimes_{\underlying A} -\colon\mod{\preAnaRing{A}} \to \pCompleteMod{A}$$
-		which is the unique colimit preserving extension of the functor $\ufree A S \mapsto \pfree A S$ defined on the image of $\ufree{A}{-}\colon \extremallyDisconnectedSets\to \mod{\underlying{A}}$ and is called the \emph{$\preAnaRing{A}$-completion} or simply \emph{completion}. If $\underlying{A}$ is commutative, there is a unique symmetric monoidal tensor product $\otimes_\preAnaRing{A}$ on $\pCompleteMod{A}$ for which the completion $\preAnaRing{A}\otimes_\underlying{A} -$ is (strong) symmetric monoidal. Furthermore $\pPresentableMod{A}=\pCompleteMod{A}$, that is $\preAnaRing{A}$-presentability and  $\preAnaRing{A}$-completeness agree.
+			$$\completion{-}{\preAnaRing{A}}\ldef \completionAsTensor{\preAnaRing{A}}{\underlying{A}}{-}\colon\mod{\underlying{A}} \to \pCompleteMod{A}$$
+		which is the unique colimit preserving extension of the functor $\ufree A S \mapsto \pfree A S$ defined on the image of $\ufree{A}{-}\colon \extremallyDisconnectedSets\to \mod{\underlying{A}}$ and is called the \emph{$\preAnaRing{A}$-completion} or simply \emph{completion}. If $\underlying{A}$ is commutative, there is a unique symmetric monoidal tensor product $\otimes_\preAnaRing{A}$ on $\pCompleteMod{A}$ for which the completion $\completion{-}{\preAnaRing{A}}$ is (strong) symmetric monoidal. Furthermore $\pPresentableMod{A}=\pCompleteMod{A}$, that is $\preAnaRing{A}$-presentability and  $\preAnaRing{A}$-completeness agree.
 		
 		\item
 		The functor
@@ -134,14 +134,14 @@ We can now state the main result of this section: The category of $\preAnaRing{A
 			\item
 			For all extremally disconnected $S$, the induced map
 				$$\eRHom_{\underlying A}(\pfree A S, C^\bullet) \to \eRHom_{\underlying A}(\ufree A S, C^\bullet)$$
-			in $\derived{\condensedAb}$ is an isomorphism. In this case, also the $\intRHom_{\underlying{A}}$'s agree.
+			in $\derived{\Ab}$ is an isomorphism. In this case, also the $\intRHom_{\underlying{A}}$'s agree.
 			
 			\item
 			For all $i\in\Z$ the $\underlying A$-module $H^i(C^\bullet)$ is $\preAnaRing{A}$-complete.
 		\end{itemize}
 		Furthermore the inclusion $\derived{\pCompleteMod{A}} \to \derived{\mod{\underlying{A}}}$ admits a left adjoint
-			$$\preAnaRing{A} \Dotimes_\underlying{A} -\colon \derived{\mod{\underlying{A}}}\to\derived{\pCompleteMod{A}}$$
-		which is the left-derived functor of $\preAnaRing{A}\otimes_\underlying A -$. If $\underlying{A}$ is commutative, then $\derived{\pCompleteMod{A}}$ admits a unique symmetric monoidal tensor product $\Dotimes_\preAnaRing{A}$ for which $\preAnaRing{A}\Dotimes_\preAnaRing A -$ is (strong) symmetric monoidal.
+			$$\derivedCompletion{-}{\preAnaRing{A}}\ldef \derivedCompletionAsTensor{\preAnaRing{A}}{\underlying{A}}{-}\colon \derived{\mod{\underlying{A}}}\to\derived{\pCompleteMod{A}}$$
+		which is the left-derived functor of $\completion{-}{\preAnaRing{A}} = \completionAsTensor{\preAnaRing{A}}{\underlying{A}}{-}$. If $\underlying{A}$ is commutative, then $\derived{\pCompleteMod{A}}$ admits a unique symmetric monoidal tensor product $\Dotimes_\preAnaRing{A}$ for which $\derivedCompletion{-}{\preAnaRing{A}}$ is (strong) symmetric monoidal.
 	\end{enumerate}
 \end{theorem}
 \begin{shortproof}
@@ -203,17 +203,21 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 			\mod{\preAnaRing{B}} \ar[r, "\scalarRestriction{\phi}", swap]\ar[d, "i_\preAnaRing{B}"] &\mod{\preAnaRing{A}}\ar[d, "i_\preAnaRing{A}", swap]\\
 			\mod{\underlying{B}}\ar[r, "\scalarRestriction{\phi}"]&\mod{\underlying{A}}.
 		\end{tikzcd}$$
-		Observe that the inclusions $i_\preAnaRing{A}$ and $i_\preAnaRing{B}$ as well as the scalar restriction $\scalarRestriction{\phi}\colon \mod{\underlying{B}}\to \mod{\underlying{A}}$ admit left adjoints given by the completions $\preAnaRing{A}\otimes_\underlying{A} -$ and $\preAnaRing{B}\otimes_\underlying{B} -$ as well as scalar extension $\scalarExtension{\phi}\colon \mod{\underlying{A}}\to\mod{\underlying{B}}$. Define the functor
+		Observe that the inclusions $i_\preAnaRing{A}$ and $i_\preAnaRing{B}$ as well as the scalar restriction $\scalarRestriction{\phi}\colon \mod{\underlying{B}}\to \mod{\underlying{A}}$ admit left adjoints given by the completions $\completion{-}{\preAnaRing{A}}$ and $\completion{-}{\preAnaRing{B}}$ as well as scalar extension $\scalarExtension{\phi}\colon \mod{\underlying{A}}\to\mod{\underlying{B}}$. Define the functor
 			$$\completedScalarExtension{\phi}{\preAnaRing{B}}\colon \mod{\preAnaRing{A}}\to\mod{\preAnaRing{B}}$$
-		as the composition $M\mapsto \preAnaRing{B}\otimes_\underlying{B} (\scalarExtension{\phi} i_\preAnaRing{A}M)$. Observe that for any $\preAnaRing{A}$-complete module $M$ and any $\preAnaRing{B}$-complete module $N$ we have a natural isomorphism
+		as the composition $M\mapsto \completion{\scalarExtension{\phi} i_\preAnaRing{A}M}{\preAnaRing{B}}$. Observe that for any $\preAnaRing{A}$-complete module $M$ and any $\preAnaRing{B}$-complete module $N$ we have a natural isomorphism
 			$$\Hom(\completedScalarExtension{\phi}{\preAnaRing{B}}M, N) \cong \Hom(i_\preAnaRing{A}M, \scalarRestriction{\phi}i_\preAnaRing{B} N) = \Hom(i_\preAnaRing{A}M, i_\preAnaRing{A}\scalarRestriction{\phi} N) \cong \Hom(M, \scalarRestriction{\phi} N)$$
 		by adjointness, by commutativity of the above square and by full faithfulness of $i_\preAnaRing{A}$. In particular $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is the unique (up to unique isomorphism) left adjoint of $\scalarRestriction{\phi}\colon \mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Thus all functors in the above commutative square admit a left adjoint and the induced diagram
 		$$\begin{tikzcd}
 			\mod{\preAnaRing{B}} &\mod{\preAnaRing{A}}\ar[l, "\completedScalarExtension{\phi}{\preAnaRing{B}}", swap]\\
-			\mod{\underlying{B}}\ar[ur, Rightarrow, "\sim" {sloped, near start}]\ar[u, "{\preAnaRing{B}\otimes_\underlying{B} -}"] &\mod{\underlying{A}}\ar[l, "\scalarExtension{\phi}"]\ar[u, "{\preAnaRing{A}\otimes_\underlying{A} -}", swap].
+			\mod{\underlying{B}}\ar[ur, Rightarrow, "\sim" {sloped, near start}]\ar[u, "{\completion{-}{\preAnaRing{B}} = \preAnaRing{B}\otimes_\underlying{B} -}"] &\mod{\underlying{A}}\ar[l, "\scalarExtension{\phi}"]\ar[u, "{\completion{-}{\preAnaRing{A}} = \preAnaRing{A}\otimes_\underlying{A} -}", swap].
 		\end{tikzcd}$$
+		\begin{todo}
+			% TODO: Content
+			This commutativity should be a lemma as in \cite{condenseddotpdf}. Completed scalar extension factors.
+		\end{todo}
 		of left adjoints must commute up to unique isomorphism as well, as the composition of two left adjoints is a left adjoint of the composition of the original functors. In particular
-			$$\completedScalarExtension{\phi}{\preAnaRing{B}}\pfree{A}{S} \cong \scalarExtension{\phi}(\preAnaRing{A}\otimes_\underlying{A} \ufree{A}{S})\cong \preAnaRing{B}\otimes_\underlying{B}\scalarExtension{\phi}\ufree{A}{S} \cong \preAnaRing{B}\otimes_\underlying{B} \ufree{B}{S} \cong \pfree{B}{S},$$
+			$$\completedScalarExtension{\phi}{\preAnaRing{B}}\pfree{A}{S} \cong  \completedScalarExtension{\phi}{\preAnaRing{B}}\completion{\ufree{A}{S}}{\preAnaRing{A}} \cong \completion{\scalarExtension{\phi}\ufree{A}{S}}{\preAnaRing{B}} = \completionAsTensor{\preAnaRing{B}}{\underlying{B}}{\underlying{B}\otimes_\underlying{A}\ufree{A}{S}} \cong \completionAsTensor{\preAnaRing{B}}{\underlying{B}}{\ufree{B}{S}} \cong \pfree{B}{S}$$
 		so $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is the unique colimit preserving extension of $\pfree{A}{S} \mapsto \pfree{B}{S}$ as claimed.
 		
 		\item 
@@ -230,3 +234,49 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 \begin{remark}[Notational compatibility]
 	Recall that any condensed ring $A$ can be considered as a pre-analytic ring, denoted $A$ as well. This pre-analytic ring $A$ is clearly analytic and any module is automatically complete. Thus the notation $\mod{A}$ for complete modules, as well as the notation $\preAnaRing{A}\otimes_{A} -$ for any analytic ring $A\to \preAnaRing{A}$ over $A$ and $A\otimes_\preAnaRing{A}-$ for any analytic ring $\preAnaRing{A}\to A$ under $A$ are compatible with this identification.
 \end{remark}
+
+We can further observe the following.
+\begin{lemma}[Completed scalar extension is monoidal]
+	\label{lemma: completed scalar extension is monoidal}
+	
+	\begin{todo}
+		% TODO: Content
+		What about its left adjoint? What about derived scalar extension
+	\end{todo}
+	
+	Let $\phi\colon \preAnaRing{A}\to \preAnaRing{B}$ be a map of analytic rings. Then completed scalar extension $\completedScalarExtension{\phi}{\preAnaRing{B}}\colon \mod{\preAnaRing{A}}\to\mod{\preAnaRing{B}}$ is (strong) symmetric monoidal.
+\end{lemma}
+\begin{proof}
+	Observer first that for any two extremally disconnected $S$ and $T$ we have
+		$$\pfree{A}{S}\otimes_\preAnaRing{A} \pfree{A}{T} \cong \ufree{A}{S}^\completionSymbol{\preAnaRing{A}} \otimes_\preAnaRing{A} \ufree{A}{T}^\completionSymbol{\preAnaRing{A}}\cong\completion{\ufree{A}{S}\otimes_\underlying{A}\ufree{A}{T}}{\preAnaRing{A}} \cong \ufree{A}{S\times T}^\completionSymbol{\preAnaRing{A}}$$
+	as $\completion{-}{\preAnaRing{A}}$ is (strong) monoidal. Similarly $\pfree{B}{S}\otimes_\preAnaRing{B} \pfree{B}{T} \cong \ufree{B}{S\times T}^\completionSymbol{\preAnaRing{B}}$ for $\preAnaRing{B}$. Recall further from the proof of proposition \ref{proposition: scalar restriction and extension of complete modules}, that $\completedScalarExtension{\phi}{\preAnaRing{B}}\circ \completion{-}{\preAnaRing{A}} \cong \completion{-}{\preAnaRing{B}}\circ \scalarExtension{\phi}$. We now obtain
+	\begin{align*}
+		\completedScalarExtension{\phi}{\preAnaRing{B}}\mleft(\pfree{A}{S}\otimes_\preAnaRing{A}\pfree{A}{T}\mright)
+		&\cong \completedScalarExtension{\phi}{\preAnaRing{B}} \mleft(\ufree{A}{S\times T}^\completionSymbol{\preAnaRing{A}}\mright)\\
+		&\cong \mleft(\scalarExtension{\phi}\ufree{A}{S\times T}\mright)^\completionSymbol{\preAnaRing{B}}\\
+		&\cong \ufree{B}{S\times T}^\completionSymbol{\preAnaRing{B}}\\
+		&\cong\pfree{B}{S}\otimes_\preAnaRing{B}\pfree{B}{T} \cong \completedScalarExtension{\phi}{\preAnaRing{B}}\pfree{A}{S} \otimes_\preAnaRing{B} \completedScalarExtension{\phi}{\preAnaRing{B}}\pfree{A}{T}
+	\end{align*}
+	which proves that $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is (strong) monoidal on generators. As $\completedScalarExtension{\phi}{\preAnaRing{B}}$ as well as $\otimes_\preAnaRing{A}$ and $\otimes_\preAnaRing{B}$ commute with arbitrary colimits, this already shows the claim.
+\end{proof}
+
+
+\begin{lemma}
+	Let $\preAnaRing{A}$ be analytic. The category $\mod{\preAnaRing{A}}$ is closed symmetric monoidal with internal $\Hom$ given by $\intHom_\underlying{A}$. Furthermore the compact projective generators $\pfree{A}{S}$  of $\mod{\preAnaRing{A}}$ are internally projective.
+\end{lemma}
+\begin{proof}
+	
+	Let $M$ and $N$ be $\preAnaRing{A}$-complete and let $S$ be extremally disconnected. Then
+	\begin{align*}
+		\Hom_\underlying{A}(\pfree{A}{S}, \intHom_\underlying{A}(X, Y)) &\cong \Hom_\underlying{A}(\pfree{A}{S}\otimes_\preAnaRing{A} X, Y)\\
+		&\cong \Hom_\underlying{A}(X, \intHom_\underlying{A}(\pfree{A}{S}, Y))
+	\end{align*}
+	But $Y$ is $\preAnaRing{A}$-complete, which gives $\intRHom_\underlying{A}(\pfree{A}{S}, Y) \cong \intRHom_\underlying{A}(\ufree{A}{S}, Y)$ giving $\intHom_\underlying{A}(\pfree{A}{S}, Y) \cong \intHom_\underlying{A}(\ufree{A}{S}, Y)$.
+	
+	
+	We need to show exactness of $\intHom_\underlying{A}(\pfree{A}{S}, -) \cong \intHom_\underlying{A}(\ufree{A}{S}, -)$. Thus internal projectivity of $\pfree{A}{S}$ reduces to internal projectivity of $\ufree{A}{S}$ in $\mod{\underlying{A}}$. This holds more generally for any condensed ring $A$. Indeed denote by $S^\delta$ the discrete space with the same underlying space as $S$. Consider the continuous $S^\delta\to S$ with quotient $\ast$. As $\free{A}{-}$ (as a left adjoint) commutes with colimits, the induced sequence
+		$$\bigoplus_S A \to \free{A}{S} \to A \to 0$$
+	is exact after observing that $S^\delta = \coprod_S \{\ast\}$ and $\free{A}{\ast} \cong A$. But $\free{A}{S}$ is projective so the epimorphism $\bigoplus_S A\to \free{A}{S}$ admits a section and hence $\free{A}{S}$ is a retract of $\bigoplus_S A$. Now
+		$$\intHom_A(\bigoplus_S A, -) \cong \prod_S \intHom_A(A, -)\cong \prod_S -$$
+	yields that $\bigoplus_S A$ is internally projective, as direct products are exact. But then $\free{A}{S}$ is a retract of an internally projective module and hence exact itself.
+\end{proof}

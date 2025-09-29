@@ -58,23 +58,25 @@
 \newcommand{\shortisoleftarrow}{\stackrel{\;\;\sim\,}{\smash{\leftarrow}\rule{0pt}{0.2ex}}}
 \newcommand{\isoleftarrow}{\stackrel{\;\;\;\;\,\sim\,}{\smash{\longleftarrow}\rule{0pt}{0.2ex}}}
 
+
 % CATEGORY SCHEMAS
 \newcommand{\op}{{\mathrm{op}}}
 \newcommand{\Overcategory}[2]{{#1\categoryname{/}#2}}
-\newcommand{\functorCategory}[2]{{\categoryname{Func}\left(#1, #2\right)}}  % TODO: Fix the left(right) spacing!
+\newcommand{\functorCategory}[2]{{\categoryname{Func}\mleft(#1, #2\mright)}}
 
 \newcommand{\preSheavesSymbol}{{\categoryname{PSh}}}
 \newcommand{\sheavesSymbol}{{\categoryname{Sh}}}
-\newcommand{\Presheaves}[2]{{\preSheavesSymbol{\left(#1, #2\right)}}}
-\newcommand{\Sheaves}[2]{{\sheavesSymbol{\left(#1, #2\right)}}}
+\newcommand{\Presheaves}[2]{{\preSheavesSymbol{\mleft(#1, #2\mright)}}}
+\newcommand{\Sheaves}[2]{{\sheavesSymbol{\mleft(#1, #2\mright)}}}
 
-\newcommand{\smallPresheaves}[2]{{\categoryname{P\underline{s}h}{\left(#1, #2\right)}}}
-\newcommand{\smallSheaves}[2]{{\categoryname{\underline{s}h}{\left(#1, #2\right)}}}
+\newcommand{\smallPresheaves}[2]{{\categoryname{P\underline{s}h}{\mleft(#1, #2\mright)}}}
+\newcommand{\smallSheaves}[2]{{\categoryname{\underline{s}h}{\mleft(#1, #2\mright)}}}
 
-\newcommand{\ProCategory}[1]{{\categoryname{Pro}{\left(#1\right)}}}
+\newcommand{\ProCategory}[1]{{\categoryname{Pro}{\mleft(#1\mright)}}}
 
 \newcommand{\ladj}{\dashv}
-%\newcommand{\radj}{\vdash}
+\newcommand{\unit}{\eta}
+\newcommand{\coUnit}{\epsilon}
 
 \newcommand{\longxrightarrow}[1]{\xrightarrow{\;#1\;}}
 \newcommand{\xleftrightarrows}[2]{\xleftrightharpoons[\;#2\;]{\;#1\;}}
@@ -88,6 +90,7 @@
 \newcommand{\Ab}{{\categoryname{Ab}}}
 \newcommand{\TopAb}{{\categoryname{TopAb}}}
 \newcommand{\dmod}[1]{{\prescript{\delta}{#1}{\categoryname{Mod}}}}
+\newcommand{\commutativeRings}{\categoryname{CR1ng}}
 
 % LIMITS & COLIMITS
 \newcommand{\ConstantFunctor}[1]{{{\mathbf 1}_{#1}}}
@@ -132,11 +135,12 @@
 \newcommand{\topologizedUnderlying}[1]{{#1(\ast)_\mathrm{top}}}
 \newcommand{\resTo}[1]{{\vert_{#1}}}
 \newcommand{\enlargementsymbol}[2]{{#1\rightsquigarrow #2}}
+\newcommand{\CGWH}{C.G.W.H. }
 
 % SHEAF SPECIFIC COMMANDS
 \newcommand{\sheaf}[1]{{\mathcal{#1}}}
 \newcommand{\sheafificationsymbol}{\sharp}
-\newcommand{\sheafification}[1]{{\left(#1\right)^\sheafificationsymbol}}
+\newcommand{\sheafification}[1]{{\mleft(#1\mright)^\sheafificationsymbol}}
 \renewcommand{\restriction}{\vert}
 
 % CARDINALS & ORDINALS
@@ -157,6 +161,7 @@
 \newcommand{\tOneSpaces}{{\Top_1}}
 
 % RINGS AND MODULES
+\newcommand{\abelianObject}[1]{\Ab\mleft(#1\mright)}
 \newcommand{\structsymbol}{{\mathcal{O}}}
 \newcommand{\struct}[1]{{\structsymbol_{#1}}}
 \newcommand{\stalkStruct}[2]{{\structsymbol_{#1, #2}}}
@@ -187,7 +192,7 @@
 \newcommand{\Spec}{\operatorname{Spec}}
 \newcommand{\Spa}{\operatorname{Spa}}
 \newcommand{\ad}{{\mathrm{ad}}}
-\newcommand{\quot}[1]{{\operatorname{Quot}\left(#1\right)}}
+\newcommand{\quot}[1]{{\operatorname{Quot}\mleft(#1\mright)}}
 %\newcommand{\AffSchemesOver}[1]{{\catname{AffSchemes}_{#1}}}
 
 
@@ -203,6 +208,13 @@
 \newcommand{\pPresentableMod}[1]{{\categoryname{Pres}(\preAnaRing{#1})}}
 \newcommand{\completeMod}[1]{{\categoryname{Comp}(#1)}}
 \newcommand{\pCompleteMod}[1]{{\categoryname{Comp}(\preAnaRing{#1})}}
+
+\newcommand{\completionSymbol}[1]{#1}
+\newcommand{\derivedCompletionSymbol}[1]{\LeftD#1}
+\newcommand{\completion}[2]{\mleft(#1\mright)^\completionSymbol{#2}}
+\newcommand{\completionAsTensor}[3]{#1 \otimes_{#2} #3}
+\newcommand{\derivedCompletion}[2]{\mleft(#1\mright)^{\derivedCompletionSymbol{#2}}}
+\newcommand{\derivedCompletionAsTensor}[3]{#1 \Dotimes_{#2} #3}
 \newcommand{\completedScalarExtension}[2]{{#1_{(!)}^{#2}}}
 
 \newcommand{\continuous}[2]{{C(#1, #2)}}
@@ -241,7 +253,7 @@
 \newcommand{\categoryOfSmallCategories}{{\categoryname{Cat}}}
 \newcommand{\categoryOfCategories}{{\categoryname{CAT}}}
 \newcommand{\categoryOfInftyCategories}{{\categoryname{CAT}_\infty}}
-\newcommand{\constantFunctor}[1]{{1_{#1}}}  % TODO: Want this to be mathbb
+\newcommand{\constantFunctor}[1]{{\bold{1}_{#1}}}
 \newcommand{\mappingSpace}{{\operatorname{Map}}}
 \newcommand{\complexes}[1]{{\categoryname{Ch}(#1)}}
 \newcommand{\connectiveComplexes}[1]{{\categoryname{Ch}_{\ge 0}(#1)}}
