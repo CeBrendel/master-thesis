@@ -75,12 +75,6 @@ We will also consider sheaves with values in categories other than sets -- howev
 \begin{definition}[Very concrete categories]
 	\label{definition: very concrete categories}
 	
-	\begin{todo}
-		% TODO:
-		Do we like the definition like this? I added conservative and commutation with filtered colimits
-		
-		Also check out the non-example in the next example
-	\end{todo}
 	A category $\category{D}$ is called \emph{very concrete} if it admits all filtered colimits and there is a continuous, faithful and conservative functor $\category{D} \to \Set$ that commutes with filtered colimits.
 \end{definition}
 
@@ -245,15 +239,9 @@ This lets us introduce some handy terminology. If a site is large but has a smal
 \end{definition}
 
 \begin{remark}[Terminological clash]
-	Notice that there is some clash of terminology when talking about essentially small sites. When referring to an essentially small $\site C$, we might (contrary to the previous definition in definition \ref{definition: essentially small sites}) interpret this as saying that the underlying category of $\site C$ is essentially small (\ie its isomorphism classes are in bijection with a set).
+	Notice that there is some clash of terminology when talking about essentially small sites. When referring to an essentially small $\site C$, we might (contrary to the previous definition in definition \ref{definition: essentially small sites}) interpret this as saying that the underlying category of $\site C$ is essentially small (\ie its isomorphism classes are in bijection with a set). Indeed, some authors define an essentially small site to be a site whose underlying category is essentially small.
 	
-	Indeed, some authors define an essentially small site to be a site whose underlying category is essentially small.
-	
-	Clearly if the underlying category is essentially small, one can obtain a dense subsite of $\site C$ by considering a skeleton of the underlying category with induced covers. This is then a small dense subsite, so $\site C$ is essentially small.
-	
-	It is however not clear to the author that the converse holds true as well. To him there seems to be no reason that admitting a small dense subsite tells anything about the isomorphism classes of the underlying category.
-	
-	% TODO: Maybe we can resolve this?
+	Clearly if the underlying category is essentially small, one can obtain a dense subsite of $\site C$ by considering a skeleton of the underlying category with induced covers. This is then a small dense subsite, so the site $\site C$ is essentially small. It is however not clear to the author that the converse holds true as well. To him there seems to be no reason that admitting a small dense subsite tells anything about the isomorphism classes of the underlying category.
 \end{remark}
 
 
@@ -278,7 +266,7 @@ Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ recovers the stalk o
 
 Unfortunately not all topoi have enough points. An example from logic is provided by Sina Hazratpour \href{https://sinhp.github.io/scribbling/22-11-2017-a-topos-without-points}{on his website}. However even if they do, those points might be inexplicit and hard to work with. Furthermore if one leaves the realm of topoi and works with sheaves on a large site instead then it seems (see \cite{pointsPretopoiLargeSite}) that defining \emph{points} as in definition \ref{definition: points in a topos} is no longer appropriate.
 
-We will thus abandon the notion of points and search for a suitable replacement: It turns out that the idea of considering functors that \emph{jointly} give information about the category in question is a fruitful approach on even a general category. For this we will ask for a collection of objects $G$ such that the functors $\Hom(G, -)$ are \emph{jointly faithful}. Such objects are called \emph{generators} or \emph{separators}. Clausen and Scholze make extensive use of generators in \cite{condenseddotpdf}: We will for example see in \ref{proposition: the abelian category of sheaves of modules} that the category of condensed abelian groups is abelian and has enough projectives -- the projectives being generators!
+We will thus abandon the notion of points and search for a suitable replacement: It turns out that the idea of considering functors that \emph{jointly} give information about the category in question is a fruitful approach on even a general category. For this we will ask for a collection of objects $G$ such that the functors $\Hom(G, -)$ are \emph{jointly faithful}. Such objects are called \emph{generators} or \emph{separators}. Clausen and Scholze make extensive use of generators in \cite{condenseddotpdf}: We will for example see in \ref{proposition: abelian sheaves form an abelian category} that the category of condensed abelian groups is abelian and has enough projectives -- the projectives being generators!
 
 Now for a topos (\ie sheaves of a \emph{small} site) the collection of representable sheaves forms (essentially by Yoneda's lemma) a generating set. In particular one usually ask for a \emph{small} collection of generators. This however is problematic for applications in condensed mathematics (or more generally sheaves of a large site). We will thus need a generalization to possibly non-small collections. Unfortunately Scholze and Clausen mention no such generalization in \eg \cite{condenseddotpdf} and the author is also not aware of any other standard reference. Instead the author would like to thank \href{https://zll22.user.srcf.net/profile/}{Zhen Lin Low} for providing such a generalization in \cite{generationZhenLin}.
 \begin{definition}[Generation]
