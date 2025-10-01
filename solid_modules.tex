@@ -284,7 +284,7 @@ The next level of generality will be analogous to Hilbert's Basis Theorem.
 	
 	If $R$ is a finitely generated discrete $\Z$-algebra such that $R_\blacksquare$ is analytic, then pre-analytic ring $R[T]_\blacksquare$ is analytic as well.
 \end{theorem}
-The proof of this theorem however is rather rather involved and uses many intermediate results which will be needed again at a later time, hence we will devote to this proof its own subsection \ref{subsection: an analogue of hilbert's basis theorem}. Assuming the statement proven for now, we immediately obtain the following corollary.
+The proof of this theorem uses many intermediate results which will be needed again at a later time, hence we will devote to this proof its own subsection \ref{subsection: an analogue of hilbert's basis theorem}. Assuming the statement proven for now, we immediately obtain the following corollary.
 \begin{corollary}[Analyticity of $A_\blacksquare$ for finitely generated free $\Z$-algebras]
 	\label{corollary: analyticity of Ablack for finitely generated free Z-algebras}
 	
@@ -309,21 +309,17 @@ The next stepping stone will be analyticity of any finitely generated $\Z$-algeb
 	\end{todo}
 	We we show the analogous claim for the (derived) tensor product with an arbitrary $R$-module $M$ instead of $A$. Observe that an $A$-linear map is an isomorphism if and only if it an isomorphism as an $R$-linear map. We will thus show that the given morphism is an isomorphism of $R$-modules.
 	
-	Assume that $R$ is a finitely generated $\Z$-algebra. Then by Specker's theorem \ref{theorem: specker's theorem} there is a set $I$ for which $\free{R_\blacksquare}{S}\cong \prod_I R$. Now $R$ is Noetherian and thus coherent so by \cite[\href{https://stacks.math.columbia.edu/tag/05CZ}{Tag 05CZ}]{stacks-project} the product $\prod_I R$ and hence $\free{R_\blacksquare}{S}$ are $R$-flat. In particular the natural morphism
+	Assume that $R$ is a finitely generated $\Z$-algebra. Then by Specker's theorem \ref{theorem: specker's theorem} there is a set $I$ for which $\free{R_\blacksquare}{S}\cong \prod_I R$. Now $R$ is Noetherian and thus coherent, so by \cite[\href{https://stacks.math.columbia.edu/tag/05CZ}{Tag 05CZ}]{stacks-project} the product $\prod_I R$ and hence $\free{R_\blacksquare}{S}$ are $R$-flat. In particular the natural morphism
 		$$M\Dotimes_R \free{R_\blacksquare}{S} \to M\otimes_R \free{R_\blacksquare}{S}$$
 	is a (quasi-)isomorphism.
 	
-	\begin{todo}
-		% TODO: Check
-		Maybe we need hcolim here?
-	\end{todo}
-	Now assume that $R$ is general. Recall that filtered colimits in $\mod{\associated{R}}$ are exact by theorem \ref{theorem: condensed modules form an abelian category} and hence commute with (derived) tensor products, already on the level of total complexes. Thus
+	Now assume that $R$ is general. Recall that tensor products (as left adjoints) commute with colimits. As colimits of complexes are calculated degree-wise we observe further that also $\otimes_\category{A}^\bullet$ commutes with colimits of complexes. We thus obtain (by replacing $M\Dotimes_\category{A} -$ by $P^\bullet\otimes_\category{A}^\bullet -$ where $P^\bullet$ is a suitable left resolution of $M$) that
 		$$M\Dotimes_R \free{R_\blacksquare}{S} \cong \colimit_{R'\subseteq R} M \Dotimes_R (R \otimes_{R'} \free{R'_\blacksquare}{S})$$
-	where the colimit is filtered and runs finitely generated $\Z$-subalgebras $R'$ of $R$. But by the previous case we already know that $R\Dotimes_{R'}\free{R'_\blacksquare}{S} \to R\otimes_{R'}\free{R'_\blacksquare}{S}$ is a (quasi-)isomorphism and hence we obtain by exactness of $\colimit_{R'\subseteq R}$ that
+	where the colimit is calculated in chain complexes (but considered in $\derived{\associated{R}}$), is filtered and runs over all finitely generated $\Z$-subalgebras $R'$ of $R$. But by the previous case we already know that $R\Dotimes_{R'}\free{R'_\blacksquare}{S} \to R\otimes_{R'}\free{R'_\blacksquare}{S}$ is a (quasi-)isomorphism and hence we obtain by exactness of $\colimit_{R'\subseteq R}$ that
 		$$\colimit_{R'\subseteq R} M \Dotimes_R (R \otimes_{R'} \free{R'_\blacksquare}{S})\cong \colimit_{R'\subseteq R} M \Dotimes_R R \Dotimes_{R'} \free{R'_\blacksquare}{S}\cong \colimit_{R'\subseteq R} M \Dotimes_{R'} \free{R'_\blacksquare}{S}.$$
 	But again by the previous case (and exactness of $\colimit_{R'\subseteq R}$) we have
-		$$\colimit_{R'\subseteq R} M\Dotimes_{R'} \free{R'_\blacksquare}{S} \isorightarrow \colimit_{R'\subseteq R} M\otimes_{R'} \free{R'_\blacksquare}{S}\cong \colimit_{R'\subseteq R} M\otimes_R R\otimes_{R'} \free{R'_\blacksquare}{S} \cong M\otimes_R \free{R_\blacksquare}{S}$$
-	as tensor products commutes with filtered colimits, concluding the proof.
+		$$\colimit_{R'\subseteq R} M\Dotimes_{R'} \free{R'_\blacksquare}{S} \isorightarrow \colimit_{R'\subseteq R} M\otimes_{R'} \free{R'_\blacksquare}{S}\cong \colimit_{R'\subseteq R} M\otimes_R R\otimes_{R'} \free{R'_\blacksquare}{S} \cong M\otimes_R \free{R_\blacksquare}{S},$$
+	concluding the proof.
 	
 %	Choose $I$ as in Specker's theorem \ref{theorem: specker's theorem}, so that $\free{R_\blacksquare}{S} \cong \prod_I R$. Both $- \otimes_R \free{R_\blacksquare} S$ and $- \Dotimes_R \free{R_\blacksquare} S$ commute with filtered colimits, hence assume without loss of generality that $M$ is a finitely generated $R$-module. Since $R$ is Noetherian, $M$ thus admits a resolution $\epsilon\colon F^\bullet\to M$ from a complex of finite free $R$-modules. Hence
 %		$$M\Dotimes_R \free{R_\blacksquare}{S}\cong F^\bullet\otimes_R \prod_I R \isorightarrow \prod_I F^\bullet \cong \prod_I M$$
@@ -355,6 +351,8 @@ We can now show the claimed partial result on analyticity of $(A, R)_\blacksquar
 	\begin{todo}
 		% TODO
 		Why is the final map the map in question?
+		
+		Reference that $\scalarExtension{\phi}\ladj \scalarRestriction{\phi}$ extends to an $\condensedAb$-enriched derived adjunction
 	\end{todo}
 	Let $S$ be any extremally disconnected set and $C^\bullet$ a complex of $(A, R)_\blacksquare$-free modules, concentrated in non-positive degrees. By lemma \ref{lemma: derived scalar extension is concentrated in degree 0} we obtain $\scalarExtension{\phi}\free{R_\blacksquare} S \cong \LeftD\scalarExtension{\phi}\free{R_\blacksquare}S$. As $\scalarExtension{\phi}\ladj \scalarRestriction{\phi}$ we obtain formally that
 	\begin{align*}
@@ -450,7 +448,7 @@ We immediately obtain the following corollary.
 \end{shortproof}
 
 
-This allows us to prove the final stage, namely that $A_\blacksquare$ is analytic for any ring $A$.
+This allows us to prove the final stage, namely that $A_\blacksquare$ is analytic for any discrete ring $A$. While Clausen and Scholze hint at the fact that this should be true (\eg immediately after \cite[Definition 9.1]{condenseddotpdf} -- albeit in slightly different form), they do not provide an argument in their notes.
 \begin{theorem}[Analyticity of $A_\blacksquare$ for non-finite $\Z$-algebras $A$]
 	\label{theorem: analyticity of Ablack for non-finite Z-algebras A}
 	
@@ -460,7 +458,7 @@ This allows us to prove the final stage, namely that $A_\blacksquare$ is analyti
 	
 	\begin{todo}
 		% TODO
-		Introduce or reference hlim?
+		Introduce or reference hlim? I dont think the argument is correct
 	\end{todo}
 	
 	Let $A'\subseteq A$ be a finitely generated subring. Then the pre-analytic ring $(A, A')_\blacksquare$ is analytic by corollary \ref{corollary: analyticity of (A, R)black for finitely generated R}.
@@ -477,10 +475,10 @@ This allows us to prove the final stage, namely that $A_\blacksquare$ is analyti
 	Consider the poset $P\ldef \{A''\subseteq A\setseparator A'' \text{ finitely generated}\}$ of such finitely generated subrings of $A$ and its sub-poset $P'\ldef \{A'' \in P\setseparator A'\subseteq A''\}$ of those subrings that contain $A'$. Denote be $i\colon P'\to P$ the inclusion. Observe that $i$ is a final functor. Indeed for any given $A''\in P$ the comma category $(A''/i)=\{ A''' \in P'\setseparator A''\subseteq A'''\} = A''/P'$ is connected: This category is non-empty since the subring $\Z[A' \cup A''] \in P'$ contains $A''$. Furthermore any two $A'''$ and $A''''$ are connected by a zig-zag $A'''\subseteq \Z[A'''\cup A''''] \supseteq A''''$. 
 	
 	In particular for any extremally disconnected set $S$ we obtain that the natural morphism of $A$-modules
-	$$ \colimit_{A'\subseteq A''\subseteq A} \free{(A, A'')_\blacksquare}{S} \to \colimit_{A''\subseteq A} \free{(A, A'')_\blacksquare}{S} \rdef \free{A_\blacksquare}{S}$$
+	$$\colimit_{A'\subseteq A''\subseteq A} \free{(A, A'')_\blacksquare}{S} \to \colimit_{A''\subseteq A} \free{(A, A'')_\blacksquare}{S} \rdef \free{A_\blacksquare}{S}$$
 	is an isomorphism. 
 	
-	Now for any such $A'\subseteq A''$ both $(A, A')_\blacksquare$ and $(A, A'')_\blacksquare$ are analytic by \ref{corollary: analyticity of (A, R)black for finitely generated R}. Thus by proposition \ref{proposition: maps of analytic rings from maps of pre-analytic rings} the existence of the map of pre-analytic rings $(A, A')_\blacksquare \to (A, A'')_\blacksquare$ from lemma \ref{lemma: some maps of pre-analytic rings} implies that $\id_A$ is a map of analytic rings $(A, A')_\blacksquare \to (A, A'')_\blacksquare$. Thus by proposition \ref{proposition: scalar restriction and extension of complete modules} each $\free{(A, A'')_\blacksquare}{S}$ is already $(A, A')_\blacksquare$-complete, implying that $\free{A_\blacksquare}{S}$ (as a colimit of $(A, A')_\blacksquare$-complete modules) is $(A, A')_\blacksquare$-complete as well. By a similar argumentation we find that the inclusion $A'\subseteq A$ is a map of analytic rings $A'_\blacksquare \to (A, A')_\blacksquare$, further implying that the scalar restriction of $\free{A_\blacksquare}{S}$ to $A'$ is also $A'_\blacksquare$-complete. giving the claim by proposition \ref{proposition: scalar restriction and extension of complete modules}.
+	Now for any such $A'\subseteq A''$ both $(A, A')_\blacksquare$ and $(A, A'')_\blacksquare$ are analytic by \ref{corollary: analyticity of (A, R)black for finitely generated R}. Thus by proposition \ref{proposition: maps of analytic rings from maps of pre-analytic rings} the existence of the map of pre-analytic rings $(A, A')_\blacksquare \to (A, A'')_\blacksquare$ from lemma \ref{lemma: some maps of pre-analytic rings} implies that $\id_A$ is a map of analytic rings $(A, A')_\blacksquare \to (A, A'')_\blacksquare$. Thus by proposition \ref{proposition: scalar restriction and extension of complete modules} each $\free{(A, A'')_\blacksquare}{S}$ is already $(A, A')_\blacksquare$-complete, implying that $\free{A_\blacksquare}{S} = \colimit_{A'\subseteq A'' \subseteq A} \free{(A, A'')_\blacksquare}{S}$ as a colimit of $(A, A')_\blacksquare$-complete modules is $(A, A')_\blacksquare$-complete as well. By a similar argumentation we find that the inclusion $A'\subseteq A$ is a map of analytic rings $A'_\blacksquare \to (A, A')_\blacksquare$, further implying that the scalar restriction of $\free{A_\blacksquare}{S}$ to $A'$ is also $A'_\blacksquare$-complete. giving the claim by proposition \ref{proposition: scalar restriction and extension of complete modules}.
 	
 	Now suppose that $C^\bullet$ is a complex of $A_\blacksquare$-free modules concentrated in non-positive degrees. Then we have just shown that $C^\bullet$ is $(A, A')_\blacksquare$-complete and its scalar restriction to $A'$ is $A'_\blacksquare$-complete for any $A'\in P$. Now for some extremally disconnected $S$ we have
 	\begin{align*}
@@ -552,6 +550,12 @@ The goal of this chapter is provide a proof of theorem \ref{theorem: a kind of h
 	Assume that $R_\blacksquare$ is analytic. Then by lemma \ref{lemma: partial analyticity of (A, R)black} also $(A, R)_\blacksquare$ is analytic and the identity $\id_A$ is a morphism of analytic rings $R_\blacksquare \to (A, R)_\blacksquare$ by corollary \ref{corollary: some maps of analytic rings}, implying that any $(A, R)_\blacksquare$-complete module is also $R_\blacksquare$-complete by proposition \ref{proposition: scalar restriction and extension of complete modules}.
 \end{convention}
 
+\begin{todo}
+\begin{convention}
+	Throughout this subsection let $R$ be a discrete ring. Denote by $A\ldef R[T]$ the ring of polynomials. Assume that $R_\blacksquare$ is analytic. Then by lemma \ref{lemma: partial analyticity of (A, R)black} also $(A, R)_\blacksquare$ is analytic and the identity $\id_A$ is a morphism of analytic rings $R_\blacksquare \to (A, R)_\blacksquare$ by corollary \ref{corollary: some maps of analytic rings}, implying that any $(A, R)_\blacksquare$-complete module is also $R_\blacksquare$-complete by proposition \ref{proposition: scalar restriction and extension of complete modules}.
+\end{convention}
+\end{todo}
+
 \begin{lemma}
 	\label{lemma: Ainfty is A-flat}
 	
@@ -560,31 +564,41 @@ The goal of this chapter is provide a proof of theorem \ref{theorem: a kind of h
 \begin{proof}
 	Observe that $A_\infty = \laurent{R}{T^{-1}} = \series{R}{T^{-1}}[T]$ is the $\ideal{T^{-1}}$-adic completion of the ring $A'\ldef R[T, T^{-1}]$. Since $R$ is Noetherian, Hilbert's basis theorem asserts that $A'\cong R[T, U]/\ideal{UT - 1}$ is Noetherian as well. Thus by \cite[\href{https://stacks.math.columbia.edu/tag/00HT}{Tag 00HT}]{stacks-project}, the completion is $A'$-flat. But $A' = R[T, T^{-1}]\cong R[T]_T = A_T$ is a localization of $A$, hence $A$-flat by \cite[\href{https://stacks.math.columbia.edu/tag/00HT}{Tag 00HT}]{stacks-project}. As flatness is transitive by \cite[\href{https://stacks.math.columbia.edu/tag/00HT}{Tag 00HT}]{stacks-project}, we obtain that $A_\infty$ is $A$-flat.
 \end{proof}
-%\begin{remark}[Any $A_\infty$-free module is $A$-flat]
-%	\label{remark: any Ainfty free is A-flat}
-%	
-%	An immediate consequence of lemma \ref{lemma: Ainfty is A-flat} the $A_\infty$-free modules $\free{A_\infty}{S}\cong A_\infty\otimes_A \free{A}{S}$ are $A$-flat for any extremally disconnected $S$, as tensor products of flat modules are flat. 
-%\end{remark}
 
-\begin{lemma}
-	The filtered colimit
-		$$A_\infty = \colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}\subseteq \laurent{R}{T^{-1}}$$ 
-	where $R'$ runs over all finitely generated discrete $\Z$-subalgebras of $R$ is an $A$-flat $A$-subalgebra of $\laurent{R}{T^{-1}}$.
-\end{lemma}
-\begin{proof}
-	If $x \in \laurent{R'}{T^{-1}}$ and $y \in \laurent{R''}{T^{-1}}$ then $x\cdot y\in \laurent{\Z[R', R'']}{T^{-1}}\subseteq A_\infty$, thus $A_\infty$ is a subring of $\laurent{R}{T^{-1}}$. If $f=a_nT^n + \cdots + a_0 \in A[T]$ is a polynomial, then $f\in \laurent{\Z[a_0, \dots, a_n]}{T^{-1}}$ and we obtain an inclusion $A\to A_\infty$, making $A_\infty$ an $A$-algebra.
+\begin{todo}
 	
-	Observe that the natural morphism of $A$-modules
+	\begin{definition}
+		Denote by
+			$$A_\infty\ldef \colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}$$
+		the subset of $\laurent{R}{T^{-1}}$ of formal Laurent series $\sum_{n\gg \infty} r_n T^{-n}$ in $T^{-1}$ whose coefficients $(r_n)_{n\in \Z}$ are from some finitely generated $\Z$-algebra $R'$ of $R$.
+		
+		Then $A_\infty$ is a topological $A$-subalgebra of $\laurent{R}{T^{-1}}$ with the natural $\ideal{T^{-1}}$-adic topology. Indeed $A_\infty$ is a ring, since if $x \in \laurent{R'}{T^{-1}}$ and $y \in \laurent{R''}{T^{-1}}$ then $x\cdot y\in \laurent{\Z[R', R'']}{T^{-1}}\subseteq A_\infty$. Furthermore, since each $f\in A=R[T]$ has only finitely many coefficients it is clear that $f\in A_\infty$. Hence $A\subseteq A_\infty$ and $A_\infty$ is an $A$-algebra. Even more, $A_\infty$ is then an $A$-subalgebra of the topological $A$-algebra $\laurent{R}{T^{-1}}$ and thus inherits the $\ideal{T^{-1}}$-adic topology.
+	\end{definition}
+	
+	\begin{remark}
+		If $R$ is a finitely generated $\Z$-algebra then the definition of $A_\infty$ drastically simplifies. Indeed for every formal Laurent series over $R$, its coefficient lie in $R$, which is finitely generated. Hence $A_\infty$ is simply $\laurent{R}{T^{-1}}$. This is precisely the case covered in \cite{condenseddotpdf}.
+	\end{remark}
+	
+	\begin{lemma}[Partial flatness]
+		\label{lemma: partial flatness}
+		
+		If $R'$ is a finitely generated $\Z$-algebra, then $\laurent{R'}{T^{-1}}$ is $R'[T]$-flat.
+	\end{lemma}
+	\begin{proof}
+		Observe that $\laurent{R'}{T^{-1}} = \series{R'}{T^{-1}}[T]$ is the $\ideal{T^{-1}}$-adic completion of the ring $A'\ldef R'[T, T^{-1}]$. Since $R'$ is Noetherian, Hilbert's basis theorem asserts that $A'\cong R'[T, U]/\ideal{UT - 1}$ is Noetherian as well. Thus by \cite[\href{https://stacks.math.columbia.edu/tag/00HT}{Tag 00HT}]{stacks-project}, the completion is $A'$-flat. But $A' = R'[T, T^{-1}]\cong R'[T]_T$ is a localization of $R'[T]$, hence $R'[T]$-flat by \cite[\href{https://stacks.math.columbia.edu/tag/00HT}{Tag 00HT}]{stacks-project}. As flatness is transitive by \cite[\href{https://stacks.math.columbia.edu/tag/00HT}{Tag 00HT}]{stacks-project}, we obtain that $\laurent{R'}{T^{-1}}$ is $R'[T]$-flat.
+	\end{proof}
+	
+	\begin{lemma}[Flatness]
+		The $A$-module $A_\infty$ is an $A$-flat.
+	\end{lemma}
+	\begin{proof}
+		Observe that the natural morphism of $A$-modules
 		$$A_\infty = \colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}\isorightarrow \colimit_{R'\subseteq R} R\otimes_{R'} \laurent{R'}{T^{-1}}$$
-	is an isomorphism as it admits an inverse by mapping $r\otimes \sum_n r'_n T^{-n}$ in $R\otimes_{R'}\laurent{R'}{T^{-1}}$ to $\sum_n rr'_n T^{-n}$ in $\laurent{\Z[R', r]}{T^{-1}}$. Observe that
-		$$R\otimes_{R'}\laurent{R'}{T^{-1}} \cong R[T]\otimes_{R'[T]} \laurent{R'[T]}{T^{-1}}$$
-	is the base change of the $R'[T]$-module $\laurent{R'[T]}{T^{-1}} = \laurent{R'}{T^{-1}}$ along the inclusion $R'[T]\subseteq R[T]$. But this $R'[T]$-module is flat by the previous lemma, as $R'$ is finitely generated hence Noetherian, and so is its base change by this argument \cite{zhenlinbasechange} of Zhen Lin. Hence $A_\infty$ is a filtered colimit of flat $A$-modules hence flat as a consequence of \cite[\href{https://stacks.math.columbia.edu/tag/00DB}{Tag 00DB}]{stacks-project}.
-	
-	\begin{todo}
-		% TODO: reference
-		The refs here are meh.
-	\end{todo}
-\end{proof}
+		is an isomorphism as it admits an inverse by mapping $r\otimes \sum_n r'_n T^{-n}$ in $R\otimes_{R'}\laurent{R'}{T^{-1}}$ to $\sum_n rr'_n T^{-n}$ in $\laurent{\Z[R', r]}{T^{-1}}$. Observe that
+		$$R\otimes_{R'}\laurent{R'}{T^{-1}} \cong R[T]\otimes_{R'[T]} \laurent{R'}{T^{-1}}$$
+		is the base change of the $R'[T]$-module $\laurent{R'}{T^{-1}}$ along the inclusion $R'[T]\subseteq R[T]$. But this $R'[T]$-module is flat by the previous lemma \ref{lemma: partial flatness} and then so is its base change by \cite[\href{https://math.stackexchange.com/a/120839/529214}{this argument}]{zhenlinbasechange} of \href{https://math.stackexchange.com/users/5191/zhen-lin}{Zhen Lin}. Hence $A_\infty$ is a filtered colimit of flat $A$-modules and hence flat as a consequence of Lazard's theorem \cite[\href{https://stacks.math.columbia.edu/tag/058G}{Tag 058G}]{stacks-project}.
+	\end{proof}
+\end{todo}
 
 \begin{todo}
 	% TODO: content
@@ -598,10 +612,6 @@ The goal of this chapter is provide a proof of theorem \ref{theorem: a kind of h
 	where the first two terms are compact projectives of $\mod{(A, R)_\blacksquare}$. In particular $A_\infty$ is $(A, R)_\blacksquare$-complete, $R_\blacksquare$-complete and quasi-isomorphic to a perfect complex of $\derived{(A, R)_\blacksquare}$ hence compact (in the general sense of triangulated categories: $\Hom(A_\infty, -)$ commutes with all direct sums).
 \end{lemma}
 \begin{proof}
-	\begin{todo}
-		% TODO: content
-		Need this for general R
-	\end{todo}
 	Observe that $A \otimes_R \series R U \cong \mleft(\bigoplus_\N R\mright)\otimes_R \series{R}{U}\cong \bigoplus_\N \series{R}{U}\cong \series R U [T]$ is the ring of polynomials over the ring of power series, hence exactness of the sequence immediately follows as $A_\infty = \laurent{R}{T^{-1}} = \series{R}{T^{-1}}[T]$. It remains to show that $A\otimes_R \series{R}{U}$ is a compact projective object of $\mod{(A, R)_\blacksquare}$.
 	
 	Denote by $\hat \N$ the one-point-compactification of $\N$ and observe that the sequence of $R$-modules
@@ -610,6 +620,34 @@ The goal of this chapter is provide a proof of theorem \ref{theorem: a kind of h
 		$$0\to A\otimes_R \free{R_\blacksquare}{\infty}\to A\otimes_R \free{R_\blacksquare}{\hat\N}\to A\otimes_R \series{R}{U}\to 0$$
 	is split exact as well, implying that $A\otimes_R\series{R}{U}$ is a retract of $\free{(A, R)_\blacksquare}{\hat\N} = A\otimes_R \free{R_\blacksquare}{\hat \N}$. But the latter is projective in $\mod{(A, R)_\blacksquare}$ and so must be its retract. As for any complex $C^\bullet\in\derived{(A, R)_\blacksquare}$ the functor $\Hom(-, C^\bullet)\colon \derived{(A, R)_\blacksquare}\to \Ab$ is cohomological by \cite[\href{https://stacks.math.columbia.edu/tag/0149}{Tag 0149}]{stacks-project} and the first two terms of the short exact sequence are compact, an application of the $5$-lemma yields, that $A\otimes_R\series{R}{U}$ is compact as well.
 \end{proof}
+
+\begin{todo}
+	
+	Compactness is still a bit wacky.
+	
+	\begin{lemma}
+		The topological $A$-module $A_\infty$ is $(A, R)_\blacksquare$-complete, $R_\blacksquare$-complete and quasi-isomorphic to a perfect complex of $\derived{(A, R)_\blacksquare}$ so derived compact.
+	\end{lemma}
+	\begin{proof}
+		Observe that for any $R'$ there is a short exact sequence
+			$$0\to \series{R'}{U}[T]\xrightarrow{UT-1} \series{R'}{U}[T] \to \laurent{R'}{T^{-1}}\to 0$$
+		of $R'$-modules since $\laurent{R'}{T^{-1}} \cong \series{R'}{T^{-1}}[T]$. These induce an exact sequence
+			$$0\to\colimit_{R'\subseteq R} \series{R'}{U}[T] \xrightarrow{UT-1} \colimit_{R'\subseteq R} \series{R'}{U}[T] \to \underbrace{\colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}}_{=A_\infty}\to 0$$
+		of condensed abelian groups, since filtered colimits in $\condensedAb$ are exact. As each of these groups is a condensed $A$-module and as each of the given morphisms is $A$-linear this is even an exact sequence of condensed $A$-modules.
+		
+		Notice that there is a natural isomorphism
+			$$R\otimes_{R'} \series{R'}{U}[T] \cong R\otimes_{R'} R'[T] \otimes_{R'} \series{R'}{U}\cong R[T]\otimes_{R'}\series{R'}{U} = A\otimes_{R'} \series{R'}{U}$$
+		of $A$-modules, yielding that
+			$$\colimit_{R'\subseteq R} \series{R'}{U}[T] \cong \colimit_{R'\subseteq R} R\otimes_{R'}\series{R'}{U} \cong \colimit_{R'\subseteq R} A\otimes_{R'}\series{R'}{U},$$
+		where the first isomorphism is as in the proof of lemma \ref{lemma: ...}. It thus remains to show that the $A$-modules $\colimit_{R'\subseteq R} A\otimes_{R'} \series{R'}{U}$ are compact projective objects of $\mod{(A, R)_\blacksquare}$. Then the claim follows at once.
+		
+		Denote by $\hat \N$ the one-point-compactification of $\N$ and observe that the sequence of $R'$-modules
+		$$0\to \free{R'_\blacksquare}{\infty}\to\free{R'_\blacksquare}{\hat \N} \to \series{R'}{U} \to 0$$
+		where the first morphism is induced by the inclusion $\{\infty\}\to \hat\N$ and where the second morphism corresponds to the map $\hat \N\to\series{R'}{U}$ given by $n\mapsto U^n$ and $\infty\mapsto 0$, is exact. Denote the inclusion $\free{R'_\blacksquare}{\infty} \to \free{R'_\blacksquare}{\hat\N}$ by $s$ and denote by $r\colon \free{R'_\blacksquare}{\hat\N}\to \free{R'_\blacksquare}{\infty}$ the morphism induced by the projection $\hat\N\to\{\infty\}$. By functoriality of $\free{R'_\blacksquare}{-}$ we obtain that $r\circ s = \id$ as $\{\infty\}\to \hat\N\to\{\infty\}$ is the identity. In particular $r$ is a retraction for $s$ and the short exact sequence is split. As any additive functor preserves split exact sequences, the induced sequence
+			$$0\to \colimit_{R'\subseteq R} A\otimes_{R'} \free{R'_\blacksquare}{\infty}\to \colimit_{R'\subseteq R} A\otimes_{R'} \free{R'_\blacksquare}{\hat\N}\to \colimit_{R'\subseteq R} A\otimes_{R'} \series{R'}{U}\to 0$$
+		is split exact as well, implying that $\colimit_{R'\subseteq R} A\otimes_R\series{R}{U}$ is a retract of $\free{(A, R)_\blacksquare}{\hat\N} = \colimit_{R'\subseteq R} A\otimes_R \free{R_\blacksquare}{\hat \N}$. But the latter is projective in $\mod{(A, R)_\blacksquare}$ and so must be its retract. As for any complex $C^\bullet\in\derived{(A, R)_\blacksquare}$ the functor $\Hom(-, C^\bullet)\colon \derived{(A, R)_\blacksquare}\to \Ab$ is cohomological by \cite[\href{https://stacks.math.columbia.edu/tag/0149}{Tag 0149}]{stacks-project} and the first two terms of the short exact sequence are compact, an application of the $5$-lemma yields, that $\colimit_{R'\subseteq R} A\otimes_R\series{R}{U}$ is compact as well.
+	\end{proof}
+\end{todo}
 
 \begin{lemma}[$A_\infty$ is idempotent]
 	\label{lemma: Ainfty is idempotent}

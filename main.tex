@@ -22,7 +22,6 @@
 \usepackage{amssymb}  % \beth
 \usepackage{mathtools}  % \coloneqq
 \usepackage{mathrsfs}  % for cool L and R in derived functors (mathscr)
-%\usepackage{bbold}  % for \mathbb{1} ! Ugly bbs like N
 
 \usepackage{tikz-cd}	
 \tikzcdset{scale cd/.style={
@@ -31,7 +30,7 @@
 }}
 %\usepackage{quiver}
 
-\usepackage{mleftright}
+\usepackage{mleftright}  % for properly spaced ...\mleft(...\mright)
 
 %\usepackage[shortlabels]{enumitem} % letters in enumerate environment
 %\usepackage{enumitem}  % resume for enumerate environment
@@ -56,16 +55,12 @@
 % TEXT FORMATTING
 
 \newcommand{\ie}{i.\,e.\ }
+\newcommand{\Ie}{I.\,e.\ }
 \newcommand{\eg}{e.\,g.\ }
+\newcommand{\Eg}{E.\,g.\ }
 \newcommand{\confer}{cf.\ }
-\newcommand{\naive}{na\"ive\ }
-
-% TODO: Maybe use grqq twice. Like this its very German
-\renewcommand{\quote}[1]{\glqq{}#1\grqq{}}
-
+\renewcommand{\quote}[1]{``#1''}
 \newcommand{\emphquote}[1]{\emph{\quote{#1}}}
-
-%\newcommand{\coolquotes}[1]{{\frqq #1\flqq\,}} % french quotes
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -193,13 +188,15 @@
 			
 			Define finite morphism, tor dimension of morphism, ...
 			
-			define cones and acyclicity?
-			
 			exactness properties of direct and inverse image
 			
 			Never use naive (kill the command)
 			
 			make clear that we try to generalize local duality
+			
+			talk more about set theory and ZFC in \ref{section: cardinals}
+			
+			clean up references
 		\end{itemize}
 	\end{todo}
 	
@@ -227,7 +224,7 @@
 	
 	\newpage
 	\section{Rings, Modules \& Condensed Algebra}
-	\label{setion: rings, modules and condensed algebra}
+	\label{section: rings, modules and condensed algebra}
 	\input{rings_and_modules.tex}
 	\input{condensed_algebra.tex}
 	\input{derived_condensed_algebra.tex}
@@ -239,7 +236,7 @@
 	
 	\newpage
 	\include{schemes_and_duality.tex}
-	
+
 	\newpage
 	\include{duality.tex}
 	

@@ -11,10 +11,10 @@
 {5pt}           % Space below
 {\normalfont}   % Body font
 {}              % Indent amount
-{\bfseries}     % Theorem head font
+{}     % Theorem head font
 {}              % Punctuation after theorem head
 {\newline}      % Space after theorem head
-{}              % Theorem head spec (can be left empty, meaning ‘normal’)
+{\hspace{-1.95pt}\underline{\hspace{1.95pt}\bfseries\thmname{#1}\bfseries\thmnumber{ #2}\normalfont\thmnote{ (#3)}}\vspace{0.2em}}              % Theorem head spec (can be left empty, meaning ‘normal’)
 
 \newtheoremstyle
 {proof}         % name
@@ -55,28 +55,73 @@
 	\setlength{\savedparindent}{\parindent}
 	
 	\begin{tcolorbox}[
-		%		parbox=false,
-		colframe=black!75!white,
-		colback=black!5!white,
-		before skip=2pt,
-		after skip=4pt,
-		toprule=0.4mm,
-		bottomrule=0.4mm,
-		leftrule=1mm,
-		rightrule=0.5mm,
-		opacityback=1.0,
+		frame hidden,
+		borderline west = {0.4pt}{0pt},
+		boxrule=0pt,
+		colback=white,
 		sharp corners,
+		overlay={
+			% Top-left hook
+%			\draw[black,line width=0.5pt]
+%			([xshift=0.ex,yshift=-0.ex]frame.north west) -- ++(1.5ex,0);
+%			\draw[black,line width=0.5pt]
+%			([xshift=0.ex,yshift=-0.ex]frame.north west) -- ++(0,-2.5ex);
+			
+			% Bottom-right hook
+%			\draw[black,line width=0.5pt]
+%			([xshift=-0.ex,yshift=0.ex]frame.south east) -- ++(-1.5ex,0);
+%			\draw[black,line width=0.5pt]
+%			([xshift=-0.ex,yshift=0.ex]frame.south east) -- ++(0,2.5ex);
+% TODO: Add little hooks at end and make sure they dont appear when breaking
+		},
+		left=-0.1ex,
+		right=-0.25ex,
+		top=-0.0ex,
+		bottom=-0.0ex,
+%		before skip=2pt,
+%		after skip=4pt,
 		enhanced,
 		breakable,
 		before upper={
 			% adjust parskip and parindent to expected level
 			\setlength{\parskip}{\savedparskip}
 			\setlength{\parindent}{\savedparindent}
-		}
-		]
-	}{
+		}	
+	]
+}{
 	\end{tcolorbox}
 }
+
+%\newenvironment{pbox}{
+%	
+%	% save parskip and parindent values
+%	\setlength{\savedparskip}{\parskip}
+%	\setlength{\savedparindent}{\parindent}
+%	
+%	\begin{tcolorbox}[
+%		%		parbox=false,
+%		colframe=black!75!white,
+%		colback=black!5!white,
+%		before skip=2pt,
+%		after skip=4pt,
+%		toprule=0.4mm,
+%		bottomrule=0.4mm,
+%		leftrule=1mm,
+%		rightrule=0.5mm,
+%		opacityback=1.0,
+%		sharp corners,
+%		enhanced,
+%		breakable,
+%		before upper={
+%			% adjust parskip and parindent to expected level
+%			\setlength{\parskip}{\savedparskip}
+%			\setlength{\parindent}{\savedparindent}
+%		}
+%	]
+%}{
+%	\end{tcolorbox}
+%}
+%\newenvironment{pbox}{}{}
 
 \newenvironment{todo}{	
 	
