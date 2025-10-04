@@ -2,6 +2,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% TEXT FORMATTING
+
+\newcommand{\ie}{i.\,e.\ }
+\newcommand{\Ie}{I.\,e.\ }
+\newcommand{\eg}{e.\,g.\ }
+\newcommand{\Eg}{E.\,g.\ }
+\newcommand{\confer}{cf.\ }
+\renewcommand{\quote}[1]{``#1''}
+\newcommand{\emphquote}[1]{\emph{\quote{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 % GENERAL MATH MODE FORUMALS
 \newcommand{\ldef}{\coloneqq}
 \newcommand{\rdef}{\eqqcolon}
@@ -93,8 +105,8 @@
 \newcommand{\ConstantFunctor}[1]{{{\mathbf 1}_{#1}}}
 \newcommand{\limit}{\varprojlim}
 \newcommand{\colimit}{\varinjlim}
-\newcommand{\homotopyLimit}{\mathrm{h}\!\limit}
-\newcommand{\homotopyColimit}{{\mathrm{h}\!\colimit}}
+\newcommand{\homotopyLimit}{\mathrm{h}\!\limit\nolimits}
+\newcommand{\homotopyColimit}{\mathrm{h}\!\colimit\nolimits}
 
 \DeclareMathOperator{\equalizer}{Eq}
 %\DeclareMathOperator{\CoEq}{CoEq}
@@ -207,7 +219,7 @@
 \newcommand{\pCompleteMod}[1]{{\categoryname{Comp}(\preAnaRing{#1})}}
 
 \newcommand{\completionSymbol}[1]{#1}
-\newcommand{\derivedCompletionSymbol}[1]{\LeftD#1}
+\newcommand{\derivedCompletionSymbol}[1]{{\LeftD#1}}
 \newcommand{\completion}[2]{\mleft(#1\mright)^\completionSymbol{#2}}
 \newcommand{\completionAsTensor}[3]{#1 \otimes_{#2} #3}
 \newcommand{\derivedCompletion}[2]{\mleft(#1\mright)^{\derivedCompletionSymbol{#2}}}

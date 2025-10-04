@@ -1,22 +1,22 @@
 \section{General Topology}
 
-\begin{lemma}
-	For any profinite set $S$ there is a natural diagram $D_S\colon I_S\to \Top$ of finite discrete spaces with a natural isomorphism
-		$$S\to\limit D_S =\limit_{i\in I_S} D_S(i),$$
-	presenting $S$ as a projective limit of finite discrete spaces. 
-\end{lemma}
-\begin{proof}
-	For each profinite $S$ consider the category $I_S = S/\N \subseteq S/\Top$, the under-category of finite, discrete spaces, where we identify $n\in \N$ with the discrete space $\{0, \dots, n\}$. Consider the diagram $D_S\colon I_S\to \Top$ given by mapping $S\to S'$ to the finite discrete space $S'$. This construction is clearly natural in $S$.
-	
-	Now all the $S\to S'$ in $D_S$, already constitute a cone over $D_S$ with tip $S$, hence there is a natural morphism $S\to \limit D_S$. Again this construction (by functoriality of taking limits) is natural in $S$.
-	
-	It remains to show that this morphism is an isomorphism. Clearly since $S$ is profinite there is a presentation $S\cong \limit_{i\in I} S_i$ of $S$ by finite discrete spaces $S_i$. We thus have induced morphisms $p_i\colon S\to \{0, \dots, n_i\}$, where $S_i \cong \{0, \dots, n_i\}$.
-	
-	\begin{todo}
-		% TODO
-		finish this
-	\end{todo}
-\end{proof}
+%\begin{lemma}
+%	For any profinite set $S$ there is a natural diagram $D_S\colon I_S\to \Top$ of finite discrete spaces with a natural isomorphism
+%		$$S\to\limit D_S =\limit_{i\in I_S} D_S(i),$$
+%	presenting $S$ as a projective limit of finite discrete spaces. 
+%\end{lemma}
+%\begin{proof}
+%	For each profinite $S$ consider the category $I_S = S/\N \subseteq S/\Top$, the under-category of finite, discrete spaces, where we identify $n\in \N$ with the discrete space $\{0, \dots, n\}$. Consider the diagram $D_S\colon I_S\to \Top$ given by mapping $S\to S'$ to the finite discrete space $S'$. This construction is clearly natural in $S$.
+%	
+%	Now all the $S\to S'$ in $D_S$, already constitute a cone over $D_S$ with tip $S$, hence there is a natural morphism $S\to \limit D_S$. Again this construction (by functoriality of taking limits) is natural in $S$.
+%	
+%	It remains to show that this morphism is an isomorphism. Clearly since $S$ is profinite there is a presentation $S\cong \limit_{i\in I} S_i$ of $S$ by finite discrete spaces $S_i$. We thus have induced morphisms $p_i\colon S\to \{0, \dots, n_i\}$, where $S_i \cong \{0, \dots, n_i\}$.
+%	
+%	\begin{todo}
+%		% TODO
+%		finish this
+%	\end{todo}
+%\end{proof}
 
 \begin{definition}[Final topologies]
 	\label{definition: final topologies}
@@ -24,14 +24,14 @@
 	Let $X$ be a set and $(f_i\colon X_i \to X)_{i\in I}$ a family of functions from topological spaces $X_i$ into $X$. The finest topology on $X$ such that all maps $f_i$ are continuous is called the \emph{final topology}. Equivalently the final topology is the collection of sets $U\subseteq X$ such that $f_i^{-1}(U)$ is open in $X_i$ for any $i\in I$. That is a subset of $X$ is open if and only if its preimage under any $f_i$ is open.
 \end{definition}
 
-\begin{remark}
-	The inclusion $i$ of $\kappa$-compactly generated spaces into $\Top$ has a right adjoint $X\mapsto X^{\boundedkificationsymbol \kappa}$ where $X^{\boundedkificationsymbol \kappa}$ has the same underlying set as $X$ and carries the final topology induced by all continuous maps $S\to X$ from a $\kappa$-small compact Hausdorff space $S$. The unit and counit of the adjunction $i\ladj (-)^{\boundedkificationsymbol{\kappa}}$ are both induced by the identities of the underlying sets. 
-	
-	\begin{todo}
-		% TODO
-		proof or reference
-	\end{todo}
-\end{remark}
+%\begin{remark}
+%	The inclusion $i$ of $\kappa$-compactly generated spaces into $\Top$ has a right adjoint $X\mapsto X^{\boundedkificationsymbol \kappa}$ where $X^{\boundedkificationsymbol \kappa}$ has the same underlying set as $X$ and carries the final topology induced by all continuous maps $S\to X$ from a $\kappa$-small compact Hausdorff space $S$. The unit and counit of the adjunction $i\ladj (-)^{\boundedkificationsymbol{\kappa}}$ are both induced by the identities of the underlying sets. 
+%	
+%	\begin{todo}
+%		% TODO
+%		proof or reference
+%	\end{todo}
+%\end{remark}
 
 \begin{definition}[Ultrafilters, principal ultrafilters \& the Stone-topology]
 	\label{definition: ultrafilters, principal ultrafilters and the stone-topology}

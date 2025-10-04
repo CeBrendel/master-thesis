@@ -3,7 +3,11 @@
 \section{Analytic Rings \& Completeness}
 \label{section: analytic rings and completeness}
 
-% TODO: Dont really wanna use \scalarRestriction{\phi} here, just makes it less clear
+
+\subsection*{Introduction}
+\begin{todo}
+	% TODO: Content
+\end{todo}
 
 \subsection{Pre-analytic \& analytic rings}
 
@@ -157,7 +161,7 @@ We can now state the main result of this section: The category of $\preAnaRing{A
 			in $\derived{\Ab}$ is an isomorphism. In this case, also the $\intRHom_{\underlying{A}}$s agree.
 			
 			\item
-			For all $i\in\Z$ the $\underlying A$-module $H^i(C^\bullet)$ is $\preAnaRing{A}$-complete.
+			For all $n\in\Z$ the $\underlying A$-module $H^n(C^\bullet)$ is $\preAnaRing{A}$-complete.
 		\end{itemize}
 		Furthermore the inclusion $\derived{\pCompleteMod{A}} \to \derived{\mod{\underlying{A}}}$ admits a left adjoint
 			$$\derivedCompletion{-}{\preAnaRing{A}}\ldef \derivedCompletionAsTensor{\preAnaRing{A}}{\underlying{A}}{-}\colon \derived{\mod{\underlying{A}}}\to\derived{\pCompleteMod{A}}$$
@@ -165,18 +169,17 @@ We can now state the main result of this section: The category of $\preAnaRing{A
 	\end{enumerate}
 \end{theorem}
 \begin{proof}
+Most of this follows from lemma \ref{lemma: THE LEMMA} -- once we have proven it in the next section. What remains to prove is that the $\intRHom_\underlying{A}$s agree and that $\derived{\completeMod{\preAnaRing{A}}}$ is symmetric monoidal in case of a commutative $\underlying{A}$.
+
+So suppose that $X^\bullet \in \derived{\completeMod{\preAnaRing{A}}}$. Writing the complex $X^\bullet$ as a limit of its truncations $\sTruncation{\le n}X^\bullet$ we can assume it is concentrated in non-positive degrees, as $\intRHom_\underlying{A}(\pfree{A}{S}, -)$ commutes with arbitrary direct products. Then $X^\bullet$ admits a left resolution by a complex $C^\bullet$ of $\preAnaRing{A}$-free modules that is concentrated in non-positive degrees too. By definition of analyticity of $\preAnaRing{A}$ we thus have
+	$$\eRHom_{\underlying{A}}(\pfree{A}{S}, X^\bullet) \cong \eRHom_\underlying{A}(\pfree{A}{S}, C^\bullet) \isorightarrow \eRHom_\underlying{A}(\ufree{A}{S}, C^\bullet) \cong \eRHom_{\underlying{A}}(\ufree{A}{S}, X^\bullet)$$
+in $\derived{\condensedAb}$. As these are precisely the (complexes of) the underlying condensed abelian groups of the (complexes of) condensed $\underlying{A}$-modules $\intRHom_\underlying{A}$ this proves the claimed isomorphism.
+
+
 \begin{todo}
 	% TODO
 	Need to argue the tensor stuff.
-	
-	The RHom stuff: Need to argue why this also gives intRHom. As is this is just about CondAb
 \end{todo}
-Most of this follows from lemma \ref{lemma: THE LEMMA} -- once we have proven it in the next section. What remains to prove is that the $\intRHom_\underlying{A}$s agree and that $\derived{\completeMod{\preAnaRing{A}}}$ is symmetric monoidal in case of a commutative $\underlying{A}$.
-
-So suppose that $X^\bullet \in \derived{\completeMod{\preAnaRing{A}}}$. Writing the complex $X^\bullet$ as a limit of its truncations we can assume it is concentrated in non-positive degrees. Then $X^\bullet$ admits a left resolution by a complex $C^\bullet$ of $\preAnaRing{A}$-free modules that is concentrated in non-positive degrees too. By definition of analyticity of $\preAnaRing{A}$ we thus have
-	$$\intRHom_{\underlying{A}}(\pfree{A}{S}, X^\bullet) \cong \intRHom_\underlying{A}(\pfree{A}{S}, C^\bullet) \isorightarrow \intRHom_\underlying{A}(\ufree{A}{S}, C^\bullet) \cong \intRHom_{\underlying{A}}(\ufree{A}{S}, X^\bullet),$$
-proving the agreement of the $\intRHom_{\underlying{A}}$s via the relevant morphism.
-
 Now suppose that $\underlying{A}$ is commutative.
 \end{proof}
 
@@ -272,10 +275,12 @@ We can further observe the following.
 		What about its left adjoint? What about derived scalar extension
 	\end{todo}
 	
-	Let $\phi\colon \preAnaRing{A}\to \preAnaRing{B}$ be a map of analytic rings. Then completed scalar extension $\completedScalarExtension{\phi}{\preAnaRing{B}}\colon \mod{\preAnaRing{A}}\to\mod{\preAnaRing{B}}$ is (strong) symmetric monoidal.
+	Let $\phi\colon \preAnaRing{A}\to \preAnaRing{B}$ be a map of analytic rings. Then completed scalar extension
+		$$\completedScalarExtension{\phi}{\preAnaRing{B}}\colon \mod{\preAnaRing{A}}\to\mod{\preAnaRing{B}}$$
+	is (strong) symmetric monoidal.
 \end{lemma}
 \begin{proof}
-	Observer first that for any two extremally disconnected $S$ and $T$ we have
+	Observe first that for any two extremally disconnected $S$ and $T$ we have
 		$$\pfree{A}{S}\otimes_\preAnaRing{A} \pfree{A}{T} \cong \ufree{A}{S}^\completionSymbol{\preAnaRing{A}} \otimes_\preAnaRing{A} \ufree{A}{T}^\completionSymbol{\preAnaRing{A}}\cong\completion{\ufree{A}{S}\otimes_\underlying{A}\ufree{A}{T}}{\preAnaRing{A}} \cong \ufree{A}{S\times T}^\completionSymbol{\preAnaRing{A}}$$
 	as $\completion{-}{\preAnaRing{A}}$ is (strong) monoidal. Similarly $\pfree{B}{S}\otimes_\preAnaRing{B} \pfree{B}{T} \cong \ufree{B}{S\times T}^\completionSymbol{\preAnaRing{B}}$ for $\preAnaRing{B}$. Recall further from the proof of proposition \ref{proposition: scalar restriction and extension of complete modules}, that $\completedScalarExtension{\phi}{\preAnaRing{B}}\circ \completion{-}{\preAnaRing{A}} \cong \completion{-}{\preAnaRing{B}}\circ \scalarExtension{\phi}$. We now obtain
 	\begin{align*}
@@ -288,27 +293,3 @@ We can further observe the following.
 	which proves that $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is (strong) monoidal on generators. As $\completedScalarExtension{\phi}{\preAnaRing{B}}$ as well as $\otimes_\preAnaRing{A}$ and $\otimes_\preAnaRing{B}$ commute with arbitrary colimits, this already shows the claim.
 \end{proof}
 
-
-\begin{lemma}
-	\begin{todo}
-		% TODO: Proof
-		Difficult! Also: We only need this if we reaaaally want $\intRHom$ and $\Dotimes$ to be derived functors with the first argument fixed. If we ignore that, then we are good to go?
-	\end{todo}
-	Let $\preAnaRing{A}$ be analytic. The category $\mod{\preAnaRing{A}}$ is closed symmetric monoidal with internal $\Hom$ given by $\intHom_\underlying{A}$. Furthermore the compact projective generators $\pfree{A}{S}$  of $\mod{\preAnaRing{A}}$ are internally projective.
-\end{lemma}
-\begin{proof}
-	
-	Let $M$ and $N$ be $\preAnaRing{A}$-complete and let $S$ be extremally disconnected. Then
-	\begin{align*}
-		\Hom_\underlying{A}(\pfree{A}{S}, \intHom_\underlying{A}(X, Y)) &\cong \Hom_\underlying{A}(\pfree{A}{S}\otimes_\preAnaRing{A} X, Y)\\
-		&\cong \Hom_\underlying{A}(X, \intHom_\underlying{A}(\pfree{A}{S}, Y))
-	\end{align*}
-	But $Y$ is $\preAnaRing{A}$-complete, which gives $\intRHom_\underlying{A}(\pfree{A}{S}, Y) \cong \intRHom_\underlying{A}(\ufree{A}{S}, Y)$ giving $\intHom_\underlying{A}(\pfree{A}{S}, Y) \cong \intHom_\underlying{A}(\ufree{A}{S}, Y)$.
-	
-	
-	We need to show exactness of $\intHom_\underlying{A}(\pfree{A}{S}, -) \cong \intHom_\underlying{A}(\ufree{A}{S}, -)$. Thus internal projectivity of $\pfree{A}{S}$ reduces to internal projectivity of $\ufree{A}{S}$ in $\mod{\underlying{A}}$. This holds more generally for any condensed ring $A$. Indeed denote by $S^\delta$ the discrete space with the same underlying space as $S$. Consider the continuous $S^\delta\to S$ with quotient $\ast$. As $\free{A}{-}$ (as a left adjoint) commutes with colimits, the induced sequence
-		$$\bigoplus_S A \to \free{A}{S} \to A \to 0$$
-	is exact after observing that $S^\delta = \coprod_S \{\ast\}$ and $\free{A}{\ast} \cong A$. But $\free{A}{S}$ is projective so the epimorphism $\bigoplus_S A\to \free{A}{S}$ admits a section and hence $\free{A}{S}$ is a retract of $\bigoplus_S A$. Now
-		$$\intHom_A(\bigoplus_S A, -) \cong \prod_S \intHom_A(A, -)\cong \prod_S -$$
-	yields that $\bigoplus_S A$ is internally projective, as direct products are exact. But then $\free{A}{S}$ is a retract of an internally projective module and hence exact itself.
-\end{proof}

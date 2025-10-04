@@ -92,36 +92,35 @@
 	\end{tcolorbox}
 }
 
-%\newenvironment{pbox}{
-%	
-%	% save parskip and parindent values
-%	\setlength{\savedparskip}{\parskip}
-%	\setlength{\savedparindent}{\parindent}
-%	
-%	\begin{tcolorbox}[
-%		%		parbox=false,
-%		colframe=black!75!white,
-%		colback=black!5!white,
-%		before skip=2pt,
-%		after skip=4pt,
-%		toprule=0.4mm,
-%		bottomrule=0.4mm,
-%		leftrule=1mm,
-%		rightrule=0.5mm,
-%		opacityback=1.0,
-%		sharp corners,
-%		enhanced,
-%		breakable,
-%		before upper={
-%			% adjust parskip and parindent to expected level
-%			\setlength{\parskip}{\savedparskip}
-%			\setlength{\parindent}{\savedparindent}
-%		}
-%	]
-%}{
-%	\end{tcolorbox}
-%}
-%\newenvironment{pbox}{}{}
+\newenvironment{pboxt}{
+	
+	% save parskip and parindent values
+	\setlength{\savedparskip}{\parskip}
+	\setlength{\savedparindent}{\parindent}
+	
+	\begin{tcolorbox}[
+		%		parbox=false,
+		colframe=black!75!white,
+		colback=black!5!red,
+		before skip=2pt,
+		after skip=4pt,
+		toprule=0.4mm,
+		bottomrule=0.4mm,
+		leftrule=1mm,
+		rightrule=0.5mm,
+		opacityback=1.0,
+		sharp corners,
+		enhanced,
+		breakable,
+		before upper={
+			% adjust parskip and parindent to expected level
+			\setlength{\parskip}{\savedparskip}
+			\setlength{\parindent}{\savedparindent}
+		}
+	]
+}{
+	\end{tcolorbox}
+}
 
 \newenvironment{todo}{	
 	
@@ -227,6 +226,10 @@
 }{
 	\endcustomconstructionsketch\endpbox
 }
+
+\theoremstyle{theorem}
+\newtheorem{customassumption}[customtheorem]{Assumption}
+\newenvironment{assumption}{\pboxt\customassumption}{\endcustomassumption\endpboxt}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

@@ -45,22 +45,10 @@
 \hypersetup{
 	colorlinks = true,
 	citecolor  = blue,
-	linkcolor  = green, 
+	linkcolor  = blue, 
 	filecolor  = blue,      
 	urlcolor   = blue,
 }
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% TEXT FORMATTING
-
-\newcommand{\ie}{i.\,e.\ }
-\newcommand{\Ie}{I.\,e.\ }
-\newcommand{\eg}{e.\,g.\ }
-\newcommand{\Eg}{E.\,g.\ }
-\newcommand{\confer}{cf.\ }
-\renewcommand{\quote}[1]{``#1''}
-\newcommand{\emphquote}[1]{\emph{\quote{#1}}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -121,6 +109,7 @@
 % 's for possessives
 % proper \left\right by removing the automatically generated atom. (also search for usages)
 % adjoint vs adjoined
+% observer vs observe
 
 \begin{document}
 	
@@ -190,8 +179,6 @@
 			
 			exactness properties of direct and inverse image
 			
-			Never use naive (kill the command)
-			
 			make clear that we try to generalize local duality
 			
 			talk more about set theory and ZFC in \ref{section: cardinals}
@@ -207,6 +194,15 @@
 		
 		\item 
 		Der Beweis von Proposition \ref{proposition: adjointness and faithfulness} ist sehr eklig. Zwar ist die Aussage natürlich recht wichtig um $\condensedSets$ zu verstehen, aber vom Beweis hat man als Leser glaub ich nicht viel. Clausen und Scholze machen das auch bei weitem nicht so explizit. Vielleicht einfach referenzieren? Alternativ kann ichs in den Appendix packen, wenn es einen Leser unbedingt interessieren sollte.
+		
+		\item
+		Ist es ok über "sections" und "subsections" zu reden, oder sollte man da eher über "Chapters" reden, wobei man einen Teil eines Chapters als Section bezeichnet?
+		
+		\item
+		Darauf aufgreifend: Doppelseitig wie ein Buch? Lesen sie eigentlich die digitale Version oder schlagen Sie sich mit den Bindungen rum die man nicht richtig falten kann, weil es explizit keine Ringbindungen sein dürfen?
+		
+		\item
+		Sind "lustige" Namen von Lemmata \& co. ok? Beispielsweise sowas wie "enough projectives on steroids".
 	\end{itemize}
 	
 	\newpage
@@ -216,8 +212,6 @@
 	\newpage
 	\section{Sites, Sheaves, Topoi \& Condensed Sets}
 	\label{section: sites, sheaves, topoi and condensed set}
-
-	As mentioned before, condensed sets will be modeled by sheaves on the site $\proFiniteSets$ of profinite sets. To understand what this means we will introduce the basics of the very general theory of sites and sheaves in subsection \ref{subsection: sites and sheaves}. This will lead us to investigate general categories of sheaves, so-called \emph{Grothendieck topoi}, in subsection \ref{subsection: topoi}. A generalization of topoi, called \emph{(infinitary) pretopoi}, are introduced in \ref{subsection: pretopoi}. Afterwards, in subsection \ref{subsection: condensed sets}, we will start to develop the theory of condensed sets and how they relate to traditional topological spaces.
 	\input{sites.tex}
 	\input{condensed.tex}
 	
@@ -230,9 +224,12 @@
 	\input{derived_condensed_algebra.tex}
 	
 	\newpage
-	\include{analytic_rings.tex}
-	\include{machinery_of_analytic_rings_and_completeness.tex}
-	\include{solid_modules.tex}
+	\input{analytic_rings.tex}
+	\input{machinery_of_analytic_rings_and_completeness.tex}
+	\input{solid_modules.tex}
+	
+	\newpage
+	\include{local_duality.tex}
 	
 	\newpage
 	\include{schemes_and_duality.tex}
@@ -250,10 +247,13 @@
 	\include{general_category_theory.tex}
 	
 	\newpage
+	\include{general_topology.tex}
+	
+	\newpage
 	\include{derived.tex}
 	
 	\newpage
-	\include{general_topology.tex}
+	\include{quasi_categories.tex}
 	
 	% BIBLIOGRAPHY
 	\bibliographystyle{plain}

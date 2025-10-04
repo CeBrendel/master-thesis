@@ -8,6 +8,11 @@
 
 % TODO: specs, schemes, properness
 
+\subsection*{Introduction}
+\begin{todo}
+	% TODO: Content
+\end{todo}
+
 \subsection{Schemes}
 
 Recall the definition of affine spectra -- the basic building blocks of schemes.
@@ -143,9 +148,7 @@ For inverse images this is \cite[\href{https://stacks.math.columbia.edu/tag/01BG
 \end{proof}
 
 
-\newpage
-
-\subsection{Coherent Duality}
+\subsection{Properness}
 
 \begin{todo}
 	% TODO: Content, references
@@ -154,6 +157,8 @@ For inverse images this is \cite[\href{https://stacks.math.columbia.edu/tag/01BG
 	
 	References
 \end{todo}
+
+Very important to the theory of duality is the notion of a proper morphism.
 
 \begin{definition}[Closed immersions, {
 		\cite[\href{https://stacks.math.columbia.edu/tag/01HK}{Tag 01HK}]{stacks-project}}]
@@ -179,7 +184,7 @@ For inverse images this is \cite[\href{https://stacks.math.columbia.edu/tag/01BG
 
 \begin{definition}[(Quasi-)separatedness, {
 		\cite[\href{https://stacks.math.columbia.edu/tag/01KK}{Tag 01KK}]{stacks-project}}]
-	Let $f\colon X\to Y$ be a morphism of schemes and consider the diagonal morphism $\Delta\colon X\to X\times_Y X$. Is $\Delta$ is a closed immersion, then $f$ is called \emph{separated}. If $\Delta$ is quasi-compact then $f$ is called \emph{quasi-separated}. By \cite[\href{https://stacks.math.columbia.edu/tag/01K7}{Tag 01K7}]{stacks-project} any separated morphism is also quasi-separated.
+	Let $f\colon X\to Y$ be a morphism of schemes and consider the diagonal morphism $\Delta\colon X\to X\times_Y X$. If $\Delta$ is a closed immersion, then $f$ is called \emph{separated}. If $\Delta$ is quasi-compact then $f$ is called \emph{quasi-separated}. By \cite[\href{https://stacks.math.columbia.edu/tag/01K7}{Tag 01K7}]{stacks-project} any separated morphism is also quasi-separated.
 \end{definition}
 
 %\begin{example}
@@ -197,6 +202,42 @@ For inverse images this is \cite[\href{https://stacks.math.columbia.edu/tag/01BG
 \end{definition}
 
 
+
+
+\subsection{Yoga}
+
+The natural starting point for coherent duality (and many related duality theories) is the idea of a \emph{$6$-functor formalism}. In general a $6$-functor formalism ascribes to each object of a category of geometric objects (be it schemes or some category of locally compact topological spaces) a derived category and then relates them by $6$ classes of functors. There is a rich theory surrounding this very general formalism -- this is for example covered in Scholze's notes \cite{sixfunctors} -- but we are only interested in one specific application (namely coherent duality). Thus let us not introduce the general theory and instead consider by hand what this formalism should be in our case.
+
+For us, the geometric objects and their morphism are of course schemes and morphisms thereof. Classically one attaches to each scheme $X$ a derived category $\derived{X}$ of sheaves of $\struct X$-modules, \eg coherent or quasi-coherent sheaves. We will see shortly why this choice is not ideal. We can now specify the $6$ classes of functors. The first $2$ classes are given by
+\begin{enumerate}
+	\item
+	the (derived) tensor products $-\otimes^\LeftD_{\struct X} -$ making each $\derived(X)$ symmetric monoidal
+	
+	\item
+	and their (partial) right adjoints $\intRHom_{\struct X}$ the (derived) sheaf of homomorphisms.
+\end{enumerate}
+%Indeed tensor products and sheaf-$\Hom$s of coherent sheaves are again coherent by \cite[\href{https://stacks.math.columbia.edu/tag/01CE}{Tag 01CE}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/01CQ}{Tag 01CQ}]{stacks-project} respectively, so the two functors restrict to coherent sheaves.
+The next $2$ classes of functors associate to any well-behaved morphism $f\colon X\to Y$ of schemes the
+\begin{enumerate}
+	\item[3.]
+	(derived) direct image $f_\ast\colon \derived{X}\to \derived{Y}$ of $\struct X$-modules and
+	
+	\item[4.]
+	its left adjoint $f^\ast\colon \derived{Y}\to \derived{X}$, the (derived) inverse image of $\struct Y$-modules.
+\end{enumerate}
+These are the derived functors of the usual direct and inverse image $f_\ast$ and $f^\ast$ and hence should maybe be more appropriately written as $\RightD f_\ast$ and $\LeftD f^\ast$. It is often however more convenient to conflate the names and the symbols used to describe these functors. The final two classes associated to a any well-behaved morphism $f\colon X\to Y$ the
+\begin{enumerate}
+	\item[5.]
+	\emph{exceptional/proper direct image} $f_!\colon \derived{X} \to \derived{Y}$ and
+	
+	\item[6.]
+	its left-adjoint $f^!\colon \derived{Y} \to \derived{X}$, the \emph{exceptional/proper inverse image}.
+\end{enumerate}
+
+
+
+
+\subsection{Coherent Duality}
 
 \begin{theorem}[Serre Duality]
 	\label{theorem: Serre duality}

@@ -5,34 +5,6 @@
 
 \section{Duality}
 
-The natural starting point for coherent duality (and many related duality theories) is the idea of a \emph{$6$-functor formalism}. In general a $6$-functor formalism ascribes to a category of geometric objects (be it schemes or some category of locally compact topological spaces) $6$ classes of functors. There is a rich theory surrounding this very general formalism -- this is for example covered in Scholze's notes \cite{sixfunctors} -- but we are only interested in one specific application (namely coherent duality). Thus let us not introduce the general theory and instead consider by hand what this formalism should be in our case.
-
-For us, the geometric objects and their morphism are of course schemes and scheme morphisms. We now associated to every scheme $X$ a (derived) category $D(X)$. Classically this is the bounded derived category of coherent sheaves on $X$, we will see shortly why this choice is not ideal. We can now specify the $6$ classes of functors. The first $2$ classes are now given by
-\begin{enumerate}
-	\item
-	the (derived) tensor products $-\otimes^\LeftD_{\struct X} -$ making $D(X)$ symmetric monoidal
-	
-	\item
-	and their (partial) left adjoints $\RightD\intHom_{\struct X}$, the (derived) sheaf-$\Hom$.
-\end{enumerate}
-%Indeed tensor products and sheaf-$\Hom$s of coherent sheaves are again coherent by \cite[\href{https://stacks.math.columbia.edu/tag/01CE}{Tag 01CE}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/01CQ}{Tag 01CQ}]{stacks-project} respectively, so the two functors restrict to coherent sheaves.
-The next $2$ classes of functors associate to any well-behaved morphism $f\colon X\to Y$ of schemes the
-\begin{enumerate}
-	\item[3.]
-	(derived) direct image $f_\ast\colon D(X)\to D(Y)$ of $\struct X$-modules and
-	
-	\item[4.]
-	its left adjoint $f^\ast\colon D(Y)\to D(X)$, the (derived) inverse image of $\struct Y$-modules.
-\end{enumerate}
-These are the derived functors of the usual direct and inverse image $f_\ast$ and $f^\ast$ and hence should maybe be more appropriately written as $\RightD f_\ast$ and $\LeftD f^\ast$. It is often however more convenient to conflate the names and the symbols used to describe these functors. The final two classes associated to a any well-behaved morphism $f\colon X\to Y$ the
-\begin{enumerate}
-	\item[5.]
-	\emph{exceptional/proper direct image} $f_!\colon D(X) \to D(Y)$ and
-	
-	\item[6.]
-	its left-adjoint $f^!\colon D(Y) \to D(X)$, the \emph{exceptional/proper inverse image}.
-\end{enumerate}
-
 \subsection{Basic definitions and Coherent Duality}
 
 % TODO: Proper morphisms and why we care about them

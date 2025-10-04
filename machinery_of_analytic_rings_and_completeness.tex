@@ -29,7 +29,7 @@ Let us translate some terminology know from the previous setting.
 		$$\eHom(F(G), X) \to \eHom(G, X)$$
 	induced by $\eta_G\colon G\to F(G)$ is an isomorphism. Write $\completeMod F$ for the (full) subcategory of $\category A$ of $F$-complete modules. Similarly a complex $C^\bullet \in \derived{\category A}$ is called \emph{(derived) $F$-complete} if for any generator $G\in\category A_0$ the induced map
 		$$\eRHom(F(G), C^\bullet) \to \eRHom(G, C^\bullet)$$
-	in $\derived{\Ab}$ is an isomorphism. Write $\categoryname{D}_F(\category A)$ for the (full) subcategory of $\derived{\category{A}}$ of all derived $F$-complete complexes.
+	in $\derived{\Ab}$ is an isomorphism. Write $\categoryname{D}_F(\category A)$ for the full subcategory of $\derived{\category{A}}$ of all derived $F$-complete complexes.
 \end{definition}
 
 \begin{remark}[$F$-complete objects vs. $F$-complete complexes]
@@ -41,7 +41,7 @@ With these definitions we are well equipped to state the first main result of th
 	\label{lemma: THE LEMMA}
 	% TODO: Need to change the name and the label
 	
-	Assume that any object $X\in\presentableMod{F}$ viewed as a complex concentrated in degree $0$ is $F$-complete, that is for any generator $G\in\category A_0$ the morphism
+	Assume that any object $X\in\presentableMod{F}$ viewed as a complex concentrated in degree $0$ is derived $F$-complete, that is for any generator $G\in\category A_0$ the morphism
 	$$\eRHom(F(G), X) \to \eRHom(G, X)$$
 	in $\derived{\Ab}$ is an isomorphism. Then the following properties hold true:
 	\begin{itemize}
@@ -49,11 +49,7 @@ With these definitions we are well equipped to state the first main result of th
 		The category $\completeMod{F}$ is an abelian subcategory stable under all limits, colimits and extensions in $\category A$ and the objects $F(G)$ for $G\in\category A_0$ form a family of compact projective generators. The inclusion $\completeMod F\subseteq \category A$ admits a left-adjoint $\tilde F\colon \category A\to\completeMod{F}$ that is the unique colimit preserving extension of $F\colon \category A_0\to \category A$. Additionally $\presentableMod{F} = \completeMod{F}$, that is $F$-presentability and $F$-completeness agree.
 		
 		\item
-		\begin{todo}
-			% TODO: Check
-			Is this stated correctly
-		\end{todo}
-		Furthermore, the functor $\derived{\completeMod F}\to \derived{\category A}$ is fully faithful and identifies the derived category $\derived{\completeMod{F}}$ with $\categoryname{D}_F(\category A)$. A complex $C^\bullet\in\derived{\category A}$ lies in $\categoryname{D}_F(\category A)$ (\ie is $F$-complete) if and only if all $i\in \Z$ the objects $H^i(C^\bullet)\in\category A$ are $F$-complete. The inclusion
+		Furthermore, the functor $\derived{\completeMod F}\to \derived{\category A}$ is fully faithful and identifies the derived category $\derived{\completeMod{F}}$ with $\categoryname{D}_F(\category A)$. A complex $C^\bullet\in\derived{\category A}$ lies in $\categoryname{D}_F(\category A)$ (\ie is derived $F$-complete) if and only if all $n\in \Z$ the objects $H^n(C^\bullet)\in\category A$ are $F$-complete. The inclusion
 		$$\derived{\completeMod{F}}\equiv\categoryname{D}_F(\category A) \to\derived{\category A}$$
 		admits a left-adjoint, which is given by left-derived functor of $\tilde F$.
 	\end{itemize}
@@ -95,28 +91,40 @@ With these definitions we are well equipped to state the first main result of th
 		$$\eHom(\tilde F(X), Y) \cong \limit_i \eHom(F(G_i), Y) \cong \limit_i \eHom(G_i, Y) \cong \eHom(X, Y)$$
 	as $Y$ is $F$-complete,	showing that $\tilde F$ is left adjoint to the inclusion $\completeMod{F}\to \category{A}$.
 	
+	By lemma \ref{lemma: right derived Hom maps colimits to limits} it is enough to check faithfulness on generators. For this let $F(G)\in\completeMod{F}$ with $G\in\category{A}_0$ be a generator and $C^\bullet \in \derived{\completeMod{F}}$. We will show that the natural morphism
+		$$\eRHom_\completeMod{F}(F(G), C^\bullet) \to \eRHom_\category{A}(F(G), C^\bullet) \isorightarrow \eRHom_\category{A}(G, C^\bullet)$$
+	is an isomorphism as then also
+		$$\Hom_\derived{\completeMod{F}}(F(G), C^\bullet) \to \Hom_\derived{\category{A}}(F(G), C^\bullet)$$
+	is an isomorphism by \ref{lemma: eRHom enriches Hom-sets in the derived category}. To do so we will show that this morphism induces an isomorphism in each degree $n\in \Z$. Writing the complex $C^\bullet$ as the (doubly) sequential colimit $(m, n)\mapsto C^\bullet_{[n, m]}\ldef \cTruncation{\ge n}\cTruncation{\le m} C^\bullet$ of two-sided truncations, we can reduce the claim to the bounded complexes $C^\bullet_{[n, m]}$ by lemma \ref{lemma: commutation with sequential colimits} and the following remark \ref{remark: commutation with iterated sequential colimits} as $F(G)$ and $G$ are (derived) compact in their respective (derived) categories. Using the distinguished triangles
+		$$C^\bullet_{[n+1, m]}\to C^\bullet_{[n, m]}\to C^n[-n]\to C^\bullet_{[n+1, m]}[1]$$
+	for $n<m$ we can further reduce in finitely many steps to the case that $C^\bullet$ is concentrated in a single degree. As the $\eRHom$s are compatible with shifts, assume $C^\bullet = C[0]$ with $C \in \completeMod{F}$ is concentrated in degree $0$. It then remains to see that for any $i\in \Z$ the induced morphism
+		$$\Ext_\completeMod{F}^i(F(G), C) \to \Ext_\category{A}^i(G, C)$$
+	is an isomorphism. For $i<0$ both sides are trivial by definition. For $i>0$ both sides vanish as $F(G)$ and $G$ are projective in their respective abelian category. For $i=0$ this morphism is simply
+		$$\Hom_\completeMod{F}(F(G), C) \to \Hom_\category{A}(G, C),$$
+	which is an isomorphism since $C$ is $F$-complete. This shows full faithfulness.
 	
+	Denote by $\categoryname{D}'_F(\category A)$ the full subcategory of $\derived{\category{A}}$ of all complexes $C^\bullet$ such that for all $n\in \Z$ the cohomology group $H^nC^\bullet$ is $F$-complete.
 	\begin{todo}
-		% TODO:
-		finish this in the derived setting:
-		\begin{itemize}
-			\item full faithfulness
-			\item identification of D(comp) with $D_F(A)$
-			\item complex complete iff all $H^i$ complete
-			\item left adjoint/completion
-		\end{itemize}
+		% TODO: Check/Expand
+		By the results already established, $\categoryname{D}'_F(\category A)$ is a triangulated subcategory of $\derived{\category A}$ stable under all direct sums and products. Since $\derived{\completeMod{F}}$ is generated by the objects $F(G)[0]$ for $G\in\category{A}_0$ and each $F(G)[0] \in \categoryname{D}'_F(\category A)$ as $F(G)$ is $F$-complete, we obtain that $\derived{\completeMod{F}}\subseteq \categoryname{D}'_F(\category A)$. We claim that the converse holds as well. Suppose that $C^\bullet \in \categoryname{D}'_F(\category A)$, \ie that for all $n\in \Z$ the cohomology group $H^nC^\bullet$ is $F$-complete. But then we know $C$ to be $F$-presentable and hence $C^\bullet = C[0]$ to be derived $F$-complete by assumption. Similar to the previous argument the derived $F$-completeness of $C^\bullet$ reduces to the bounded case -- which in turn reduces to the case where $C^\bullet = C[0]$ with $C\in\category{A}$ is concentrated in degree $0$. But in this case $H^0C^\bullet = H^0 C[0] \cong C$ has to be $F$-complete. We thus obtain that $\categoryname{D}'_F(\category A) = \derived{\completeMod{A}}$
+	\end{todo}
+	 
+	\begin{todo}
+		% TODO: Proof
+		Now the fully faithful functor $\derived{\completeMod{F}} \to \derived{\category{a}}$ clearly factors over $\derived{\completeMod{F}}\to \categoryname{D}_F(\category A)$ \quote{and is an equivalence on hearts?}. As $\derived{\completeMod{F}}\to \categoryname{D}_F(\category A)$ is then also fully faithful and additionally commutes with all products and direct sums \quote{it is an equivalence?}
 	\end{todo}
 	
+	It remains to see that the inclusion admits a left adjoint.
+	\begin{todo}
+		% TODO: Proof
+		This \quote{follows formally}.
+	\end{todo}
 \end{proof}
 
 \begin{remark}
 	Compare this to lemma \ref{lemma: coherentness vs being locally of finite presentation}, where on a ringed space $(X,\struct X)$ for which the structure sheaf $\struct X$ is coherent, we obtain that being coherent is the same as being locally of finite presentation. Something similar happens here too. Once we know that $F$-free modules are (derived) complete, then completeness is the same as being $F$-presentable.
 	
-	In particular the condition that $F$-frees are $F$-complete has some similarity with Oka's coherence theorem. It states that the structure sheaf (\ie the most basic free sheaf) on a complex analytic space is coherent. Contrary to local noetherian schemes and complex analytic spaces, where coherentness of the structure sheaf is automatic, $F$-completeness might not be.
-	\begin{todo}
-		% TODO
-		Maybe say some more things here.
-	\end{todo}
+	In particular the condition that $F$-frees are $F$-complete has some similarity with Oka's coherence theorem. It states that the structure sheaf (\ie the most basic free sheaf) on a complex analytic space is coherent. Contrary to local noetherian schemes and complex analytic spaces, where coherentness of the structure sheaf is automatic, $F$-completeness might not be and hence has to be enforced to obtain a good theory.
 \end{remark}
 
 \begin{lemma}[Kernels of $F$-free objects are complete]
@@ -127,7 +135,7 @@ With these definitions we are well equipped to state the first main result of th
 	of $F$-free modules is derived $F$-complete. Then any kernel of a morphism between $F$-presentable objects viewed as a complex concentrated in degree $0$ is already derived $F$-complete.
 \end{lemma}
 \begin{proof}
-	Suppose that $i \colon K \hookrightarrow X$ is a kernel of the morphism $f\colon X\to Y$ between $F$-free objects $X$ and $Y$. We need show that $K[0]$ is $F$-free.
+	Suppose that $i \colon K \hookrightarrow X$ is a kernel of the morphism $f\colon X\to Y$ between $F$-presentable objects $X$ and $Y$. We need show that $K[0]$ is derived $F$-complete.
 	
 	By generation we can choose a resolution of $K$, that is choose a quasi-isomorphism $\epsilon\colon P^\bullet \to K$ where $P^\bullet = (\dots\to G^{-2} \to G^{-1} \to G^0 \to 0)$ is a complex such that each $G^i$ is of the form $\bigoplus_{j\in J_i} G_{i, j}$ where $J_i$ is some set and each $G_{i, j}\in\category A_0$ is a compact projective generator. Denote by $\tilde P^\bullet$ the induced complex with $\tilde P^i = \bigoplus_{j\in J_i} F(G_{i, j})$. Then $\tilde P^\bullet$ is a complex consisting of $F$-free objects and there is a natural map $\tilde \eta\colon P^\bullet\to \tilde P^\bullet$ induced by the natural morphisms $\eta_{G_{i, j}}\colon G_{i,j}\to F(G_{i, j})$.
 	
@@ -136,6 +144,8 @@ With these definitions we are well equipped to state the first main result of th
 	\begin{todo}
 		% TODO
 		In particular we obtain natural isomorphism $\eRHom(\tilde P^\bullet, X)\isorightarrow \eRHom(P^\bullet, X)$ and $\eRHom(\tilde P^\bullet, Y)\isorightarrow \eRHom(P^\bullet, Y)$.
+		
+		Writing $P^\bullet$ as a sequential colimit by bounding below we can reduce to $P$ bounded. Bounded reduces to concentrated in degree $0$. Then direct sum pulls out as product and we reduce further to $P^\bullet = F(G)[0]$ for some $G$.
 	\end{todo}
 	
 	Consider the map $i\circ\epsilon \colon P^\bullet\to K \to X$. By the isomorphism of $\eRHom$s for $X$ this map extends to a map $\widehat{i\circ\epsilon}\colon \tilde P^\bullet \to X$ such that the diagram

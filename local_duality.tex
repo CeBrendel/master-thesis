@@ -1,0 +1,425 @@
+\section{Local Duality}
+
+
+\subsection{Preparations}
+
+\begin{convention}
+	Throughout this subsection let $R$ be a discrete ring. Denote by $A\ldef R[T]$ the ring of polynomials. Assume that $R_\blacksquare$ is analytic. Then by lemma \ref{lemma: partial analyticity of (A, R)black} also $(A, R)_\blacksquare$ is analytic and the identity $\id_A$ is a morphism of analytic rings $R_\blacksquare \to (A, R)_\blacksquare$ by corollary \ref{corollary: some maps of analytic rings}, implying that any $(A, R)_\blacksquare$-complete module is also $R_\blacksquare$-complete by proposition \ref{proposition: scalar restriction and extension of complete modules}.
+\end{convention}
+
+\begin{definition}
+	Denote by
+	$$A_\infty\ldef \colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}$$
+	the subset of $\laurent{R}{T^{-1}}$ of formal Laurent series $\sum_{n\gg \infty} r_n T^{-n}$ in $T^{-1}$ all of whose coefficients $(r_n)_{n\in \Z}$ in some finitely generated $\Z$-algebra $R'$ of $R$.
+	
+	Then $A_\infty$ is a topological $A$-subalgebra of $\laurent{R}{T^{-1}}$ with the natural $\ideal{T^{-1}}$-adic topology. Indeed $A_\infty$ is a ring, since if $x \in \laurent{R'}{T^{-1}}$ and $y \in \laurent{R''}{T^{-1}}$ then $x\cdot y\in \laurent{\Z[R', R'']}{T^{-1}}\subseteq A_\infty$. Furthermore, since each $f\in A=R[T]$ has only finitely many coefficients it is clear that $f\in A_\infty$. Hence $A\subseteq A_\infty$ and $A_\infty$ is an $A$-algebra. Even more, $A_\infty$ is then an $A$-subalgebra of the topological $A$-algebra $\laurent{R}{T^{-1}}$ and thus inherits the $\ideal{T^{-1}}$-adic topology.
+\end{definition}
+
+\begin{remark}
+	If $R$ is a finitely generated $\Z$-algebra then the definition of $A_\infty$ drastically simplifies. Indeed for every formal Laurent series over $R$, its coefficient lie in $R$, which is finitely generated. Hence $A_\infty$ is simply $\laurent{R}{T^{-1}}$. This is precisely the case covered in \cite{condenseddotpdf}.
+\end{remark}
+
+There is a useful way to rewrite $A_\infty$.
+\begin{lemma}[Alternative representation of $A_\infty$]
+	\label{lemma: alternative representation of Ainfty}
+	
+	The morphism
+		$$A_\infty = \colimit_{R'\subseteq R} \laurent{R'}{T^{-1}} \to \colimit_{R'\subseteq R} A\otimes_{R'[T]} \laurent{R'}{T^{-1}}$$
+	given by mapping $s \in \laurent{R'}{T^{-1}}$ to $1\otimes s\in A\otimes_{R'[T]} \laurent{R'}{T^{-1}}$ is an $A$-module isomorphism.
+\end{lemma}
+\begin{proof}
+	Consider the morphism given by mapping $f\otimes s$ with $f = \sum_{m=0}^M r_m T^m \in A=R[T]$ and $s=\sum_{n\gg -\infty} r_nT^{-n} \in \laurent{R'}{T^{-1}}$ to $f\cdot s \in \laurent{R}{T^{-1}}$. If its image is contained in $A_\infty$ then it is clear that multiplication is the desired inverse. Indeed both $f$, $s$ and hence $f\cdot s$ are contained in the subalgebra
+		$$\laurent{\Z[\{r_0, \dots, r_M\}\cup R']}{T^{-1}}$$
+	of $A_\infty$ and the claim follows.
+	
+	Via a similar argument one shows that the given (clearly additive) morphism is $A$-linear. Indeed for $f=\sum_{m=0}^M r_mT^m\in A=R[T]$ any polynomial and $s\in\laurent{R'}{T^{-1}}$ any series, the element $f\cdot s \in A_\infty$ can be considered in $\laurent{\Z[\{r_0,\dots, r_M\}\cup R'\}]}{T^{-1}}\subseteq A_\infty$ instead and then $1\otimes f\cdot s = f\cdot s = f\cdot(1\otimes s)$ as the tensor product has the right balance. Its inverse (as a map of sets) is then automatically $A$-linear as well.
+\end{proof}
+
+\begin{lemma}[Flatness]
+	The $A$-module $A_\infty$ is a $A$-flat.
+\end{lemma}
+\begin{proof}
+%	Observe that the natural morphism of $A$-modules
+%	$$A_\infty = \colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}\isorightarrow \colimit_{R'\subseteq R} R\otimes_{R'} \laurent{R'}{T^{-1}}$$
+%	is an isomorphism as it admits an inverse by mapping $r\otimes \sum_n r'_n T^{-n}$ in $R\otimes_{R'}\laurent{R'}{T^{-1}}$ to $\sum_n rr'_n T^{-n}$ in $\laurent{\Z[R', r]}{T^{-1}}$. 
+	
+	By lemma \ref{lemma: alternative representation of Ainfty} we know that
+		$$A_\infty \cong \colimit_{R'\subseteq R} R[T]\otimes_{R'[T]} \laurent{R'}{T^{-1}}$$
+	as $A$-modules. Observe that each $R[T]\otimes_{R'[T]} \laurent{R'}{T^{-1}}$ is the base change of the $R'[T]$-module $\laurent{R'}{T^{-1}}$ along the inclusion $R'[T]\subseteq R[T]$. But the $R'[T]$-module $\laurent{R'}{T^{-1}}$ is flat by lemma \ref{lemma: Ainfty is A-flat, f.g. case} and then so is its base change by \cite[\href{https://math.stackexchange.com/a/120839/529214}{this argument}]{zhenlinbasechange} of \href{https://math.stackexchange.com/users/5191/zhen-lin}{Zhen Lin}. Hence $A_\infty$ is a filtered colimit of flat $A$-modules and hence flat as a consequence of Lazard's theorem \cite[\href{https://stacks.math.columbia.edu/tag/058G}{Tag 058G}]{stacks-project}.
+\end{proof}
+
+\begin{lemma}
+	
+	\begin{todo}
+		% TODO: Finish proof
+		Compactness is still a bit wacky.
+	\end{todo}
+	
+	The topological $A$-module $A_\infty$ is $(A, R)_\blacksquare$-complete, $R_\blacksquare$-complete and quasi-isomorphic to a bounded complex of compact projectives of $\mod{(A, R)_\blacksquare}$ hence is a derived compact in $\derived{(A, R)_\blacksquare}$.
+\end{lemma}
+\begin{proof}
+	Observe that for any $R'$ there is a short exact sequence
+	$$0\to \series{R'}{U}[T]\xrightarrow{UT-1} \series{R'}{U}[T] \to \laurent{R'}{T^{-1}}\to 0$$
+	of $R'$-modules since $\laurent{R'}{T^{-1}} \cong \series{R'}{T^{-1}}[T]$. These induce an exact sequence
+	$$0\to\colimit_{R'\subseteq R} \series{R'}{U}[T] \xrightarrow{UT-1} \colimit_{R'\subseteq R} \series{R'}{U}[T] \to \underbrace{\colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}}_{=A_\infty}\to 0$$
+	of condensed abelian groups, since filtered colimits in $\condensedAb$ are exact. As each of these groups is a condensed $A$-module and as each of the given morphisms is $A$-linear this is even an exact sequence of condensed $A$-modules.
+	
+	Analogous to lemma \ref{lemma: alternative representation of Ainfty} we see that
+		$$\colimit_{R'\subseteq R} \series{R'}{U}[T] \cong \colimit_{R'\subseteq R} A\otimes_{R'[T]}\series{R'}{U}[T]\cong \colimit_{R'\subseteq R} A\otimes_{R'}\series{R'}{U}$$
+	as $A\otimes_{R'[T]} \series{R'}{U}[T]\cong A\otimes_{R'[T]} (R'[T]\otimes_{R'}\series{R'}{U}) \cong A\otimes_{R'}\series{R'}{U}$. It thus remains to show that the $A$-module $\colimit_{R'\subseteq R} A\otimes_{R'} \series{R'}{U}$ is a compact projective object of $\mod{(A, R)_\blacksquare}$. Then the claim follows at once.
+	
+	Denote by $\hat \N$ the one-point-compactification of $\N$ and observe that the sequence of $R'$-modules
+	$$0\to \free{R'_\blacksquare}{\infty}\to\free{R'_\blacksquare}{\hat \N} \to \series{R'}{U} \to 0$$
+	where the first morphism is induced by the inclusion $\{\infty\}\to \hat\N$ and where the second morphism corresponds to the map $\hat \N\to\series{R'}{U}$ given by $n\mapsto U^n$ and $\infty\mapsto 0$, is exact. Denote the inclusion $\free{R'_\blacksquare}{\infty} \to \free{R'_\blacksquare}{\hat\N}$ by $s$ and denote by $r\colon \free{R'_\blacksquare}{\hat\N}\to \free{R'_\blacksquare}{\infty}$ the morphism induced by the projection $\hat\N\to\{\infty\}$. By functoriality of $\free{R'_\blacksquare}{-}$ we obtain that $r\circ s = \id$ as $\{\infty\}\to \hat\N\to\{\infty\}$ is the identity. In particular $r$ is a retraction for $s$ and the short exact sequence is split. As any additive functor preserves split exact sequences, the induced sequence
+	$$0\to \underbrace{\colimit_{R'\subseteq R} A\otimes_{R'} \free{R'_\blacksquare}{\infty}}_{\cong\free{(A, R)_\blacksquare}{\infty}}\to \underbrace{\colimit_{R'\subseteq R} A\otimes_{R'} \free{R'_\blacksquare}{\hat\N}}_{\cong\free{(A, R)_\blacksquare}{\hat\N}}\to \colimit_{R'\subseteq R} A\otimes_{R'} \series{R'}{U}\to 0$$
+	is split exact as well, implying that $\colimit_{R'\subseteq R} A\otimes_{R'}\series{R'}{U}$ is a retract of $\free{(A, R)_\blacksquare}{\hat\N}$. But the latter is projective in $\mod{(A, R)_\blacksquare}$ and so must be its retract. As for any complex $C^\bullet\in\derived{(A, R)_\blacksquare}$ the functor $\Hom(-, C^\bullet)\colon \derived{(A, R)_\blacksquare}\to \Ab$ is cohomological by \cite[\href{https://stacks.math.columbia.edu/tag/0149}{Tag 0149}]{stacks-project} and the first two terms of the short exact sequence are compact, an application of the $5$-lemma yields, that $\colimit_{R'\subseteq R} A\otimes_R\series{R}{U}$ is compact as well.
+\end{proof}
+
+\begin{lemma}[$A_\infty$ is idempotent]
+	
+	The $A$-algebra $A_\infty$ is idempotent, by which we mean that the multiplication map of $A_\infty$ gives rise to an isomorphism $A_\infty\Dotimes_{(A, R)_\blacksquare} A_\infty \to A_\infty$ in $\derived{(A, R)_\blacksquare}$.
+\end{lemma}
+\begin{proof}
+	Recall that by lemma \ref{lemma: formal Laurent series are idempotent} we know that multiplication $\laurent{R}{T^{-1}}\otimes_{R[T]}\laurent{R}{T^{-1}}\to \laurent{R}{T^{-1}}$ is an $A$-module isomorphism. As both multiplication $a\otimes b \mapsto a\cdot b$ and its inverse $a\mapsto 1\otimes b$ restrict to morphisms between $A_\infty\otimes_A A_\infty$ and $A_\infty$ we immediately obtain that multiplication $A_\infty\otimes_A A_\infty\isorightarrow A_\infty$ for $A_\infty$ is an isomorphism as well.
+	
+	It remains to show that the derived multiplication is an isomorphism. This follows verbatim as in lemma \ref{lemma: Ainfty is idempotent, f.g. case} -- the case where $R$ was $\Z$-finitely generated.
+\end{proof}
+
+We again obtain by idempotentcy that $A_\infty$-modules are well-behaved.
+\begin{lemma}[$A_\infty$-modules]
+	\label{lemma: Ainfty-modules are reflective}
+	
+	The $A_\infty$-modules in $\derived{(A, R)_\blacksquare}$ form a full subcategory whose inclusion has a left adjoint given by the functor $A_\infty\Dotimes_{(A, R)_\blacksquare} -$. Furthermore, any $M^\bullet \in \derived{(A, R)_\blacksquare}$ admits at most one $A_\infty$-module structure and such a structure exists if and only if the natural morphism $M\to A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet$ is an isomorphism.
+\end{lemma}
+\begin{shortproof}
+	The proof of lemma \ref{lemma: Ainfty-modules, f.g. case} applies verbatim.
+\end{shortproof}
+
+\begin{lemma}[$A_\infty$-modules admit not extensions by $A_\blacksquare$-complete modules]
+	\label{lemma: Ainfty-modules admit not extensions by Ablack-completes}
+	
+	For any $S$ extremally disconnected we have
+		$$\eRHom_A(A_\infty, \free{A_\blacksquare}{S}) \cong 0$$
+	in $\derived{\condensedAb}$. In particular if $C^\bullet \in \derived{A_\blacksquare}$ and $M$ is any $A_\infty$-module, then $\eRHom_A(M, C^\bullet)\cong 0$.
+\end{lemma}
+\begin{proof}
+	Recall that
+	$$A_\infty = \colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}\cong \colimit_{R'\subseteq R} R[T] \otimes_{R'[T]} \laurent{R'}{T^{-1}} = \colimit_{R'\subseteq R} A \otimes_{R'[T]} \laurent{R'}{T^{-1}}.$$
+	Thus
+	\begin{align*}
+		&\, \eRHom_A(A_\infty, \free{A_\blacksquare}{S})\\
+		\cong &\, \eRHom_A(\colimit_{R'\subseteq R} A\otimes_{R'[T]} \laurent{R}{T^{-1}}, \free{A_\blacksquare}{S})\\
+		\cong &\, \homotopyLimit_{R'\subseteq R} \eRHom_A(A\otimes_{R'[T]} \laurent{R}{T^{-1}}, \free{A_\blacksquare}{S})\\
+		\cong &\, \homotopyLimit_{R'\subseteq R} \eRHom_{R'[T]}(\laurent{R}{T^{-1}}, \free{A_\blacksquare}{S})\\
+	\end{align*}
+	as $\eRHom_A$ preserves (homotopy) colimits by lemma \ref{lemma: right derived Hom maps colimits to limits} and as the adjunction of scalar extension and restriction along $R'[T]\to R[T]=A$ is derivable by lemma \ref{lemma: adjunctions are stable under derivation}. Fix some $R'\subseteq R$. Recall that $\free{A_\blacksquare}{S}$ is defined as a colimit over the poset of all finitely generated $\Z$-subalgebras of $A=R[T]$. Analogous to the argument in the proof of theorem \ref{theorem: analyticity of Ablack for non-finite Z-algebras A} we observe that the sub-poset given by rings $R''[T]$ with $R'\subseteq R''\subseteq R$ some intermediate ring. Then
+	$$\free{A_\blacksquare}{S} \cong \colimit_{R'\subseteq R''\subseteq R} \free{(A, R''[T])_\blacksquare}{S}.$$
+	But since $R''[T]_\blacksquare$ is analytic we obtain by lemma \ref{lemma: relative completeness} that each $\free{(A, R''[T])_\blacksquare}{S}$ is $R''_\blacksquare$-complete and hence also $R'[T]_\blacksquare$-complete by restricting along the map of analytic rings $R'[T]\to R''[T]_\blacksquare$ given by the inclusion. Thus $\free{A_\blacksquare}{S}$ is a colimit of $R'[T]_\blacksquare$-complete modules and hence $R'[T]_\blacksquare$-complete itself. We thus obtain that for any $R'$ already
+	$$\eRHom_{R'[T]}(\laurent{R'}{T^{-1}}, \free{A_\blacksquare}{S}) \cong 0$$
+	by lemma \ref{lemma: Ainfty-modules admit no extensions, f.g. case}. It immediately follows that
+	$$\eRHom_A(A_\infty, \free{A_\blacksquare}{S}) \cong 0$$
+	as well.
+	
+	\begin{todo}
+		% TODO: Finish proof
+		Does compactness imply commutation also for enrichments?
+		
+		Why does adjunction work? Its not $\Dotimes_A$
+		
+		Why does the adjunction even enrich?
+		
+		Need the $A_\infty$-module lemma for the general $R$ case
+	\end{todo}
+		
+	Now if $C^\bullet = C[0]$ is concentrated in degree $0$ where $C = \bigoplus_{i\in I} \free{A_\blacksquare}{S_i}$ is $A_\blacksquare$-free then
+		$$\eRHom_A(A_\infty, C^\bullet) \cong \bigoplus_{i\in I} \eRHom_A(A_\infty, \free{A_\blacksquare}{S_i})\cong 0$$
+	as $A_\infty$ is derived compact in $\derived{(A, R)_\blacksquare}$ and as all $A_\blacksquare$-complete modules are $(A, R)_\blacksquare$-complete. By induction it follows that any bounded complex $C^\bullet$ of $A_\blacksquare$-free modules also satisfies $\eRHom_A(A_\infty, C^\bullet) \cong 0$. Now if $C^\bullet\in\derived{A_\blacksquare}$ is bounded to the right then there is a left resolution $P^\bullet \to C^\bullet$ by $A_\blacksquare$-free modules which is also bound to the right. Writing $P^\bullet$ as a sequential colimit of its truncations $P_n^\bullet \ldef \sTruncation{\ge -n} P^\bullet$ we obtain that
+		$$\eRHom_A(A_\infty, C^\bullet) \cong \eRHom_A(A_\infty, P^\bullet) \cong \colimit_{n\in \N} \eRHom_A(A_\infty, P_n^\bullet) \cong 0$$
+	by lemma \ref{lemma: commutation with sequential colimits}. Finally if $C^\bullet \in \derived{A_\blacksquare}$ is general, we can write it as the limit $\colimit_{n\in \N} \sTruncation{\le n}C^\bullet$ of bound to the right complexes which implies
+		$$\eRHom_A(A_\infty, C^\bullet)\cong \colimit_{n\in \N} \eRHom_A(A_\infty, \sTruncation{\le n} C^\bullet) \cong 0$$
+	as $\eRHom_A(A_\infty, -)$ preserves (homotopy) colimits by lemma \ref{lemma: commutation with sequential colimits} as well.
+	
+	
+	\begin{todo}
+		% TODO:
+		The following argument doesnt work for as we are only enriched over $\Ab$.
+	\end{todo}
+	Now suppose that $M$ is an $A_\infty$-module. Then $M\cong M\Dotimes_{(A, R)_\blacksquare} A_\infty$ by lemma \ref{lemma: Ainfty-modules, f.g. case}. Thus for any $C^\bullet \in \derived{A_\blacksquare}$ we find that
+	\begin{align*}
+		&\,\eRHom_A(M, C^\bullet) \\ \cong&\, \eRHom_A(M\Dotimes_{(A, R)_\blacksquare} A_\infty, C^\bullet)\\
+		\cong &\,\eRHom_A(\derivedCompletion{M\Dotimes_A A_\infty}{(A, R)_\blacksquare}, C^\bullet)\\
+		\cong &\,\eRHom_A(M\Dotimes_A A_\infty, C^\bullet)\\
+		\cong &\,\eRHom_A(M, \intRHom_A(A_\infty, C^\bullet)).
+	\end{align*}
+	But as previously shown $\intRHom_A(A_\infty, C^\bullet) \cong 0$ as the underlying (complex of) condensed abelian group(s) of $\intRHom_A$ is $\eRHom_A$. Thus
+	$$\eRHom_A(M,C^\bullet) \cong \eRHom_A(M, 0) \cong 0.$$
+	
+\end{proof}
+
+
+\begin{lemma}
+	\label{lemma: special cokernels are Ainfty-modules, general case}
+	
+	For any extremally disconnected $S$, the cokernel of the morphism
+		$$\free{(A, R)_\blacksquare}{S} \to \free{A_\blacksquare}{S}$$
+	is an $A_\infty$-module.
+\end{lemma}
+\begin{proof}
+	
+	Denote the cokernel by $Q$ and recall that $\free{R_\blacksquare}{S} = \colimit_{R'\subseteq R} R\otimes_{R'} \free{R'_\blacksquare}{S}$. Then
+	\begin{align*}
+		\free{(A, R)_\blacksquare}{S} &= A\otimes_{R} \colimit_{R'\subseteq R} R\otimes_{R'}\free{R'_\blacksquare}{S}\\
+		&\cong  \colimit_{R'\subseteq R} A\otimes_{R'}\free{R'_\blacksquare}{S}\cong \colimit_{R'\subseteq R} A\otimes_{R'[T]} R'[T] \otimes_{R'} \free{R'_\blacksquare}{S}.
+	\end{align*}
+	 Now since the poset of polynomial rings $R'[T]$ with $R'\subseteq R$ a finitely generated $\Z$-subalgebra is cofinal in the poset of finitely generated $\Z$-subalgebras $A'\subseteq A$ we obtain that $\free{A_\blacksquare}{S} \cong \colimit_{R'\subseteq R} A\otimes_{R'[T]} \free{R'[T]_\blacksquare}{S}$. We now have for every $R'$ a short exact sequence
+	 	$$0\to R'[T]\otimes_{R'}\free{R'_\blacksquare}{S} \to \free{R'[T]_\blacksquare}{S} \to Q_{R'} \to 0$$
+	 of $R'[T]$-modules, where the cokernel $Q_{R'}$ is a $\laurent{R'}{T^{-1}}$-module by lemma \ref{lemma: special cokernels are Ainfty-modules, f.g. case}. As tensor products are right exact we obtain that the induced sequences
+	 	$$A\otimes_{R'[T]} R'[T]\otimes_{R'} \free{R'_\blacksquare}{S} \to A\otimes_{R'[T]} \free{R'[T]_\blacksquare}{S} \to A\otimes_{R'[T]} Q_{R'} \to 0$$
+	 of $A$-modules are exact as well and that each $A\otimes_{R'[T]} Q_{R'}$ is still an $\laurent{R'}{T^{-1}}$-module. Since filtered colimits are exact we thus obtain that
+ 		$$\underbrace{\colimit_{R'\subseteq R} A\otimes_{R'[T]} R'[T]\otimes_{R'} \free{R'_\blacksquare}{S}}_{\cong \free{(A, R)_\blacksquare}{S}} \to \underbrace{\colimit_{R'\subseteq R} A\otimes_{R'[T]} \free{R'[T]_\blacksquare}{S}}_{\cong \free{A_\blacksquare}{S}} \to \colimit_{R'\subseteq R} A\otimes_{R'[T]} Q_{R'} \to 0$$
+ 	is exact as well and hence that the quotient must be $Q$. Now if $s\in \laurent{R'}{T^{-1}}\subseteq A_\infty$ and $a \in A\otimes_{R''[T]} Q_{R''} \subseteq Q$ then consider equivalent $s$ in $\laurent{R'''}{T^{-1}}$ and $a$ in $A\otimes_{R'''[T]}Q_{R'''}$ with $R'''=\Z[R'\cup R'']$ still $\Z$-finitely generated. Then $s$ acts on $a$ as $A\otimes_{R'''[T]}Q_{R'''}$ is an $\laurent{R'''}{T^{-1}}$-module. This makes $Q$ into an $A_\infty = \colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}$-module.
+\end{proof}
+
+\newpage
+
+\begin{convention}
+	Denote by $j_\ast\colon \derived{A_\blacksquare} \to \derived{(A, R)_\blacksquare}$ scalar restriction of the map of analytic rings $\id_A\colon (A, R)_\blacksquare \to A_\blacksquare$ and by $j^\ast = A_\blacksquare\Dotimes_{(A, R)_\blacksquare} -$ its left adjoint, the completed scalar extension.
+\end{convention}
+
+\begin{remark}[Notation]
+	One should interpret the notation $j_\ast$ and $j^\ast$ as if there was a map of geometric objects $j\colon \Spec{A_\blacksquare}\to \Spec{(A, R)_\blacksquare}$ associated to the map of analytic rings $\id_A\colon (A, R)_\blacksquare\to A_\blacksquare$. Indeed we could define a category of \emphquote{analytic spectra} as the opposite category of analytic rings -- much like affine spectra form the opposite category of commutative rings. Furthermore, any morphism of discrete rings $\phi\colon R\to A$ (corresponding to morphism of schemes $f\colon \Spec A\to \Spec A$) gives rise to three (in general distinct) analytic rings: $R_\blacksquare$, $(A, R)_\blacksquare$ and $A_\blacksquare$. In fact these provide a factorization of the map of analytic rings $\phi\colon R_\blacksquare \to A_\blacksquare$ as $R_\blacksquare \xrightarrow{\phi} (A, R)_\blacksquare \xrightarrow{\id_A} A_\blacksquare$. If one now wants to study how modules over $R$ and $A$ (\ie quasi-coherent sheaves on $\Spec R$ and $\Spec A$) behave under transport along $\phi$ the main difficulty comes from the second map $\id_A\colon (A, R)_\blacksquare\to A_\blacksquare$. Indeed $(A, R)_\blacksquare$ is essentially \emphquote{just a copy of $R_\blacksquare$ in the world of $A$-modules}. However the difference between $(A, R)_\blacksquare$ and $A_\blacksquare$ is surprisingly subtle and most of the remaining work until proving local duality in theorem \ref{theorem: local duality} is dedicated to the study of this \quote{map} $j$ associated to the morphism $\id_A\colon (A, R)_\blacksquare\to A_\blacksquare$ in the special case of $A=R[T]$ the coordinate ring of the affine space $\A_R^1$. In particular we construct a functor $j_!$ that will be used to define the pair of functors $f_!\ladj f^!$ that make up the crucial part of the local $6$-functor formalism.
+\end{remark}
+
+\begin{lemma}
+	Completed scalar extension $j^\ast\colon \derived{(A, R)_\blacksquare} \to \derived{A_\blacksquare}$ is an exact localization functor whose kernel is the full subcategory of $\derived{(A, R)_\blacksquare}$ of $A_\infty$-modules.
+\end{lemma}
+\begin{proof}
+	\begin{todo}
+		% TODO
+		
+		Reference the existence of $P^\bullet$
+		
+		$j^\ast$ triangulated localization functor. Do we even need exactness?? Do we care about it being a localization functor?
+	\end{todo}
+	Suppose that $M^\bullet$ is an $A_\infty$-module. By lemma \ref{lemma: Ainfty-modules are reflective} we have that $M^\bullet \cong A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet$. Since $j^\ast$ is monoidal by lemma \ref{lemma: completed scalar extension is monoidal}, we obtain that
+	$$j^\ast M^\bullet \cong j^\ast(A_\infty\Dotimes_{(A, R)_\blacksquare}M^\bullet)\cong j^\ast A_\infty \Dotimes_{A_\blacksquare} j^\ast M^\bullet$$
+	naturally is a $j^\ast A_\infty = A_\blacksquare \Dotimes_{(A, R)_\blacksquare} A_\infty$-module. Now for any $N^\bullet \in \derived{A_\blacksquare}$ we find
+	$$\eRHom_A(A_\blacksquare\Dotimes_{(A, R)_\blacksquare} A_\infty, N^\bullet)\cong \eRHom_A(A_\infty, N^\bullet) \cong 0$$
+	by lemma \ref{lemma: Ainfty-modules admit not extensions by Ablack-completes} as $N^\bullet$ is $A_\blacksquare$-complete and thus $(A, R)_\blacksquare$-complete. Thus $j^\ast M$ is the zero-ring and any module over it must be trivial. In particular we obtain that $j^\ast M^\bullet \cong 0$ so that $M^\bullet$ is in the kernel of $j^\ast$.
+	
+	Now suppose that $M^\bullet \in \derived{(A, R)_\blacksquare}$ is in the kernel of $j^\ast$, \ie $j^\ast M^\bullet \cong 0$. Now $M^\bullet$ admits a left resolution $P^\bullet \to M^\bullet$ by a $K$-projective complex $P^\bullet$ that, as a complex, is a sequential colimit $P^\bullet = \colimit_{n\ge -1} P^\bullet_n$ of bounded to the right complexes $P^\bullet_n$ which are term-wise compact projectives $P^m_n = \bigoplus_{i \in I^m_n} \free{(A, R)_\blacksquare}{S_{i, n}^m}$ of $\derived{(A, R)_\blacksquare}$. Denote by $\phi\colon (A, R)_\blacksquare \to A_\blacksquare$ the map $\id_A$ of analytic rings. Then $K$-projectivity of $P^\bullet$ gives
+	$$j^\ast M^\bullet \ldef \LeftD\completedScalarExtension{\phi}{A_\blacksquare}M^\bullet \isorightarrow \completedScalarExtension{\phi}{A_\blacksquare}P^\bullet = A_\blacksquare \otimes_{(A, R)_\blacksquare} P^\bullet.$$
+	implying that $\completedScalarExtension{\phi}{A_\blacksquare}P^\bullet$ is acyclic as $j^\ast M^\bullet \cong 0$. For any $n\ge -1$ consider the short exact sequence
+	$$0\to P_n^\bullet \to \completedScalarExtension{\phi}{A_\blacksquare}P_n^\bullet \to Q_n^\bullet \to 0$$
+	where $P_n^\bullet \to \completedScalarExtension{\phi}{A_\blacksquare} P_n^\bullet$ is given by the unit of the adjunction $\completedScalarExtension{\phi}{A_\blacksquare} \ladj \scalarRestriction{\phi}$. Observe that for any $m\in \Z$ the above short exact sequence corresponds to the short exact sequence
+	$$0\to \underbrace{\bigoplus_{i\in I_n^m} \free{(A, R)_\blacksquare}{S_{i, n}^m}}_{=P_n^m} \to \underbrace{\bigoplus_{i\in I_n^m} \free{A_\blacksquare}{S_{i, n}^m}}_{\cong \completedScalarExtension{\phi}{A_\blacksquare}P_n^m} \to Q_n^m \to 0,$$
+	where $\completedScalarExtension{\phi}{A_\blacksquare}P_n^m \cong \bigoplus_{i\in I_n^m} \free{A_\blacksquare}{S_{i, n}^m}$ as $\completedScalarExtension{\phi}{A_\blacksquare}$ is the unique colimit preserving extension of $\free{(A, R)_\blacksquare}{S}\mapsto \free{A_\blacksquare}{S}$ by proposition \ref{proposition: scalar restriction and extension of complete modules}. Lemma \ref{lemma: special cokernels are Ainfty-modules, general case} now implies that these cokernels $Q_n^m$ are $A_\infty$-modules, yielding that the complexes $Q_n^\bullet$ and their colimit $Q^\bullet = \colimit_{n\ge -1} Q_n^\bullet$ are $A_\infty$-modules as well. Furthermore, since filtered colimits are exact, the system of short exact sequences
+	$$0\to P_n^\bullet \to \completedScalarExtension{\phi}{A_\blacksquare}P_n^\bullet \to Q_n^\bullet \to 0$$
+	gives rise, in the colimit, to a short exact sequence
+	$$0\to P^\bullet \to \completedScalarExtension{\phi}{A_\blacksquare}P^\bullet \to Q^\bullet \to 0$$
+	since $\completedScalarExtension{\phi}{A_\blacksquare}$ (as a left adjoint) commutes with colimits of complexes. This short exact sequence then gives rise to a distinguished triangle
+	$$P^\bullet \to \completedScalarExtension{\phi}{A_\blacksquare}P^\bullet \to Q^\bullet \to P^\bullet[1]$$
+	in $\derived{(A, R)_\blacksquare}$. Now $\completedScalarExtension{\phi}{A_\blacksquare}P^\bullet$ is acyclic, yielding (after rotating the triangle) that $Q^\bullet[-1] \cong P^\bullet$ by \cite[\href{https://stacks.math.columbia.edu/tag/05QR}{Tag 05QR}]{stacks-project}. But $Q^\bullet$ is an $A_\infty$-module, implying that $P^\bullet$ and hence $M^\bullet$ are $A_\infty$-modules as well.
+\end{proof}
+
+\begin{lemma}[The left adjoint of completed scalar extension]
+	\label{lemma: the left adjoint of completed scalar extension}
+	
+	\begin{todo}
+		% TODO: Check
+		What about the $j_\ast$ in the projection formula??
+	\end{todo}
+	
+	The endofunctor
+		$$j_!\colon \derived{(A, R)_\blacksquare}\to\derived{(A, R)_\blacksquare}, M^\bullet\to M^\bullet\Dotimes_{(A, R)_\blacksquare} (A_\infty/A)[-1]$$
+	factors uniquely over a fully faithful functor
+	$$j_!\colon \derived{A_\blacksquare}\to\derived{(A, R)_\blacksquare}$$
+	left adjoint to $j^\ast$ such that $j_! M^\bullet = j_! A \Dotimes_{(A, R)_\blacksquare} j_\ast M^\bullet$ for all all $M^\bullet\in\derived{A_\blacksquare}$.
+	
+	\begin{todo}
+		% TODO: COntent
+		Want $j_!j^\ast M$!
+	\end{todo}
+\end{lemma}
+\begin{proof}
+	Observe that if this left adjoint $j_!$ to $j^\ast$ exists, then $j^\ast\circ j_!$ will be left adjoint to $j^\ast \circ j_\ast$ which is the identity by full faithfulness of scalar restriction $j_\ast$. Thus $j^\ast\circ j_!$ is the identity as well and $j_!$ is fully faithful.
+	
+	For the existence of the adjoint $j_!$ and its representation as a tensor product it suffices to see that for all $M^\bullet, N^\bullet \in \derived{(A, R)_\blacksquare}$ we have
+	$$\eRHom_A(j_!M^\bullet, N^\bullet)\shortisorightarrow \eRHom_A(j_!M^\bullet, A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet) \shortisoleftarrow \eRHom_A(M^\bullet, A_\blacksquare \Dotimes_{(A, R)_\blacksquare} N^\bullet)$$
+	in $\derived{\condensedAb}$ where $A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet$ is considered in $\derived{(A, R)_\blacksquare}$. Then if $M^\bullet$ is $A_\blacksquare$-complete and $N^\bullet$ is $(A, R)_\blacksquare$-complete we obtain by lemma \ref{lemma: eRHom enriches Hom-sets in the derived category} that
+	$$\Hom_{(A, R)_\blacksquare}(j_! j_\ast M^\bullet, N^\bullet)\cong \Hom_{(A, R)_\blacksquare}(j_\ast M^\bullet, j_\ast j^\ast N^\bullet) = \Hom_{A_\blacksquare}(M^\bullet, j^\ast N^\bullet)$$
+	where the equality is due to $j_\ast$ (the scalar restriction along $\id_A\colon (A, R)_\blacksquare\to A_\blacksquare$) being fully faithful. Hence $j_!\circ j_\ast \colon \derived{A_\blacksquare}\to\derived{(A, R)_\blacksquare}$ is the desired adjoint and indeed, already for the endofunctor $j_!$, we have $j_!M^\bullet \cong j_!A\Dotimes_{(A, R)_\blacksquare} M^\bullet$ for any $M^\bullet\in\derived{(A, R)_\blacksquare}$. For the left adjoint $j_!$ this clearly implies $j_!M^\bullet \cong j_!A\Dotimes_{(A, R)_\blacksquare} j_\ast M^\bullet$ for any $M^\bullet \in \derived{A_\blacksquare}$. 
+	
+	For the first isomorphism observe that by definition of a triangulated category, there is a distinguished triangle
+	$$N^\bullet \to A_\blacksquare \Dotimes_{(A, R)_\blacksquare} N^\bullet \to C^\bullet \to N^\bullet[1].$$
+	Application of $A_\blacksquare\Dotimes_{(A, R)_\blacksquare} -$ then yields another distinguished triangle
+	$$A_\blacksquare \Dotimes_{(A, R)_\blacksquare} N^\bullet\to A_\blacksquare \Dotimes_{(A, R)_\blacksquare} N^\bullet \to A_\blacksquare \Dotimes_{(A, R)_\blacksquare} C^\bullet \to A_\blacksquare \Dotimes_{(A, R)_\blacksquare} N^\bullet[1]$$
+	by idempotentcy of completion. By \cite[\href{https://stacks.math.columbia.edu/tag/014A}{Tag 014A}]{stacks-project} we obtain that $A_\blacksquare\Dotimes_{(A, R)_\blacksquare} C^\bullet \cong 0$, implying by lemma \ref{lemma: Ainfty-modules are reflective} that $C^\bullet$ is an $A_\infty$-module. By the same lemma the inclusion of $A_\infty$-modules is fully faithful (hence $\eHom$s of the categories agree and similarly $\eRHom$s) and has a left adjoint $A_\infty\Dotimes_{(A, R)_\blacksquare} -$, so we obtain that
+		$$\eRHom_A(j_!M^\bullet, C^\bullet) \cong \eRHom_A(A_\infty\Dotimes_{(A, R)_\blacksquare} j_! M^\bullet, C^\bullet).$$
+	Consider the short exact sequence $0\to A\to A_\infty\to A_\infty/A \to 0$ and apply $A_\infty\Dotimes_{(A, R)_\blacksquare} -$ to obtain the distinguished triangle
+	$$A_\infty\Dotimes_{(A, R)_\blacksquare} A \to A_\infty\Dotimes_{(A, R)_\blacksquare}A_\infty \to A_\infty\Dotimes_{(A, R)_\blacksquare} (A_\infty/A) \to A_\infty\Dotimes_{(A, R)_\blacksquare} A[1].$$
+	But $A$ is the unit of $\Dotimes_{(A, R)_\blacksquare}$ and $A_\infty$ is idempotent, implying that also
+	$$A_\infty\to A_\infty \to A_\infty\Dotimes_{(A, R)_\blacksquare} (A_\infty/A) \to A_\infty[1]$$
+	is distinguished. By \cite[\href{https://stacks.math.columbia.edu/tag/014A}{Tag 014A}]{stacks-project} we thus have $A_\infty\Dotimes_{(A, R)_\blacksquare} (A_\infty/A)\cong 0$ giving further that $A_\infty\Dotimes_{(A, R)_\blacksquare} j_! M^\bullet = A_\infty\Dotimes_{(A, R)_\blacksquare} (A_\infty/A) \Dotimes_{(A, R)_\blacksquare} M^\bullet[-1] \cong 0$ and hence also
+	$$\eRHom_A(A_\infty\Dotimes_{(A, R)_\blacksquare} j_! M^\bullet, C^\bullet) \cong 0.$$
+	Now application of $\eRHom_A(j_!M^\bullet, -)$ to the initial triangle then yields that also
+	$$\eRHom_A(j_!M^\bullet, N^\bullet)\to\eRHom_A(j_!M^\bullet, A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet) \to 0 \to \eRHom_A(j_!M^\bullet, N^\bullet)[1]$$
+	is distinguished. Now by \cite[\href{https://stacks.math.columbia.edu/tag/05QR}{Tag 05QR}]{stacks-project} the remaining non-trivial morphism
+	$$\eRHom_A(j_!M^\bullet, N^\bullet)\to\eRHom_A(j_!M^\bullet, A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet)$$
+	is an isomorphism, as claimed.
+	
+	
+	For the second isomorphism consider again $0\to A\to A_\infty\to A_\infty/A \to 0$ which induces a distinguished triangle
+	$$A\Dotimes_{(A, R)_\blacksquare} M^\bullet\to A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet \to (A_\infty/A) \Dotimes_{(A, R)_\blacksquare} M^\bullet \to A\Dotimes_{(A, R)_\blacksquare} M^\bullet[1].$$
+	By observing that $A$ is the unit for $\Dotimes_{(A, R)_\blacksquare}$ and by rotating the triangle we obtain that
+	$$(A_\infty/A) \Dotimes_{(A, R)_\blacksquare} M^\bullet[-1] \to M^\bullet \to A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet \to (A_\infty/A)\Dotimes_{(A, R)_\blacksquare} M^\bullet$$
+	is distinguished as well. This is precisely
+	\begin{equation}
+		\label{equation: distinguished triangle for j_! M}
+		j_! M^\bullet \to M^\bullet \to A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet \to j_! M^\bullet[1].
+	\end{equation}
+	Clearly $A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet$ is an $A_\infty$-module implying that
+	$$\eRHom_A(A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet, A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet)\cong 0$$
+	by lemma \ref{lemma: Ainfty-modules admit not extensions by Ablack-completes}, as $A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet$ is $A_\blacksquare$-complete. Thus application of $\eRHom_A(-, A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet)$ 
+	to \ref{equation: distinguished triangle for j_! M} yields another distinguished triangle in which one term vanishes, implying that the remaining non-trivial morphism
+	$$\eRHom_A(M^\bullet, A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet)\to \eRHom_A(j_! M^\bullet, A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet)$$
+	is an isomorphism, as seen by rotating the triangle and applying \cite[\href{https://stacks.math.columbia.edu/tag/05QR}{Tag 05QR}]{stacks-project}.
+\end{proof}
+
+\begin{proposition}
+	
+	Let $R\to S\to A$ be a morphism of discrete rings. The scalar restriction of the morphism of analytic rings $\id_A\colon (A, R)_\blacksquare\to (A, S)_\blacksquare$ is a functor
+	$$j_\ast\colon \derived{(A, S)_\blacksquare} \to \derived{(A, R)_\blacksquare}$$
+	that admits a left adjoint $j^\ast \ldef (A, S)_\blacksquare \otimes^\LeftD_{(A, R)_\blacksquare}  -$ which in turn admits a left adjoint
+	$$j_!\colon\derived{(A, S)_\blacksquare} \to \derived{(A, R)_\blacksquare}.$$
+	Then $j_!$ and $j^\ast$ satisfy
+	$$j_!j^\ast M = j_! A  \Dotimes_{(A, R)_\blacksquare} M$$
+	for all $M\in \derived{(A, R)_\blacksquare}$.
+\end{proposition}
+\begin{proof}
+	Since $(A, R)_\blacksquare$ and $(A, S)_\blacksquare$ are analytic by corollary \ref{corollary: analyticity of (A, R)black}, the map of analytic rings $\id_A\colon (A, R)_\blacksquare\to(A, S)_\blacksquare$ induces by proposition \ref{proposition: scalar restriction and extension of complete modules} the desired functors $j_\ast$ and $j^\ast$, the scalar restriction and (completed) scalar extension of derived modules respectively.
+	
+	\begin{todo}
+		% TODO: show this
+		Notice that if the statement is true for $R\to S \to S$ then statement is true for $R \to S \to A$ in general.
+	\end{todo}
+	We can thus assume without loss of generality that $S\to A$ is surjective as this certainly covers the case of $S=A$. Since any surjection $S\to A$ is finite by \cite[\href{https://stacks.math.columbia.edu/tag/04VT}{Tag 04VT}]{stacks-project} we obtain by lemma \ref{lemma: analytic rings associated to finite morphisms} that $\id_A\colon (A, S)_\blacksquare \to A_\blacksquare$ is an isomorphism. Hence $(A, S)_\blacksquare$ is independent of this surjection and we can assume further that $S = R[T_1, ..., T_n]$. Reducing again $R\to S\to A$ to $R\to S\to S$ we can assume both rings $S = A = R[T_1, \dots, T_n]$ to be polynomial algebras over $R$. If $n\ge 2$ then the map $\id_A \colon (A, R)_\blacksquare \to (A, S)_\blacksquare$ factors as
+	$$(A, R)_\blacksquare \to (A, R[T_1, \dots, T_{n-1}])_\blacksquare \to (A, S)_\blacksquare$$
+	which inductively reduces the statement to the case of $n=1$. Indeed if we denote the associated \emphquote{maps} by $k\colon \Spec(A, R[T_1, \dots, T_{n-1}])_\blacksquare\to \Spec (A, R)_\blacksquare$ and $\ell\colon \Spec (A, S)_\blacksquare \to \Spec (A, R[T_1,\dots, T_n])_\blacksquare$ and assume $k_!$ and $\ell_!$ to satisfy the claimed properties then surely $(k\circ \ell)_!\ldef k_!\circ \ell_!$ is left adjoint to $j^\ast = (k\circ \ell)^\ast \cong \ell^\ast \circ k^\ast$ and a straightforward calculation yields that $(k\circ \ell)_!\circ (k\circ \ell)^\ast \cong (k\circ\ell)_! A \otimes_{(A, R)_\blacksquare} -$ after observing that $k_!$ is (strong) symmetric monoidal by \ref{lemma: completed scalar extension is monoidal}. Hence the claim finally reduces to the case of $A = S = R[T]$ being a univariate polynomial algebra. But this is precisely lemma \ref{lemma: the left adjoint of completed scalar extension}. The case of $n=0$, \ie $R=S=A$ is trivial.
+\end{proof}
+
+
+\begin{lemma}
+	\begin{todo}
+		% TODO: Generalization
+	\end{todo}
+	Suppose that the $\Z$-algebra $A$ is finitely generated. For any set $I$ the natural map
+	$$j_! \prod_I A \to \prod_I (A_\infty/A)[-1]$$
+	is an isomorphism of $A$-modules and the right-hand side is a compact object of $\derived{R_\blacksquare}$.
+\end{lemma}
+\begin{proof}
+	\begin{todo}
+		% TODO: proof
+	\end{todo}
+\end{proof}
+
+\subsection{An Adjoint Functor Theorem}
+We will need an adjoint functor theorem to ensure the existence of $f^!$ as an adjoint of $f_!$. The adjoint functor theorem we will use is due to Neeman \cite[Thm. 4.1]{neeman} and is a direct consequence of Brown's representability theorem. We state a slight variation that can be found in \cite[\href{https://stacks.math.columbia.edu/tag/0A8E}{Tag 0A8E}]{stacks-project}.
+
+\begin{lemma}[Brown representability {\cite[\href{https://stacks.math.columbia.edu/tag/0A8F}{Tag 0A8F}]{stacks-project}}]
+	\label{lemma: brown representability}
+	
+	Let $\category{D}$ be a triangulated category with all direct sums that is generated by small collection of compact projectives. Let $H\colon \category{D}\to \Ab$ be a contravariant functor which transforms direct sums into products. Then $H$ is representable.
+\end{lemma}
+
+This now gives the desired adjoint functor theorem.
+\begin{proposition}[An Adjoint Functor Theorem via Brown representability]
+	
+	Let $\category{D}$ be a triangulated category with all direct sums that is generated by a small collection of compact projectives. If $F\colon \category D \to \category D'$ is an exact functor of triangulated categories which preserves direct sums, then $F$ has a right adjoint.
+\end{proposition}
+\begin{proofsketch}[This is {\cite[\href{https://stacks.math.columbia.edu/tag/0A8G}{Tag 0A8G}]{stacks-project}}]
+	\begin{todo}
+		% TODO
+		Need a version that allows for a class of generators!
+	\end{todo}
+	
+	Let $Y$ be any object of $\category{D}'$ and consider the contravariant functor $\category{D}\to \Ab, X\mapsto \Hom_{\category{D'}}(F(X), Y)$. This functor is cohomological as $F$ is exact and transforms directs sums into products (as $F$ preserves direct sums). Hence Brown representability \ref{lemma: brown representability} guarantees that this functor is representable, \ie that there exists some object $R(Y)\in\category{D}$ such that $\Hom_\category{D}(-, R(Y)) \cong \Hom_{\category{D'}}(F(-), Y)$. These objects $R(Y)$ then assemble into a functor $R\colon \category{D'}\to \category{D}$.
+\end{proofsketch}
+
+We will need a generalization of this adjoint functor theorem to triangulated categories which are generated by a proper class of compacts. The author is not aware of such a generalization in the literature. In their notes, Clausen and Scholze ignore this issue and simply state that \quote{[b]y definition $f_!$ commutes with all direct sums (...) [t]his implies formally that $f_!$ admits a right adjoint $f^!$}, \confer \cite[p. 57]{condenseddotpdf}. This certainly implies that they have some version of the above adjoint functor theorem in mind. The author was not able to prove such a generalization but he provides some of his thoughts nonetheless.
+\begin{corollary}[Another adjoint functor theorem]
+	Let $\category{D}$ be a triangulated category with all direct sums that is generated by a possibly large collection of compact projectives. If $F\colon \category D \to \category D'$ is an exact functor of triangulated categories which preserves direct sums, then $F$ has a right adjoint functor.
+\end{corollary}
+\begin{proofsketch}
+	\begin{todo}
+		% TODO
+		This is ew.
+	\end{todo}
+	Denote the class of compact generators of $\category{D}$ by $\mathcal G$. Suppose that $Y$ is any object of $\category{D}'$ and define again the contravariant functor $H \ldef \mleft(X\mapsto \Hom_{\category{D}'}(F(X), Y))\mright)$. Now if $\mathcal G' \subseteq \mathcal G$ is small, denote by $\langle \mathcal G'\rangle$ the smallest full triangulated subcategory of $\category{D}$ with all direct sums, generated by $\mathcal G'$. Then $\langle \mathcal G'\rangle$ is generated by a small set of compacts and $H\vert_{\langle \mathcal G'\rangle}$ still satisfies the conditions for Brown representability, hence is representable. We obtain an object $R_{\langle \mathcal G'\rangle}(Y)\in\category{D}'$ and a natural isomorphism
+	$$\eta_{\langle \mathcal G'\rangle}\colon \Hom_{\category{D'}}(-, R_{\langle \mathcal G'\rangle}(Y))\Rightarrow H\vert_{\langle \mathcal G'\rangle}$$
+	which by Yoneda's lemma corresponds to an element $e_{\langle\mathcal G'\rangle}\in H(R_{\langle\mathcal G'\rangle}(Y))$. For any second $\mathcal G'\subseteq \mathcal G'' \subseteq \mathcal G$ small, we obtain similarly
+	$$\eta_{\langle \mathcal G''\rangle}\colon \Hom_{\category{D'}}(-, R_{\langle \mathcal G''\rangle}(Y))\Rightarrow H\vert_{\langle \mathcal G''\rangle}.$$
+	Restricting this second natural isomorphism to $\langle\mathcal G'\rangle$ we obtain a natural isomorphism
+		$$\Hom_{\category{D}'}(-, R_{\langle\mathcal G'\rangle}(Y))\resTo{\langle\mathcal G'\rangle}\xRightarrow{\eta_{\langle\mathcal G'\rangle}} H\resTo{\langle\mathcal G'\rangle} \xRightarrow{\eta_{\langle\mathcal G''\rangle}^{-1}\resTo{\langle\mathcal G'\rangle}} \Hom_\category{D'}(-, R_{\langle\mathcal G''\rangle}(Y))\resTo{\langle\mathcal G'\rangle}.$$
+	Again, by Yoneda this natural transformation corresponds to an element
+		$$f_{\mathcal G', \mathcal G''} \in \Hom_\category{D'}(R_{\langle\mathcal G'\rangle}(Y), R_{\langle\mathcal G''\rangle}(Y))$$
+	whose image under $H$ maps $e_{\langle\mathcal G''\rangle}$ to $e_{\langle\mathcal G'\rangle}$. We obtain a large(!) diagram
+		$$(R_{\langle -\rangle}(Y), f_{-, -})$$
+	over the partially ordered class of small(!) subsets $\mathcal G'\subseteq \mathcal G$. If we suppose that its limit $R(Y)$ exists, then denote by $\tilde e_{\langle\mathcal G\rangle}$ the image of $e_{\langle\mathcal G'\rangle} \in H(R_{\langle\mathcal G'\rangle}(Y))\xrightarrow{\pi_{\mathcal G'}^\ast} H(R(Y))$. Another application of Yoneda yields that the $f_{\mathcal G',\mathcal G''}$ induce natural transformations $H\Rightarrow H$ such that the component $\tilde f_{\mathcal G', \mathcal G''}\colon H(R(Y))\to H(R(Y))$ maps $\tilde e_{\langle\mathcal G'\rangle}$ to $\tilde e_{\langle\mathcal G''\rangle}$. We obtain a second large(!) diagram
+		$$(e_{\langle -\rangle}, \tilde f_{-,-})$$
+	whose colimit determines an element $e\in H(R(Y))$ which in turn by a final application of Yoneda gives a natural transformation
+		$$\Hom_\category{D'}(-, R(Y))\Rightarrow H$$
+	which hopefully is an isomorphism.
+\end{proofsketch}
+
+
+\subsection{The Duality}
+
+\begin{theorem}[Local Duality]
+	\label{theorem: local duality}
+	
+	Let $f\colon \Spec A\to\Spec R$ be a map of affine, finite type $\Z$-schemes corresponding to the morphism of rings $\phi\colon R\to A$.
+	\begin{itemize}
+		\item
+		The map of analytic rings $R_\blacksquare\to (A, R)_\blacksquare \to A_\blacksquare$ with underlying map of rings $R\xrightarrow{\phi} A\xrightarrow{\id}A$ induces a functor
+		$$f_!\colon \derived{A_\blacksquare} \xrightarrow{j_!} \derived{(A, R)_\blacksquare}\xrightarrow{\scalarRestriction{\phi}} \derived{R_\blacksquare}$$
+		which commutes with all direct sums and satisfies the \emph{projection formula}
+		$$f_!(N \otimes^\LeftD_{A_\blacksquare} (A_\blacksquare\otimes^\LeftD_{R_\blacksquare} M)) \cong M\otimes^\LeftD_{R_\blacksquare} f_!N$$
+		for all $M\in D(R_\blacksquare)$ and all $N\in D(A_\blacksquare)$. If $f$ is of finite Tor-dimension, then $f_!$ preserves compact objects. Furthermore $(g\circ f)_! \cong g_!\circ f_!$ if $g$ is another map of affine, finite type $\Z$-schemes.
+		
+		\begin{todo}
+			% TODO: Unclear
+			What is Tor dimension of f? That A has finite Tor dimension as R module? Maybe 
+		\end{todo}
+		
+		
+		\item
+		The functor $f_!$ admits a right adjoint
+		$$f^!\colon D(R_\blacksquare)\to D(A_\blacksquare).$$
+		The object $f^!R$ is a discrete and bounded to the left complex of finitely generated $A$-modules. If $f$ is of finite Tor dimension, then $f^!R$ is bounded, $f^!$ commutes with all direct sums and is given by
+		$$f^!M = (M\otimes^\LeftD_{R_\blacksquare} A_\blacksquare)\otimes^\LeftD_{A_\blacksquare} f^!R.$$
+		If $f$ is a complete intersection, then $f^!R\in D(A)$ is an invertible object, \ie locally a line bundle concentrated in some degree. Furthermore $(g\circ f)^! \iso f^!\circ g^!$ if $g$ is another map of affine, finite type $\Z$-schemes.
+	\end{itemize}
+\end{theorem}
+\begin{proof}
+	\begin{todo}
+		% TODO: proof
+	\end{todo}
+	
+	Suppose that $g\colon \Spec R\to\Spec R'$ is any other morphism of affine schemes corresponding to the morphism of rings $\psi\colon R'\to R$. Observe that we have the following diagram
+	$$\begin{tikzcd}
+		\derived{A_\blacksquare}\ar[d, "{j^f_!}"]\ar[dr, "{j_!^{g\circ f}}"]&&\\
+		\derived{(A, R)_\blacksquare}\ar[d, "\scalarRestriction{\phi}"]\ar[r] &\derived{(A, R')_\blacksquare}\ar[d, "\scalarRestriction{\phi}", swap]\ar[dr, "\scalarRestriction{(\phi\circ\psi)}"]&\\
+		\derived{R_\blacksquare}\ar[r, "j^g_!"] &\derived{(R, R')_\blacksquare}\ar[r, "\scalarRestriction{\psi}"] &\derived{R'_\blacksquare}
+	\end{tikzcd}$$
+	where the left edge is $f_!$, the bottom edge is $g_!$ and the diagonal is $(g\circ f)_!$. If we can show that the embedded square commutes (up to natural isomorphism), then the whole diagram commutes (up to natural isomorphism) and we obtain that $(g\circ f)_!\cong g_!\circ f_!$. To this end denote by $k_!$ the unlabeled functor $\derived{(A, R)_\blacksquare}\to \derived{(A, R')_\blacksquare}$.
+	
+	
+	Let $S$ be extremally disconnected and observe that
+		$$j_!\free{A_\blacksquare}{S} \cong j_! j^\ast \free{(A, R)_\blacksquare}{S} \cong j_! A\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$$
+	where $j_! A \cong A_\infty/A[-1]$. As we have a distinguished triangle
+		$$A[-1]\to A_\infty[-1] \to A_\infty/A[-1] \to A$$
+	we find that if both $A\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$ and $A\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$ are compact in $\derived{(A, R)_\blacksquare}$ then so is $j_!\free{A_\blacksquare}{S} \cong j_!A \Dotimes_{(A, R)_\blacksquare}\free{(A, R)_\blacksquare}{S}$. As $A$ is the unit of $\Dotimes_{(A, R)_\blacksquare}$ we find that the first tensor product $A\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}\cong \free{(A, R)_\blacksquare}{S}$ certainly is compact. For the second tensor product, recall from the proof of lemma ...
+\end{proof}
+
+

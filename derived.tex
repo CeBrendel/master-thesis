@@ -1,19 +1,50 @@
 
 
+\section{Miscellaneous Derived Things}
 
+% TODO: check out https://ncatlab.org/nlab/files/BelmansDuality.pdf
 
-\newpage
+\begin{todo}
+	% TODO: Check
+	Can we even define eg $\eRHom$ as in definition \ref{definition: right derived Homs}? Does the resulting functor even descent to $\derived{\category{A}}$ in the second argument? I.e. does $\eHom^\bullet(P, -)$ preserve quasi-isomorphisms also in the very enriched case?
+\end{todo}
 
-We will now start to investigate when $\Dotimes_\category{A}$ and $\RightD\mathscr H$ are the derived functors of $\otimes_\category{A}^\bullet$ and $\mathscr{H}^\bullet$ when fixing the first argument. For the case 
-Another useful characterization of $K$-projectivity is given in the following lemma. Indeed this is how Spaltenstein defines $K$-projectivity in \cite[Def. 1.1]{spaltenstein}.
+In this part of the appendix we investigate when the right derived $\eRHom_\category{A}$ as in the setting of definition \ref{definition: right derived Homs} is actually the right derived functors of the second argument. In the case where the enrichment of $\category{A}$ is simply over abelian groups we will get a positive result in \ref{lemma: right derived Hom for second argument, abelian case}. For this special case we will need the following alternative characterization of $K$-projectivity. Indeed this is how Spaltenstein defines $K$-projectivity in \cite[Def. 1.1]{spaltenstein}.
 \begin{lemma}[$\Hom$-complexes preserve acyclicity for $K$-projective complexes]
 	\label{lemma: Hom-complexes preserve acyclicity for K-projectives}
 	
-	A complex $P^\bullet$ is $K$-projective if and only if for any acyclic complex $N^\bullet$ the complex $\eHom_\category{A}^\bullet(P^\bullet, N^\bullet)$ is acyclic.
+	A complex $P^\bullet$ in an abelian category $\category{A}$ is $K$-projective if and only if for any acyclic complex $N^\bullet$ in $\category{A}$ the complex $\eHom_\category{A}^\bullet(P^\bullet, N^\bullet)$ is acyclic.
 \end{lemma}
 \begin{proof}
 	Indeed by lemma \ref{lemma: morphism out of a K-projective complex} the complex $P^\bullet$ is $K$-projective if and only if for any complex $N^\bullet$ the natural morphism $\Hom_\homotopyCategoryOfComplexes{\category{A}}(P^\bullet, N^\bullet) \to \Hom_\derived{\category{A}}(P^\bullet, N^\bullet)$ is an isomorphism. This is the case if and only if $\Hom_\category{A}(P^\bullet, N^\bullet)$ is acyclic for any acyclic complex $N^\bullet$ by \cite[Prop. 1.4 (a) $\Leftrightarrow$ (b)]{spaltenstein} after observing that Spaltenstein defines $K$-projectivity exactly by this acyclicity-condition in \cite[Def. 1.1]{spaltenstein}.
 \end{proof}
+
+\begin{lemma}
+	\label{lemma: right derived Hom for second argument, abelian case}
+	
+	Let $\category{A}$ be an \grothendieckaxiom{$5$} abelian category with enough projectives and let $X$ be a complex in $\category{A}$. Then $\eRHom_\category{A}(X, -)$ is the right derived functor of $\eHom_\category{A}^\bullet(X, -)$.
+\end{lemma}
+\begin{lemma}
+	Let $P^\bullet$ be a $K$-projective left resolution of $X$. Denote by $\Sigma$ is multiplicative system of quasi-isomorphisms of complexes in $\category{A}$. Let $Y$ be any complex and consider the category $Y/\Sigma$ of quasi-isomorphisms $Y\to Y'$ with source $Y$. In the language of \cite[\href{https://stacks.math.columbia.edu/tag/05S9}{Tag 05S9}]{stacks-project} we have to verify that the \emph{ind-object}
+		
+		
+	\begin{todo}
+		% TODO: Wrong
+		$$Y/\Sigma \to \derived{\category{A}}, (s\colon Y\to Y')\mapsto \eHom_\category{A}^\bullet(P, Y')$$
+		
+		This should be $\eHom_\category{A}(X, Y)$. We need to enforce that X is $K$-projective (or concentrated in deg $0$?)
+	\end{todo}
+		
+	is essentially constant with value $\eRHom_\category{A}(X, Y)\ldef \eHom_\category{A}^\bullet(P, Y)$ which implies that $\eRHom^\bullet_\category{A}(X, -)(Y)$ is defined and equals $\eRHom_\category{A}(X, Y)$.
+	
+	Suppose that $s\colon Y\to Y'$ is such a quasi-isomorphism and observe that its cone $C_S$ is acyclic. Then for any $K$-projective complex $P$ we obtain by lemma \ref{lemma: Hom-complexes preserve acyclicity for K-projectives} that also $\eHom_\category{A}^\bullet(P, C_s)$ is acyclic. The distinguished triangle
+		$$Y\to Y'\to C_s\to Y[1]$$
+	hence induces a distinguished triangle
+		$$\eHom_\category{A}^\bullet(P, Y) \to \eHom_\category{A}^\bullet(P, Y') \to \eHom_\category{A}^\bullet(P, C_s) \to \eHom_\category{A}^\bullet(P, Y)[1]$$
+	where one of the terms is acyclic. Hence \cite[\href{https://stacks.math.columbia.edu/tag/014A}{Tag 014A}]{stacks-project} gives that
+		$$\eHom_\category{A}^\bullet(P, Y) \to \eHom_\category{A}^\bullet(P, Y')$$
+	is an isomorphism. 
+\end{lemma}
 
 This can now be extended to a closed monoidal setting. For this first define \emph{internal projectivity}.
 \begin{definition}
@@ -92,313 +123,51 @@ This can now be extended to a closed monoidal setting. For this first define \em
 
 
 
-\newpage
-% TODO: check out https://ncatlab.org/nlab/files/BelmansDuality.pdf
+%\begin{definition}[Canonical truncations]
+%	Let $\category A$ be an abelian category and $n\in\Z$. Consider the functor $\cTruncation{\ge n}\colon \complexes{\category A} \to \complexes{\category A}$ such that for a complex $C^\bullet$ its image $\cTruncation{\ge n}C^\bullet$ is the bottom row of the diagram
+%	\begin{center}
+%		\begin{tikzcd}
+%			\cdots\ar[r] &C^{n-1}\ar[r]\ar[d] &C^n\ar[r]\ar[d] &C^{n+1}\ar[r]\ar[d, equal] &\cdots\\
+%			\cdots\ar[r] &0\ar[r] &\coKernel(d_C^{n-1})\ar[r] &A^{n+1}\ar[r] &\cdots.
+%		\end{tikzcd}
+%	\end{center}
+%	Then $\cTruncation{\ge n}$ is called the \emph{canonical truncation (in degree $n$)} and there is a natural chain map $C^\bullet \to \cTruncation{\ge n} C^\bullet$ for any complex $C^\bullet$. Clearly for $k< n$ we have $H^k(\cTruncation{\ge n} C^\bullet) \cong 0$ while for $k\ge n$ the map $C^\bullet \to \cTruncation{\ge n}$ induces an isomorphism $H^k(C^\bullet)\cong H^k(\cTruncation{\ge n} C^\bullet)$.
+%\end{definition}
 
+%\begin{definition}[Total complexes]
+%	Let $\category A$ be an abelian category with arbitrary direct sums. There is a functor $\totalComplex^\bullet\colon \complexes{\complexes{\category A}}\to\complexes{\category{A}}$ such that for any double complex $(C^{\bullet, \bullet}, d_1^{\bullet, \bullet}, d_2^{\bullet, \bullet})$ its \emph{total complex} $\totalComplex^\bullet(C^{\bullet, \bullet})$ is given in degree $n\in \Z$ by
+%		$$\totalComplex^n(C^{\bullet, \bullet})= \bigoplus_{p+q=n} C^{p, q}$$
+%	and whose differential is given by
+%		$$d^n \ldef \sum_{p+q = n} d_1^{p,q} + (-1)^p\cdot d_2^{p, q}.$$
+%\end{definition}
 
-\begin{definition}[Canonical truncations]
-	Let $\category A$ be an abelian category and $n\in\Z$. Consider the functor $\cTruncation{\ge n}\colon \complexes{\category A} \to \complexes{\category A}$ such that for a complex $C^\bullet$ its image $\cTruncation{\ge n}C^\bullet$ is the bottom row of the diagram
-	\begin{center}
-		\begin{tikzcd}
-			\cdots\ar[r] &C^{n-1}\ar[r]\ar[d] &C^n\ar[r]\ar[d] &C^{n+1}\ar[r]\ar[d, equal] &\cdots\\
-			\cdots\ar[r] &0\ar[r] &\coKernel(d_C^{n-1})\ar[r] &A^{n+1}\ar[r] &\cdots.
-		\end{tikzcd}
-	\end{center}
-	Then $\cTruncation{\ge n}$ is called the \emph{canonical truncation (in degree $n$)} and there is a natural chain map $C^\bullet \to \cTruncation{\ge n} C^\bullet$ for any complex $C^\bullet$. Clearly for $k< n$ we have $H^k(\cTruncation{\ge n} C^\bullet) \cong 0$ while for $k\ge n$ the map $C^\bullet \to \cTruncation{\ge n}$ induces an isomorphism $H^k(C^\bullet)\cong H^k(\cTruncation{\ge n} C^\bullet)$.
-\end{definition}
+%\begin{definition}[Internal Homs and Tensor products]
+%	Let $\category A$ be an abelian category.
+%	
+%	There is a functor $\Hom^\bullet\colon \complexes{\category A}^\op \times \complexes{\category A}\to \complexes{\Ab}$ such that for any two complexes $C^\bullet, D^\bullet$ the complex $\Hom^\bullet(C^\bullet, D^\bullet)$ is given in degree $n\in \Z$ by the $\Z$-graded abelian group
+%		$$\Hom^n(C^\bullet, D^\bullet) \ldef \prod_{k\in \Z} \Hom_{\category A}(C^k, D^{k + n})$$
+%	and whose differential $d$ is given by
+%		$$d(f)\ldef d_D^{k+n}\circ f + (-1)^{n+1}\cdot (f\circ d_C^{k-1})$$
+%	for any $f\in \Hom^n(C^\bullet, D^\bullet)$ homogeneous in degree $k$.
+%	
+%	Suppose that $\category A$ is monoidal with arbitrary direct sums. Then there is a functor $-\otimes^\bullet -\colon \complexes{\category A} \times \complexes{\category A}\to \complexes{\category A}$ such that for any two complexes $C^\bullet, D^\bullet$ the complex $C^\bullet \otimes^\bullet D^\bullet$ is the total complex $\totalComplex(C^\bullet\otimes D^\bullet)$.
+%\end{definition}
+%
+%\begin{definition}[Internal Homs and mapping complexes]
+%	\label{definition: internal homs and mapping complexes}
+%	
+%	Let $\category A$ be an abelian category. For any two complexes $C^\bullet, D^\bullet\in\complexes{\category A}$ there is a chain complex $\Hom^\bullet(C^\bullet, D^\bullet)$ functorial in both arguments, called the \emph{internal Hom of $C^\bullet$ and $D^\bullet$}, given in degree $n$ by the $\Z$-graded object
+%	$$[C^\bullet, D^\bullet]_n \ldef \prod_{k\in \Z} \Hom_{\category A}(C^k, D^{k + n})$$
+%	and whose differential $d$ is defined by
+%	$$d(f)\ldef d_D^{k+n}\circ f + (-1)^{n+1}\cdot (f\circ d_C^{k-1})$$
+%	for any $f\in [C^\bullet, D^\bullet]_n$ homogeneous in degree $k$. The $0$-th canonical truncation
+%	$$\cTruncation {\ge 0} {[C^\bullet, D^\bullet]}$$
+%	is called the \emph{mapping complex of $C^\bullet$ and $D^\bullet$}.
+%\end{definition}
 
-\begin{definition}[Total complexes]
-	Let $\category A$ be an abelian category with arbitrary direct sums. There is a functor $\totalComplex^\bullet\colon \complexes{\complexes{\category A}}\to\complexes{\category{A}}$ such that for any double complex $(C^{\bullet, \bullet}, d_1^{\bullet, \bullet}, d_2^{\bullet, \bullet})$ its \emph{total complex} $\totalComplex^\bullet(C^{\bullet, \bullet})$ is given in degree $n\in \Z$ by
-		$$\totalComplex^n(C^{\bullet, \bullet})= \bigoplus_{p+q=n} C^{p, q}$$
-	and whose differential is given by
-		$$d^n \ldef \sum_{p+q = n} d_1^{p,q} + (-1)^p\cdot d_2^{p, q}.$$
-\end{definition}
+%\begin{remark}[Investigating mapping complexes]
+%	label{remark: investigating mapping complexes}
+%	
+%	In the setting of definition \ref{definition: internal homs and mapping complexes} the cycles $Z^0([C^\bullet, D^\bullet])$ corresponds to chain maps $C^\bullet \to D^\bullet$ and the boundaries $B^0([C^\bullet, D^\bullet])$ correspond to null homotopies. In particular the $0$-cohomology classifies chain maps $C^\bullet\to D^\bullet$ up to homotopy. Hence the $0$-th canonical truncation $\cTruncation {\ge 0} {[C^\bullet, D^\bullet]}$ is a connective complex, which in degree $0$ classifies chain maps $C^\bullet\to D^\bullet$ up to homotopy.
+%\end{remark}
 
-\begin{definition}[Internal Homs and Tensor products]
-	Let $\category A$ be an abelian category.
-	
-	There is a functor $\Hom^\bullet\colon \complexes{\category A}^\op \times \complexes{\category A}\to \complexes{\Ab}$ such that for any two complexes $C^\bullet, D^\bullet$ the complex $\Hom^\bullet(C^\bullet, D^\bullet)$ is given in degree $n\in \Z$ by the $\Z$-graded abelian group
-		$$\Hom^n(C^\bullet, D^\bullet) \ldef \prod_{k\in \Z} \Hom_{\category A}(C^k, D^{k + n})$$
-	and whose differential $d$ is given by
-		$$d(f)\ldef d_D^{k+n}\circ f + (-1)^{n+1}\cdot (f\circ d_C^{k-1})$$
-	for any $f\in \Hom^n(C^\bullet, D^\bullet)$ homogeneous in degree $k$.
-	
-	Suppose that $\category A$ is monoidal with arbitrary direct sums. Then there is a functor $-\otimes^\bullet -\colon \complexes{\category A} \times \complexes{\category A}\to \complexes{\category A}$ such that for any two complexes $C^\bullet, D^\bullet$ the complex $C^\bullet \otimes^\bullet D^\bullet$ is the total complex $\totalComplex(C^\bullet\otimes D^\bullet)$.
-\end{definition}
-
-\begin{definition}[Internal Homs and mapping complexes]
-	\label{definition: internal homs and mapping complexes}
-	
-	Let $\category A$ be an abelian category. For any two complexes $C^\bullet, D^\bullet\in\complexes{\category A}$ there is a chain complex $\Hom^\bullet(C^\bullet, D^\bullet)$ functorial in both arguments, called the \emph{internal Hom of $C^\bullet$ and $D^\bullet$}, given in degree $n$ by the $\Z$-graded object
-	$$[C^\bullet, D^\bullet]_n \ldef \prod_{k\in \Z} \Hom_{\category A}(C^k, D^{k + n})$$
-	and whose differential $d$ is defined by
-	$$d(f)\ldef d_D^{k+n}\circ f + (-1)^{n+1}\cdot (f\circ d_C^{k-1})$$
-	for any $f\in [C^\bullet, D^\bullet]_n$ homogeneous in degree $k$. The $0$-th canonical truncation
-	$$\cTruncation {\ge 0} {[C^\bullet, D^\bullet]}$$
-	is called the \emph{mapping complex of $C^\bullet$ and $D^\bullet$}.
-\end{definition}
-
-\begin{remark}[Investigating mapping complexes]
-	label{remark: investigating mapping complexes}
-	
-	In the setting of definition \ref{definition: internal homs and mapping complexes} the cycles $Z^0([C^\bullet, D^\bullet])$ corresponds to chain maps $C^\bullet \to D^\bullet$ and the boundaries $B^0([C^\bullet, D^\bullet])$ correspond to null homotopies. In particular the $0$-cohomology classifies chain maps $C^\bullet\to D^\bullet$ up to homotopy. Hence the $0$-th canonical truncation $\cTruncation {\ge 0} {[C^\bullet, D^\bullet]}$ is a connective complex, which in degree $0$ classifies chain maps $C^\bullet\to D^\bullet$ up to homotopy.
-\end{remark}
-
-
-\section[Quasi-Categories]{$(\infty, 1)$-categories}
-
-\begin{definition}[The simplex category \& simplicial objects, {
-	\cite[\href{https://stacks.math.columbia.edu/tag/0164}{Tag 0164}]{stacks-project}
-	\&
-	\cite[\href{https://stacks.math.columbia.edu/tag/016A}{Tag 016A}]{stacks-project}}]
-	
-	The \emph{simplex category} $\Delta$ is the small category with objects the partially ordered sets $[n]\ldef \{0,\dots, n\}$ for $n \in \N$ and monotone functions between them as morphisms.
-	
-	Let $\category C$ be any category. A \emph{simplicial object in $\category C$} is a functor $\Delta^\op \to \category C$. A map of simplicial objects is a natural transformation. The category of simplicial objects of $\category C$ is denoted by $\simplicial{\category C}$.
-\end{definition}
-
-% TODO: Face and restriction maps determine the object (with some relations)
-
-% TODO: draw more things: e.g. geometric realizations of horns (and their simplicial analogues), diagrams for composition, being equivalent, ...
-
-
-%\begin{example}[\cite[\href{https://stacks.math.columbia.edu/tag/016E}{Tag 016E}]{stacks-project}]
-%	If $\category C$ is a category with all finite products, then for any morphism $Y\to X$ set $U_n$ to be the $(n+1)$-fold fibered product $Y\times_X \cdots \times_X Y$ and for any monotone map $\phi\colon [m] \to [n]$ 
-%\end{example}
-
-\begin{definition}[Simplicial sets]
-	A simplicial object of $\Set$ is called a \emph{simplicial set}. Denote by $\simplicialSets$ and $\largeSimplicialSets$ the categories of small and (possibly large) simplicial sets respectively.
-	
-	For any simplicial set $X$ and $n\in \N$, an element $x\in X_n\ldef X([n])$ is called an \emph{$n$-simplex of $X$}. Let $i\in [n]$. If $n\ge 1$, the unique injective map injective map $\delta_i\colon [n-1] \to [n]$ that misses $i$ induces a map $d_i\colon X_n \to X_{n-1}$ called the \emph{$i$-th face map}. The unique surjective map $\sigma_i\colon [n+1] \to [n]$ hitting $i$ twice, induces a map $s_i\colon X_n\to X_{n+1}$ called the \emph{$i$-th degeneracy map}.
-\end{definition}
-
-\begin{definition}[Standard simplicial $n$-simplices]
-	For $n\in \N$ the representable simplicial set $\Delta^n\ldef \Hom_\Delta(- , [n])$ is called the \emph{standard simplicial $n$-simplex}. By Yoneda's lemma, for any simplicial set $X$ the maps $\Delta^n \to X$ naturally correspond to the $n$-simplices $X_n=X([n])$ of $X$.
-\end{definition}
-
-\begin{definition}[Horns]
-	For $n\ge 1$ and $i\in[n]$ the simplicial set $\horn n i$ with
-	$$\horn n i ([m]) \ldef \{f\colon [m] \to [n] \setseparator \image(f) \text{ does not contain all of } [n]\setminus \{i\}\}$$
-	is called the \emph{$(n, i)$-horn}. If $0 < i < n$, then $\horn n i$ is called an \emph{inner horn}, otherwise it is called an \emph{outer horn}.
-\end{definition}
-
-\begin{remark}[Geometric realization \& interpretation of horns]
-	Viewing simplicial sets as a modeling the homotopy type of a CW-complex, it is not too surprising that there is a functor $\left\vert -\right\vert\colon \simplicialSets\to\Top$ called the \emph{geometric realization}. It is defined as the colimit preserving extension of the assignment
-		$$\Delta^n \mapsto \{(x_0,\dots, x_n)\in [0, 1]^{n+1}\setseparator \sum_{i=0}^n x_i = 1\},$$
-	mapping the standard simplicial $n$-simplex to the topological $n$-simplex. Let $n\ge 1$ and $i\in [n]$. It is not too hard to see that the horn $\horn n i$ is a union/colimit of $n$ simplicial subsets (\ie sub-presheaves) of $\horn n i$ each isomorphic to $\Delta^{n-1}$. Under the geometric realization the horn $\horn n i$ then corresponds to the topological $n$-simplex $\vert \Delta^n\vert$ with the interior and the face opposite to vertex $i$ removed, hence the name \emph{horn} (or \emph{Trichter} in German). The geometric realizations of the $2$-horns can be visualized as follows
-	\begin{center}
-		$\vert\horn 2 0\vert$:
-		\begin{tikzcd}[column sep=0.9em]
-			 &1&\\
-			0& &2
-			\ar[from=2-1, to=1-2, no head]
-			\ar[from=2-1, to=2-3, no head]
-		\end{tikzcd}
-		\phantom{2em}$\vert \horn 2 1 \vert$:
-		\begin{tikzcd}[column sep=0.9em]
-			&1&\\
-			0& &2
-			\ar[from=2-1, to=1-2, no head]
-			\ar[from=1-2, to=2-3, no head]
-		\end{tikzcd}
-		\phantom{2em}$\vert \horn 2 2\vert$:
-		\begin{tikzcd}[column sep=0.9em]
-			&1&\\
-			0& &2
-			\ar[from=1-2, to=2-3, no head]
-			\ar[from=2-1, to=2-3, no head]
-		\end{tikzcd}
-	\end{center}
-	where neighboring line segments are glued along their common vertex $0$, $1$ or $2$. The $2$-horn $\horn 2 1$ in particular will play a special role in what follows.
-\end{remark}
-
-\begin{remark}[Maps from horns]
-	\label{remark: maps from horns}
-	Let $X$ be a fixed simplicial set, $n\ge 1$ and $i\in[n]$. In $\simplicialSets$ (or $\largeSimplicialSets$), the horn $\horn n i$ is the union of $n$ compatible copies of $\Delta^{n-1}$ inside of $\horn n i$, given by its $n$ compatible $(n-1)$-simplices. Similar to how maps $\Delta^n\to X$ correspond to the $n$-simplices $X_n$, maps $\horn n i\to X$ correspond to a choice of $n$ compatible $(n-1)$-simplices of $X$.
-\end{remark}
-
-\begin{definition}[$(\infty, 1)$-categories]
-	\label{definition: infinity categories}
-	
-	A simplicial set $X\in\largeSimplicialSets$ is called an \emph{$(\infty, 1)$-category} (or \emph{$\infty$-category}) if for all $n\ge 1$ and all $0 < i < n$ the following universal property is satisfied:
-	\begin{center}
-		\begin{tikzcd}[column sep=2pt]
-			\horn n i  	&			&X\\
-						&\Delta^n. 	&
-			\ar[from=1-1, to=1-3, "\forall"]
-			\ar[from=1-1, to=2-2]
-			\ar[from=2-2, to=1-3, dashed, "\exists", swap]
-		\end{tikzcd}
-	\end{center}
-	A functor of $\infty$-categories is a map of simplicial sets.
-\end{definition}
-
-\begin{remark}[Horn-fillers, nerves and categories]
-	In the setting of definition \ref{definition: infinity categories}, the universal property in short says, that \emph{every map from an inner horn has a filler}. Indeed, by remark \ref{remark: maps from horns}, any map $\horn n i\to X$ corresponds to a choice of $n$ compatible $(n-1)$-simplices in $X$ and the universal property ensures, that there is a suitable choice of filler (an $n$-simplex, with faces precisely the given $(n-1)$-simplices) in $X$.
-	
-	How does this relate to the standard definition of categories?
-	
-	Suppose that $\category C$ is a category. The \emph{nerve of $\category C$} is the simplicial set $\nerve{\category C}$ given by the functor
-		$$[n]\mapsto \functorCategory{[n]}{\category C}\text{ and } (f\colon[n]\to[m])\mapsto f^\ast.$$
-	Then indeed $\nerve{\category C}$ is an $\infty$-category (even with unique horn-fillers). The $0$-simplices of $\nerve{\category C}$ correspond to the objects of $\category C$, while the $1$-simplices correspond to morphisms. In general an $n$-simplex of $\nerve{\category C}$ corresponds to a chain of $n$ composable morphisms in $\category C$. Notice that in the case of the unique inner $2$-horn $\horn 2 1$, the $2$ compatible $1$-simplices specified by a map from $\horn 2 1$ are precisely $2$ composable morphism in $\category C$. Then for any such map the (unique) horn filler is a witness to their composition -- the three faces of the filler are precisely the two original morphisms and their composition.
-\end{remark}
-
-This motivates the following
-\begin{definition}[$\infty$-categories as generalized categories]
-	Let $X$ be an $\infty$-category. A $0$-simplex $x\in X_0$ is called an \emph{object} of $X$ and we write $x\in X$. A $1$-simplex $f\in X_1$ is called a \emph{morphism} of $X$ and the two objects $s(f)\ldef d_1(f)$ and $t(f)\ldef d_0(f)$ are called the \emph{source/domain and target/codomain) of $f$} respectively. We write $f\colon s(f)\to t(f)$. The degeneracy map $X_0 \to X_1$ gives for each object $x\in X$ a unique morphism $\id_x\colon x\to x$, called the \emph{identity of $x$}. If $f\colon x\to y$ and $g\colon y\to z$ are morphisms in $X$ then a morphism $h\colon x\to z$ is called \emph{a composition} of $f$ and $g$ if there is a $\sigma\in X_2$ with $d_2(\sigma)=f$, $d_0(\sigma)=g$ and $d_1(\sigma)=h$. In that case we write $h\equiv g\circ f$.
-\end{definition}
-
-\begin{remark}[]%TODO
-	% TODO: SHould this be a definition? Draw a picture!
-	Let $X$ be an $\infty$-category. Two morphisms $f,g\colon x\to y$ of $X$ are called \emph{equivalent} if there is a $\sigma\in X_2$ such that $d_2(\sigma)=f$, $d_1(\sigma)=g$ and $d_0(\sigma)=\id_y$. In that case we write $f\equiv g$. It is an easy exercise to show that $\equiv$ is an equivalence relation on morphisms $x\to y$ and that in the case of two composable maps $f\colon x\to y$ and $g\colon y\to z$ as above, all compositions are equivalent (and that any morphism equivalent to a composition is a composition itself).
-\end{remark}
-
-% TODO: homotopies
-
-\begin{definition}[Homotopy categories]
-	Let $X$ be an $\infty$-category. We naturally obtain a category $\homotopyCategory X$ called the \emph{homotopy category of $X$}. Its objects are the $0$-simplices $X_0$. If $A$, $B$ are objects, then the morphisms $\Hom_{\homotopyCategory X}(A, B)\ldef \{f\colon A\to B \in X_1\}/{\equiv}$ in $\homotopyCategory{X}$ are morphisms $A\to B$ in $X$ up to equivalence. Identities and composition are given by the ones in $X$. It is an easy exercise to show that associativity of composition and the left and right unit law in $X$ hold up to equivalence in $X$, so strictly in $\homotopyCategory{X}$, making the latter a category.
-\end{definition}
-
-\begin{remark}[The homotopy category as a right adjoint, {
-		\cite{higher-topoi}[Prop. 1.2.3.1] \& % TODO: We need that this h (which is pi) agrees with Luries h
-		}]
-		
-	Informally, taking the nerve $\nerve{-}\colon\categoryOfCategories \to \categoryOfInftyCategories$ is a fully faithful functor from the bicategory of categories to the $(\infty, 2)$-category of $\infty$-categories. Taking the homotopy category $\homotopyCategory{-}\colon\categoryOfInftyCategories\to \categoryOfCategories$ is right adjoined to $\nerve -$.
-\end{remark}
-
-As stated before, the collection of $(\infty, 1)$-categories $\categoryOfInftyCategories$ should form an $(\infty, 2)$-category. From the general idea of $(n, r)$-categories being categories enriched in $(n-1, r-1)$-categories, we thus expect $\categoryOfInftyCategories$ to be enriched over $(\infty, 1)$-categories. That is for any two $(\infty, 1)$-categories the functors between them should form an $(\infty, 1)$-category. This is the content of the following
-\begin{proposition}[Functor categories]
-	Let $X$ and $Y$ be simplicial sets. There is a simplicial set $\functorCategory{X}{Y}$ with $n$-simplices given by the collection $\Hom_{\largeSimplicialSets}(X\times \Delta^n, Y)$, hence its $0$-simplices are naturally in bijection with simplicial maps $X\to Y$. If $Y$ is an $\infty$-category, so is $\functorCategory{X}{Y}$. Hence if both $X$ and $Y$ are $\infty$-categories, we obtain an $\infty$-category $\functorCategory X Y$ of functors $X\to Y$.
-\end{proposition}
-\begin{proof}
-	% TODO
-\end{proof}
-
-Similarly one expects an $(\infty, 1)$-category to be enriched over $(\infty, 0)$-categories, that is $\infty$-groupoids. Indeed, this is the content of the following
-\begin{proposition}[Mapping spaces]
-	Let $X$ be an $\infty$-category and $x, y\in X$. Consider the simplicial set $\mappingSpace_X(x, y)$ defined as the pullback
-	\begin{center}
-		\begin{tikzcd}
-			\mappingSpace_X(x,y)&\functorCategory{\Delta^1}{X}\\
-			\Delta^0 &X\times X
-			\ar[from=1-1, to=1-2]
-			\ar[from=1-1, to=2-1]
-			\ar[from=2-1, to=2-2, "{(x,y)}"]
-			\ar[from=1-2, to=2-2]
-		\end{tikzcd}
-	\end{center}
-	in $\largeSimplicialSets$ where the right morphism is induced by the two maps $\Delta^0\to \Delta^1$. Then $\mappingSpace_X(x,y)$ is called the \emph{mapping space of $X$} and is an $\infty$-groupoid. Since $\largeSimplicialSets$ is a presheaf category, limits can be calculated section-wise and one immediately observes that the objects of $\mappingSpace_X(x,y)$ (\ie the $0$-simplices, so $[0]$-sections) are in bijection with morphisms $x\to y$ in $X$ (\ie $1$-simplices $x\to y$). Hence $X$ has an enrichment over $\infty$-groupoids.
-\end{proposition}
-\begin{proof}
-	% TODO
-\end{proof}
-
-% TODO: equivalences (morphisms)/equivalent objects
-
-We can now define the notion of an equivalence of $\infty$-categories and give the expected characterization, that a functor is an equivalence if and only if it is \emph{fully faithful} and \emph{essentially surjective}. Consider
-\begin{definition}[Equivalences, fully faithfulness and being essentially surjective]
-	Let $X$ and $Y$ be $\infty$-categories and $F\colon X\to Y$ a functor.
-	
-	Then $F$ is called an \emph{equivalence (of $\infty$-categories)} if there is a functor $G\colon Y\to X$ such that $\id_X\equiv G\circ F$ and $\id_Y\equiv F\circ G$ as objects in $\functorCategory{X}{X}$ and $\functorCategory{Y}{Y}$ respectively. We then call $X$ and $Y$ equivalent and write $X\equiv Y$.
-	
-	If for all $x,x'\in X$ the induced functor $\mappingSpace_X(x,x')\to \mappingSpace_Y(f(x), f(x'))$ of $\infty$-groupoids is an equivalence, then $F$ is called \emph{fully faithful}.
-	
-	If for all $y\in Y$ there is some $x\in X$ and some equivalence $f(x)\to y$ in $Y$, then $F$ is called \emph{essentially surjective}. 
-\end{definition}
-Then, as expected, we have the following
-\begin{theorem}[Characterization of being an equivalence]
-	Let $F\colon X\to Y$ be a functor between $\infty$-categories. Then $F$ is an equivalence if and only if $F$ is fully faithful and essentially surjective.
-\end{theorem}
-\begin{proof}
-	hard!
-	%TODO:
-\end{proof}
-
-\begin{remark}[On being fully faithful]
-	Observe that being fully faithful is a much stronger statement than the classical notion. Not only does it assert the existence of a (functorial) one-to-one correspondence between the morphism, but it also asserts that any higher structure (\eg homotopies, homotopies of homotopies, ...) in the domain and codomain agree!
-\end{remark}
-
-Similar to how a diagram $D$ in an ordinary category $\category C$ specifies some objects and (compatible) morphism in the category, so should a diagram in an $\infty$-category $X$. However it should also be able specify (compatible) higher morphisms in $X$, hence a diagram should be a map $F\colon I\to X$ from some general simplicial set $I$. Now a cone (so an object $y$ with some additional datum $\eta$ that specifies how $y$ relates to the diagram) can in both the ordinary and the $\infty$-categorical setting be described by a natural transformation from a constant diagram of the same shape. Now ordinarily, a cone $(y, \eta)$ is called universal, if for all objects $x$ the map $\Hom(x,y) \to \Hom(\constantFunctor{x}, D)$ is an isomorphism, that is any cone with tip $x$ factors through $y$ in a unique way. This has a straightforward $\infty$-categorical analogue: One specifies a similar map, but between the $\infty$-groupoids $\mappingSpace_X(x,y)$ and $\mappingSpace(\ConstantFunctor{x}, F)$ and requires this to be an equivalence. This is formalized in
-\begin{definition}[Diagrams, cones \& homotopy (co)limits]
-	Let $X$ be an $\infty$-category and $I\in\simplicialSets$.
-	
-	An \emph{$I$-shaped diagram in $X$} is a map of simplicial sets $F\colon I\to X$.
-	
-	A \emph{cone over $F$} is a pair $(y, \eta)$ where $y\in X$ is an object and $\eta\colon \constantFunctor y \Rightarrow F$ is a natural transformation from the constant diagram $\constantFunctor y\colon I\to \Delta^0 \xrightarrow x X$ to $F$. A \emph{cocone under $F$} is a pair $(y, \epsilon)$ where $y\in X$ is an objects and $\epsilon\colon F\Rightarrow \constantFunctor{y}$ is a natural transformation from $F$ to the constant diagram at $y$.
-	
-	For a cone $(y,\eta)$ over $F$ and any object $x\in X$, define a map of simplicial sets
-	\begin{center}
-		\begin{tikzcd}
-			\mappingSpace_X(x, y)
-			&\mappingSpace_{\functorCategory{I}{X}}(\constantFunctor{x}, \constantFunctor{y})
-			&\mappingSpace_{\functorCategory{I}{X}}(\constantFunctor{x}, F)\\[-2em]
-			
-			f\colon x\to y
-			&\constantFunctor{f}\colon \constantFunctor{x}\Rightarrow \constantFunctor{y} &\\[-2em]
-			
-			&\epsilon
-			&\eta\circ \epsilon
-			
-			\arrow[from=1-1, to=1-2, "\constantFunctor{(-)}"]
-			\arrow[from=1-2, to=1-3]
-			\arrow[from=2-1, to=2-2, mapsto]
-			\arrow[from=3-2, to=3-3, mapsto]
-		\end{tikzcd}
-	\end{center}
-	that (on objects) maps a morphism $x\to y$ to its induced cone over $F$ with tip $x$. Define similarly for a cone $(y, \epsilon)$ under $F$ and any $x\in X$ a map
-		$$\mappingSpace_X(y,x) \to \mappingSpace_{\functorCategory{I}{X}}(F, 1_x)$$
-	that (on objects) maps morphism $y\to x$ to its induced cone under $F$ with tip $x$.
-
-	A cone $(y,\eta)$ over $F$ is called \emph{universal} if for all $x\in X$ the induced map $\mappingSpace_X(x,y)\to \mappingSpace(\constantFunctor{x}, F)$ is an equivalence. In that case we write $\homotopyLimit F\ldef \homotopyLimit_{i\in I} F(i)\ldef y$ and call it the \emph{(homotopy) limit of $F$}. Similarly a cone $(y, \epsilon)$ under $F$ is called \emph{universal} if for all $x\in X$ the induced map $\mappingSpace_X(y,x)\to\mappingSpace_{\functorCategory{I}{X}}(F, \constantFunctor{x})$ is an equivalence. In that case we write $\homotopyColimit F\ldef \homotopyColimit_{i\in I} F(i)\ldef y$ and call it the \emph{(homotopy) colimit of $F$}.
-\end{definition}
-
-\begin{remark}[The relationship between ordinary and homotopy (co)limits]
-	If $F\colon I \to \category C$ is a functor of categories and $\tilde F\colon \nerve I\to \nerve{\category C}$ is its natural extension to the nerves, then the limit $\limit F$ and the homotopy limit $\homotopyLimit \tilde F$ as well as the colimit $\colimit F$ and the homotopy colimit $\homotopyColimit \tilde F$ agree.
-	% TODO: What does agree mean here?
-\end{remark}
-
-
-% TODO: Stable infinity categories, underlying traingulated categories, derived, gluing
-
-% TODO: hypercovers, Dold Kan
-
-
-\subsection[The derived quasi-category of complexes]{The derived $(\infty, 1)$-category of complexes}
-
-The main class of examples of $\infty$-categories we will consider in this thesis, will be the $\infty$-categorical analogues of the usual derived categories of (complexes over) an abelian category $\category A$. The idea to construct these analogues, stands on three pillars:
-\begin{itemize}
-	\item
-	The category of chain complexes is naturally enriched over itself, that is for any two complexes $C^\bullet$ and $D^\bullet$ there is a third chain complex $[C^\bullet, D^\bullet]$, encoding not only chain maps between $C^\bullet$ and $D^\bullet$, but also (higher) homotopies thereof. This will be made precise in definition \ref{definition: internal homs and mapping complexes}.
-	
-	\item
-	Due to the Dold-Kan correspondence (which we will see in proposition \ref{proposition: dold-kan correspondence}), any (suitable) chain complex of $\category A$ corresponds to a simplicial object in $\category A$. With this the (homotopy) category of chain complexes can be viewed as a simplicially enriched category.
-	
-	\item 
-	Simplicially enriched categories can be realized as simplicial sets via the (homotopy coherent) nerve functor introduced in definition \ref{definition: homotopy coherent nerves}.
-\end{itemize}
-
-\begin{proposition}[Dold-Kan correspondence]
-	\label{proposition: dold-kan correspondence}
-	
-	% TODO: Wrong. For cochain complexes we have \simplicial{\category A^\op}
-	
-	Let $\category A$ be an abelian category. A chain complex $C^\bullet\in\complexes{\category A}$ is called \emph{connective} if it is concentrated in non-negative degrees. We denote the (full) subcategory of connective chain complexes by $\connectiveComplexes{\category A}$. There is an equivalence of categories
-		$$\Gamma\colon \connectiveComplexes{\category A}_{\ge 0} \to \simplicial{\category A^\op}$$
-	between connective chain complexes and simplicial objects of the opposite $\category A^\op$.
-\end{proposition}
-
-\begin{definition}[Homotopy coherent nerves]
-	\label{definition: homotopy coherent nerves}
-	
-	Let $\simpliciallyEnrichedSmallCategories$ and $\simpliciallyEnrichedCategories$ be the category of simplicially enriched categories that are small respectively possible large and with enriched functors between them. Consider the (fully faithful) functor $\blownUpSimplex[-]\colon \Delta\to \simpliciallyEnrichedSmallCategories$ such that for any $[n]\in\Delta$ the image $\blownUpSimplex[n]$ is the simplicially enriched category with set of objects $[n]$ and for all $i,j \in [n]$ with $\Hom(i, j)$ the simplicial set $\nerve{C_{i,j}}$, the nerve of the partially ordered set $C_{i,j} = \{I\subseteq [n]\setseparator \min I = i, \max I = j\}$.
-	
-	If $\category C\in\simpliciallyEnrichedCategories$ now is any simplicially enriched category, then the (restricted) Yoneda-embedding of $\category C$ gives rise to a functor
-		$$\homotopyCoherentNerve{\category C}\colon \Delta^\op \xrightarrow{\blownUpSimplex[-]^\op} \simpliciallyEnrichedSmallCategories^\op \xrightarrow{\Hom(-, \category C)} \Set$$
-	realizing $\category C$ as a simplicial set. Indeed this assignment $\simpliciallyEnrichedCategories\to\largeSimplicialSets$ is functorial and fully faithful. If for all $x,y\in\category C$ the simplicial set $\Hom_{\category C}(x, y)$ is an $\infty$-groupoid, then $\homotopyCoherentNerve{\category C}$ is an $\infty$-category. 
-\end{definition}
-
-\begin{construction}[The derived $\infty$-category of complexes]
-	Let $\category A$ be an abelian category. Consider the \emph{homotopy category of chain complexes} $\homotopyCategoryOfComplexes{\category A}$ obtained from $\complexes{\category A}$ by identifying homotopic chain maps.
-	
-	% TODO
-\end{construction}
