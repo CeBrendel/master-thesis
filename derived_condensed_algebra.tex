@@ -159,7 +159,7 @@ We will now work towards the definition and existence of left derived tensor pro
 	$$X^\bullet\otimes_\category{A}^n Y^\bullet \ldef \bigoplus_{p+q=n} X^p \otimes_\category{A} Y^q$$
 	with differential
 	$$d^n \ldef \bigoplus_{p+q=n} d_X^p\otimes \id_{Y^q} + (-1)^p \cdot \id_{X^p}\otimes d_Y^q.$$
-	Denoting by $\bold{1}$ the unit object of $\category{A}$ it is clear that $-\otimes_\category{A}^\bullet -$ makes $\homotopyCategoryOfComplexes{\category{A}}$ into a symmetric monoidal category with unit given by $\bold{1}[0]$.
+	Denoting by $\mathbf{1}$ the unit object of $\category{A}$ it is clear that $-\otimes_\category{A}^\bullet -$ makes $\homotopyCategoryOfComplexes{\category{A}}$ into a symmetric monoidal category with unit given by $\mathbf{1}[0]$.
 \end{definition}
 
 We need a an analogous construction for $\Hom$-sets. As there are several enrichments floating around at any given time, we give a general definition. The main specializations for us being the usual enrichment over abelian groups (as is standard for any abelian category), but also over condensed abelian groups and over condensed $A$-modules for some condensed ring $A$, recalling that both $\condensedAb$ and $\mod{A}$ are closed monoidal, \ie have an internal $\intHom$ enriching the usual $\Hom$.
@@ -179,7 +179,7 @@ Tensor products of complexes and complexes of internal $\intHom$s inside a close
 \begin{remark}[Chain complexes are closed monoidal]
 	\label{definition: chain complexes are closed monoidal}
 	
-	Let $\category A$ be closed symmetric monoidal abelian category with arbitrary direct sums and arbitrary direct products. Denote by $\bold{1}$ the unit object of $\category{A}$. Since all partial adjunctions $-\otimes_\category{A}^\bullet Y \ladj \intHom_\category{A}^\bullet(Y, -)$ for any complex $Y$ are compatible, we obtain that $\otimes_\category{A}^\bullet$ and $\intHom_\category{A}^\bullet$ make $\homotopyCategoryOfComplexes{\category{A}}$ into a closed symmetric monoidal category with unit given by $\bold{1}[0]$. Furthermore, we obtain an even stronger statement, namely that there is an isomorphism
+	Let $\category A$ be closed symmetric monoidal abelian category with arbitrary direct sums and arbitrary direct products. Denote by $\mathbf{1}$ the unit object of $\category{A}$. Since all partial adjunctions $-\otimes_\category{A}^\bullet Y \ladj \intHom_\category{A}^\bullet(Y, -)$ for any complex $Y$ are compatible, we obtain that $\otimes_\category{A}^\bullet$ and $\intHom_\category{A}^\bullet$ make $\homotopyCategoryOfComplexes{\category{A}}$ into a closed symmetric monoidal category with unit given by $\mathbf{1}[0]$. Furthermore, we obtain an even stronger statement, namely that there is an isomorphism
 	$$\intHom_\category{A}^\bullet(X \otimes_\category{A}^\bullet, Y, Z) \cong \intHom_\category{A}^\bullet(X, \intHom_\category{A}^\bullet(Y, Z))$$
 	natural in all three complexes $X$, $Y$ and $Z$.
 \end{remark}
@@ -217,10 +217,10 @@ In a similar fashion we obtain the definition of right derived $\Hom$s.
 \end{remark}
 
 %\begin{remark}[Some enrichments]
-%	Observe that in a closed symmetric monoidal abelian category $\category{A}$ with unit $\bold{1}$ there is an isomorphism
-%		$$\eHom_\category{A}(\bold{1}, \intHom_\category{A}(X, Y)) \cong \eHom_\category{A}(\bold{1}\otimes_\category{A} X, Y) \cong \eHom_\category{A}(X, Y)$$
+%	Observe that in a closed symmetric monoidal abelian category $\category{A}$ with unit $\mathbf{1}$ there is an isomorphism
+%		$$\eHom_\category{A}(\mathbf{1}, \intHom_\category{A}(X, Y)) \cong \eHom_\category{A}(\mathbf{1}\otimes_\category{A} X, Y) \cong \eHom_\category{A}(X, Y)$$
 %	natural in the objects $X, Y\in\category{A}$, ensuring that $\intHom_\category{A}$ enriches $\eHom_\category{A}$ and hence $\Hom_\category{A}$. Thus the natural extension of $\eHom_\category{A} \colon \category{A}\to \Ab$ to a functor $\complexes{\category{A}}\to\complexes{\Ab}$ provides an isomorphism
-%		$$\eHom_\category{A}(\bold{1}, -) \circ \intHom_\category{A}^\bullet \cong \eHom_\category{A}^\bullet.$$
+%		$$\eHom_\category{A}(\mathbf{1}, -) \circ \intHom_\category{A}^\bullet \cong \eHom_\category{A}^\bullet.$$
 %\end{remark}
 
 Using out previous results on $K$-projectivity we can now ensure the existence of the left derived tensor product.
@@ -263,36 +263,11 @@ Denoting by $\eHom_\category{A}$ then enrichment of $\Hom_\category{A}$ to abeli
 	proving the claim.
 \end{proof}
 
-\begin{lemma}
-	\begin{todo}
-		% TODO: Content
-		Need alternative assumptions. Tensor products of projectives are almost never projective, eg $A[S]\times A[T]$ is never projective is $S, T$ infinite ex. disc.
-	\end{todo}
-	Suppose that $\category{A}$ is closed symmetric monoidal, admits all direct sums and direct products, has enough projectives and that filtered colimits in $\category{A}$ are exact. Suppose further that $\category{A}$ has enough projectives that are additionally flat and that tensor products of projectives are projective. Then there is an isomorphism
-	$$\intRHom_\category{A}(X\Dotimes_\category{A} Y, Z) \cong \intRHom_\category{A}(X, \intRHom_\category{A}(Y, Z))$$
-	natural in the complexes $X$, $Y$ and $Z$.
-\end{lemma}
-\begin{proofsketch}
-	\begin{todo}
-		% TODO: Content
-		Need to argue that special direct limits of $K$-flats are again $K$-flat. This is \cite[Prop. 2.8]{spaltenstein}
-	\end{todo}
-	Choose $K$-projective left resolutions $P_X$ of $X$ resp. $P_Y$ of $Y$ that both are sequential colimits of systems of complexes $(P_{X, n})_{n\ge 1}$ resp. $(P_{Y,n})_{n\ge -1}$ where for each $n\ge -1$ the complexes $P_{X, n}$ resp. $P_{Y, n}$ are term-wise projective and flat. Now by definition we have $X\Dotimes_\category{A} Y = P_X\otimes_\category{A}^\bullet Y$. Now since all $P_{X,n}$ consist of flat objects, each such complex and hence their colimit are \emph{$K$-flat} that is for each acyclic complex $A$ the complex $P_X\otimes_\category{A}^\bullet A$ is acyclic as well. This implies that $P_X\otimes_\category{A}^\bullet -$ preserves quasi-isomorphisms. Indeed if $s\colon Y\to Y'$ is an quasi-isomorphism then its cone $C$ is acyclic. We then have a distinguished triangle
-	$$P_X\otimes_\category{A}^\bullet Y \to P_X\otimes_\category{A}^\bullet Y'\to P_X\otimes_\category{A}^\bullet C \to P_X\otimes_\category{A}^\bullet Y[1]$$
-	where $P_X\otimes_\category{A}^\bullet C$ is acyclic by $K$-flatness of $P_X$. Thus $P_X\otimes_\category{A}^\bullet Y\to P_X\otimes_\category{A}^\bullet Y'$ is a quasi-isomorphism as well. In particular this applies to the quasi-isomorphism $P_Y\to Y$. We thus obtain that $P_X\otimes_\category{A}^\bullet Y$ is quasi-isomorphic to $P_X\otimes_\category{A}^\bullet P_Y$. Now observe that
-	$$P_X\otimes_\category{A}^\bullet P_Y \cong \colimit_{n, m\ge -1} P_{X,n}\otimes_\category{A}P_{Y, n}.$$
-	But each $P_{X,n}\otimes_\category{A}^\bullet P_{Y,n}$ is a complex of projectives, as tensor products of projectives are again projective, yielding that their filtered colimit $P_X\otimes_\category{A}^\bullet P_Y$ is $K$-projective. Hence
-	\begin{align*}
-		\intRHom_\category{A}(X\Dotimes_\category{A} Y, Z)
-		&\cong \intRHom_\category{A}(P_X\otimes_\category{A}^\bullet P_Y, Z)\\
-		&\cong \intHom_\category{A}^\bullet(P_X \otimes_\category{A}^\bullet P_Y, Z)\\
-		&\cong \intHom_\category{A}^\bullet(P_X, \intHom_\category{A}^\bullet(P_Y, Z)) \cong \intRHom_\category{A}(X, \intRHom_\category{A}(Y, Z))
-	\end{align*}
-	which proves the claim.
-\end{proofsketch}
-
 \newpage
 
+\subsection{Deriving Adjunctions}
+
+In this section we will study when adjunctions are stable under derivation, in particular enriched adjunctions. If there is no enrichment we have the following general result.
 \begin{lemma}[Adjunctions are stable under derivation, {\cite[\href{https://stacks.math.columbia.edu/tag/09T5}{Tag 09T5}]{stacks-project}}]
 	\label{lemma: adjunctions are stable under derivation}
 	
@@ -301,17 +276,38 @@ Denoting by $\eHom_\category{A}$ then enrichment of $\Hom_\category{A}$ to abeli
 	natural in the complexes $X^\bullet \in \derived{\category{A}}$ and $Y^\bullet \in \derived{\category{B}}$.
 \end{lemma}
 
+An immediate consequence is that a closed monoidal structure on a (well behaved) abelian category translates to the derived setting.
+\begin{lemma}
+	Let $\category{A}$ be a closed symmetric monoidal abelian category. Assume that $\category{A}$ is \grothendieckaxiom{$5$} and has enough projectives. Then there is an isomorphism
+		$$\Hom_\derived{\category{A}}(X\Dotimes_\category{A}Y, Z)\cong \Hom_\derived{\category{A}}(X, \intRHom_\category{A}(Y, Z))$$
+	natural in the complexes $X$, $Y$ and $Z$ making $\derived{\category{A}}$ into a closed symmetric monoidal category. Furthermore, there even is a natural isomorphism
+		$$\intRHom_\category{A}(X\Dotimes_\category{A}Y, Z)\cong \intRHom_\category{A}(X, \intRHom_\category{A}(Y, Z))$$
+	of enrichments of $\Hom_\derived{\category{A}}$.
+\end{lemma}
+\begin{proof}
+	By lemma \ref{lemma: adjunctions are stable under derivation} we obtain that for any complex $X$ the two functors $- \Dotimes_\category{A} X$ and $\intRHom_\category{A}(X, -)$ are adjoint. As these adjunctions for various $X$ are compatible it is easily verified that $\derived{\category{A}}$ is closed symmetric monoidal with unit $\mathbf{1}[0]$, the unit of $\category{A}$ concentrated in degree $0$.
+	
+	It is now purely formal that the adjunctions $-\Dotimes_\category{A}X\ladj \intRHom_\category{A}(X, -)$ enrich. Indeed, in any closed monoidal category $\category{V}$ and $X, Y, Z\in \category{V}$ we find that
+	\begin{equation}
+		\scalebox{0.95}{\parbox{\textwidth}{
+			\begin{align*}
+				\Hom(-, \intHom(X\otimes Y, Z))&\cong \Hom(-\otimes X\otimes Y, Z)\\
+				&\cong \Hom(-\otimes X, \intHom(Y, Z))\cong \Hom(-, \intHom(X, \intHom(Y, Z)))
+			\end{align*}
+		}}
+	\end{equation}
+	implying by Yoneda's lemma that there is a natural isomorphism $\intHom(X\otimes Y, Z)\cong \intHom(X,\intHom(Y, Z))$ implying that $-\otimes X\ladj_\category{V} \intHom(X, -)$ for all $X \in \category{V}$.
+\end{proof}
+
+More generally were are also interested in translating enriched adjunctions $F\ladj_\category{V} G$ to the derived category. In this thesis the main application of this is the case of scalar extension and restriction where the adjunction is enriched over condensed abelian groups (or over the respective module categories). This however is somewhat precarious and the author only managed to prove that an enriched adjunction translates under quite strong assumptions (tailored to this specific use case). In the condensed setting we find that scalar extension maps compact projective generators to compact projective generators all while scalar restriction is exact. This helps a lot in applying Spaltenstein's techniques.
 \begin{lemma}[Enriched adjunctions are stable under derivation]
 	\label{lemma: enriched adjunctions are stable under derivation}
 	
-	Let $\category{A}$ and $\category{B}$ be abelian categories, both enriched over the monoidal abelian category $\category{V}$. Assume that all three categories are \grothendieckaxiom{$5$} with enough projectives. Let $F\colon \category{A} \to \category{B}$ and $G\colon \category{B}\to\category{A}$ be a pair of additive functors such that $F\ladj_\category{V} G$ is a $\category{V}$-enriched adjunction and such that $F$ maps projectives to projectives and such that $G$ is exact. Then in $\derived{\category{V}}$ there are isomorphisms
+	Let $\category{A}$ and $\category{B}$ be abelian categories, both enriched over the monoidal abelian category $\category{V}$. Assume that all three categories are \grothendieckaxiom{$5$} with enough projectives. Let $F\colon \category{A} \to \category{B}$ and $G\colon \category{B}\to\category{A}$ be a pair of additive functors such that $F\ladj_\category{V} G$ is a $\category{V}$-enriched adjunction, such that $F$ maps projectives to projectives and such that $G$ is exact. Then in $\derived{\category{V}}$ there are isomorphisms
 	$$\eRHom_\category{B}(\LeftD F(X^\bullet), Y^\bullet) \cong \eRHom_\category{A}(X^\bullet, \RightD G(Y^\bullet))$$
 	natural in the complexes $X^\bullet \in \derived{\category{A}}$ and $Y^\bullet \in \derived{\category{B}}$.
 \end{lemma}
 \begin{proof}
-	\begin{todo}
-		% TODO: Check
-	\end{todo}
 	From $\eHom_\category{B}(F(-), -)\cong \eHom_\category{A}(-, G(-))$ it follows formally that
 	$$\eHom_\category{B}^\bullet(\tilde F(-), -)\cong \eHom^\bullet_\category{A}(-, \tilde G(-))$$
 	where $\tilde F$ and $\tilde G$ are the natural extensions of $F$ and $G$ to accommodate complexes. Denote by $\mathfrak{P}_\category{A}$ the class of bounded to the right complexes in $\category{A}$ which are term-wise projective and denote similarly $\mathfrak{P}_\category{B}$. Recall from \cite[Def. 2.6]{spaltenstein} the notion of a \emph{$\mathfrak{P}_\category{A}$-special direct system}. Suppose that $(P_n^\bullet)_{n\in E}$ is such a $\mathfrak{P}_\category{A}$-special direct system with colimit $P^\bullet$. Then $\tilde F(P^\bullet_n) \in \mathfrak{P}_\category{B}$ for any $n\in E$ as $F$ maps projectives to projectives by assumption. Now as $F$ is additive, it preserves split exact sequences in $\category{A}$ and hence $\tilde F$ preserves \emph{semi-split sequences} (\confer \cite[Def. 0.5]{spaltenstein}) of complexes in particular $\tilde F(P^\bullet_{n-1})\to\tilde F(P^\bullet_n)$ is injective as well, for any $n\in E$ which has a predecessor $n-1$. We thus obtain that $(\tilde F(P^\bullet_n))_{n\in E}$ is a $\mathfrak{P}_\category{B}$-special direct system. As $\tilde F$ is left adjoint to $\tilde G$ and thus preserves colimits, we obtain that $\tilde F(P^\bullet) = \tilde F(\colimit_n P^\bullet_n) \cong \colimit_n \tilde F(P^\bullet_n)$ is a colimit of a $\mathfrak{P}_\category{B}$-special direct system and hence must be $K$-projective.
@@ -326,105 +322,64 @@ Denoting by $\eHom_\category{A}$ then enrichment of $\Hom_\category{A}$ to abeli
 	proving the claim.
 \end{proof}
 
-
-\begin{lemma}
-	Suppose that $\category{A}$ is an abelian category enriched over the monoidal abelian category $\category{V}$ such that both category are \grothendieckaxiom{$5$} and have enough projectives. If $n\mapsto Y_n$ is any sequential diagram of complexes then the morphism
-		$$\eRHom_A(X, \homotopyLimit_{n\in \N} Y_n) \to \homotopyLimit_{n\in \N} \eRHom_A(X, Y_n)$$
-	in $\derived{\category{A}}$ is an isomorphism.
-\end{lemma}
-
-
-%\begin{lemma}[Derived adjunctions are enriched]
-%	\label{lemma: derived adjunctions are enriched}
-%	
-%	\begin{todo}
-%		Wrong, remove?
-%	\end{todo}
-%	
-%	Let $\category{A}$ and $\category{B}$ be closed symmetric monoidal abelian categories with arbitrary direct products and enough projectives. If $F\colon \derived{\category{A}} \to \derived{\category{B}}$ is left adjoint to $G\colon \derived{\category{B}}\to\derived{\category{A}}$ then there are isomorphisms
-%	$$\intRHom_\category{B}(F(X^\bullet), Y^\bullet) \cong \intRHom_\category{A}(X^\bullet, G(Y^\bullet))$$
-%	natural in the complexes $X^\bullet \in \derived{\category{A}}$ and $Y^\bullet \in \derived{\category{B}}$ providing a natural enrichment of the adjunction.
+%The case of a general closed symmetric monoidal category (as for example condensed abelian groups or condensed modules over some condensed ring) still eludes the author. In case that the projectives are also flat (which is the case for such categories of condensed objects) and are stable under tensor products (which is not(!) the case for these categories) we obtain the following result.
+%\begin{lemma}
+%	Suppose that $\category{A}$ is closed symmetric monoidal, admits all direct sums and direct products, has enough projectives and that filtered colimits in $\category{A}$ are exact. Suppose further that $\category{A}$ has enough projectives that are additionally flat and that tensor products of projectives are projective. Then there is an isomorphism
+%	$$\intRHom_\category{A}(X\Dotimes_\category{A} Y, Z) \cong \intRHom_\category{A}(X, \intRHom_\category{A}(Y, Z))$$
+%	natural in the complexes $X$, $Y$ and $Z$. This makes $\derived{\category{A}}$ into a closed symmetric monoidal category.
 %\end{lemma}
-%\begin{proof}
+%\begin{proofsketch}
+%	\begin{todo}
+%		% TODO: Content
+%		Need to argue that special direct limits of $K$-flats are again $K$-flat. This is \cite[Prop. 2.8]{spaltenstein}
+%	\end{todo}
+%	Choose $K$-projective left resolutions $P_X$ of $X$ resp. $P_Y$ of $Y$ that both are sequential colimits of systems of complexes $(P_{X, n})_{n\ge 1}$ resp. $(P_{Y,n})_{n\ge -1}$ where for each $n\ge -1$ the complexes $P_{X, n}$ resp. $P_{Y, n}$ are term-wise projective and flat. Now by definition we have $X\Dotimes_\category{A} Y = P_X\otimes_\category{A}^\bullet Y$. Now since all $P_{X,n}$ consist of flat objects, each such complex and hence their colimit are \emph{$K$-flat} that is for each acyclic complex $A$ the complex $P_X\otimes_\category{A}^\bullet A$ is acyclic as well. This implies that $P_X\otimes_\category{A}^\bullet -$ preserves quasi-isomorphisms. Indeed if $s\colon Y\to Y'$ is an quasi-isomorphism then its cone $C$ is acyclic. We then have a distinguished triangle
+%	$$P_X\otimes_\category{A}^\bullet Y \to P_X\otimes_\category{A}^\bullet Y'\to P_X\otimes_\category{A}^\bullet C \to P_X\otimes_\category{A}^\bullet Y[1]$$
+%	where $P_X\otimes_\category{A}^\bullet C$ is acyclic by $K$-flatness of $P_X$. Thus $P_X\otimes_\category{A}^\bullet Y\to P_X\otimes_\category{A}^\bullet Y'$ is a quasi-isomorphism as well. In particular this applies to the quasi-isomorphism $P_Y\to Y$. We thus obtain that $P_X\otimes_\category{A}^\bullet Y$ is quasi-isomorphic to $P_X\otimes_\category{A}^\bullet P_Y$. Now observe that
+%	$$P_X\otimes_\category{A}^\bullet P_Y \cong \colimit_{n, m\ge -1} P_{X,n}\otimes_\category{A}P_{Y, n}.$$
+%	But each $P_{X,n}\otimes_\category{A}^\bullet P_{Y,n}$ is a complex of projectives, as tensor products of projectives are again projective, yielding that their filtered colimit $P_X\otimes_\category{A}^\bullet P_Y$ is $K$-projective as it can be written as a special direct system of the diagonal $m=n$. Hence
 %	\begin{align*}
-%		fact check; reference
+%		\intRHom_\category{A}(X\Dotimes_\category{A} Y, Z)
+%		&\cong \intRHom_\category{A}(P_X\otimes_\category{A}^\bullet P_Y, Z)\\
+%		&\cong \intHom_\category{A}^\bullet(P_X \otimes_\category{A}^\bullet P_Y, Z)\\
+%		&\cong \intHom_\category{A}^\bullet(P_X, \intHom_\category{A}^\bullet(P_Y, Z)) \cong \intRHom_\category{A}(X, \intRHom_\category{A}(Y, Z))
 %	\end{align*}
-%\end{proof}
+%	which proves the claim.
+%\end{proofsketch}
+
+%In the general case we now have to make the following assumption.
+%\begin{assumption}[Deriving a closed symmetric monoidal category]
+%	\label{assumption: deriving a closed symmetric monoidal category}
+%	
+%	Let $\category{A}$ be a symmetric monoidal abelian category such that $\Dotimes_\category{A}$ and $\intRHom_\category{A}$ exist. Then there are isomorphisms
+%		$$\intRHom_\category{A}(X\Dotimes_\category{A} Y, Z)\cong \intRHom_\category{A}(X, \intRHom_\category{A}(Y, Z))$$
+%	natural in the complexes $X$, $Y$ and $Z$. This makes $\derived{\category{A}}$ into a closed symmetric monoidal category.
+%\end{assumption}
+%
+%%\begin{assumption}
+%%	Let $A$ be a condensed ring. Write $\derived{A}$ for the derived category of $\mod A$. Both the left derived tensor product $-\Dotimes_A -$ and the right derived $\intRHom_A$ exist and there is an isomorphism
+%%	$$\intRHom_A(L^\bullet\Dotimes_A M^\bullet, N^\bullet)\cong \intRHom_A(L^\bullet, \intRHom_A(M^\bullet, N^\bullet))$$
+%%	natural in the complexes $L^\bullet$, $M^\bullet$ and $N^\bullet$.
+%%\end{assumption}
 
 
+\begin{lemma}[Derived adjunctions are enriched]
+	\label{lemma: derived adjunctions are enriched}
+	
+	\begin{todo}
+		% TODO
+		Wrong, remove?
+	\end{todo}
+	
+	Let $\category{A}$ and $\category{B}$ be closed symmetric monoidal abelian categories with arbitrary direct products and enough projectives. If $F\colon \derived{\category{A}} \to \derived{\category{B}}$ is left adjoint to $G\colon \derived{\category{B}}\to\derived{\category{A}}$ then there are isomorphisms
+	$$\intRHom_\category{B}(F(X^\bullet), Y^\bullet) \cong \intRHom_\category{A}(X^\bullet, G(Y^\bullet))$$
+	natural in the complexes $X^\bullet \in \derived{\category{A}}$ and $Y^\bullet \in \derived{\category{B}}$ providing a natural enrichment of the adjunction.
+\end{lemma}
 
 \newpage
-
-We will need slight reformulations of compactness and generation we dealing with triangulated categories. Recall that a triangulated category that has all direct sums already has all (homotopy) colimits, this can be found in \cite[\href{https://stacks.math.columbia.edu/tag/0A5K}{Tag 0A5K}]{stacks-project}. The reformulation of compactness for triangulated categories will only talk about direct sums.
-\begin{definition}[(Derived) compactness, {\cite[\href{https://stacks.math.columbia.edu/tag/07LS}{Tag 07LS}]{stacks-project}}]
-	
-	Let $\category{D}$ be a triangulated category with arbitrary direct sums. An object $K\in \category{D}$ is called \emph{(derived) compact} if for all direct sums $\bigoplus_{i \in I} X_i$ in $\category{D}$ the natural morphism
-	$$\bigoplus\nolimits_{i\in I} \Hom_\category{D}(K, X_i) \to \Hom_\category{D}(K, \bigoplus\nolimits_{i\in I} X_i)$$
-	is an isomorphism.
-\end{definition}
-
-\begin{todo}
-	% TODO: Content
-	Compact projectives and more generally bounded complexes of projectives are compact. Also introduce perfect complexes.
-\end{todo}
-
-
-It seems that sometimes one even gets commutation in an enriched setting.
-\begin{todo}
-	% TODO: Content
-	When does this hold? If we are closed monoidal and $K$ is dualizable then $\intRHom_A(K, -) \cong K^\vee \Dotimes -$ commutes with all direct sums.
-\end{todo}
-\begin{assumption}
-	Let $\category{A}$ be a an abelian category enriched over the monoidal category $\category{V}$ such that both categories are \grothendieckaxiom{$5$} and have enough projectives. If $K \in \derived{\category{A}}$ is derived compact then for all direct sums $\bigoplus_{i\in I} X_i$ in $\derived{\category{A}}$ the natural morphism
-		$$\bigoplus_{i\in I} \eRHom_A(K, X_i) \to \eRHom_A(K, \bigoplus_{i\in I} X_i)$$
-	in $\derived{\category{V}}$ is an isomorphism.
-\end{assumption}
-
-While in general, contrary to notion of compactness introduced in definition \ref{definition: regular projectivity and compactness}, we might not commute with all filtered (homotopy) colimits (at least it is not known to the author if it holds true), we still can be sure that we commute with sequential colimits.
-\begin{lemma}[Commutation with sequential colimits]
-	\label{lemma: commutation with sequential colimits}
-	\begin{todo}
-		% TODO: Generalization
-		Does this lift to enrichment, to internal Hom? Then also the following remark.
-	\end{todo}
-	Let $\category{A}$ be an abelian category in which sequential colimits exist and are exact (\eg if $\category{A}$ is \grothendieckaxiom{5}, that is all colimits exist and filtered colimits are exact). Suppose that $\N \to \complexes{\category{A}}, n\mapsto X_n^\bullet$ is a sequential diagram in $\complexes{\category{A}}$ and that $K^\bullet \in \derived{\category{A}}$ is derived compact. Then the natural morphism
-		$$\colimit_{n\in \N} \Hom_\derived{A}(K^\bullet, X_n^\bullet) \to \Hom_\derived{A}(K^\bullet, \colimit_{n\in \N} X_n^\bullet)$$
-	is an isomorphism. Even more, the natural morphism
-		$$\colimit_{n\in \N} \eRHom_\category{A}(K^\bullet, X_n^\bullet) \to \eRHom_\category{A}(K^\bullet, \colimit_{n\in \N} X_n^\bullet)$$
-	in $\derived{\Ab}$ is an isomorphism, providing a natural enrichment.
-\end{lemma}
-\begin{proof}
-	The first isomorphism this is precisely \cite[\href{https://stacks.math.columbia.edu/tag/094A}{Tag 094A}]{stacks-project} using that the ordinary colimit of complexes $\colimit_{n\in \N} X_n^\bullet$ is a \emph{homotopy colimit} in $\derived{\category{A}}$ by \cite[\href{https://stacks.math.columbia.edu/tag/0949}{Tag 0949}]{stacks-project}. For the second isomorphism, we can check this in each degree $m\in \Z$. Indeed as 
-		$$H^m \eRHom_\category{A}(-, -)\cong H^0\eRHom_\category{A}(-, -[m]) \cong \eHom_\derived{\category{A}}(-, -[n])$$
-	this follows from the first case, as then in degree $m$ the induced morphism in cohomology
-		$$\colimit_{n\in \N} \eHom_\derived{A}(K^\bullet, X_n^\bullet[m])\to \eHom_\derived{A}(K^\bullet, \colimit_{n\in \N} X_n^\bullet[m])$$
-	is an isomorphism since $\colimit_{n\in \N}$ is exact and hence commutes with $H^n$.
-\end{proof}
-
-One can extend the above lemma to iterated sequential colimits.
-\begin{remark}[Commutation with iterated sequential colimits]
-	\label{remark: commutation with iterated sequential colimits}
-
-	In the setting of lemma \ref{lemma: commutation with sequential colimits}, by applying said lemma to the category of functors $\functorCategory{\N}{\category{A}}$ (which still is abelian, which still has all sequential colimits and in which sequential colimits are still exact) with its exact inclusion $\category{A} \to \functorCategory{\N}{\category{A}}, X\mapsto (n\mapsto X)$, we see that we can iterate on sequential colimits. We obtain that for any diagram $\N\times \N\to \complexes{\category{A}}, (m,n)\mapsto X_{m,n}^\bullet$ the natural morphisms
-		$$\colimit_{m,n\in \N} \Hom_\derived{\category{A}}(K^\bullet, X_{m,n}^\bullet)\to \Hom_\derived{\category{A}}(K^\bullet, \colimit_{m,n\in \N} X_{m, n}^\bullet)$$
-	and
-		$$\colimit_{m,n\in \N} \eRHom_\category{A}(K^\bullet, X_{m,n}^\bullet)\to \eRHom_\category{A}(K^\bullet, \colimit_{m,n\in \N} X_{m, n}^\bullet)$$
-	are isomorphisms as well. 
-\end{remark}
-
-In certain special cases it seems that derived compacts also commute with direct sums for even stronger enrichments.
-\begin{todo}
-	% TODO: Content
-	When does this hold? If we get the enriched commutation for compact objects then I think this follows from a quick distinguished triangle.
-\end{todo}
-\begin{assumption}
-	Let $\category{A}$ be an \grothendieckaxiom{$5$} abelian category with enough projectives. Suppose that $\N \to \complexes{\category{A}}, n\mapsto X_n^\bullet$ is a sequential diagram in $\complexes{\category{A}}$ and that $K^\bullet \in \derived{\category{A}}$ is derived compact. Assume further that $\category{A}$ is enriched over the monoidal \grothendieckaxiom{$5$} abelian category $\category{V}$ with enough projectives. Then the natural morphism
-		$$\colimit_{n\in \N} \eRHom_\category{A}(K^\bullet, X_n^\bullet) \to \eRHom_\category{A}(K^\bullet, \colimit_{n\in \N} X_n^\bullet)$$
-	in $\derived{\category{V}}$ is an isomorphism.
-\end{assumption}
-
-
-It is often very convenient to break down an argument about an unbounded complexes to a bounded one. Recall the several notions of truncation of complexes from \cite[\href{https://stacks.math.columbia.edu/tag/0118}{Tag 0118}]{stacks-project}.
+\subsection{(Commuting with) Homotopy (Co-)Limits}
+ 
+It is often very convenient to break down an argument about an unbounded complexes to a left or right bounded one. Recall the several notions of truncation of complexes from \cite[\href{https://stacks.math.columbia.edu/tag/0118}{Tag 0118}]{stacks-project}.
 \begin{lemma}
 	let $\category{A}$ be an abelian category and $C^\bullet \in \complexes{\category{A}}$ any complex.
 	\begin{itemize}
@@ -441,43 +396,246 @@ It is often very convenient to break down an argument about an unbounded complex
 		The stupid truncations $\sTruncation{\ge -n}C^\bullet$ with the natural inclusions $\sTruncation{\ge -n}C^\bullet \to \sTruncation{\ge -m}C^\bullet$ for $n\le m$ for a sequential direct system. If $\category{A}$ has sequential colimits them $\colimit_{n\in \N} \sTruncation{\ge -n} C^\bullet \to C^\bullet$ is an isomorphism.
 	\end{itemize}
 \end{lemma}
-\begin{todo}
-	% TODO: Proof
-\end{todo}
+\begin{proof}
+	\begin{todo}
+		% TODO: Proof
+	\end{todo}
+\end{proof}
 
-\newpage
+Recall the definition of (sequential) homotopy limits from \cite[\href{https://stacks.math.columbia.edu/tag/08TC}{Tag 08TC}]{stacks-project} and of (sequential) homotopy colimits from \cite[\href{https://stacks.math.columbia.edu/tag/090Z}{Tag 090Z}]{stacks-project}.
+\begin{lemma}[Ordinary sequential colimits are homotopy colimits, {\cite[\href{https://stacks.math.columbia.edu/tag/0949}{Tag 0949}]{stacks-project}}]
+	\label{lemma: oridnary sequential colimits are homotopy limits}
 	
-We will need another kind of commutation.
-\begin{todo}
-	% TODO: Check/Make
-	This is very important for a lot of theorems... fletch out what assumptions this needs and how to prove it.
-\end{todo}
+	Let $\category{A}$ be an abelian category such that sequential colimits exist and are exact (for example if $\category{A}$ is  \grothendieckaxiom{$5$}). For any sequential diagram $n\mapsto X_n^\bullet$ of complexes in $\category{A}$ the colimit of complexes $\colimit_{n\in \N} X_n^\bullet$ is a homotopy colimit of $n\mapsto X_n^\bullet$ in $\derived{\category{A}}$.
+\end{lemma}
+
+For non-sequential diagrams the definition is more inexplicit.
+\begin{definition}[Homotopy limits and colimits]
+	Let $\category{A}$ be an abelian category and $\category{I}$ be a small category. Consider the abelian category $\functorCategory{\category{I}}{\category{A}}$ of $\category{I}$-shaped diagrams in $\category{A}$. Observe that we have additive functors
+		$$\limit\colon \functorCategory{\category{I}}{\category{A}} \to \category{A}\text{ and }\colimit\colon \functorCategory{\category{I}}{\category{A}}\to\category{A}$$
+	if $\category{A}$ is complete respectively cocomplete. Let $D\colon \category{I} \to \complexes{\category{A}}$ be a diagram. In case that the right derived functor $\RightD\limit$ is defined at $D$ we call its image
+		$$\homotopyLimit D \ldef (\RightD\limit)(D) \in \derived{\category{A}}$$
+	the \emph{homotopy limit of $D$}. Similarly if the left derived functor $\LeftD\colimit$ is defined at $D$ we call its image
+		$$\homotopyColimit D\ldef (\LeftD \colimit)(D) \in \derived{\category{A}}$$
+	the \emph{homotopy colimit of $D$}.
+\end{definition}
+
+%\begin{assumption}
+%	\begin{todo}
+%		% TODO: Do we need this?
+%	\end{todo}
+%	Suppose that $\category{A}$ is an abelian category enriched over the monoidal abelian category $\category{V}$ such that both category are \grothendieckaxiom{$5$} and have enough projectives. If $n\mapsto Y_n$ is any sequential diagram of complexes then the morphism
+%	$$\eRHom_A(X, \homotopyLimit_{n\in \N} Y_n) \to \homotopyLimit_{n\in \N} \eRHom_A(X, Y_n)$$
+%	in $\derived{\category{A}}$ is an isomorphism.
+%\end{assumption}
+
+\begin{remark}
+	If the abelian category $\category{A}$ is \grothendieckaxiom{$5$} and $\category{I}$ is filtered then by definition $\colimit\colon \functorCategory{\category{I}}{\category{A}} \to \category{A}$ is exact and hence $\homotopyColimit D \cong \colimit D$ for any diagram $D\colon \category{I}\to\complexes{\category{A}}$.
+\end{remark}
+
+We now find that derived $\Hom$s maps (sequential) homotopy colimits to homotopy limits in the first argument, as expected.
+\begin{lemma}
+	Let $\category{A}$ be an abelian category enriched over the monoidal abelian category $\category{V}$. Assume that both categories are \grothendieckaxiom{$5$} and have enough projectives. Let $Y$ be a complex and assume that $\eRHom_\category{A}(-, Y)$ maps direct sums to direct products. For any sequential diagram $n\mapsto X_n$ of complexes the complex $\eRHom_\category{A}(\colimit_{n\in \N} X_n, Y)$ is a homotopy limit of $n\mapsto \eRHom_\category{A}(X_n, Y)$ in $\derived{\category{V}}$. We thus may write
+		$$\eRHom_\category{A}(\colimit_{n\in \N} X_n, Y) \cong \homotopyLimit_{n\in \N} \eRHom_\category{A}(X_n ,Y).$$
+\end{lemma}
+\begin{proof}
+	Since $\colimit_{n\in \N} X_n$ is a homotopy colimit of $n\mapsto X_n$ there is a distinguished triangle
+		$$\bigoplus_{n\in \N} X_n\to \bigoplus_{n\in \N}\to \colimit_{n\in \N} X_n \to \bigoplus_{n\in \N} X_n[1].$$
+	Application of $\eRHom_\category{A}(-, Y)$ yields that
+		$$\eRHom_\category{A}(\colimit_{n\in \N} X_n, Y) \to \eRHom_\category{A}(\bigoplus_{n\in \N} X_n, Y)\to \eRHom_\category{A}(\bigoplus_{n\in \N} X_n, Y)\to (...)[1]$$
+	is a distinguished triangle as well. As $\eRHom_\category{A}(-, Y)$ maps direct sums to products we obtain a morphism of distinguished triangles
+	$$\begin{tikzcd}[column sep=1em, scale cd=0.9]
+		\eRHom_\category{A}(\colimit_{n\in \N} X_n, Y) \ar[r]\ar[d] &\eRHom_\category{A}(\bigoplus_{n\in \N} X_n, Y) \ar[r]\ar[d] &\eRHom_\category{A}(\bigoplus_{n\in \N} X_n, Y) \ar[r]\ar[d, equal] &(...)[1]\\
+		\eRHom_\category{A}(\colimit_{n\in \N} X_n, Y) \ar[r] & \prod_{n\in \N} \eRHom_\category{A}(X_n, Y) \ar[r] &\prod_{n\in \N} \eRHom_\category{A}(X_n, Y) \ar[r] &(...)[1].
+	\end{tikzcd}$$
+	Hence $\eRHom_\category{A}(\colimit_{n\in \N} X_n ,Y)$ is a homotopy limit of $n\mapsto \eRHom_\category{A}(X_n, Y)$.
+\end{proof}
+
+
+The general is not so clear and for now we assume it given.
 \begin{assumption}[Right derived $\Hom$ maps colimits to limits]
 	\label{lemma: right derived Hom maps colimits to limits}
 	
+	\begin{todo}
+		% TODO: Check/Make
+		This is very important for a lot of theorems... fletch out what assumptions this needs and how to prove it.
+	\end{todo}
+	
 	Let $\category{A}$ be an abelian category enriched over the monoidal abelian category $\category{V}$ such that both categories are \grothendieckaxiom{$5$} with enough projectives. Suppose that $i\mapsto X_i^\bullet$ is a filtered system of complexes, then the natural morphism
-		$$\eRHom_\category{A}(\colimit_i X_i^\bullet, Y^\bullet) \to \homotopyLimit_i \eRHom_\category{A}(X_i^\bullet, Y^\bullet)$$
+	$$\eRHom_\category{A}(\colimit_i X_i^\bullet, Y^\bullet) \to \homotopyLimit_i \eRHom_\category{A}(X_i^\bullet, Y^\bullet)$$
 	in $\derived{\category{V}}$ is an isomorphism.
 \end{assumption}
 \begin{proof}
-	what ever are homotopy (co)limits? Can use the stacks definition, these only work for sequential (co)limits. I suppose the derived functor of colimits of complexes
-	
-	$\category{A}$ is \grothendieckaxiom{$5$} so homotopy colimits can be calculated a ordinary limits (since derived functor is trivial)?
-	
 	$\eRHom$ maps homotopy colimits to homotopy limits? Grothendieck iso? Composition of Hom with colimit gives composition of derived Hom with derived colimit. Since Hom commutes with colimits then the other way around works too
 \end{proof}
 
 
-\begin{assumption}
-	Let $A$ be a condensed ring. Write $\derived{A}$ for the derived category of $\mod A$. Both the left derived tensor product $-\Dotimes_A -$ and the right derived $\intRHom_A$ exist and there is an isomorphism
-	$$\intRHom_A(L^\bullet\Dotimes_A M^\bullet, N^\bullet)\cong \intRHom_A(L^\bullet, \intRHom_A(M^\bullet, N^\bullet))$$
-	natural in the complexes $L^\bullet$, $M^\bullet$ and $N^\bullet$.
+\newpage
+\subsection{Derived Compactness}
+
+
+\begin{todo}
+	% TODO: Content
+	Compact projectives and more generally bounded complexes of projectives are compact. Also introduce perfect complexes.
+\end{todo}
+
+
+We will need slight reformulations of compactness and generation when dealing with triangulated categories. Recall that a triangulated category that has all direct sums already has all (homotopy) colimits, this can be found in \cite[\href{https://stacks.math.columbia.edu/tag/0A5K}{Tag 0A5K}]{stacks-project}. The reformulation of compactness for triangulated categories will only talk about direct sums. 
+\begin{definition}[(Derived) compactness, {\cite[\href{https://stacks.math.columbia.edu/tag/07LS}{Tag 07LS}]{stacks-project}}]
+	
+	Let $\category{D}$ be a triangulated category with arbitrary direct sums. An object $K\in \category{D}$ is called \emph{(derived) compact} if for all direct sums $\bigoplus_{i \in I} X_i$ in $\category{D}$ the natural morphism
+	$$\bigoplus\nolimits_{i\in I} \Hom_\category{D}(K, X_i) \to \Hom_\category{D}(K, \bigoplus\nolimits_{i\in I} X_i)$$
+	is an isomorphism.
+\end{definition}
+
+While in general, contrary to notion of compactness introduced in definition \ref{definition: regular projectivity and compactness}, we might not commute with all filtered (homotopy) colimits (at least it is not known to the author if it holds true), we still can be sure that we commute with sequential colimits.
+\begin{lemma}[Commutation with sequential colimits]
+	\label{lemma: commutation with sequential colimits}
+	
+	Let $\category{A}$ be an abelian category in which sequential colimits exist and are exact (for example if $\category{A}$ is \grothendieckaxiom{5}). Suppose that $\N \to \complexes{\category{A}}, n\mapsto X_n^\bullet$ is a sequential diagram in $\complexes{\category{A}}$ and that $K^\bullet \in \derived{\category{A}}$ is derived compact. Then the natural morphism
+	$$\colimit_{n\in \N} \Hom_\derived{A}(K^\bullet, X_n^\bullet) \to \Hom_\derived{A}(K^\bullet, \colimit_{n\in \N} X_n^\bullet)$$
+	is an isomorphism. Even more, the natural morphism
+	$$\colimit_{n\in \N} \eRHom_\category{A}(K^\bullet, X_n^\bullet) \to \eRHom_\category{A}(K^\bullet, \colimit_{n\in \N} X_n^\bullet)$$
+	in $\derived{\Ab}$ is an isomorphism, providing a natural enrichment.
+\end{lemma}
+\begin{proof}
+	The first isomorphism is precisely \cite[\href{https://stacks.math.columbia.edu/tag/094A}{Tag 094A}]{stacks-project} after noticing that (sequential) homotopy colimits and ordinary colimits agree by lemma \ref{lemma: oridnary sequential colimits are homotopy limits}. For the second isomorphism, we can check this in each degree $m\in \Z$. Indeed as 
+	$$H^m \eRHom_\category{A}(-, -)\cong H^0\eRHom_\category{A}(-, -[m]) \cong \eHom_\derived{\category{A}}(-, -[n])$$
+	this follows from the first case, as then in degree $m$ the induced morphism in cohomology
+	$$\colimit_{n\in \N} \eHom_\derived{A}(K^\bullet, X_n^\bullet[m])\to \eHom_\derived{A}(K^\bullet, \colimit_{n\in \N} X_n^\bullet[m])$$
+	is an isomorphism since $\colimit_{n\in \N}$ is exact and hence commutes with $H^n$.
+\end{proof}
+
+%One can extend the above lemma to iterated sequential colimits.
+%\begin{remark}[Commutation with iterated sequential colimits]
+%	\label{remark: commutation with iterated sequential colimits}
+%	
+%	In the setting of lemma \ref{lemma: commutation with sequential colimits}, by applying said lemma to the category of functors $\functorCategory{\N}{\category{A}}$ (which still is abelian, which still has all sequential colimits and in which sequential colimits are still exact) with its exact inclusion $\category{A} \to \functorCategory{\N}{\category{A}}, X\mapsto (n\mapsto X)$, we see that we can iterate on sequential colimits. We obtain that for any diagram $\N\times \N\to \complexes{\category{A}}, (m,n)\mapsto X_{m,n}^\bullet$ the natural morphisms
+%	$$\colimit_{m,n\in \N} \Hom_\derived{\category{A}}(K^\bullet, X_{m,n}^\bullet)\to \Hom_\derived{\category{A}}(K^\bullet, \colimit_{m,n\in \N} X_{m, n}^\bullet)$$
+%	and
+%	$$\colimit_{m,n\in \N} \eRHom_\category{A}(K^\bullet, X_{m,n}^\bullet)\to \eRHom_\category{A}(K^\bullet, \colimit_{m,n\in \N} X_{m, n}^\bullet)$$
+%	are isomorphisms as well. 
+%\end{remark}
+
+
+In case that the triangulated category in question is the derived category of an monoidally enriched abelian category we can generalize the notion of derived compactness.
+\begin{definition}[Enriched compactness]
+	\label{definition: enriched compactness}
+	
+	Let $\category{A}$ be an abelian category enriched over the monoidal abelian category $\category{V}$. Assume that both categories are \grothendieckaxiom{$5$} and have enough projectives. An object $K \in \derived{\category{A}}$ is called \emph{enriched (derived) compact} if for all direct sums $\bigoplus_{i\in I} X_i$ in $\derived{\category{A}}$ the natural morphism
+		$$\bigoplus_{i\in I} \eRHom_\category{A}(K, X_i) \to \eRHom_\category{A}(K, \bigoplus_{i\in I} X_i)$$
+	in $\derived{\category{V}}$ is an isomorphism.
+\end{definition}
+
+
+For enriched compacts we can now show commutation with sequential homotopy colimits.
+\begin{lemma}[Enriched compact objects preserve sequential homotopy colimits]
+	\label{lemma: enriched compact objects preserve sequential homotopy colimits}
+	
+	Let $\category{A}$ be an abelian category enriched over the monoidal abelian category $\category{V}$. Assume that both categories are \grothendieckaxiom{$5$} and have enough projectives. If $K$ is enriched compact and $n\mapsto X_n^\bullet$ is a sequential diagram of complexes then the natural morphism
+		$$\colimit_{n\in \N} \eRHom_\category{A}(K^\bullet, X_n^\bullet) \to \eRHom_\category{A}(K^\bullet, \colimit_{n\in \N} X_n^\bullet)$$
+	in $\derived{\category{V}}$ is an isomorphism.
+\end{lemma}
+\begin{proof}
+	Consider the defining distinguished triangle
+		$$\bigoplus_{n\in \N} X_n^\bullet \to \bigoplus_{n\in \N} X_n^\bullet \to \colimit_{n\in \N} X_n^\bullet \to \bigoplus_{n\in \N} X_n^\bullet[1]$$
+	of the homotopy colimit $\colimit_{n\in \N} X_n^\bullet$. Applying the triangulated functor $\eRHom_A(K^\bullet, -)$ we obtain that
+		$$\eRHom_A(K^\bullet, \bigoplus_{n\in \N} X_n^\bullet) \to \eRHom_A(K^\bullet, \bigoplus_{n\in \N} X_n^\bullet) \to \eRHom_A(K^\bullet,\colimit_{n\in \N} X_n^\bullet) \to (\cdots)[1]$$
+	is distinguished as well. By enriched compactness of $K$ we have a morphism of distinguished triangles
+	$$\begin{tikzcd}[column sep=1em, scale cd=.9]
+		\eRHom_A(K^\bullet, \bigoplus_{n\in \N} X_n^\bullet)\ar[r]\ar[d]& \eRHom_A(K^\bullet, \bigoplus_{n\in \N} X_n^\bullet)\ar[r]\ar[d]& \eRHom_A(K^\bullet,\colimit_{n\in \N} X_n^\bullet) \ar[r]\ar[d]& (\cdots)[1]\\
+		\bigoplus_{n\in \N} \eRHom_A(K^\bullet, X_n^\bullet)\ar[r]& \bigoplus_{n\in \N} \eRHom_A(K^\bullet,  X_n^\bullet)\ar[r]& \colimit_{n\in \N}\eRHom_A(K^\bullet, X_n^\bullet) \ar[r]& (\cdots)[1]
+	\end{tikzcd}$$
+	where two out of three vertical morphisms are isomorphism. By \cite[\href{https://stacks.math.columbia.edu/tag/014A}{Tag 014A}]{stacks-project} so is the third and we obtain that
+		$$\colimit_{n\in \N}\eRHom_A(K^\bullet, X_n^\bullet) \to \eRHom_A(K^\bullet, \colimit_{n\in \N} X_n^\bullet)$$
+	is an isomorphism.
+\end{proof}
+
+
+\newpage
+
+\subsection{Adjoints in compactly generated triangulated categories}
+
+\begin{todo}
+	% TODO
+	Introduce compactly generated triangulated categories and say that every objects is a direct summand of a direct sum of compacts.
+	
+	Also move this away from here.
+\end{todo}
+
+We will need an adjoint functor theorem to ensure the existence of $f^!$ as an adjoint of $f_!$. The adjoint functor theorem we will use is due to Neeman \cite[Thm. 4.1]{neeman} and is a direct consequence of Brown's representability theorem. We state a slight variation that can be found in \cite[\href{https://stacks.math.columbia.edu/tag/0A8E}{Tag 0A8E}]{stacks-project}.
+
+\begin{lemma}[Brown representability {\cite[\href{https://stacks.math.columbia.edu/tag/0A8F}{Tag 0A8F}]{stacks-project}}]
+	\label{lemma: brown representability}
+	
+	Let $\category{D}$ be a triangulated category with all direct sums that is generated by small collection of compact projectives. Let $H\colon \category{D}\to \Ab$ be a contravariant functor which transforms direct sums into products. Then $H$ is representable.
+\end{lemma}
+
+This now gives the desired adjoint functor theorem.
+\begin{proposition}[An Adjoint Functor Theorem via Brown representability]
+	
+	Let $\category{D}$ be a triangulated category with all direct sums that is generated by a small collection of compact projectives. If $F\colon \category D \to \category D'$ is an exact functor of triangulated categories which preserves direct sums, then $F$ has a right adjoint.
+\end{proposition}
+\begin{proofsketch}[This is {\cite[\href{https://stacks.math.columbia.edu/tag/0A8G}{Tag 0A8G}]{stacks-project}}]
+	\begin{todo}
+		% TODO
+		Need a version that allows for a class of generators!
+	\end{todo}
+	
+	Let $Y$ be any object of $\category{D}'$ and consider the contravariant functor $\category{D}\to \Ab, X\mapsto \Hom_{\category{D'}}(F(X), Y)$. This functor is cohomological as $F$ is exact and transforms directs sums into products (as $F$ preserves direct sums). Hence Brown representability \ref{lemma: brown representability} guarantees that this functor is representable, \ie that there exists some object $R(Y)\in\category{D}$ such that $\Hom_\category{D}(-, R(Y)) \cong \Hom_{\category{D'}}(F(-), Y)$. These objects $R(Y)$ then assemble into a functor $R\colon \category{D'}\to \category{D}$.
+\end{proofsketch}
+
+
+We will need a generalization of this adjoint functor theorem to triangulated categories which are generated by a proper class of compacts. The author is not aware of such a generalization in the literature. In their notes, Clausen and Scholze ignore this issue and simply state that \quote{[b]y definition $f_!$ commutes with all direct sums (...) [t]his implies formally that $f_!$ admits a right adjoint $f^!$}, \confer \cite[p. 57]{condenseddotpdf}. This certainly implies that they have some version of the above adjoint functor theorem in mind. The author was not able to prove such a generalization but he provides some of his thoughts nonetheless.
+\begin{assumption}[Another adjoint functor theorem]
+	\label{corollary: another adjoint functor theorem}
+
+	\begin{todo}
+		% TODO: Content
+		Rewrite proof to be more digestible.
+	\end{todo}
+	
+	Let $\category{D}$ be a triangulated category with all direct sums that is generated by a possibly large collection of compact projectives. If $F\colon \category D \to \category D'$ is an exact functor of triangulated categories which preserves direct sums, then $F$ has a right adjoint functor.
 \end{assumption}
+\begin{proofsketch}
+	\begin{todo}
+		% TODO
+		This is ew.
+	\end{todo}
+	Denote the class of compact generators of $\category{D}$ by $\mathcal G$. Suppose that $Y$ is any object of $\category{D}'$ and define again the contravariant functor $H \ldef \mleft(X\mapsto \Hom_{\category{D}'}(F(X), Y))\mright)$. Now if $\mathcal G' \subseteq \mathcal G$ is small, denote by $\langle \mathcal G'\rangle$ the smallest full triangulated subcategory of $\category{D}$ with all direct sums, generated by $\mathcal G'$. Then $\langle \mathcal G'\rangle$ is generated by a small set of compacts and $H\vert_{\langle \mathcal G'\rangle}$ still satisfies the conditions for Brown representability, hence is representable. We obtain an object $R_{\langle \mathcal G'\rangle}(Y)\in\category{D}'$ and a natural isomorphism
+	$$\eta_{\langle \mathcal G'\rangle}\colon \Hom_{\category{D'}}(-, R_{\langle \mathcal G'\rangle}(Y))\Rightarrow H\vert_{\langle \mathcal G'\rangle}$$
+	which by Yoneda's lemma corresponds to an element $e_{\langle\mathcal G'\rangle}\in H(R_{\langle\mathcal G'\rangle}(Y))$. For any second $\mathcal G'\subseteq \mathcal G'' \subseteq \mathcal G$ small, we obtain similarly
+	$$\eta_{\langle \mathcal G''\rangle}\colon \Hom_{\category{D'}}(-, R_{\langle \mathcal G''\rangle}(Y))\Rightarrow H\vert_{\langle \mathcal G''\rangle}.$$
+	Restricting this second natural isomorphism to $\langle\mathcal G'\rangle$ we obtain a natural isomorphism
+	$$\Hom_{\category{D}'}(-, R_{\langle\mathcal G'\rangle}(Y))\resTo{\langle\mathcal G'\rangle}\xRightarrow{\eta_{\langle\mathcal G'\rangle}} H\resTo{\langle\mathcal G'\rangle} \xRightarrow{\eta_{\langle\mathcal G''\rangle}^{-1}\resTo{\langle\mathcal G'\rangle}} \Hom_\category{D'}(-, R_{\langle\mathcal G''\rangle}(Y))\resTo{\langle\mathcal G'\rangle}.$$
+	Again, by Yoneda this natural transformation corresponds to an element
+	$$f_{\mathcal G', \mathcal G''} \in \Hom_\category{D'}(R_{\langle\mathcal G'\rangle}(Y), R_{\langle\mathcal G''\rangle}(Y))$$
+	whose image under $H$ maps $e_{\langle\mathcal G''\rangle}$ to $e_{\langle\mathcal G'\rangle}$. We obtain a large(!) diagram
+	$$(R_{\langle -\rangle}(Y), f_{-, -})$$
+	over the partially ordered class of small(!) subsets $\mathcal G'\subseteq \mathcal G$. If we suppose that its limit $R(Y)$ exists, then denote by $\tilde e_{\langle\mathcal G\rangle}$ the image of $e_{\langle\mathcal G'\rangle} \in H(R_{\langle\mathcal G'\rangle}(Y))\xrightarrow{\pi_{\mathcal G'}^\ast} H(R(Y))$. Another application of Yoneda yields that the $f_{\mathcal G',\mathcal G''}$ induce natural transformations $H\Rightarrow H$ such that the component $\tilde f_{\mathcal G', \mathcal G''}\colon H(R(Y))\to H(R(Y))$ maps $\tilde e_{\langle\mathcal G'\rangle}$ to $\tilde e_{\langle\mathcal G''\rangle}$. We obtain a second large(!) diagram
+	$$(e_{\langle -\rangle}, \tilde f_{-,-})$$
+	whose colimit determines an element $e\in H(R(Y))$ which in turn by a final application of Yoneda gives a natural transformation
+	$$\Hom_\category{D'}(-, R(Y))\Rightarrow H$$
+	which hopefully is an isomorphism.
+\end{proofsketch}
+
+One obtains even more regularity that allows to translate properties between the adjoints.
+\begin{proposition}[{\cite[Thm. 5.1]{neeman}}]
+	\label{proposition: preserves compact iff right adjoint preserves coproducts}
+	
+	Let $F\colon \category{D} \to \category{D'}$ be an exact functor of compactly generated triangulated categories with right adjoint $G$. Then $F$ preserves compact objects if and only if $G$ commutes with direct sums.
+\end{proposition}
+
+\begin{remark}
+	It seems to the author that the proof of proposition \ref{proposition: preserves compact iff right adjoint preserves coproducts} given by Neeman applies verbatim to the case where $\category{D}$ and $\category{D'}$ are generated by a large class of compacts.
+\end{remark}
+
+
 
 
 
 \newpage
-\subsection{A Detour on Cohomology of a Topological Space}
+\subsection{A Detour on Cohomology of Topological Spaces}
 
 A sample consequence of the power of derived condensed algebra is that one can recover the sheaf cohomology of any compact Hausdorff space (and hence by extension of any space that is reasonably glued from such compacta). First we need a general definition of cohomology of an object in a (pre)topos.
 \begin{definition}[Cohomology internal to a pretopos \& condensed cohomology]

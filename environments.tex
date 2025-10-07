@@ -92,7 +92,7 @@
 	\end{tcolorbox}
 }
 
-\newenvironment{pboxt}{
+\newenvironment{assumbox}{
 	
 	% save parskip and parindent values
 	\setlength{\savedparskip}{\parskip}
@@ -101,7 +101,7 @@
 	\begin{tcolorbox}[
 		%		parbox=false,
 		colframe=black!75!white,
-		colback=black!5!red,
+		colback=red!10!white,
 		before skip=2pt,
 		after skip=4pt,
 		toprule=0.4mm,
@@ -227,9 +227,9 @@
 	\endcustomconstructionsketch\endpbox
 }
 
-\theoremstyle{theorem}
+\theoremstyle{normal}
 \newtheorem{customassumption}[customtheorem]{Assumption}
-\newenvironment{assumption}{\pboxt\customassumption}{\endcustomassumption\endpboxt}
+\newenvironment{assumption}{\assumbox\customassumption}{\endcustomassumption\endassumbox}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

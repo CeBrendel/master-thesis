@@ -220,11 +220,12 @@
 
 \newcommand{\completionSymbol}[1]{#1}
 \newcommand{\derivedCompletionSymbol}[1]{{\LeftD#1}}
-\newcommand{\completion}[2]{\mleft(#1\mright)^\completionSymbol{#2}}
+\newcommand{\completion}[2]{\mleft(#1\mright)^{\completionSymbol{#2}}}
 \newcommand{\completionAsTensor}[3]{#1 \otimes_{#2} #3}
 \newcommand{\derivedCompletion}[2]{\mleft(#1\mright)^{\derivedCompletionSymbol{#2}}}
 \newcommand{\derivedCompletionAsTensor}[3]{#1 \Dotimes_{#2} #3}
 \newcommand{\completedScalarExtension}[2]{{#1_{(!)}^{#2}}}
+\newcommand{\derivedCompletedScalarExtension}[2]{{\LeftD#1_{(!)}^{#2}}}
 
 \newcommand{\continuous}[2]{{C(#1, #2)}}
 \newcommand{\continuousZero}[2]{{C_0(#1, #2)}}
@@ -287,6 +288,12 @@
 %\newcommand{\codim}{\operatorname{codim}}
 %\newcommand{\projdim}{\operatorname{pd}}
 %\newcommand{\depth}{\operatorname{depth}}
+
+
+
+\newcommand{\support}[1]{{\operatorname{supp}(#1)}}
+\newcommand{\compactlySupportedGlobalSections}{{\Gamma_{\mathrm c}}}
+\newcommand{\compactlySupportedCohomology}{{H_{\mathrm c}}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

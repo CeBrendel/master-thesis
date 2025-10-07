@@ -96,7 +96,7 @@
 	via Techniques\\
 	from Condensed Mathematics
 }
-\date{\today}
+\date{October, 2025}
 \author{Cedric Brendel}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -110,6 +110,8 @@
 % proper \left\right by removing the automatically generated atom. (also search for usages)
 % adjoint vs adjoined
 % observer vs observe
+% lim or colim instead of limit and colimit
+% dont call it local duality!
 
 \begin{document}
 	
@@ -223,6 +225,12 @@
 	\input{condensed_algebra.tex}
 	\input{derived_condensed_algebra.tex}
 	
+	
+	\newpage
+	\section{Scheme Theory \& $6$-Functor Formalisms}
+	\label{section: scheme theory and $6$-functor formalisms}
+	\input{schemes_and_duality.tex}
+	
 	\newpage
 	\input{analytic_rings.tex}
 	\input{machinery_of_analytic_rings_and_completeness.tex}
@@ -230,12 +238,9 @@
 	
 	\newpage
 	\include{local_duality.tex}
-	
-	\newpage
-	\include{schemes_and_duality.tex}
 
 	\newpage
-	\include{duality.tex}
+	\include{globalization.tex}
 	
 	% APPENDIX
 	\appendix
@@ -252,8 +257,8 @@
 	\newpage
 	\include{derived.tex}
 	
-	\newpage
-	\include{quasi_categories.tex}
+%	\newpage
+%	\include{quasi_categories.tex}
 	
 	% BIBLIOGRAPHY
 	\bibliographystyle{plain}

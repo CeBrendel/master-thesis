@@ -1,5 +1,5 @@
 
-
+\newpage
 \subsection{The pre-analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$}
 \label{subsection: the pre-analytic rings Ablack and (A,R)black}
 
@@ -167,13 +167,15 @@ A rather important result on the structure of $\continuous S \Z$, due to Nöblin
 	as $\intHom_\Ab(-, A)$ maps direct sums to products and as $X\mapsto\associated{X}$ commutes with them.
 \end{proofsketch}
 
-To get an intuition on how $\Z_\blacksquare$-completed tensor products behave, we state the following proposition but simply reference its proof.
+To get an intuition on how $A_\blacksquare$-completed tensor products behave, we state the following proposition but simply reference its proof.
 \begin{proposition}
-	Let $M=\prod_I \associated{\Z}$ and $N=\prod_J \associated{\Z}$, then
-	$$M\Dotimes_{\Z_\blacksquare} N \cong \prod_{I\times J} \associated{\Z}.$$
+	\label{proposition: tensor products of compacts}
+	
+	Let $R$ be a finitely generated discrete $\Z$-algebra. If $M=\prod_I \associated{R}$ and $N=\prod_J \associated{R}$, then
+	$$M\Dotimes_{R_\blacksquare} N \cong \prod_{I\times J} \associated{R}.$$
 \end{proposition}
 \begin{shortproof}
-	This is \cite[Prop. 6.3]{condenseddotpdf}.
+	In case of $R=\Z$ this is \cite[Prop. 6.3]{condenseddotpdf}. The other case is analogous.
 \end{shortproof}
 
 A sample consequence of this proposition is given in
@@ -252,7 +254,7 @@ Having now investigated the rings $(A, R)_\blacksquare$ and $A_\blacksquare$ on 
 
 \newpage
 \subsection{Analyticity of $A_\blacksquare$ and $(A, R)_\blacksquare$}
-
+\label{subsection: analyticity of Ablack and (A, R)black}
 
 The goal of this chapter is to prove that the pre-analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$ are analytic. The case of $(A, R)_\blacksquare$ follows essentially formally from knowledge of analyticity of $R_\blacksquare$ by lemma \ref{lemma: partial analyticity of (A, R)black}. Thus the main difficulty lies in $A_\blacksquare$ and we will obtain the result by tackling the analyticity of $A_\blacksquare$ for increasingly more general $A$, the most basic instance being $\Z_\blacksquare$. This is the content of
 \begin{theorem}[Analyticity of $\Z_\blacksquare$]
@@ -416,8 +418,8 @@ The final ingredient for proving analyticity for any finitely generated $\Z$-alg
 	where the first isomorphism is due to the tensor product $\otimes_R$ commuting with filtered colimits, the second and fifth isomorphism being due to finalness of $P\to P_R$ and $P\to P_A$ respectively, and the fourth isomorphism following from the previous case applied to each $R'\to A'$. By naturality of all isomorphisms it follows that $\free{(A, R)_\blacksquare}{S}\to\free{A_\blacksquare}{S}$ is an isomorphism as desired.
 \end{proof}
 
-\begin{theorem}[Analyticity of finite $\Z$-algebras]
-	\label{theorem: analyticity of finite Z-algebras}
+\begin{theorem}[Analyticity of finite type $\Z$-algebras]
+	\label{theorem: analyticity of finite type Z-algebras}
 	
 	For every finitely generated discrete $\Z$-algebra $A$, the ring $A_\blacksquare$ is analytic.
 \end{theorem}
@@ -436,7 +438,7 @@ We immediately obtain the following corollary.
 	For every map $R\to A$ of discrete $\Z$-algebras for which $R$ is finitely generated, the ring $(A, R)_\blacksquare$ is analytic.
 \end{corollary}
 \begin{shortproof}
-	This immediately follows from proposition \ref{theorem: analyticity of finite Z-algebras} together with lemma \ref{lemma: partial analyticity of (A, R)black}.
+	This immediately follows from proposition \ref{theorem: analyticity of finite type Z-algebras} together with lemma \ref{lemma: partial analyticity of (A, R)black}.
 \end{shortproof}
 
 
@@ -674,7 +676,7 @@ An essentially purely formal consequence of the previous lemma \ref{lemma: Ainft
 		$$\eRHom_A(A_\infty, C^\bullet) \cong \bigoplus_{i\in I} \prod_{J_i} \eRHom_A(A_\infty, A)\cong 0$$
 	as $A_\infty$ is derived compact in $\derived{(A, R)_\blacksquare}$ and as all these $A$-modules are $(A, R)_\blacksquare$-complete. Indeed $A_\infty$ is complete by lemma \ref{lemma: resolution for Ainfty, f.g. case} and the other cases follow since $A \cong A\otimes_R\free{R_\blacksquare}{\ast}$ is complete and since $\mod{(A, R)_\blacksquare}$ has all limits and colimits. By induction it follows that any bounded complex $C^\bullet$ of $A_\blacksquare$-free modules also satisfies $\eRHom_A(A_\infty, C^\bullet) \cong 0$. Now if $C^\bullet\in\derived{A_\blacksquare}$ is bounded to the right then there is a left resolution $P^\bullet \to C^\bullet$ by $A_\blacksquare$-free modules which is also bound to the right. Writing $P^\bullet$ as a sequential colimit of its truncations $P_n^\bullet \ldef \sTruncation{\ge -n} P^\bullet$ we obtain that
 	$$\eRHom_A(A_\infty, C^\bullet) \cong \eRHom_A(A_\infty, P^\bullet) \cong \colimit_{n\in \N} \eRHom_A(A_\infty, P_n^\bullet) \cong 0$$
-	by lemma \ref{lemma: commutation with sequential colimits}. Finally if $C^\bullet \in \derived{A_\blacksquare}$ is general, we can write it as the limit $\colimit_{n\in \N} \sTruncation{\le n}C^\bullet$ of bound to the right complexes which implies
+	by lemma \ref{lemma: commutation with sequential colimits}. Finally if $C^\bullet \in \derived{A_\blacksquare}$ is general, we can write it as the colimit $\colimit_{n\in \N} \sTruncation{\le n}C^\bullet$ of bound to the right complexes which implies
 	$$\eRHom_A(A_\infty, C^\bullet)\cong \colimit_{n\in \N} \eRHom_A(A_\infty, \sTruncation{\le n} C^\bullet) \cong 0$$
 	as $\eRHom_A(A_\infty, -)$ preserves (homotopy) colimits by lemma \ref{lemma: commutation with sequential colimits} as well.
 	

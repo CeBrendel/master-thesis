@@ -6,7 +6,6 @@
 % TODO: Citations,
 % TODO: Introduction,
 % TODO: Embelishments
-% TODO: Ordinals
 
 \begin{convention}
 	We will use the \emph{Von Neumann cardinal assignment}. That is we choose for each class of equicardinal sets a specific representative, namely the smallest (recall the the class of all ordinals is well-ordered) ordinal in this equivalence class. Denoting by $\Ordinals$ the class of all ordinals, we thus define for any set $S$
@@ -51,8 +50,9 @@
 	Let $\kappa$ be a cardinal. The \emph{cofinality} $\cofinality\kappa$ of $\kappa$ is the smallest cardinal $\alpha$ such that $\boundedSet \kappa$ is not $\alpha$-cocomplete. Hence for every cardinal $\lambda$ we have that $\lambda < \cofinality{\kappa}$ if and only if $\boundedSet \kappa$ is $\lambda$-cocomplete.
 \end{definition}
 
-\begin{remark}
-	% TODO: Should maybe be a lemma
+\begin{remark}[An upper bound]
+	\label{remark: upper bound of cofinality}
+	
 	Let $\kappa$ be a cardinal. Then $\kappa$ is a colimit of a diagram of size $\kappa$ ($\kappa$ is in bijection with the disjoint union of its elements.) Thus as $\kappa$ is not $\kappa$-small, the category $\boundedSet \kappa$ is not $\kappa$-cocomplete. Hence $\cofinality{\kappa} \le \kappa$.
 \end{remark}
 
@@ -82,6 +82,7 @@
 	For any cardinal $\kappa$ the cofinality $\cofinality{\kappa}$ is a regular cardinal.
 \end{lemma}
 \begin{proof}
+	By remark \ref{remark: upper bound of cofinality} certainly $\cofinality{\cofinality{\kappa}}\le \cofinality{\kappa}$. Assume that $\cofinality{\cofinality{\kappa}} < \cofinality{\kappa}$.
 	\begin{todo}
 		% TODO:
 		Proof or reference, but keeping in mind that this definition of cofinality is a bit non-standard.
