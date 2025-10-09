@@ -1,4 +1,5 @@
 \section{Affine Duality}
+\label{section: affine duality}
 
 In this section we will show that in the case of affine schemes the desired functors $f_!$ and $f^!$ exist and that they satisfy some expected properties. 
 
@@ -68,22 +69,17 @@ There is a useful way to rewrite $A_\infty$.
 	$$0\to \series{R'}{U}[T]\xrightarrow{UT-1} \series{R'}{U}[T] \to \laurent{R'}{T^{-1}}\to 0$$
 	of $R'$-modules since $\laurent{R'}{T^{-1}} \cong \series{R'}{T^{-1}}[T]$. These induce an exact sequence
 	$$0\to\colimit_{R'\subseteq R} \series{R'}{U}[T] \xrightarrow{UT-1} \colimit_{R'\subseteq R} \series{R'}{U}[T] \to \underbrace{\colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}}_{=A_\infty}\to 0$$
-	of condensed abelian groups, since filtered colimits in $\condensedAb$ are exact. As each of these groups is a condensed $A$-module and as each of the given morphisms is $A$-linear this is even an exact sequence of condensed $A$-modules.
-	
-	Analogous to lemma \ref{lemma: alternative representation of Ainfty} we see that
+	of condensed abelian groups, since filtered colimits in $\condensedAb$ are exact. As each of these groups is a condensed $A$-module and as each of the given morphisms is $A$-linear this is even an exact sequence of condensed $A$-modules. Analogous to lemma \ref{lemma: alternative representation of Ainfty} we see that
 		$$\colimit_{R'\subseteq R} \series{R'}{U}[T] \cong \colimit_{R'\subseteq R} A\otimes_{R'[T]}\series{R'}{U}[T]\cong \colimit_{R'\subseteq R} A\otimes_{R'}\series{R'}{U}$$
-	as $A\otimes_{R'[T]} \series{R'}{U}[T]\cong A\otimes_{R'[T]} (R'[T]\otimes_{R'}\series{R'}{U}) \cong A\otimes_{R'}\series{R'}{U}$. It thus remains to show that the $A$-module $\colimit_{R'\subseteq R} A\otimes_{R'} \series{R'}{U}$ is a compact projective object of $\mod{(A, R)_\blacksquare}$. Then the claim follows at once.
+	as $A\otimes_{R'[T]} \series{R'}{U}[T]\cong A\otimes_{R'[T]} (R'[T]\otimes_{R'}\series{R'}{U}) \cong A\otimes_{R'}\series{R'}{U}$. But $\series{R'}{U} \cong \prod_\N R'$ and hence it follows by (the proof of) lemma \ref{lemma: more compact projectives} that
+		$$\colimit_{R'\subseteq R} \series{R'}{U}[T] \cong A\otimes_{R}\colimit_{R'\subseteq R} R\otimes_{R'} \prod_\N R'$$
+	is a compact projective object of $\mod{(A, R)_\blacksquare}$ (as the retraction is still valid after application of $A\otimes_{R} -$). Then the claim follows at once.
 	
-	\begin{todo}
-		% TODO: Wrong
-		$\hat \N$ is not extre ally disconnected so free module not compact projective.
-	\end{todo}
-	
-	Denote by $\hat \N$ the one-point-compactification of $\N$ and observe that the sequence of $R'$-modules
-	$$0\to \free{R'_\blacksquare}{\infty}\to\free{R'_\blacksquare}{\hat \N} \to \series{R'}{U} \to 0$$
-	where the first morphism is induced by the inclusion $\{\infty\}\to \hat\N$ and where the second morphism corresponds to the map $\hat \N\to\series{R'}{U}$ given by $n\mapsto U^n$ and $\infty\mapsto 0$, is exact. Denote the inclusion $\free{R'_\blacksquare}{\infty} \to \free{R'_\blacksquare}{\hat\N}$ by $s$ and denote by $r\colon \free{R'_\blacksquare}{\hat\N}\to \free{R'_\blacksquare}{\infty}$ the morphism induced by the projection $\hat\N\to\{\infty\}$. By functoriality of $\free{R'_\blacksquare}{-}$ we obtain that $r\circ s = \id$ as $\{\infty\}\to \hat\N\to\{\infty\}$ is the identity. In particular $r$ is a retraction for $s$ and the short exact sequence is split. As any additive functor preserves split exact sequences, the induced sequence
-	$$0\to \underbrace{\colimit_{R'\subseteq R} A\otimes_{R'} \free{R'_\blacksquare}{\infty}}_{\cong\free{(A, R)_\blacksquare}{\infty}}\to \underbrace{\colimit_{R'\subseteq R} A\otimes_{R'} \free{R'_\blacksquare}{\hat\N}}_{\cong\free{(A, R)_\blacksquare}{\hat\N}}\to \colimit_{R'\subseteq R} A\otimes_{R'} \series{R'}{U}\to 0$$
-	is split exact as well, implying that $\colimit_{R'\subseteq R} A\otimes_{R'}\series{R'}{U}$ is a retract of $\free{(A, R)_\blacksquare}{\hat\N}$. But the latter is compact projective in $\mod{(A, R)_\blacksquare}$ and so must be its retract. 
+%	Denote by $\hat \N$ the one-point-compactification of $\N$ and observe that the sequence of $R'$-modules
+%	$$0\to \free{R'_\blacksquare}{\infty}\to\free{R'_\blacksquare}{\hat \N} \to \series{R'}{U} \to 0$$
+%	where the first morphism is induced by the inclusion $\{\infty\}\to \hat\N$ and where the second morphism corresponds to the map $\hat \N\to\series{R'}{U}$ given by $n\mapsto U^n$ and $\infty\mapsto 0$, is exact. Denote the inclusion $\free{R'_\blacksquare}{\infty} \to \free{R'_\blacksquare}{\hat\N}$ by $s$ and denote by $r\colon \free{R'_\blacksquare}{\hat\N}\to \free{R'_\blacksquare}{\infty}$ the morphism induced by the projection $\hat\N\to\{\infty\}$. By functoriality of $\free{R'_\blacksquare}{-}$ we obtain that $r\circ s = \id$ as $\{\infty\}\to \hat\N\to\{\infty\}$ is the identity. In particular $r$ is a retraction for $s$ and the short exact sequence is split. As any additive functor preserves split exact sequences, the induced sequence
+%	$$0\to \underbrace{\colimit_{R'\subseteq R} A\otimes_{R'} \free{R'_\blacksquare}{\infty}}_{\cong\free{(A, R)_\blacksquare}{\infty}}\to \underbrace{\colimit_{R'\subseteq R} A\otimes_{R'} \free{R'_\blacksquare}{\hat\N}}_{\cong\free{(A, R)_\blacksquare}{\hat\N}}\to \colimit_{R'\subseteq R} A\otimes_{R'} \series{R'}{U}\to 0$$
+%	is split exact as well, implying that $\colimit_{R'\subseteq R} A\otimes_{R'}\series{R'}{U}$ is a retract of $\free{(A, R)_\blacksquare}{\hat\N}$. But the latter is compact projective in $\mod{(A, R)_\blacksquare}$ and so must be its retract. 
 	
 %	As for any complex $C^\bullet\in\derived{(A, R)_\blacksquare}$ the functor $\Hom(-, C^\bullet)\colon \derived{(A, R)_\blacksquare}\to \Ab$ is cohomological by \cite[\href{https://stacks.math.columbia.edu/tag/0149}{Tag 0149}]{stacks-project} and the first two terms of the short exact sequence are compact, an application of the $5$-lemma yields, that $\colimit_{R'\subseteq R} A\otimes_R\series{R}{U}$ is compact as well.
 %	
@@ -126,18 +122,20 @@ We again obtain by idempotentcy that $A_\infty$-modules are well-behaved.
 \begin{proof}
 	Recall that
 	$$A_\infty = \colimit_{R'\subseteq R} \laurent{R'}{T^{-1}}\cong \colimit_{R'\subseteq R} R[T] \otimes_{R'[T]} \laurent{R'}{T^{-1}} = \colimit_{R'\subseteq R} A \otimes_{R'[T]} \laurent{R'}{T^{-1}}.$$
+	As each $\laurent{R'}{T^{-1}}$ is $R'[T]$-flat by lemma \ref{lemma: Ainfty is A-flat, f.g. case} we find further that
+		$$A_\infty \cong \colimit_{R'\subseteq R} A\Dotimes_{R'[T]} \laurent{R'}{T^{-1}}.$$
 	Thus
-	\begin{todo}
-		% TODO: Error
-		These should be derived tensor products!
-	\end{todo}
 	\begin{align*}
 		&\, \eRHom_A(A_\infty, \free{A_\blacksquare}{S})\\
-		\cong &\, \eRHom_A(\colimit_{R'\subseteq R} A\otimes_{R'[T]} \laurent{R}{T^{-1}}, \free{A_\blacksquare}{S})\\
-		\cong &\, \homotopyLimit_{R'\subseteq R} \eRHom_A(A\otimes_{R'[T]} \laurent{R}{T^{-1}}, \free{A_\blacksquare}{S})\\
+		\cong &\, \eRHom_A(\colimit_{R'\subseteq R} A\Dotimes_{R'[T]} \laurent{R}{T^{-1}}, \free{A_\blacksquare}{S})\\
+		\cong &\, \homotopyLimit_{R'\subseteq R} \eRHom_A(A\Dotimes_{R'[T]} \laurent{R}{T^{-1}}, \free{A_\blacksquare}{S})\\
 		\cong &\, \homotopyLimit_{R'\subseteq R} \eRHom_{R'[T]}(\laurent{R}{T^{-1}}, \free{A_\blacksquare}{S})\\
 	\end{align*}
-	as $\eRHom_A$ preserves (homotopy) colimits by lemma \ref{lemma: right derived Hom maps colimits to limits} and as the adjunction of scalar extension and restriction along $R'[T]\to R[T]=A$ is derivable by lemma \ref{lemma: adjunctions are stable under derivation}. Fix some $R'\subseteq R$. Recall that $\free{A_\blacksquare}{S}$ is defined as a colimit over the poset of all finitely generated $\Z$-subalgebras of $A=R[T]$. Analogous to the argument in the proof of theorem \ref{theorem: analyticity of Ablack for non-finite Z-algebras A} we observe that the sub-poset given by rings $R''[T]$ with $R'\subseteq R''\subseteq R$ some intermediate ring. Then
+	\begin{todo}
+		% TODO
+		as $\eRHom_A$ preserves (homotopy) colimits by lemma \ref{lemma: right derived Hom maps colimits to limits}
+	\end{todo}
+	and as the adjunction of scalar extension and restriction along $R'[T]\to R[T]=A$ is derivable by lemma \ref{lemma: adjunctions are stable under derivation}. Fix some $R'\subseteq R$. Recall that $\free{A_\blacksquare}{S}$ is defined as a colimit over the poset of all finitely generated $\Z$-subalgebras of $A=R[T]$. Analogous to the argument in the proof of theorem \ref{theorem: analyticity of Ablack for non-finite Z-algebras A} we observe that the sub-poset given by rings $R''[T]$ with $R'\subseteq R''\subseteq R$ some intermediate ring is cofinal. Then
 	$$\free{A_\blacksquare}{S} \cong \colimit_{R'\subseteq R''\subseteq R} \free{(A, R''[T])_\blacksquare}{S}.$$
 	But since $R''[T]_\blacksquare$ is analytic we obtain by lemma \ref{lemma: relative completeness} that each $\free{(A, R''[T])_\blacksquare}{S}$ is $R''_\blacksquare$-complete and hence also $R'[T]_\blacksquare$-complete by restricting along the map of analytic rings $R'[T]\to R''[T]_\blacksquare$ given by the inclusion. Thus $\free{A_\blacksquare}{S}$ is a colimit of $R'[T]_\blacksquare$-complete modules and hence $R'[T]_\blacksquare$-complete itself. We thus obtain that for any $R'$ already
 	$$\eRHom_{R'[T]}(\laurent{R'}{T^{-1}}, \free{A_\blacksquare}{S}) \cong 0$$
@@ -145,39 +143,35 @@ We again obtain by idempotentcy that $A_\infty$-modules are well-behaved.
 	$$\eRHom_A(A_\infty, \free{A_\blacksquare}{S}) \cong 0$$
 	as well.
 	
-	\begin{todo}
-		% TODO: Finish proof
-		Does compactness imply commutation also for enrichments?
-		
-		Why does adjunction work? Its not $\Dotimes_A$
-		
-		Why does the adjunction even enrich?
-		
-		Need the $A_\infty$-module lemma for the general $R$ case
-	\end{todo}
-		
-	Now if $C^\bullet = C[0]$ is concentrated in degree $0$ where $C = \bigoplus_{i\in I} \free{A_\blacksquare}{S_i}$ is $A_\blacksquare$-free then
-		$$\eRHom_A(A_\infty, C^\bullet) \cong \bigoplus_{i\in I} \eRHom_A(A_\infty, \free{A_\blacksquare}{S_i})\cong 0$$
-	as $A_\infty$ is derived compact in $\derived{(A, R)_\blacksquare}$ and as all $A_\blacksquare$-complete modules are $(A, R)_\blacksquare$-complete. By induction it follows that any bounded complex $C^\bullet$ of $A_\blacksquare$-free modules also satisfies $\eRHom_A(A_\infty, C^\bullet) \cong 0$. Now if $C^\bullet\in\derived{A_\blacksquare}$ is bounded to the right then there is a left resolution $P^\bullet \to C^\bullet$ by $A_\blacksquare$-free modules which is also bound to the right. Writing $P^\bullet$ as a sequential colimit of its truncations $P_n^\bullet \ldef \sTruncation{\ge -n} P^\bullet$ we obtain that
-		$$\eRHom_A(A_\infty, C^\bullet) \cong \eRHom_A(A_\infty, P^\bullet) \cong \colimit_{n\in \N} \eRHom_A(A_\infty, P_n^\bullet) \cong 0$$
-	by lemma \ref{lemma: commutation with sequential colimits}. Finally if $C^\bullet \in \derived{A_\blacksquare}$ is general, we can write it as the limit $\colimit_{n\in \N} \sTruncation{\le n}C^\bullet$ of bound to the right complexes which implies
-		$$\eRHom_A(A_\infty, C^\bullet)\cong \colimit_{n\in \N} \eRHom_A(A_\infty, \sTruncation{\le n} C^\bullet) \cong 0$$
-	as $\eRHom_A(A_\infty, -)$ preserves (homotopy) colimits by lemma \ref{lemma: commutation with sequential colimits} as well.
+	The remaining proof now consists of extending the result to any $A_\infty$-module $M$ and any $A_\blacksquare$-complete $C^\bullet$. This is analogous to the corresponding part in the proof of the finitely generated case \ref{lemma: Ainfty-modules admit no extensions, f.g. case}.
 	
-	
-	\begin{todo}
-		% TODO:
-		The following argument doesnt work for as we are only enriched over $\Ab$.
-	\end{todo}
-	Now suppose that $M$ is an $A_\infty$-module. Then $M\cong M\Dotimes_{(A, R)_\blacksquare} A_\infty$ by lemma \ref{lemma: Ainfty-modules, f.g. case}. Thus for any $C^\bullet \in \derived{A_\blacksquare}$ we find that
-	\begin{align*}
-		&\,\eRHom_A(M, C^\bullet) \\ \cong&\, \eRHom_A(M\Dotimes_{(A, R)_\blacksquare} A_\infty, C^\bullet)\\
-		\cong &\,\eRHom_A(\derivedCompletion{M\Dotimes_A A_\infty}{(A, R)_\blacksquare}, C^\bullet)\\
-		\cong &\,\eRHom_A(M\Dotimes_A A_\infty, C^\bullet)\\
-		\cong &\,\eRHom_A(M, \intRHom_A(A_\infty, C^\bullet)).
-	\end{align*}
-	But as previously shown $\intRHom_A(A_\infty, C^\bullet) \cong 0$ as the underlying (complex of) condensed abelian group(s) of $\intRHom_A$ is $\eRHom_A$. Thus
-	$$\eRHom_A(M,C^\bullet) \cong \eRHom_A(M, 0) \cong 0.$$
+%	\begin{todo}
+%		Does compactness imply commutation also for enrichments?
+%	
+%		Need the $A_\infty$-module lemma for the general $R$ case
+%	\end{todo}
+%		
+%	Now if $C^\bullet = C[0]$ is concentrated in degree $0$ where $C = \bigoplus_{i\in I} \free{A_\blacksquare}{S_i}$ is $A_\blacksquare$-free then
+%		$$\eRHom_A(A_\infty, C^\bullet) \cong \bigoplus_{i\in I} \eRHom_A(A_\infty, \free{A_\blacksquare}{S_i})\cong 0$$
+%	as $A_\infty$ is derived compact in $\derived{(A, R)_\blacksquare}$ and as all $A_\blacksquare$-complete modules are $(A, R)_\blacksquare$-complete. By induction it follows that any bounded complex $C^\bullet$ of $A_\blacksquare$-free modules also satisfies $\eRHom_A(A_\infty, C^\bullet) \cong 0$. Now if $C^\bullet\in\derived{A_\blacksquare}$ is bounded to the right then there is a left resolution $P^\bullet \to C^\bullet$ by $A_\blacksquare$-free modules which is also bound to the right. Writing $P^\bullet$ as a sequential colimit of its truncations $P_n^\bullet \ldef \sTruncation{\ge -n} P^\bullet$ we obtain that
+%		$$\eRHom_A(A_\infty, C^\bullet) \cong \eRHom_A(A_\infty, P^\bullet) \cong \colimit_{n\in \N} \eRHom_A(A_\infty, P_n^\bullet) \cong 0$$
+%	by lemma \ref{lemma: commutation with sequential colimits}. Finally if $C^\bullet \in \derived{A_\blacksquare}$ is general, we can write it as the limit $\colimit_{n\in \N} \sTruncation{\le n}C^\bullet$ of bound to the right complexes which implies
+%		$$\eRHom_A(A_\infty, C^\bullet)\cong \colimit_{n\in \N} \eRHom_A(A_\infty, \sTruncation{\le n} C^\bullet) \cong 0$$
+%	as $\eRHom_A(A_\infty, -)$ preserves (homotopy) colimits by lemma \ref{lemma: commutation with sequential colimits} as well.
+%	
+%	
+%	\begin{todo}
+%		The following argument doesnt work for as we are only enriched over $\Ab$.
+%	\end{todo}
+%	Now suppose that $M$ is an $A_\infty$-module. Then $M\cong M\Dotimes_{(A, R)_\blacksquare} A_\infty$ by lemma \ref{lemma: Ainfty-modules, f.g. case}. Thus for any $C^\bullet \in \derived{A_\blacksquare}$ we find that
+%	\begin{align*}
+%		&\,\eRHom_A(M, C^\bullet) \\ \cong&\, \eRHom_A(M\Dotimes_{(A, R)_\blacksquare} A_\infty, C^\bullet)\\
+%		\cong &\,\eRHom_A(\derivedCompletion{M\Dotimes_A A_\infty}{(A, R)_\blacksquare}, C^\bullet)\\
+%		\cong &\,\eRHom_A(M\Dotimes_A A_\infty, C^\bullet)\\
+%		\cong &\,\eRHom_A(M, \intRHom_A(A_\infty, C^\bullet)).
+%	\end{align*}
+%	But as previously shown $\intRHom_A(A_\infty, C^\bullet) \cong 0$ as the underlying (complex of) condensed abelian group(s) of $\intRHom_A$ is $\eRHom_A$. Thus
+%	$$\eRHom_A(M,C^\bullet) \cong \eRHom_A(M, 0) \cong 0.$$
 	
 \end{proof}
 
@@ -207,7 +201,7 @@ We again obtain by idempotentcy that $A_\infty$-modules are well-behaved.
 
 \newpage
 
-\subsection{The }
+\subsection{The virtual case of $\id\colon (A, R)_\blacksquare \to A_\blacksquare$}
 
 \begin{convention}
 	Denote by $j_\ast\colon \derived{A_\blacksquare} \to \derived{(A, R)_\blacksquare}$ scalar restriction of the map of analytic rings $\id_A\colon (A, R)_\blacksquare \to A_\blacksquare$ and by $j^\ast = A_\blacksquare\Dotimes_{(A, R)_\blacksquare} -$ its left adjoint, the completed scalar extension.
@@ -284,24 +278,24 @@ For convenience we will introduce the following language. Note that this is not 
 	Application of $A_\blacksquare\Dotimes_{(A, R)_\blacksquare} -$ then yields another distinguished triangle
 	$$A_\blacksquare \Dotimes_{(A, R)_\blacksquare} N^\bullet\to A_\blacksquare \Dotimes_{(A, R)_\blacksquare} N^\bullet \to A_\blacksquare \Dotimes_{(A, R)_\blacksquare} C^\bullet \to A_\blacksquare \Dotimes_{(A, R)_\blacksquare} N^\bullet[1]$$
 	by idempotentcy of completion. By \cite[\href{https://stacks.math.columbia.edu/tag/014A}{Tag 014A}]{stacks-project} we obtain that $A_\blacksquare\Dotimes_{(A, R)_\blacksquare} C^\bullet \cong 0$, implying by lemma \ref{lemma: Ainfty-modules are reflective} that $C^\bullet$ is an $A_\infty$-module. By the same lemma the inclusion of $A_\infty$-modules is fully faithful (hence $\eHom$s of the categories agree and similarly $\eRHom$s) and has a left adjoint $A_\infty\Dotimes_{(A, R)_\blacksquare} -$, so we obtain that
-		$$\eRHom_A(j_!M^\bullet, C^\bullet) \cong \eRHom_A(A_\infty\Dotimes_{(A, R)_\blacksquare} j_! M^\bullet, C^\bullet).$$
-	Consider the short exact sequence $0\to A\to A_\infty\to A_\infty/A \to 0$ and apply $A_\infty\Dotimes_{(A, R)_\blacksquare} -$ to obtain the distinguished triangle
-	$$A_\infty\Dotimes_{(A, R)_\blacksquare} A \to A_\infty\Dotimes_{(A, R)_\blacksquare}A_\infty \to A_\infty\Dotimes_{(A, R)_\blacksquare} (A_\infty/A) \to A_\infty\Dotimes_{(A, R)_\blacksquare} A[1].$$
+		$$\eRHom_A(j_!M^\bullet, C^\bullet) \cong \eRHom_A(A_\infty\Dotimes_{(A, R)_\blacksquare} j_! M^\bullet, C^\bullet)$$
+	(since the adjunction enriches by lemma \ref{lemma: enriched adjunctions are stable under derivation} as we are essentially talking about (derived) scalar extension and restriction between $(A_\infty, R)_\blacksquare$-modules and $(A, R)_\blacksquare$-modules). Consider the short exact sequence $0\to A\to A_\infty\to A_\infty/A \to 0$ and apply $A_\infty\Dotimes_{(A, R)_\blacksquare} -$ to obtain the distinguished triangle
+		$$A_\infty\Dotimes_{(A, R)_\blacksquare} A \to A_\infty\Dotimes_{(A, R)_\blacksquare}A_\infty \to A_\infty\Dotimes_{(A, R)_\blacksquare} (A_\infty/A) \to (\cdots)[1].$$
 	But $A$ is the unit of $\Dotimes_{(A, R)_\blacksquare}$ and $A_\infty$ is idempotent, implying that also
-	$$A_\infty\to A_\infty \to A_\infty\Dotimes_{(A, R)_\blacksquare} (A_\infty/A) \to A_\infty[1]$$
+	$$A_\infty\to A_\infty \to A_\infty\Dotimes_{(A, R)_\blacksquare} (A_\infty/A) \to (\cdots)[1]$$
 	is distinguished. By \cite[\href{https://stacks.math.columbia.edu/tag/014A}{Tag 014A}]{stacks-project} we thus have $A_\infty\Dotimes_{(A, R)_\blacksquare} (A_\infty/A)\cong 0$ giving further that $A_\infty\Dotimes_{(A, R)_\blacksquare} j_! M^\bullet = A_\infty\Dotimes_{(A, R)_\blacksquare} (A_\infty/A) \Dotimes_{(A, R)_\blacksquare} M^\bullet[-1] \cong 0$ and hence also
 	$$\eRHom_A(A_\infty\Dotimes_{(A, R)_\blacksquare} j_! M^\bullet, C^\bullet) \cong 0.$$
 	Now application of $\eRHom_A(j_!M^\bullet, -)$ to the initial triangle then yields that also
-	$$\eRHom_A(j_!M^\bullet, N^\bullet)\to\eRHom_A(j_!M^\bullet, A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet) \to 0 \to \eRHom_A(j_!M^\bullet, N^\bullet)[1]$$
+	$$\eRHom_A(j_!M^\bullet, N^\bullet)\to\eRHom_A(j_!M^\bullet, A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet) \to 0 \to (\cdots)[1]$$
 	is distinguished. Now by \cite[\href{https://stacks.math.columbia.edu/tag/05QR}{Tag 05QR}]{stacks-project} the remaining non-trivial morphism
 	$$\eRHom_A(j_!M^\bullet, N^\bullet)\to\eRHom_A(j_!M^\bullet, A_\blacksquare\Dotimes_{(A, R)_\blacksquare} N^\bullet)$$
 	is an isomorphism, as claimed.
 	
 	
 	For the second isomorphism consider again $0\to A\to A_\infty\to A_\infty/A \to 0$ which induces a distinguished triangle
-	$$A\Dotimes_{(A, R)_\blacksquare} M^\bullet\to A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet \to (A_\infty/A) \Dotimes_{(A, R)_\blacksquare} M^\bullet \to A\Dotimes_{(A, R)_\blacksquare} M^\bullet[1].$$
+	$$A\Dotimes_{(A, R)_\blacksquare} M^\bullet\to A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet \to (A_\infty/A) \Dotimes_{(A, R)_\blacksquare} M^\bullet \to (\cdots)[1].$$
 	By observing that $A$ is the unit for $\Dotimes_{(A, R)_\blacksquare}$ and by rotating the triangle we obtain that
-	$$(A_\infty/A) \Dotimes_{(A, R)_\blacksquare} M^\bullet[-1] \to M^\bullet \to A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet \to (A_\infty/A)\Dotimes_{(A, R)_\blacksquare} M^\bullet$$
+	$$(A_\infty/A) \Dotimes_{(A, R)_\blacksquare} M^\bullet[-1] \to M^\bullet \to A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet \to (A_\infty/A) \Dotimes_{(A, R)_\blacksquare} M^\bullet$$
 	is distinguished as well. This is precisely
 	\begin{equation}
 		\label{equation: distinguished triangle for j_! M}
@@ -360,19 +354,19 @@ For convenience we will introduce the following language. Note that this is not 
 \end{proof}
 
 
-\begin{lemma}
-	\begin{todo}
-		% TODO: Generalization
-	\end{todo}
-	Suppose that the $\Z$-algebra $A$ is finitely generated. For any set $I$ the natural map
-	$$j_! \prod_I A \to \prod_I (A_\infty/A)[-1]$$
-	is an isomorphism of $A$-modules and the right-hand side is a compact object of $\derived{R_\blacksquare}$.
-\end{lemma}
-\begin{proof}
-	\begin{todo}
-		% TODO: proof
-	\end{todo}
-\end{proof}
+%\begin{lemma}
+%	\begin{todo}
+%		 Generalization
+%	\end{todo}
+%	Suppose that the $\Z$-algebra $A$ is finitely generated. For any set $I$ the natural map
+%	$$j_! \prod_I A \to \prod_I (A_\infty/A)[-1]$$
+%	is an isomorphism of $A$-modules and the right-hand side is a compact object of $\derived{R_\blacksquare}$.
+%\end{lemma}
+%\begin{proof}
+%	\begin{todo}
+%		proof
+%	\end{todo}
+%\end{proof}
 
 
 \begin{lemma}[$j_!$ preserves derived compactness]
@@ -385,22 +379,30 @@ For convenience we will introduce the following language. Note that this is not 
 \begin{proof}
 	Since $\derived{A_\blacksquare}$ is generated by the derived compact objects $\free{A_\blacksquare}{S}$ for $S$ extremally disconnected and since $j_!$ commutes with direct sums it is enough to prove the claim on these generators. Thus let $S$ be extremally disconnected and observe that
 		$$j_!\free{A_\blacksquare}{S}\cong j_!j^\ast\free{(A, R)_\blacksquare}{S}\cong j_!A\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$$
-	where the last isomorphism follows from lemma \ref{lemma: the left adjoint of completed scalar extension}. Now $j_! A \cong A_\infty/A[-1]$ and $A[-1] \to A_\infty[-1]\to A_\infty/A[-1] \to A$ being distinguished imply that $j_!\free{A_\blacksquare}{S} \cong j_!A\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$ is derived compact if both $A[-1]\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$ and $A_\infty[-1]\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$ are derived compact (it is straightforward to see that if $2$ out of $3$ legs of a distinguished triangle are derived compact then so is the third). As $A$ is the unit object of $\Dotimes_{(A, R)_\blacksquare}$ it follows that the first tensor product is simply $\free{(A, R)_\blacksquare}{S}$ which certainly is derived compact. It remains to see that (the shift of) the second tensor product $A_\infty\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$ is derived compact. By lemma \ref{lemma: presentation for Afinty, general case} there is a short exact sequence
-		$$0\to\colimit_{R'\subseteq R} \series{R'}{U}[T] \to \colimit_{R'\subseteq R} \series{R'}{U}[T] \to A_\infty \to 0$$
-	with the first two terms compact projective. Writing
-		$$\colimit_{R'\subseteq R} \series{R'}{U}[T] \cong \colimit_{R'\subseteq R} A\otimes_R R\otimes_{R'}\series{R'}{U}\cong  A\otimes_R \mleft(\colimit_{R'\subseteq R} R\otimes_{R'}\series{R'}{U}[T]\mright)\rdef A\otimes_R Z$$
-	we thus find that $A_\infty$ admits the projective left resolution $0\to A\otimes_R Z\to A \otimes_R Z\to 0$ which is the derived completed scalar extension $\LeftD\completedScalarExtension{\phi}{(A, R)_\blacksquare}(0\to Z\to \Z \to 0)$.
-	Since derived completed scalar extension $\completedScalarExtension{\phi}{(A, R)_\blacksquare}$ is strong symmetric monoidal by lemma \ref{lemma: completed scalar extension is monoidal} and preserves derived compactness we thus might as well prove that
-		$$(0\to Z\to Z\to 0)\Dotimes_{R_\blacksquare} \free{R_\blacksquare}{S}$$
-	is derived compact. As
-		$$(0\to Z\to Z\to 0)\Dotimes_{R_\blacksquare} \free{R_\blacksquare}{S} \cong (0\to Z\otimes_{R_\blacksquare} \free{R_\blacksquare}{S} \to Z\otimes_{R_\blacksquare} \free{R_\blacksquare}{S} \to 0)$$
-	this further reduces to the claim that $Z\otimes_{R_\blacksquare} \free{R_\blacksquare}{S}$ is a compact projective object of $\mod{R_\blacksquare}$. Using a cofinality argument (to simplify the two colimits appearing in the definition of $Z$ and $\free{R_\blacksquare}{S}$ to a single colimit), that $\completion{-}{R_\blacksquare}$ is strong monoidal and that tensor products commute with arbitrary colimits, a long but straightforward calculation shows that
-		$$Z\otimes_{R_\blacksquare}\free{R_\blacksquare}{S}\cong \colimit_{R'\subseteq R} R\otimes_{R'} (\series{R'}{U}\otimes_{R'_\blacksquare} \free{R'_\blacksquare}{S}).$$
-	By Specker's theorem \ref{theorem: specker's theorem} there is a set $I$ such that for each such $R'$ we have $\free{R'_\blacksquare}{S}\cong \prod_I R'$. Similarly we find that $\series{R'}{U}\cong \prod_\N R'$.  Akin to proposition \ref{proposition: tensor products of compacts} we thus find that $\series{R'}{U}\otimes_{R'_\blacksquare} \free{R'_\blacksquare}{S} \cong \prod_{\N\times I} R'$. Choosing $S'$ extremally disconnected large enough such that the $I'$ associated to $S'$ by Specker satisfies $\vert I'\vert \ge \vert I\times \N\vert$ we find that $\series{R'}{U}\otimes_{R'_\blacksquare}\free{R'_\blacksquare}{S}\cong \prod_{I\times \N} R'$ is a retract of $\free{R'_\blacksquare}{S'}\cong\prod_{I'} R'$. We obtain that
-		$$Z\otimes_{R_\blacksquare} \free{R_\blacksquare}{S} \cong \colimit_{R'\subseteq R} R\otimes_{R'}\series{R'}{U}\otimes_{R'_\blacksquare}\free{R'_\blacksquare}{S}$$
-	is a retract of
-		$$\colimit_{R'\subseteq R} R\otimes_{R'}\free{R'_\blacksquare}{S'}\rdef \free{R_\blacksquare}{S'}$$
-	which is a compact projective! As the retract of any compact projective is compact projective again we obtain the claim.
+	where the last isomorphism follows from lemma \ref{lemma: the left adjoint of completed scalar extension}. Now $j_! A \cong A_\infty/A[-1]$ and $A[-1] \to A_\infty[-1]\to A_\infty/A[-1] \to A$ being distinguished imply that $j_!\free{A_\blacksquare}{S} \cong j_!A\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$ is derived compact if both $A[-1]\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$ and $A_\infty[-1]\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$ are derived compact (it is straightforward to see that if $2$ out of $3$ legs of a distinguished triangle are derived compact then so is the third). As $A$ is the unit object of $\Dotimes_{(A, R)_\blacksquare}$ it follows that the first tensor product is simply $\free{(A, R)_\blacksquare}{S}$ which certainly is derived compact. It remains to see that (the shift of) the second tensor product $A_\infty\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S}$ is derived compact. But
+		$$A_\infty \cong \colimit_{R'\subseteq R} A\otimes_{R'}\laurent{R'}{U} \cong A\otimes_R \colimit_{R'\subseteq R} R\otimes_{R'} \prod_\N R'$$
+	and similarly
+		$$\free{(A, R)_\blacksquare}{S} \cong A\otimes_R \colimit_{R'\subseteq R} R\otimes_{R'} \prod_I R'$$
+	where $I$ is determined by Specker's theorem \ref{theorem: specker's theorem} yielding that 
+		$$A_\infty\Dotimes_{(A, R)_\blacksquare} \free{(A, R)_\blacksquare}{S} \cong A\otimes_R \colimit_{R'\subseteq R} R\otimes_{R'} \prod_{\N\times I} R'$$
+	analogous to the proof of corollary \ref{corollary: tensor products of compacts, general case} and the further that this $A$-module is derived compact by (the proof of) lemma \ref{lemma: more compact projectives} (as the retraction is preserved by the extension $A\otimes_{R} -$).
+	
+%	 By lemma \ref{lemma: presentation for Afinty, general case} there is a short exact sequence
+%		$$0\to\colimit_{R'\subseteq R} \series{R'}{U}[T] \to \colimit_{R'\subseteq R} \series{R'}{U}[T] \to A_\infty \to 0$$
+%	with the first two terms compact projective. Writing
+%		$$\colimit_{R'\subseteq R} \series{R'}{U}[T] \cong \colimit_{R'\subseteq R} A\otimes_R R\otimes_{R'}\series{R'}{U}\cong  A\otimes_R \mleft(\colimit_{R'\subseteq R} R\otimes_{R'}\series{R'}{U}[T]\mright)\rdef A\otimes_R Z$$
+%	we thus find that $A_\infty$ admits the projective left resolution $0\to A\otimes_R Z\to A \otimes_R Z\to 0$ which is the derived completed scalar extension $\LeftD\completedScalarExtension{\phi}{(A, R)_\blacksquare}(0\to Z\to \Z \to 0)$.
+%	Since derived completed scalar extension $\completedScalarExtension{\phi}{(A, R)_\blacksquare}$ is strong symmetric monoidal by lemma \ref{lemma: completed scalar extension is monoidal} and preserves derived compactness we thus might as well prove that
+%		$$(0\to Z\to Z\to 0)\Dotimes_{R_\blacksquare} \free{R_\blacksquare}{S}$$
+%	is derived compact. As
+%		$$(0\to Z\to Z\to 0)\Dotimes_{R_\blacksquare} \free{R_\blacksquare}{S} \cong (0\to Z\otimes_{R_\blacksquare} \free{R_\blacksquare}{S} \to Z\otimes_{R_\blacksquare} \free{R_\blacksquare}{S} \to 0)$$
+%	this further reduces to the claim that $Z\otimes_{R_\blacksquare} \free{R_\blacksquare}{S}$ is a compact projective object of $\mod{R_\blacksquare}$. Using a cofinality argument (to simplify the two colimits appearing in the definition of $Z$ and $\free{R_\blacksquare}{S}$ to a single colimit), that $\completion{-}{R_\blacksquare}$ is strong monoidal and that tensor products commute with arbitrary colimits, a long but straightforward calculation shows that
+%		$$Z\otimes_{R_\blacksquare}\free{R_\blacksquare}{S}\cong \colimit_{R'\subseteq R} R\otimes_{R'} (\series{R'}{U}\otimes_{R'_\blacksquare} \free{R'_\blacksquare}{S}).$$
+%	By Specker's theorem \ref{theorem: specker's theorem} there is a set $I$ such that for each such $R'$ we have $\free{R'_\blacksquare}{S}\cong \prod_I R'$. Similarly we find that $\series{R'}{U}\cong \prod_\N R'$.  Akin to proposition \ref{proposition: tensor products of compacts} we thus find that $\series{R'}{U}\otimes_{R'_\blacksquare} \free{R'_\blacksquare}{S} \cong \prod_{\N\times I} R'$. Choosing $S'$ extremally disconnected large enough such that the $I'$ associated to $S'$ by Specker satisfies $\vert I'\vert \ge \vert I\times \N\vert$ we find that $\series{R'}{U}\otimes_{R'_\blacksquare}\free{R'_\blacksquare}{S}\cong \prod_{I\times \N} R'$ is a retract of $\free{R'_\blacksquare}{S'}\cong\prod_{I'} R'$. We obtain that
+%		$$Z\otimes_{R_\blacksquare} \free{R_\blacksquare}{S} \cong \colimit_{R'\subseteq R} R\otimes_{R'}\series{R'}{U}\otimes_{R'_\blacksquare}\free{R'_\blacksquare}{S}$$
+%	is a retract of
+%		$$\colimit_{R'\subseteq R} R\otimes_{R'}\free{R'_\blacksquare}{S'}\rdef \free{R_\blacksquare}{S'}$$
+%	which is a compact projective! As the retract of any compact projective is compact projective again we obtain the claim.
 \end{proof}
 
 
@@ -532,6 +534,15 @@ For convenience we will introduce the following language. Note that this is not 
 \end{lemma}
 \begin{proof}
 	Choose a presentation $A^J\to A^I\to M\to 0$ of $M$. Then $\associated A^J\to\associated A^I \to \associated M \to 0$ is a presentation of $\associated M$. Now $\associated A\cong A_\blacksquare[\ast]$ is $A_\blacksquare$-free, so $A_\blacksquare$-complete. Thus both $\associated A^J$ and $\associated A^I$ are $A_\blacksquare$-complete and so is $M$ as a cokernel between $A_\blacksquare$-completes.
+\end{proof}
+
+
+In the affine case \emph{being proper} is a very strong condition. Any fiber of an affine morphism is again affine -- but fibers of a proper morphism should be \quote{complete}. Since an affine scheme is only complete if its a union of points, one imagines that the proper morphism must already be finite.
+\begin{lemma}
+	If a morphism of affine, locally Noetherian schemes $\Spec A\to \Spec R$ is proper then it is finite, that is the $R$-module $A$ is finitely generated.
+\end{lemma}
+\begin{proof}
+	The morphism $R\to A$ is finite if and only if it is integral and of finite type. By definition, $\Spec A\to \Spec R$ is proper it is also of finite type. It remains to show that $R\to A$ is integral. By \cite[\href{https://mathoverflow.net/a/125793/546808}{this MathOverflow answer}]{proper-affine-integral} this follows as well.
 \end{proof}
 
 

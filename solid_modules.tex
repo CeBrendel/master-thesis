@@ -5,9 +5,6 @@
 
 \begin{todo}
 	what is the topology on $\measures{S}{M}$? Do we even care? Maybe for the interpretation as integrals and what not.
-	
-	If $A$ is a ring we will write $(-)^\blacksquare$ for $A_\blacksquare
-	\otimes_A -$ and $(-)^{\LeftD\blacksquare}$ for $A_\blacksquare\Dotimes_A -$
 \end{todo}
 
 In this subsection we will introduce the pre-analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$ and work towards proving their analyticity. On the way we will try to develop an intuition for $\Z_\blacksquare$-completeness. Before defining these pre-analytic rings we however need to make a technical remark that Clausen and Scholze do not address in \cite{condenseddotpdf}.
@@ -52,28 +49,15 @@ We can now reintroduce the relative ring $(A, R)_\blacksquare$ for a general bas
 \end{definition}
 
 \begin{remark}[Free completions for profinite sets]
-	Observe that all of these free completions can readily we generalized to an arbitrary profinite set $S$. Furthermore
-	by \cite[Prop. 5.6]{condenseddotpdf} we observe that for any of the above pre-analytic rings $\preAnaRing{A}$ this definition agrees with the following construction: Any profinite set $S$ admits a simplicial hypercover $S_\bullet$ by extremally disconnected $S_n$ to which we can associated by the Dold -- Kan correspondence a connective chain complex $\pfree{A}{S}\ldef \nerve{\pfree{A}{S_\bullet}} \in \derived{\underlying{A}}$.
+	\label{remark: free completions for profinite sets}
 	
-	Thus the resulting complex is concentrated in degree $0$ and by \ref{remark: when is the tensor product the derived tensor product?} indeed the symmetric monoidal tensor product $\Dotimes_\preAnaRing{A}$ on $\derived{\preAnaRing{A}}$ is really the left derived functor of $\otimes_\preAnaRing{A}$ on $\mod{\preAnaRing{A}}$ -- once we know that $\preAnaRing{A}$ is analytic.
-	
-	\begin{todo}
-		% TODO
-		Maybe we should wait with this remark until later (or at least for the second part).
-		
-		Is this second part even correct for rings other than $\Z$?
-	\end{todo}
+	Observe that for all of the pre-analytic rings introduced in this subsection the free completions can readily we generalized to an arbitrary profinite set $S$. Furthermore, as a consequence of
+	by \cite[Prop. 5.6]{condenseddotpdf} we observe that this generalized definition agrees with the construction mentioned in remark \ref{remark: when is the tensor product the derived tensor product?}. In particular, the complex constructed there is always concentrated in degree $0$ and hence $\Dotimes_\preAnaRing{A}$ really is the left derived functor of $\otimes_\preAnaRing{A}$ for call cases of $\preAnaRing{A}$ relevant to us -- of course only once we know the rings $A_\blacksquare$ and $(A, R)_\blacksquare$ to be analytic.
 \end{remark}
 
-These (pre-)analytic rings $A_\blacksquare$ play an essential role in much of the algebraic theory of condensed mathematics, so much so, that $A_\blacksquare$-complete modules deserve a special name. To this end, make the following
-\begin{definition}[Solidness]
-	Let $A$ be a discrete ring. A condensed $A$-module is called \emph{$A$-solid} if it is $A_\blacksquare$-complete. A $\Z$-solid condensed abelian group is simply called \emph{solid}.
-	
-	\begin{todo}
-		% TODO
-		Either use $A$-solid everywhere or simply don't define it. Atm I never use $A$-solid.
-	\end{todo}
-\end{definition}
+\begin{remark}[Solidness]
+	These (pre-)analytic rings $A_\blacksquare$ play an essential role in much of the algebraic theory of condensed mathematics, so much so, that $A_\blacksquare$-complete modules deserve a special name. A condensed $A$-module is called \emph{$A$-solid} if it is $A_\blacksquare$-complete. A $\Z$-solid condensed abelian group is simply called \emph{solid}. We will use this terminology occasionally as well.
+\end{remark}
 
 Let us now try to work towards an understanding of what \emph{being solid} means for a module. Recall that \emph{solidness} is characterized by existence of certain linear maps from the condensed modules $\free{A_\blacksquare}{S}$ with $S$ extremally disconnected. It is thus a good idea to develop an understanding of these $A_\blacksquare$-free modules themselves. We will try to do so for even for a general profinite set $S$. For this we will need the following
 \begin{definition}[The abelian group of continuous maps]
@@ -96,16 +80,39 @@ We can now prove a first result regarding the structure of $A_\blacksquare$-free
 	This shows the first isomorphism. As both $\continuous S \Z$ and $A$ are discrete, additive maps $\continuous S \Z\to A$ as abelian groups and as topological abelian groups agree, so the second isomorphism follows as well.
 \end{proof}
 
-Thus these $A_\blacksquare$-free modules are $A$-duals of abelian groups of continuous maps, at least for finitely generated $A$. Identifying Borel-subsets $U$ of a profinite set $S$ with their indicator functions $1_U\colon S\to \Z$ we observe the following
+Thus these $A_\blacksquare$-free modules are $A$-duals of abelian groups of continuous maps, at least for finitely generated $A$. One can interpret elements of this dual space as a kind of measure.
+\begin{definition}[Pseudo-measures]
+	Let $S$ be a set and $\mathcal{A}$ be a $\cup$-stable, $\cap$-stable and complement-stable system of subsets of $S$ such that $\emptyset\in \mathcal{A}$. Let $M$ be a discrete abelian group. An \emph{$M$-valued pseudo-measure} on $S$ is a function
+		$$\mu\colon \mathcal{A} \to M$$
+	such that $\mu(\emptyset)=0$ and $\mu(A\cup B) = \mu(A) + \mu(B)$ for any two disjoint $A, B\in\mathcal{A}$. Tacitly assuming the system of sets to be fixed we denote by $\measures{S}{M}$ the set of pseudo-measures on $S$.
+\end{definition}
+
+If $S$ is profinite one such system of subsets is given by the clopen subsets of $S$. Indeed, $\emptyset$ is clopen, the union and intersection of clopen subsets is clopen and certainly the complement of a clopen set is clopen as well. Furthermore, by identifying a clopen subset with its indicator function we obtain the following characterization.
+\begin{lemma}
+	\label{lemma: indicator functions generate}
+	
+	Let $S$ be a profinite set. Then
+		$$\continuous{S}{\Z} = \langle 1_U\colon S\to \Z\setseparator U\subseteq S\text{ clopen}\rangle_\Z$$
+	that is any continuous function $S\to \Z$ is a finite $\Z$-linear combination of indicator functions of clopen subsets of $S$.
+\end{lemma}
+\begin{proof}
+	If $U\subseteq S$ is clopen then $1_U\colon S\to \Z$ is continuous. Indeed, if $V$ is an (open) subset of $\Z$ then its preimage is either $\emptyset$, the clopen $U$, its complement $S\setminus U$ or the whole space $S$ -- all of which are open in $S$. Certainly also any finite $\Z$-linear combination of such indicator functions is continuous as well.
+	
+	For the converse assume that $f\colon S\to \Z$ is continuous. As $S$ is compact so is its image $f(S)$ and since $\Z$ is discrete so is its subspace $f(S)$. But a discrete space is compact if and only if it is finite hence $f$ takes only finitely many values. Let $n\in f(S)$. Then $\{n\}$ is clopen in $\Z$ (by discreteness of $\Z$) and hence so is the fiber $f^{-1}(\{n\})$. Hence
+		$$f = \sum_{n\in f(S)} n \cdot 1_{f^{-1}(\{n\})}$$
+	as claimed.
+\end{proof}
+
+We can thus characterize duals of such groups $\continuous{S}{\Z}$.
 \begin{lemma}[Finitely-free $A_\blacksquare$-modules as spaces of measures]
 	Let $A$ be a finitely generated discrete $\Z$-algebra. For any profinite set $S$ there is a natural isomorphism of $A$-modules
 		$$\intHom_\Ab(\continuous S \Z, A) \cong \measures S A$$
-	between the $A$-dual of $\continuous S \Z$ and the $A$-valued measures on $S$. In particular
+	between the $A$-dual of $\continuous S \Z$ and the $A$-valued pseudo-measures on the system of clopen subsets of $S$. In particular, lemma \ref{lemma: finitely-free A-solid modules as A-duals} yields that
 		$$\free{A_\blacksquare}{S} \cong \associated{\measures S A}$$
-	is the condensed set associated to the space of $A$-valued measures on $S$ by lemma \ref{lemma: finitely-free A-solid modules as A-duals}.
+	is the condensed set associated to the space of $A$-valued pseudo-measures on $S$ by.
 \end{lemma}
 \begin{proof}
-	As stated above, this follows from identifying Borel-subsets $U$ of $S$ with their indicator functions $1_U$. More precisely map an $f\colon \continuous S \Z \to A$ to the measure $\mu_f\colon U\mapsto f(1_U)$ and map every measure $\mu$ to the additive function $f_\mu$ such that $1_U\mapsto \mu(U)$ for every Borel-subset $U$ of $S$. Clearly $\mu_{-}$ and $f_{-}$ are additive. Furthermore they satisfy
+	Recall that by the previous lemma \ref{lemma: indicator functions generate} the abelian group $\continuous{S}{\Z}$ is generated by indicator functions $1_U$ of clopen subsets $U$ of $S$. As stated above, the result then follows from identifying these clopen subsets $U$ of $S$ with their indicator functions $1_U$. More precisely, map an $f\colon \continuous S \Z \to A$ to the pseudo-measure $\mu_f\colon U\mapsto f(1_U)$ and map every pseudo-measure $\mu$ to the additive function $f_\mu$ such that $1_U\mapsto \mu(U)$ for every clopen subset $U$ of $S$. Clearly $\mu_{-}$ and $f_{-}$ are additive. Furthermore they satisfy
 		$$\mu_{f_\mu} = \mu\text{ and }f_{\mu_f}=f$$
 	so are inverse of each other.
 \end{proof}
@@ -118,6 +125,8 @@ With this interpretation of $\Z_\blacksquare$-free abelian groups at hand, we ca
 		% TODO: Check
 		This needs some thorough check
 		
+		measure decomposition wrong!
+		
 		Dense is true but meh. Every such measure is already a linear combination?
 	\end{todo}
 	
@@ -126,25 +135,20 @@ With this interpretation of $\Z_\blacksquare$-free abelian groups at hand, we ca
 		S\ar[rr, "f"]\ar[dr] &&M\\
 		&\measures{S}{\Z}\ar[ur, "\hat f", dotted, swap]
 	\end{tikzcd}$$
-	Now if $\mu\in \measures S \Z$ is any measure, then we can define $\int f\d \mu\ldef \hat f(\mu)$. Since the map $S\to\measures{S}{\Z}$ corresponds to mapping any $s \in S$ to its corresponding Dirac-measure $\delta_s \in \measures{S}{\Z}$ this gives the familiar identity $\int f \d\delta_s = \hat f(\delta_s) = f(s)$. Furthermore since $f\mapsto \hat f$ is $\Z$ linear we obtain further that $\int \alpha \cdot f + \beta \cdot g \d\mu = \alpha \int f\d\mu + \beta \int g\d\mu$ for all $f, g\colon S\to M$ and integers $\alpha, \beta$. In fact, since the $\Z$-submodule of $\measures{S}{\Z}$ generated by all Dirac-measures is dense in $\measures{S}{\Z}$ (with the weak-$\ast$-topology), it necessarily follows that for any $f\colon S\to M$ and any $\mu\in\measures{S}{\mu}$ the integral $\int f\d\mu$ is in fact the Lebesgue integral (for and $f$, both maps $\mu \mapsto \int f \d\mu$ are continuous and agree on the dense subset spanned by Dirac-measures). Thus $\Z_\blacksquare$-completeness of $M$ can be characterized as saying that \emph{any continuous function $S\to M$ is integrable against any $\Z$-values measure on $M$}.
+	Now if $\mu\in \measures S \Z$ is any measure, then we can define $\int f\d \mu\ldef \hat f(\mu)$. Since the map $S\to\measures{S}{\Z}$ corresponds to mapping any $s \in S$ to its corresponding Dirac-measure $\delta_s \in \measures{S}{\Z}$ this gives the familiar identity $\int f \d\delta_s = \hat f(\delta_s) = f(s)$. Furthermore since $f\mapsto \hat f$ is $\Z$ linear we obtain further that $\int \alpha \cdot f + \beta \cdot g \d\mu = \alpha \int f\d\mu + \beta \int g\d\mu$ for all $f, g\colon S\to M$ and integers $\alpha, \beta$. In fact, since the $\Z$-submodule of $\measures{S}{\Z}$ generated by all Dirac-measures is dense in $\measures{S}{\Z}$ (with the weak-$\ast$-topology), it necessarily follows that for any $f\colon S\to M$ and any $\mu\in\measures{S}{\Z}$ the integral $\int f\d\mu$ is in fact the Lebesgue integral (for any $f$ both maps $\mu \mapsto \int f \d\mu$ are continuous and agree on the dense subset spanned by Dirac-measures). Thus $\Z_\blacksquare$-completeness of $M$ can be characterized as saying that \emph{any continuous function $S\to M$ is integrable against any $\Z$-valued measure on $M$}.
 	
-	Let investigate this integrability in the special case of the profinite set $S = \hat\N=\N\cup\{\infty\}$ that is the one-point-compactification of $\N$. Then a continuous map $f\colon \hat \N\to M$ corresponds precisely to a convergent sequence $(a_n)_{n\in \N}$ in $M$ with limit $a_\infty = f(\infty)$. Denoting by $\continuousZero{\N}{M}$ the null-sequences in $M$, we obtain a decomposition $\continuous {\hat \N} M \cong \continuousZero {\N} M \oplus M$ of abelian groups by mapping $f\mapsto (f\vert_\N-f(\infty), f(\infty))$. Similarly we obtain a decomposition of measures $\measures{\hat\N}{\Z} \cong \measures{\N}{\Z}\oplus \Z$, by means of $\mu\mapsto (\mu\vert_\N, \mu(\infty))$. Now using the linearity of the integral we see
+	Let us investigate this integrability in the special case of the profinite set $S = \hat\N=\N\cup\{\infty\}$ that is the one-point-compactification of $\N$. Then a continuous map $f\colon \hat \N\to M$ corresponds precisely to a convergent sequence $(a_n)_{n\in \N}$ in $M$ with limit $a_\infty = f(\infty)$. Denoting by $\continuousZero{\N}{M}$ the null-sequences in $M$, we obtain a decomposition $\continuous {\hat \N} M \cong \continuousZero {\N} M \oplus M$ of abelian groups by mapping $f\mapsto (f\vert_\N-f(\infty), f(\infty))$. Similarly we obtain a decomposition of measures $\measures{\hat\N}{\Z} \cong \measures{\N}{\Z}\oplus \Z$, by means of $\mu\mapsto (\mu\vert_\N, \mu(\infty))$. Now using the linearity of the integral we see
 		$$\int_{\hat \N} f \d\mu = \int_{\hat \N} f-f(\infty) \d\mu + f(\infty)\mu(\infty).$$
 	But $(f-f(\infty))(\infty) = 0$ yielding further that $\int_{\hat\N} f-f(\infty)\d\mu = \int_\N f - f(\infty)\d\mu$ and hence that
 		$$\int_{\hat \N} f \d\mu = \sum_{n\in \N} (f(n) - f(\infty))\mu(n) + f(\infty)\mu(\infty).$$
 	In particular if $f(\infty) = 0$ then there is an element
 		$$\sum_{n\in \N} f(n) \mu(n) \ldef \int_{\hat\N} f\d\mu \in M,$$
-	that is \emph{any null-sequence in $M$ is summable against any $\Z$-valued measure $\mu$ on $\hat \N$}. In particular one should notice that this is a very \emph{non-archimedean} notion, since one requires that for any null-sequence $(a_n)_{n\in\N}$ the sum $\sum_{n\in \N} a_n$ (as the limit of its partial sums) to exists. This is evidently hard in an archimedean setting as this is already false for $\R$ as seen \eg by the (partial sums of the) harmonic series which diverge.
+	that is \emph{any null-sequence in $M$ is summable against any $\Z$-valued measure $\mu$ on $\hat \N$}. In particular, one should notice that this is a very \emph{non-archimedean} notion since one requires that sums weighted by null-sequences exist. In an archimedean setting this is seldomly enough to ensure convergence, indeed in $\R$ one has the standard example of the (partial sums of the) harmonic series which diverge.
 \end{remark}
 
-A rather important result on the structure of $\continuous S \Z$, due to Nöbling in \cite{noebling} based on results of Specker in \cite{specker}, is given in the following theorem. We will only sketch the proof, a formally verified version of which can be found in \cite{asgeirsson}.
+A rather important result on the structure of $\continuous S \Z$, due to Nöbling in \cite{noebling} based on results of Specker in \cite{specker}, is given in the following theorem. We will only sketch the proof (attributed to Bergman in \cite[Thm. 97.2]{fuchs-infinite-abelian-groups}) -- a formally verified version of which can be found in \cite{asgeirsson}.
 \begin{theorem}[Specker's theorem]
 	\label{theorem: specker's theorem}
-	
-	\begin{todo}
-		% TODO: Reference
-		Argument is by Fuchs!
-	\end{todo}
 	
 	For any profinite set $S$, the discrete abelian group $\continuous{S}{\Z}$ of continuous integer valued functions on $S$ is free with rank at most $2^{\vert S\vert}$.
 	
@@ -169,13 +173,13 @@ A rather important result on the structure of $\continuous S \Z$, due to Nöblin
 
 To get an intuition on how $A_\blacksquare$-completed tensor products behave, we state the following proposition but simply reference its proof.
 \begin{proposition}
-	\label{proposition: tensor products of compacts}
+	\label{proposition: tensor products of compacts, f.g. case}
 	
-	Let $R$ be a finitely generated discrete $\Z$-algebra. If $M=\prod_I \associated{R}$ and $N=\prod_J \associated{R}$, then
-	$$M\Dotimes_{R_\blacksquare} N \cong \prod_{I\times J} \associated{R}.$$
+	Let $A$ be a finitely generated discrete $\Z$-algebra. If $M=\prod_I \associated{A}$ and $N=\prod_J \associated{A}$, then
+	$$M\Dotimes_{A_\blacksquare} N \cong \prod_{I\times J} \associated{A}.$$
 \end{proposition}
 \begin{shortproof}
-	In case of $R=\Z$ this is \cite[Prop. 6.3]{condenseddotpdf}. The other case is analogous.
+	In case of $A=\Z$ this is \cite[Prop. 6.3]{condenseddotpdf}. The other case is analogous.
 \end{shortproof}
 
 A sample consequence of this proposition is given in
@@ -190,6 +194,55 @@ A sample consequence of this proposition is given in
 	\end{itemize}
 	for primes $p\ne \ell$. The precise reasoning is given in \cite[Example 6.4]{condenseddotpdf}. What one should observe is that the (derived) completed tensor product $\Dotimes_{\Z_\blacksquare}$ \quote{seems to ask both factors for what $I$-adic topology they have, and then combines} them. In particular solidness and more generally $A$-solidness for some ring $A$ are non-archimedean in nature (\confer also remark \ref{remark: interpreting Zblack-completeness}). Clausen and Scholze however state, that solidness is very well suited for applications in $p$-adic functional analysis. If one wishes to obtain a good condensed foundation for real or complex functional analysis, one has to put in significantly more work. This is the content of the (now completed, but very subtle) \emph{Liquid Tensor Experiment}, \confer \href{https://xenaproject.wordpress.com/2020/12/05/liquid-tensor-experiment/}{for a short introduction}. 
 \end{example}
+
+This allows us to calculate tensor products even in the general case. Recall that in case of an $A$ that is not finitely generated we have $\free{A_\blacksquare}{S} = \colimit_{A'\subseteq A} A\otimes_{A'}\free{A'_\blacksquare}{S}$ for any extremally disconnected $S$. With $I$ as in Specker's theorem \ref{theorem: specker's theorem} we thus obtain that $\free{A_\blacksquare}{S} \cong \colimit_{A'\subseteq A} A\otimes_{A'} \prod_I A'$. First observe that all objects of this form are already compact projective.
+\begin{lemma}[More compact projectives]
+	\label{lemma: more compact projectives}
+	
+	Let $A$ be a discrete ring such that $A_\blacksquare$ is analytic. Then for any set $I$ the $A$-module
+		$$\colimit_{A'\subseteq A} A\otimes_{A'} \prod_I A'$$
+	is $A_\blacksquare$-complete and a compact projective object of $\mod{A_\blacksquare}$.
+\end{lemma}
+\begin{proof}
+	Choose a large enough extremally disconnected $S$ such that the set $J$ associated to it by Specker's theorem \ref{theorem: specker's theorem} satisfies $\vert I\vert \le \vert J \vert$. Choosing an injection $I \hookrightarrow J$ we find that for all $A'$ the products $\prod_{I} A'$ are retracts of the products $\prod_J A'$ where the retraction is natural. Hence the $A$-module in question is a retract of
+		$$\colimit_{A'\subseteq A} A\otimes_{A'} \prod_J A'\cong \free{A_\blacksquare}{S}$$
+	which is compact projective. As being $A_\blacksquare$-complete and being compact projective are stable under retracts it follows that $\colimit_{A'\subseteq A} A\otimes_{A'} \prod_I A'$ is $A_\blacksquare$-complete and compact projective as well.
+\end{proof}
+
+\begin{corollary}
+	\label{corollary: tensor products of compacts, general case}
+		
+	Let $A$ be a discrete ring such that $A_\blacksquare$ is analytic. If $M = \colimit_{A'\subseteq A} A\otimes_{A'} \prod_I A'$ and $M = \colimit_{A'\subseteq A} A\otimes_{A'} \prod_I A'$ then
+		$$M\Dotimes_{A_\blacksquare} N \cong M\otimes_{A_\blacksquare} N\cong \colimit_{A'\subseteq A} A\otimes_{A'} \prod_{I\times J} A'.$$
+	In particular by the previous lemma \ref{lemma: more compact projectives} the tensor product $M\otimes_{A_\blacksquare} N$ is compact projective in $\mod{A_\blacksquare}$. Furthermore, $M\Dotimes_{A_\blacksquare} N$ is derived compact in $\derived{A_\blacksquare}$.
+\end{corollary}
+\begin{proof}
+	By this previous lemma we also know $M$ and $N$ to be projective we immediately obtain that
+		$$M\Dotimes_{A_\blacksquare} N \cong M\otimes_{A_\blacksquare} N$$
+	and we do not need to work in the derived setting. Since $A_\blacksquare$ is analytic we know by theorem \ref{theorem: properties of the category of complete modules} that $A_\blacksquare$-completion exists and is strong monoidal yielding that
+		$$M\otimes_{A_\blacksquare} N \cong \completion{\mleft(\colimit_{A'} A\otimes_{A'} \prod_I A'\mright)\otimes_A \mleft(\colimit_{A''} A\otimes_{A''} \prod_J A''\mright)}{A_\blacksquare}.$$
+	Since colimits commute with arbitrary colimits we find that
+	\begin{align*}
+		M\otimes_{A_\blacksquare} N &\cong \completion{\colimit_{A'}\colimit_{A''} \mleft(A\otimes_{A'} \prod_I A'\mright) \otimes_A \mleft(A\otimes_{A''} \prod_J A''\mright)}{A_\blacksquare}\\
+		&\cong \completion{\colimit_{A'}\colimit_{A''} \mleft(\prod_I A'\mright)\otimes_{A'} A \otimes_A A\otimes_{A''} \mleft(\prod_J A''\mright)}{A_\blacksquare}\\
+		&\cong \completion{\colimit_{A'}\colimit_{A''} \mleft(\prod_I A'\mright)\otimes_{A'} A \otimes_{A''} \mleft(\prod_J A''\mright)}{A_\blacksquare}.
+	\end{align*}
+	By injecting the pair $(A', A'')$ into $(A''', A''')$ where $A''' \ldef \Z[A'\cup A'']$ is $\Z$-finitely generated, we find that the diagonal $A'=A''$ is cofinal and hence that
+	\begin{align*}
+		M\otimes_{A_\blacksquare} N &\cong \completion{\colimit_{A'} \mleft(\prod_I A'\mright)\otimes_{A'} A \otimes_{A'} \mleft(\prod_J A'\mright)}{A_\blacksquare}\\
+		&\cong \completion{\colimit_{A'} A\otimes_{A'}\mleft(\prod_I A'\mright)\otimes_{A'}\mleft(\prod_J A'\mright)}{A_\blacksquare}.
+	\end{align*}
+	Now $\completion{-}{A_\blacksquare}$ is a left adjoint so commutes with arbitrary colimits. Furthermore, if we denote by $\phi\colon A'\to A$ the inclusion then $\completion{-}{A_\blacksquare} \circ \scalarExtension{\phi} \cong \completedScalarExtension{\phi}{A_\blacksquare} \circ \completion{-}{A'_\blacksquare}$ as follows from the proof of proposition \ref{proposition: scalar restriction and extension of complete modules}, \ie $A_\blacksquare \otimes_{A} A\otimes_{A'} - \cong A_\blacksquare\otimes_{A'} - \cong A_\blacksquare\otimes_{A'_\blacksquare} A'_\blacksquare\otimes_{A'} -$. Thus
+	\begin{align*}
+		M\otimes_{A_\blacksquare} N &\cong \colimit_{A'} A_\blacksquare\otimes_{A'_\blacksquare}\completion{\mleft(\prod_I A'\mright)\otimes_{A'}\mleft(\prod_J A'\mright)}{A'_\blacksquare}\\
+		 &\cong \colimit_{A'} A_\blacksquare\otimes_{A'_\blacksquare}\mleft(\prod_I A'\mright)\otimes_{A'_\blacksquare}\mleft(\prod_J A'\mright).
+	\end{align*}
+	By proposition \ref{proposition: tensor products of compacts, f.g. case} we thus have
+		$$M\otimes_{A_\blacksquare} N \cong \colimit_{A'} A_\blacksquare\otimes_{A'_\blacksquare} \prod_{I\times J} A' \cong \completion{\colimit_{A'} A\otimes_{A'}\prod_{I\times J} A'}{A_\blacksquare}$$
+	which is simply
+		$$\colimit_{A'} A\otimes_{A'} \prod_{I\times J} A'$$
+	as this $A$-module is already $A_\blacksquare$-complete by the previous lemma.
+\end{proof}
 
 
 Having now investigated the rings $(A, R)_\blacksquare$ and $A_\blacksquare$ on their own, we should now set them in relation to each other. The following lemma provides various natural maps between them.
@@ -274,7 +327,6 @@ The goal of this chapter is to prove that the pre-analytic rings $A_\blacksquare
 %	of $0\to \Z\to\R\to \R/\Z\to 0$ under $\intHom_\Ab(\continuous{S}{\Z}, -)$ is exact.
 %	
 %	\begin{todo}
-%		% TODO
 %		finish this
 %	\end{todo}
 %\end{proof}
@@ -350,11 +402,6 @@ We can now show the claimed partial result on analyticity of $(A, R)_\blacksquar
 	Let $\phi\colon R\to A$ be a morphism of discrete rings such that $R_\blacksquare$ is analytic. Then $(A, R)_\blacksquare$ is analytic as well.
 \end{lemma}
 \begin{proof}
-	\begin{todo}
-		% TODO
-		
-		Check that the enriched adjunction lemma is applied correctly
-	\end{todo}
 	Let $S$ be any extremally disconnected set and $C^\bullet$ a complex of $(A, R)_\blacksquare$-free modules, concentrated in non-positive degrees. By lemma \ref{lemma: derived scalar extension is concentrated in degree 0} we obtain $\scalarExtension{\phi}\free{R_\blacksquare} S \cong \LeftD\scalarExtension{\phi}\free{R_\blacksquare}S$. As $\scalarExtension{\phi}\ladj \scalarRestriction{\phi}$ and as $\scalarRestriction{\phi}$ is exact we obtain by lemma \ref{lemma: enriched adjunctions are stable under derivation} that in $\derived{\condensedAb}$ we have
 	\begin{align*}
 		\eRHom_A(\free{(A,R)_\blacksquare}{S}, C^\bullet)
@@ -372,8 +419,6 @@ We can now show the claimed partial result on analyticity of $(A, R)_\blacksquar
 %	\label{lemma: the ring (A, R)solid for well-behaved extensions}
 %	
 %	\begin{todo}
-%		% TODO. Generalization
-%		
 %		Need to generalize this to not hold only for finitely generated rings
 %	\end{todo}
 %	
@@ -426,7 +471,6 @@ The final ingredient for proving analyticity for any finitely generated $\Z$-alg
 \begin{proof}
 	Choose a surjection $R\ldef \Z[T_1, \dots, T_n]\twoheadrightarrow A$. Then $R_\blacksquare$ is analytic by corollary \ref{corollary: analyticity of Ablack for finitely generated free Z-algebras} and hence lemma \ref{lemma: partial analyticity of (A, R)black} gives the analyticity of $(A, R)_\blacksquare$. But lemma \ref{lemma: analytic rings associated to finite morphisms} yields that $A_\blacksquare \cong (A, R)_\blacksquare$ as any surjection of rings is finite (indeed a morphism of rings is surjective if and only if it is finite and epic by \cite[\href{https://stacks.math.columbia.edu/tag/04VT}{Tag 04VT}]{stacks-project}). Hence $A_\blacksquare$ is analytic.
 %	\begin{todo}
-%		% TODO
 %		check out https://arxiv.org/pdf/2105.12591, Prop.2.11, 3.15, 3.16, 3.17
 %	\end{todo}
 \end{proof}
@@ -453,8 +497,6 @@ This allows us to prove the final stage, namely that $A_\blacksquare$ is analyti
 	\begin{todo}
 		% TODO
 		Check that hlim is used correctly
-		
-		check that derived adjunction is used correctly
 	\end{todo}
 	
 	Let $A'\subseteq A$ be a finitely generated subring. Then the pre-analytic ring $(A, A')_\blacksquare$ is analytic by corollary \ref{corollary: analyticity of (A, R)black for finitely generated R}.
@@ -482,7 +524,7 @@ This allows us to prove the final stage, namely that $A_\blacksquare$ is analyti
 		\cong\,&\eRHom_A(\colimit\nolimits_{\phi\colon A'\subseteq A} \free{(A, A')_\blacksquare}{S}, C^\bullet)\\
 		\cong\,&\homotopyLimit\nolimits_{\phi\colon A'\subseteq A} \eRHom_A(\free{(A, A')_\blacksquare}{S}, C^\bullet)
 	\end{align*}
-	by lemma \ref{lemma: right derived Hom maps colimits to limits}. By lemma \ref{lemma: derived scalar extension is concentrated in degree 0} the natural map $\LeftD\scalarExtension{\phi}\free{A'_\blacksquare}{S}\to \scalarExtension{\phi}\free{A'_\blacksquare}{S}$ is a quasi-isomorphism. Recall that $\scalarExtension{\phi}\ladj \scalarRestriction{\phi}$ and that $\scalarRestriction{\phi}$ is exact. Hence we obtain from lemma \ref{lemma: enriched adjunctions are stable under derivation} that
+	by lemma \ref{lemma: right derived Hom maps colimits to limits}. By lemma \ref{lemma: derived scalar extension is concentrated in degree 0} the natural map $\LeftD\scalarExtension{\phi}\free{A'_\blacksquare}{S}\to \scalarExtension{\phi}\free{A'_\blacksquare}{S}$ is a quasi-isomorphism. Recall that $\scalarExtension{\phi}\ladj \scalarRestriction{\phi}$ and that $\scalarRestriction{\phi}$ is exact. Hence we obtain from lemma \ref{lemma: enriched adjunctions are stable under derivation} that in $\derived{\condensedAb}$ we have
 	\begin{align*}
 		\eRHom_A(\free{(A, A')_\blacksquare}{S}, C^\bullet)&= \eRHom_A(\scalarExtension{\phi}\free{A'_\blacksquare}{S}, C^\bullet)\\
 		& \cong \eRHom_A(\LeftD\scalarExtension{\phi}\free{A'_\blacksquare}{S}, C^\bullet)\\
@@ -563,13 +605,13 @@ The goal of this subsection is provide a proof of theorem \ref{theorem: a kind o
 	where the first two terms are compact projectives of $\mod{(A, R)_\blacksquare}$. In particular $A_\infty$ is $(A, R)_\blacksquare$-complete, $R_\blacksquare$-complete and quasi-isomorphic to a bounded complex of compact projectives of $\mod{(A, R)_\blacksquare}$ hence compact in $\derived{(A, R)_\blacksquare}$.
 \end{lemma}
 \begin{proof}
-	Observe that $A \otimes_R \series R U \cong \mleft(\bigoplus_\N R\mright)\otimes_R \series{R}{U}\cong \bigoplus_\N \series{R}{U}\cong \series R U [T]$ is the ring of polynomials over the ring of power series, hence exactness of the sequence immediately follows as $A_\infty = \laurent{R}{T^{-1}} = \series{R}{T^{-1}}[T]$. It remains to show that $A\otimes_R \series{R}{U}$ is a compact projective object of $\mod{(A, R)_\blacksquare}$.
+	Observe that $A \otimes_R \series R U \cong \mleft(\bigoplus_\N R\mright)\otimes_R \series{R}{U}\cong \bigoplus_\N \series{R}{U}\cong \series R U [T]$ is the ring of polynomials over the ring of power series, hence exactness of the sequence immediately follows as $A_\infty = \laurent{R}{T^{-1}} = \series{R}{T^{-1}}[T]$. It remains to show that $A\otimes_R \series{R}{U}$ is a compact projective object of $\mod{(A, R)_\blacksquare}$. But by (the proof of) lemma \ref{lemma: more compact projectives} the object $A\otimes_R \series{R}{U} \cong A\otimes_R \prod_\N R$ is a compact projective of $\mod{(A, R)_\blacksquare}$ (as the retraction is preserved under $A\otimes_R -$).
 	
-	Denote by $\hat \N$ the one-point-compactification of $\N$ and observe that the sequence of $R$-modules
-		$$0\to \free{R_\blacksquare}{\infty}\to\free{R_\blacksquare}{\hat \N} \to \series{R}{U} \to 0$$
-	where the first morphism is induced by the inclusion $\{\infty\}\to \hat\N$ and where the second morphism corresponds to the map $\hat \N\to\series{R}{U}$ given by $n\mapsto U^n$ and $\infty\mapsto 0$, is exact. Denote the inclusion $\free{R_\blacksquare}{\infty} \to \free{R_\blacksquare}{\hat\N}$ by $s$ and denote by $r\colon \free{R_\blacksquare}{\hat\N}\to \free{R_\blacksquare}{\infty}$ the morphism induced by the projection $\hat\N\to\{\infty\}$. By functoriality of $\free{R_\blacksquare}{-}$ we obtain that $r\circ s = \id$ as $\{\infty\}\to \hat\N\to\{\infty\}$ is the identity. In particular $r$ is a retraction for $s$ and the short exact sequence is split. As any additive functor preserves split exact sequences, the induced sequence
-		$$0\to A\otimes_R \free{R_\blacksquare}{\infty}\to A\otimes_R \free{R_\blacksquare}{\hat\N}\to A\otimes_R \series{R}{U}\to 0$$
-	is split exact as well, implying that $A\otimes_R\series{R}{U}$ is a retract of $\free{(A, R)_\blacksquare}{\hat\N} = A\otimes_R \free{R_\blacksquare}{\hat \N}$. But the latter is projective in $\mod{(A, R)_\blacksquare}$ and so must be its retract. As for any complex $C^\bullet\in\derived{(A, R)_\blacksquare}$ the functor $\Hom(-, C^\bullet)\colon \derived{(A, R)_\blacksquare}\to \Ab$ is cohomological by \cite[\href{https://stacks.math.columbia.edu/tag/0149}{Tag 0149}]{stacks-project} and the first two terms of the short exact sequence are compact, an application of the $5$-lemma yields, that $A\otimes_R\series{R}{U}$ is compact as well.
+%	Denote by $\hat \N$ the one-point-compactification of $\N$ and observe that the sequence of $R$-modules
+%		$$0\to \free{R_\blacksquare}{\infty}\to\free{R_\blacksquare}{\hat \N} \to \series{R}{U} \to 0$$
+%	where the first morphism is induced by the inclusion $\{\infty\}\to \hat\N$ and where the second morphism corresponds to the map $\hat \N\to\series{R}{U}$ given by $n\mapsto U^n$ and $\infty\mapsto 0$, is exact. Denote the inclusion $\free{R_\blacksquare}{\infty} \to \free{R_\blacksquare}{\hat\N}$ by $s$ and denote by $r\colon \free{R_\blacksquare}{\hat\N}\to \free{R_\blacksquare}{\infty}$ the morphism induced by the projection $\hat\N\to\{\infty\}$. By functoriality of $\free{R_\blacksquare}{-}$ we obtain that $r\circ s = \id$ as $\{\infty\}\to \hat\N\to\{\infty\}$ is the identity. In particular $r$ is a retraction for $s$ and the short exact sequence is split. As any additive functor preserves split exact sequences, the induced sequence
+%		$$0\to A\otimes_R \free{R_\blacksquare}{\infty}\to A\otimes_R \free{R_\blacksquare}{\hat\N}\to A\otimes_R \series{R}{U}\to 0$$
+%	is split exact as well, implying that $A\otimes_R\series{R}{U}$ is a retract of $\free{(A, R)_\blacksquare}{\hat\N} = A\otimes_R \free{R_\blacksquare}{\hat \N}$. But the latter is projective in $\mod{(A, R)_\blacksquare}$ and so must be its retract. As for any complex $C^\bullet\in\derived{(A, R)_\blacksquare}$ the functor $\Hom(-, C^\bullet)\colon \derived{(A, R)_\blacksquare}\to \Ab$ is cohomological by \cite[\href{https://stacks.math.columbia.edu/tag/0149}{Tag 0149}]{stacks-project} and the first two terms of the short exact sequence are compact, an application of the $5$-lemma yields, that $A\otimes_R\series{R}{U}$ is compact as well.
 \end{proof}
 
 
@@ -611,26 +653,24 @@ An essentially purely formal consequence of the previous lemma \ref{lemma: Ainft
 \begin{proof}
 	Denote by $\mu\colon A_\infty\Dotimes_{(A, R)_\blacksquare} A_\infty\to A_\infty$ the multiplication. In the language of \cite[Section 2]{boyarchenko-drinfeld2009idempotents}, the pair $e\ldef (A_\infty, \mu)$ is a \emph{unital algebra} in the monoidal category $\category{M}\ldef \derived{(A, R)_\blacksquare}$. Even more, since $\mu$ is an isomorphism, the pair is an \emph{idempotent} unital algebra. In particular the \emph{unit} $A\to A_\infty$ is an \emph{idempotent arrow} by \cite[Remark 2.9 (vi)]{boyarchenko-drinfeld2009idempotents}, making $(A_\infty, \mu)$ a \emph{closed} unital idempotent algebra. Denote by $\mod{e}$ the category of \emph{unital (left) $e$-modules} of this algebra.
 	
+	
+	
 	Consider the essential image $e\category{M}\ldef \{M^\bullet \in \derived{(A, R)_\blacksquare}\setseparator A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet \cong M^\bullet\}$ of the functor $M^\bullet \mapsto A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet$ and denote by $L$ its (co)restriction $\category{M}\to e\category{M}$.
 	
 	By \cite[Lemma 2.32 (ii)]{boyarchenko-drinfeld2009idempotents} the forgetful functor $\mod{e} \to \category{M}$ is fully faithful and its essential image is $e\category{M}$, that is $\mod{e}\equiv e\category{M}$. A (pseudo)inverse $e\category{M} \to \category{M}$ is given by the obvious way of enriching $A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet$ with an $e=(A_\infty, \mu)$-module structure. Furthermore by \cite[Prop. 2.22 (a)]{boyarchenko-drinfeld2009idempotents} the functor $L\colon \category{M}\to e\category{M}$ is left adjoint to the fully faithful inclusion $e\category{M} \to \category{M}$, exhibiting $e\category{M}\equiv \mod{e}$ as a localization of $\category{M}$. Thus the functor $\mod{e} \to \derived{(A, R)_\blacksquare}$ is fully faithful with left adjoint given by $A_\infty\Dotimes_{(A, R)_\blacksquare} -$ as claimed.
 	
+	It remains to see that the notion of $A_\infty$-module and unital $(A_\infty, \mu)$-module inside $\derived{(A, R)_\blacksquare}$ agree. For this observe that $A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet = \derivedCompletion{A_\infty\Dotimes_A M^\bullet}{(A, R)_\blacksquare}$ since derived completion is (strong) symmetric monoidal by lemma \ref{lemma: completed scalar extension is monoidal}. Since further the completion is left adjoint to the inclusion into $A$-modules we find that
+	$$\Hom_\derived{(A, R)_\blacksquare}(A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet, M^\bullet) \cong \Hom_\derived{A}(A_\infty\Dotimes_A M^\bullet, M^\bullet).$$
+	But since $A_\infty$ is $A$-flat by lemma \ref{lemma: Ainfty is A-flat, f.g. case} the natural morphism $A_\infty\Dotimes_A M^\bullet \to A_\infty\otimes_A M^\bullet$ is a quasi-isomorphism, yielding further that
+	$$\Hom_\derived{(A, R)_\blacksquare}(A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet, M^\bullet) \cong \Hom_\derived{A}(A_\infty \otimes_A M^\bullet, M^\bullet).$$
+	Under this correspondence it is clear that inside of $\derived{(A, R)_\blacksquare}$ the notions of unital $(A_\infty, \mu)$-module and $A_\infty$-module agree, as one can translate the $A_\infty$-action on $M^\bullet$ from one notion to the other.
 	\begin{todo}
 		% TODO
-		Observe that $A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet = \derivedCompletion{A_\infty\Dotimes_A M^\bullet}{(A, R)_\blacksquare}$ since derived completion is (strong) symmetric monoidal by lemma \ref{lemma: completed scalar extension is monoidal}. Since further the completion is left adjoint to the inclusion into $A$-modules we find that
-			$$\Hom_\derived{(A, R)_\blacksquare}(A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet, M^\bullet) \cong \Hom_\derived{A}(A_\infty\Dotimes_A M^\bullet, M^\bullet).$$
-		But since $A_\infty$ is $A$-flat by lemma \ref{lemma: Ainfty is A-flat, f.g. case} the natural morphism $A_\infty\Dotimes_A M^\bullet \to A_\infty\otimes_A M^\bullet$ is a quasi-isomorphism, yielding further that
-			$$\Hom_\derived{(A, R)_\blacksquare}(A_\infty\Dotimes_{(A, R)_\blacksquare} M^\bullet, M^\bullet) \cong \Hom_\derived{A}(A_\infty \otimes_A M^\bullet, M^\bullet).$$
-		Under this correspondence it is clear that inside of $\derived{(A, R)_\blacksquare}$ the notions of $A_\infty$-module and unital $(A_\infty, \mu)$-module agree, as one can translate the $A_\infty$-action on $M^\bullet$ from one notion to the other.
-		
-		
-		
-		The two remaining claims
+		The two remaining claims, \ie exists iff ... and morphism is isomorphism.
 	\end{todo}
 	
 %	
 %	\begin{todo}
-%		% TODO
 %		That any $A_\infty$-free module is complete is not clear.
 %		
 %		It would be much clearer to just show that any $A$-module only admits one honest/traditional $A_\infty$-module structure. Fullness is then clear as any A-linear map is also $A_\infty$-linear and faithfulness as scalar restriction is faithful already. The other statements then follow formally.
@@ -647,7 +687,6 @@ An essentially purely formal consequence of the previous lemma \ref{lemma: Ainft
 %	giving the desired $\cdot_1^\bullet = \cdot_2^\bullet$.
 %	
 %	\begin{todo}
-%		% TODO
 %		This is ugly. Maybe also only need up to iso.
 %		
 %		"Exists if and only if this morphism is iso"
@@ -662,38 +701,43 @@ An essentially purely formal consequence of the previous lemma \ref{lemma: Ainft
 	in $\derived{\condensedAb}$. In particular if $C^\bullet \in \derived{\associated{A}}$ is a complex of $A_\blacksquare$-free modules and if $M$ is any $A_\infty$-module, then $\eRHom_A(M, C^\bullet)\cong 0$.
 \end{lemma}
 \begin{proof}
-	Using the quasi-isomorphism of $A$-modules from lemma \ref{lemma: resolution for Ainfty, f.g. case}, we obtain that the complex $\eRHom_A(A_\infty, A)$ is quasi-isomorphic to the complex
-	$$\eRHom_R(\series{R}{U}, A) \xrightarrow{UT-1} \eRHom_R(\series{R}{U}, A).$$
+	Using the quasi-isomorphism of $A$-modules from lemma \ref{lemma: resolution for Ainfty, f.g. case}, we obtain that the complex $\intRHom_A(A_\infty, A)$ is quasi-isomorphic to the complex
+	$$\intRHom_R(\series{R}{U}, A) \xrightarrow{UT-1} \intRHom_R(\series{R}{U}, A).$$
 	\begin{todo}
-		$\eRHom_R(\series{R}{U}, A)\cong A[U^{-1}]/A$ and the map $UT-1$ between $\series{R}{U}$ corresponds to map $A[U^{-1}]/A \xrightarrow{UT-1} A[U^{-1}]/A$
+		$\intRHom_R(\series{R}{U}, A)\cong A[U^{-1}]/A$ and the map $UT-1$ between $\series{R}{U}$ corresponds to map $A[U^{-1}]/A \xrightarrow{UT-1} A[U^{-1}]/A$
 	\end{todo}
 	This complex is
-	$$A[U^{-1}]/A \xrightarrow{UT-1} A[U^{-1}]/A$$
-	which is acyclic, since left multiplication by $UT-1$ is injective and the cokernel is $(A[U^{-1}]/A)/\ideal{UT-1}\cong A[T]/A\cong 0$. Hence $\eRHom_R(A_\infty, A) \cong 0$.
-		
+		$$A[U^{-1}]/A \xrightarrow{UT-1} A[U^{-1}]/A$$
+	which is acyclic, since left multiplication by $UT-1$ is injective and the cokernel is $(A[U^{-1}]/A)/\ideal{UT-1}\cong A[T]/A\cong 0$. Hence $\intRHom_R(A_\infty, A) \cong 0$ and thus
+		$$\eRHom_R(A_\infty, A)\cong 0$$
+	as well.
 	
-	Suppose that $C^\bullet = C[0]$ is concentrated in degree $0$ where $C = \bigoplus_{i\in I} \free{A_\blacksquare}{S_i}$ is $A_\blacksquare$-free. By Specker's theorem \ref{theorem: specker's theorem} there are sets $J_i$ for $i\in I$ such that $\free{A_\blacksquare}{S_i} \cong \prod_{J_i} A$. Then
-		$$\eRHom_A(A_\infty, C^\bullet) \cong \bigoplus_{i\in I} \prod_{J_i} \eRHom_A(A_\infty, A)\cong 0$$
-	as $A_\infty$ is derived compact in $\derived{(A, R)_\blacksquare}$ and as all these $A$-modules are $(A, R)_\blacksquare$-complete. Indeed $A_\infty$ is complete by lemma \ref{lemma: resolution for Ainfty, f.g. case} and the other cases follow since $A \cong A\otimes_R\free{R_\blacksquare}{\ast}$ is complete and since $\mod{(A, R)_\blacksquare}$ has all limits and colimits. By induction it follows that any bounded complex $C^\bullet$ of $A_\blacksquare$-free modules also satisfies $\eRHom_A(A_\infty, C^\bullet) \cong 0$. Now if $C^\bullet\in\derived{A_\blacksquare}$ is bounded to the right then there is a left resolution $P^\bullet \to C^\bullet$ by $A_\blacksquare$-free modules which is also bound to the right. Writing $P^\bullet$ as a sequential colimit of its truncations $P_n^\bullet \ldef \sTruncation{\ge -n} P^\bullet$ we obtain that
-	$$\eRHom_A(A_\infty, C^\bullet) \cong \eRHom_A(A_\infty, P^\bullet) \cong \colimit_{n\in \N} \eRHom_A(A_\infty, P_n^\bullet) \cong 0$$
-	by lemma \ref{lemma: commutation with sequential colimits}. Finally if $C^\bullet \in \derived{A_\blacksquare}$ is general, we can write it as the colimit $\colimit_{n\in \N} \sTruncation{\le n}C^\bullet$ of bound to the right complexes which implies
-	$$\eRHom_A(A_\infty, C^\bullet)\cong \colimit_{n\in \N} \eRHom_A(A_\infty, \sTruncation{\le n} C^\bullet) \cong 0$$
-	as $\eRHom_A(A_\infty, -)$ preserves (homotopy) colimits by lemma \ref{lemma: commutation with sequential colimits} as well.
-	
-	
+	Suppose that $C^\bullet = C[0]$ is concentrated in degree $0$ where $C = \bigoplus_{i\in I} \free{A_\blacksquare}{S_i}$ is $A_\blacksquare$-free. By Specker's theorem \ref{theorem: specker's theorem} there are sets $J_i$ for $i\in I$ such that $\free{A_\blacksquare}{S_i} \cong \prod_{J_i} A$. 
 	\begin{todo}
-		% TODO:
-		The following argument doesnt work for as we are only enriched over $\Ab$.
+		% TODO: Not clear that we are enriched compact
+		Then
+		$$\eRHom_A(A_\infty, C^\bullet) \cong \bigoplus_{i\in I} \prod_{J_i} \eRHom_A(A_\infty, A)\cong 0$$
+		as $A_\infty$ is enriched compact in $\derived{(A, R)_\blacksquare}$ 
 	\end{todo}
+	and as all these $A$-modules are $(A, R)_\blacksquare$-complete. Indeed $A_\infty$ is complete by lemma \ref{lemma: resolution for Ainfty, f.g. case} and the other cases follow since $A \cong A\otimes_R\free{R_\blacksquare}{\ast}$ is complete and since $\mod{(A, R)_\blacksquare}$ has all limits and colimits. By induction it follows that any bounded complex $C^\bullet$ of $A_\blacksquare$-free modules also satisfies $\eRHom_A(A_\infty, C^\bullet) \cong 0$. Now if $C^\bullet\in\derived{A_\blacksquare}$ is bounded to the right then there is a left resolution $P^\bullet \to C^\bullet$ by $A_\blacksquare$-free modules which is also bound to the right. Writing $P^\bullet$ as a sequential colimit of its truncations $P_n^\bullet \ldef \sTruncation{\ge -n} P^\bullet$ 
+	\begin{todo}
+		% TODO: Again: Unclear if we are enriched compact
+		we obtain that
+		$$\eRHom_A(A_\infty, C^\bullet) \cong \eRHom_A(A_\infty, P^\bullet) \cong \colimit_{n\in \N} \eRHom_A(A_\infty, P_n^\bullet) \cong 0$$
+		by lemma \ref{lemma: enriched compact objects preserve sequential homotopy colimits}. Finally if $C^\bullet \in \derived{A_\blacksquare}$ is general, we can write it as the colimit $\colimit_{n\in \N} \sTruncation{\le n}C^\bullet$ of bound to the right complexes which implies
+		$$\eRHom_A(A_\infty, C^\bullet)\cong \colimit_{n\in \N} \eRHom_A(A_\infty, \sTruncation{\le n} C^\bullet) \cong 0$$
+		as $\eRHom_A(A_\infty, -)$ still preserves (homotopy) colimits by the same lemma.
+	\end{todo}
+	
 	Now suppose that $M$ is an $A_\infty$-module. Then $M\cong M\Dotimes_{(A, R)_\blacksquare} A_\infty$ by lemma \ref{lemma: Ainfty-modules, f.g. case}. Thus for any $C^\bullet \in \derived{A_\blacksquare}$ we find that
 	\begin{align*}
-		&\,\eRHom_A(M, C^\bullet) \\ \cong&\, \eRHom_A(M\Dotimes_{(A, R)_\blacksquare} A_\infty, C^\bullet)\\
-		\cong &\,\eRHom_A(\derivedCompletion{M\Dotimes_A A_\infty}{(A, R)_\blacksquare}, C^\bullet)\\
-		\cong &\,\eRHom_A(M\Dotimes_A A_\infty, C^\bullet)\\
-		\cong &\,\eRHom_A(M, \intRHom_A(A_\infty, C^\bullet)).
+		\eRHom_A(M, C^\bullet) & \cong \eRHom_A(M\Dotimes_{(A, R)_\blacksquare} A_\infty, C^\bullet)\\
+		&\cong \eRHom_A(\derivedCompletion{M\Dotimes_A A_\infty}{(A, R)_\blacksquare}, C^\bullet) \cong \eRHom_A(M\Dotimes_A A_\infty, C^\bullet).
 	\end{align*}
-	But as previously shown $\intRHom_A(A_\infty, C^\bullet) \cong 0$ as the underlying (complex of) condensed abelian group(s) of $\intRHom_A$ is $\eRHom_A$. Thus
-	$$\eRHom_A(M,C^\bullet) \cong \eRHom_A(M, 0) \cong 0.$$
+	as derived completion is strong symmetric monoidal and left adjoint to the inclusion of derived complete modules into $A$-modules by theorem \ref{theorem: properties of the category of complete modules}. This then implies that
+		$$\eRHom_A(M, C^\bullet) \cong \eRHom_A(M, \intRHom_A(A_\infty, C^\bullet))$$
+	by lemma \ref{lemma: deriving a closed monoidal structure}. But as previously shown $\intRHom_A(A_\infty, C^\bullet) \cong 0$ as the underlying (complex of) condensed abelian group(s) of $\intRHom_A$ injects into $\eRHom_A$. Thus
+		$$\eRHom_A(M,C^\bullet) \cong \eRHom_A(M, 0) \cong 0.$$
 \end{proof}
 
 
@@ -730,7 +774,7 @@ We can now finally state the proof of the analogue to Hilbert's Basis Theorem.
 	Let $C^\bullet$ be a complex of $A_\blacksquare$-free modules concentrated in non-negative degrees. Let $S$ be extremally disconnected. By Specker's theorem \ref{theorem: specker's theorem} each term of $C^\bullet$ is a direct sum of products of copies of $A$. As $A\cong A\otimes_R \free {R_\blacksquare}{\ast}$ is $(A, R)_\blacksquare$-complete, so is each term of $C^\bullet$ and hence $C^\bullet\in\derived{(A,R)_\blacksquare}$. Thus
 		$$\eRHom_A(\free{(A, R)_\blacksquare}{S}, C^\bullet) \isorightarrow \eRHom_A(\free A S, C^\bullet).$$
 	By lemma \ref{lemma: special cokernels are Ainfty-modules, f.g. case} the cokernel $M$ of the natural morphism $\free{(A,R)_\blacksquare}{S}\to\free{A_\blacksquare}{S}$ is an $A_\infty$-module. We obtain the distinguished triangle
-		$$\eRHom_A(M, C^\bullet)\to\eRHom_A(\free{A_\blacksquare}{S}, C^\bullet)\to\eRHom_A(\free{(A, R)_\blacksquare}{S}, C^\bullet)\to$$
+		$$\eRHom_A(M, C^\bullet)\to\eRHom_A(\free{A_\blacksquare}{S}, C^\bullet)\to\eRHom_A(\free{(A, R)_\blacksquare}{S}, C^\bullet)\to (cdots)[1]$$
 	for which $\eRHom_A(M, C^\bullet) \cong 0$ by lemma \ref{lemma: Ainfty-modules admit no extensions, f.g. case}. Hence
 		$$\eRHom_A(\free{A_\blacksquare}{S}, C^\bullet)\to\eRHom_A(\free{(A, R)_\blacksquare}{S}, C^\bullet)$$
 	is an isomorphism. Overall we thus obtain that the natural morphism

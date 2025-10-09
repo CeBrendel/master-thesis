@@ -135,8 +135,14 @@ If $f\colon \Spec B \to \Spec A$ corresponds to $\phi \colon A\to B$, then restr
 \end{remark}
 
 \begin{lemma}[Direct and inverse images of quasi-coherent sheaves]
-Let $f\colon X\to Y$ be a morphism of ringed spaces. If $\sheaf G \in \qCoh{Y}$, then also $f^\ast \sheaf G \in \qCoh X$. If $f$ is a qcqs morphism of schemes and $\sheaf F\in\qCoh X$, then also $f_\ast\sheaf F \in \qCoh Y$. Hence if $f$ is qcqs morphism of schemes, direct and inverse image restrict to an adjoint pair
-$$\qCoh X \xleftrightarrows{f^\ast}{f_\ast} \qCoh Y.$$
+	\label{lemma: direct and inverse images of quasi-coherent sheaves}
+	
+	\begin{todo}
+		% TODO: Content
+		qcqs is undefined here
+	\end{todo}
+	Let $f\colon X\to Y$ be a morphism of ringed spaces. If $\sheaf G \in \qCoh{Y}$, then also $f^\ast \sheaf G \in \qCoh X$. If $f$ is a qcqs morphism of schemes and $\sheaf F\in\qCoh X$, then also $f_\ast\sheaf F \in \qCoh Y$. Hence if $f$ is qcqs morphism of schemes, direct and inverse image restrict to an adjoint pair
+	$$\qCoh X \xleftrightarrows{f^\ast}{f_\ast} \qCoh Y.$$
 \end{lemma}
 
 \begin{proof}
@@ -173,16 +179,29 @@ Very important to the theory of duality is the notion of a proper morphism.
 	\end{itemize}
 \end{definition}
 
+\begin{example}[Interpreting closed immersions]
+	The most basic closed immersion is the case of the morphism of schemes $V(I)\ldef \Spec A/I \to \Spec A$ where $A$ is some ring and $I$ is some ideal of $A$. Every other closed immersion is built from these examples as by \cite[\href{https://stacks.math.columbia.edu/tag/01QO}{Tag 01QO}]{stacks-project} a morphism of schemes $(i, i^\sharp)\colon Z\to X$ is a closed immersion if and only if for each affine open $U=\Spec A \subseteq X$ the scheme $i^{-1}(U)$ over $\Spec A$ is isomorphic to $\Spec A/I \to \Spec A$ for some ideal $I$ of $A$. \Ie if it is \emphquote{locally a vanishing set of some ideal}.
+\end{example}
+
 \begin{definition}[Quasi-compactness, {
 	\cite[\href{https://stacks.math.columbia.edu/tag/01K3}{Tag 01K3}]{stacks-project} \& \cite[\href{https://stacks.math.columbia.edu/tag/005A}{Tag 005A}]{stacks-project}}]
 	
 	A morphism of schemes $f\colon X\to Y$ is said to be \emph{quasi-compact}, if the (set-theoretic) preimage $f^{-1}(V)$ of any compact open $V\subseteq Y$ is itself compact.
 \end{definition}
 
+\begin{todo}
+	% TODO: Content
+	Explain that quasi-separatedness is about completeness of fibers.
+\end{todo}
+
 \begin{definition}[(Quasi-)separatedness, {
 		\cite[\href{https://stacks.math.columbia.edu/tag/01KK}{Tag 01KK}]{stacks-project}}]
 	Let $f\colon X\to Y$ be a morphism of schemes and consider the diagonal morphism $\Delta\colon X\to X\times_Y X$. If $\Delta$ is a closed immersion, then $f$ is called \emph{separated}. If $\Delta$ is quasi-compact then $f$ is called \emph{quasi-separated}. By \cite[\href{https://stacks.math.columbia.edu/tag/01K7}{Tag 01K7}]{stacks-project} any separated morphism is also quasi-separated.
 \end{definition}
+
+\begin{remark}
+	Imposing quasi-separatedness ensures that geometrically pathological cases like the affine line with doubled origin $(\A_K^1\sqcup \A_K^1)/(\A_K^1\setminus\{0\}) \to \Spec K$ is excluded from consideration. Including such examples would be an obstruction to developing a good local theory as in non-(quasi-)separated spaces weird local artifacts occur: The two origins are distinct yet there are no two \quote{essentially} disjoint closed subsets separating these two points. In an ordinary variety (over a algebraically closed field) one would expect for any two given distinct points to find two (up to a codimension $1$ subvariety) disjoint curves, one passing through the first point one passing through the second one. This is not the case in the affine line with doubled origin. Even worse, there are two ways to complete the inclusion of the smooth locally closed subvariety $\A_K^1\setminus\{0\}$ to a closed smooth subvariety. We essentially use \quote{uniqueness of limits}. 
+\end{remark}
 
 %\begin{example}
 %	Let $K$ be a field, $n\ge 2$ and $X$ be the affine $n$-space with two origins, \ie the scheme obtained from gluing two copies $X_1$ and $X_2$ of $\A_K^n\ldef \Spec K[x_1,\dots, x_n]$ along $\A_K^n\setminus \{0\}$ with $0\ldef\langle x_1,\dots,x_n\rangle$. Then $X\to \Spec K$ is not quasi-separated since the diagonal $\Delta\colon X\to X\times_k X$ is not quasi-compact. Indeed the inverse image of the affine $X_1\times_k X_2 \subseteq X\times_k X$ is $X_1\cap X_2\cong \A_K^n\setminus\{0\}$ which is neither affine nor compact by \cite[\href{https://stacks.math.columbia.edu/tag/01IL}{Tag 01IL}]{stacks-project} since $n\ge 2$.
@@ -199,25 +218,37 @@ Very important to the theory of duality is the notion of a proper morphism.
 \end{definition}
 
 
+\begin{example}[Interpretation of properness]
+	There is an alternative characterization of properness that is quite geometrically pleasing. Suppose that $f\colon X\to Y$ is a quasi-separated morphism of finite type. Then by \cite[\href{https://stacks.math.columbia.edu/tag/0BX4}{Tag 0BX4}]{stacks-project} the morphism $f$ is proper if and only if for every valuation ring $A$ with field of fractions $K$ fitting into a commutative solid diagram
+	$$\begin{tikzcd}
+		\Spec K \ar[r]\ar[d] &X\ar[d]\\
+		\Spec A\ar[r]\ar[ur, dotted] &Y
+	\end{tikzcd}$$
+	there is a unique dotted arrow making the diagram commutative. Observe that $\Spec K$ is the generic point of $\Spec A$ and that $\Spec A\to Y$ can be imagined as a parameterized (by the one-dimensional space $\Spec A$) smooth curve in $Y$. Each such solid diagram then essentially provides a lift of the generic point (so of \quote{almost all} of the curve) to $X$. The existence and uniqueness of the dotted arrow then assert that the missing points in the lifted curve can be uniquely imputed to obtain a lift of the curve in $Y$ to a smooth curve in $X$. So properness is a kind of \emph{(relative) completeness} for schemes.
+	
+	This for example is clear in case of a closed immersion $X\hookrightarrow Y$: If \quote{almost all} of a curve $S\subseteq Y$ already lies in $X$ then so does the whole curve: $X$ is closed in $Y$ so already contains all its limiting points. Properness only gets properly interesting in cases where the underlying map is surjective. \Eg the projection $\A_\C^2\to \A_\C^1$ to the first component fails to be proper: Denote by $x$ and $y$ the coordinate functions of the coordinate ring of $\A^2_\C$. The \quote{almost} lift of the curve $\A^1_\C\to \A^1_\C, t\mapsto t$ to the curve $\A^1_\C \to \A^2_\C, t\mapsto (t, 1/t)$ with image in $V(xy - 1)$ already fails to lift. This of course is the starting point for the cherished projective spaces.
+\end{example}
+
 
 
 \subsection{Yoga}
 \label{subsection: yoga}
 
-The natural starting point for coherent duality (and many related duality theories) is the idea of a \emph{$6$-functor formalism}. In general a $6$-functor formalism ascribes to each object of a category of geometric objects (be it schemes or some category of locally compact topological spaces) a derived category and then relates them by $6$ classes of functors. Manipulating these $6$-functors is also called \emph{the yoga of $6$-functors}.
+The natural starting point for coherent duality (and many related duality theories) is the idea of a \emph{$6$-functor formalism}. In general a $6$-functor formalism ascribes to each object of a category of geometric objects $C$ (be it schemes or some category of locally compact topological spaces) a category (best thought of as a derived category of sheaves) and then relates them by $6$ classes of functors -- two of which (the \emphquote{exceptional} ones) are only defined on a pre-specified subclass $E$ of morphisms of $C$. Manipulating these $6$-functors is also called \emph{the yoga of $6$-functors}.
 
 There is a rich theory surrounding this very general formalism -- this is for example covered in Scholze's notes \cite{sixfunctors} -- but we are only interested in one specific application (namely coherent duality). Thus let us not introduce the general theory and instead consider by hand what this formalism should be in our case.
 
-For us, the geometric objects and their morphism are of course schemes and morphisms thereof. Classically one attaches to each scheme $X$ a derived category $\derived{X}$ of sheaves of $\struct X$-modules, \eg coherent or quasi-coherent sheaves. We will see shortly why this choice is not ideal. We can now specify the $6$ classes of functors. The first $2$ classes are given by
+%Indeed tensor products and sheaf-$\Hom$s of coherent sheaves are again coherent by \cite[\href{https://stacks.math.columbia.edu/tag/01CE}{Tag 01CE}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/01CQ}{Tag 01CQ}]{stacks-project} respectively, so the two functors restrict to coherent sheaves.
+
+For us, the the category of geometric objects is of course a subcategory $X$ of $\Schemes$, the category of schemes. Classically one attaches to each scheme $X$ a derived category $\derived{X}$ of sheaves of $\struct X$-modules, \eg coherent or quasi-coherent sheaves. Let us postpone the discussion of the appropriate $E$ for now and let us specify instead the $6$ classes of functors. The first $2$ classes are given by
 \begin{enumerate}
 	\item
-	the (derived) tensor products $-\otimes^\LeftD_{\struct X} -$ making each $\derived{X}$ symmetric monoidal
+	the (derived) tensor products $-\otimes^\LeftD_{\struct X} -$
 	
 	\item
-	and their (partial) right adjoints $\intRHom_{\struct X}$ the (derived) sheaf of homomorphisms.
+	and their (partial) right adjoints $\intRHom_{\struct X}$ the (derived) sheaf of homomorphisms,
 \end{enumerate}
-%Indeed tensor products and sheaf-$\Hom$s of coherent sheaves are again coherent by \cite[\href{https://stacks.math.columbia.edu/tag/01CE}{Tag 01CE}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/01CQ}{Tag 01CQ}]{stacks-project} respectively, so the two functors restrict to coherent sheaves.
-The next $2$ classes of functors associate to any well-behaved morphism $f\colon X\to Y$ of schemes the
+making each $\derived{X}$ closed symmetric monoidal. The next $2$ classes of functors associate to any morphism $f\colon X\to Y$ of schemes the
 \begin{enumerate}
 	\item[3.]
 	(derived) direct image $f_\ast\colon \derived{X}\to \derived{Y}$ of $\struct X$-modules and
@@ -225,45 +256,62 @@ The next $2$ classes of functors associate to any well-behaved morphism $f\colon
 	\item[4.]
 	its left adjoint $f^\ast\colon \derived{Y}\to \derived{X}$, the (derived) inverse image of $\struct Y$-modules.
 \end{enumerate}
-These are the derived functors of the usual direct and inverse image $f_\ast$ and $f^\ast$ and hence should maybe be more appropriately written as $\RightD f_\ast$ and $\LeftD f^\ast$. It is often however more convenient to conflate the names and the symbols used to describe these functors. The final two classes associated to a any well-behaved morphism $f\colon X\to Y$ the
+These are the derived functors of the usual direct and inverse image $f_\ast$ and $f^\ast$ and hence should maybe be more appropriately notated by $\RightD f_\ast$ and $\LeftD f^\ast$. It is often however more convenient to conflate the names and the symbols used to describe these functors. In particular, for a general $6$-functor formalism these do not even have to be derived functors nor do the categories $\derived{X}$ need to be derived (in Scholze's \cite{sixfunctors} they are even \quote{generic} $\infty$-categories). The final two classes associate to any morphism $f\colon X\to Y$ of $E$ the
 \begin{enumerate}
 	\item[5.]
-	\emph{exceptional/proper direct image} $f_!\colon \derived{X} \to \derived{Y}$ and
+	\emph{exceptional direct image} $f_!\colon \derived{X} \to \derived{Y}$ and
 	
 	\item[6.]
-	its left-adjoint $f^!\colon \derived{Y} \to \derived{X}$, the \emph{exceptional/proper inverse image}.
+	its left-adjoint $f^!\colon \derived{Y} \to \derived{X}$, the \emph{exceptional inverse image}.
 \end{enumerate}
+These $6$ classes of functors now are subjected to several constraints and compatibilities they ought to satisfy. One such constraint is that one requires that $f_!$ agrees with $f_\ast$ in case $f$ is proper. Another example is the \emph{projection formula}: If $f\colon X\to Y$ is proper then for all $\sheaf F\in\derived{X}$ and $\sheaf G\in\derived{Y}$ there is a natural isomorphism
+	$$f_\ast\sheaf F\otimes_\struct{Y} \sheaf G \to f_\ast(A\otimes_{\struct{X}} f^\ast \sheaf G)$$
+in $\derived{Y}$.
+
+Classically there area few choices. If one wants to restrict to (quasi-)coherent sheaves then one needs to be restrictive in the definition of $C$ to ensure that for any morphism $f$ in $C$ the two functors $f_\ast$ and $f^\ast$ are well defined, see lemma \ref{lemma: direct and inverse images of quasi-coherent sheaves}. Further, to find a large class $E$ usually requires some thought, as it is hard to construct an appropriate functor $f_!$. In case of sheaves on the étale site of a scheme, one obtains such a functor $f_!$ as the \emph{direct image with compact support}, \confer \cite[\href{https://stacks.math.columbia.edu/tag/0F4W}{Tag 0F4W}]{stacks-project}. In general it is not so clear how to make a good choice of $f_!$ (and hence of $f^!$).
+
+For us this issue will be resolved using condensed mathematics. Clausen and Scholze introduce in \cite{condenseddotpdf} for every schemes $X$ a category $\derived{\struct{X,\blacksquare}}$ and for a large class of morphisms an exceptional direct image $f_!$. In the affine case of $X=\Spec A$ this category $\derived{\struct{X, \blacksquare}}$ will be the derived category $\derived{A_\blacksquare}$ of so-called \emph{$A_\blacksquare$-complete} condensed $A$-modules (\confer sections \ref{section: analytic rings and completeness}) while the $f_!$ will be defined for any $f\colon \Spec A\to \Spec R$ where $R$ is Noetherian and $f$ is of finite Tor-dimension (\confer section \ref{section: affine duality}). These definitions make critical use of condensed mathematics and provide a new approach to constructing a good derived theory of schemes.
 
 \begin{todo}
 	% TODO
 	More on $\compactlySupportedCohomology$
+	
+	Update the conditions for the existence of $f_!$.
 \end{todo}
 
-Inspired by étale-cohomology (\confer \cite[\href{https://stacks.math.columbia.edu/tag/0GJY}{Tag 0GJY}]{stacks-project}) one gives a special name to the cohomology of $f_!$. Suppose we have a $6$-functor formalism on a subcategory of schemes such that all categories $\derived{X}$ for the various schemes $X$ are derived categories of some associated abelian category. If $f\colon X\to \Spec k$ is a morphism of schemes such that $f_!$ is defined then one also writes $\RightD\compactlySupportedGlobalSections(-, X) \ldef f_!$ and calls (either the total functor or its cohomology groups $\compactlySupportedCohomology^n(X, -)\ldef \RightD^n\compactlySupportedGlobalSections(-, X)=H^n\circ f_!$) the \emph{compactly supported cohomology of $X$}. If $f$ is proper then $f_!=\RightD f_\ast$ and compactly supported cohomology agrees with ordinary cohomology.
+Inspired by étale-cohomology one gives a special name to the cohomology of $f_!$. If $f\colon X\to \Spec K$ is a scheme over the field $K$ such that $f_!$ is defined then one also writes $\RightD\compactlySupportedGlobalSections(-, X) \ldef f_!$ and calls (either the total functor or its cohomology groups $\compactlySupportedCohomology^n(X, -)\ldef \RightD^n\compactlySupportedGlobalSections(-, X)=H^n\circ f_!$) the \emph{compactly supported cohomology of $X$}. If $f$ is proper then $f_!=\RightD f_\ast$ and compactly supported cohomology agrees with ordinary cohomology.
 
 
 \subsection{Coherent Duality}
 \label{subsection: coherent duality}
 
 
+%\begin{theorem}[Coherent duality]
+%	
+%	\begin{todo}
+%		% TODO: Reference
+%	\end{todo}
+%	If $X\to\Spec K$ is proper and of finite type over some field $K$, then there is an object $\canonical_X^\bullet \in D^\flat(\Coh X)$ called the \emph{dualizing complex} such that for any $E^\bullet \in D^\flat(\Coh X)$ there is a natural isomorphism
+%		$$\eStructRHom{X}(E^\bullet, \canonical_X^\bullet)\iso \eStructRHom{X}(\struct X, E^\bullet)^\dual$$
+%	in $\derived{K}$.
+%\end{theorem}
+
 \begin{theorem}[Coherent duality]
 	
 	\begin{todo}
 		% TODO: Reference
 	\end{todo}
-	If $X\to\Spec K$ is proper and of finite type over some field $K$, then there is an object $\canonical_X^\bullet \in D^\flat(\Coh X)$ called the \emph{dualizing complex} such that for any $E^\bullet \in D^\flat(\Coh X)$ there is a natural isomorphism
-		$$\eStructRHom{X}(E^\bullet, \canonical_X^\bullet)\iso \eStructRHom{X}(\struct X, E^\bullet)^\dual$$
+	If $X\to\Spec K$ is proper and of finite type over some field $K$, then there is an object $\canonical_{X/K}^\bullet \in D^\flat(\Coh X)$ called the \emph{dualizing complex} such that for any $E^\bullet \in D^\flat(\Coh X)$ there is a natural isomorphism
+		$$\eHom_\derived{\struct{X}}(E^\bullet, \canonical_{X/K}^\bullet)\iso \eHom_\derived{\struct{X}}(\struct X, E^\bullet)^\dual$$
 	in $\derived{K}$.
 \end{theorem}
 
-
-\begin{remark}
-	
-	
-	By corollary \ref{corollary: Ext of vector bundle} we can thus rephrase Serre duality \ref{theorem: Serre Duality} as the existence of natural isomorphisms
-	$$\Ext_{\struct X}^k(\sheaf F, \canonical_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
+Using $\Ext^n_\struct{X}(X, Y) = \Hom_\derived{\struct{X}}(X, Y[n])$ and by defining $\canonical_{X/K} \ldef \canonical_{X/K}^\bullet[n]$ one immediately obtains the following corollary
+\begin{corollary}
+	If $X\to \Spec K$ is proper and of finite type over some field $K$ then the is a sheaf $\canonical_{X/K}$ such that
+		$$\Ext_{\struct X}^k(\sheaf F, \canonical_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
 	for all $k\in \Z$, where $\sheaf F$ is some locally free sheaf of finite rank. In fact one obtains such natural isomorphisms for any \emph{coherent} sheaf $\sheaf F$. One can also relax the smoothness assumption somewhat, this leads to theorem \ref{theorem: Serre duality for Cohen-Macaualay schemes}.
-\end{remark}
+\end{corollary}
 
 
 \begin{theorem}[Serre Duality for Cohen-Macaulay schemes]

@@ -3,14 +3,11 @@
 \section{Analytic Rings \& Completeness}
 \label{section: analytic rings and completeness}
 
-In the spirit of subsection \ref{subsection: yoga} we will work towards constructing a $6$-functor formalism suitable to imply coherent duality. Contrary to the classical approach we will not associated to a scheme $X$ the derived category of (quasi-)coherent $\struct{X}$-modules but instead enlarge this category considerably. We will -- in case of an affine $X=\Spec A$ -- associated to $X$ the derived category $\derived{A_\blacksquare}$ of modules \emph{complete} over the \emph{analytic ring} $A_\blacksquare$. This necessitates the defining and developing the theory of \emph{complete} modules over some \emph{(pre-)analytic ring}. This is the content of this section. The specific (pre-)analytic rings $A_\blacksquare$ will be introduced in subsection \ref{subsection: the pre-analytic rings Ablack and (A,R)black}, their analyticity will be shown in subsections \ref{subsection: analyticity of Ablack and (A, R)black} and \ref{subsection: an analogue of hilbert's basis theorem}.
+In the spirit of subsection \ref{subsection: yoga} we will work towards constructing a $6$-functor formalism suitable to imply coherent duality. Contrary to the classical approach we will not associated to a scheme $X$ the derived category of (quasi-)coherent $\struct{X}$-modules but instead enlarge this category considerably. We will -- in case of an affine $X=\Spec A$ -- associated to $X$ the derived category $\derived{A_\blacksquare}$ of modules \emph{complete} over the \emph{analytic ring} $A_\blacksquare$. Defining the notion of (pre-)analytic rings the associated notion of completeness is the content of thus section. The specific (pre-)analytic rings $A_\blacksquare$ will be introduced in subsection \ref{subsection: the pre-analytic rings Ablack and (A,R)black}, their analyticity will be shown in subsections \ref{subsection: analyticity of Ablack and (A, R)black} and \ref{subsection: an analogue of hilbert's basis theorem}.
 
 \subsection{Pre-analytic \& analytic rings}
 
-\begin{todo}
-	% TODO: Embelishments
-	Some text here that explains the ideas
-\end{todo}
+What is a (pre)-analytic ring supposed to be? During their investigation of condensed mathematics, Clausen and Scholze noticed that there is a reoccurring theme: Inside a category of condensed modules one finds a certain subclass of \quote{nice} objects one deems \quote{complete}. This covers for example the case of so-called \emph{solid} modules (the ones we will study in this thesis) but also various categories of analytically interesting modules like $p$-liquid vector spaces inside condensed $\R$-modules (which we will neither define nor investigate). A common theme is that one has the following data: Certain \emph{free complete} modules $\pfree{A}{S}$ associated to any extremally (or even profinite) set $S$ and for any such $S$ a natural morphism $S\to \pfree{A}{S}$ of (condensed) sets. This is what one call a \emph{pre-analytic ring}. Any module $M$ in question is then said to be \emph{complete} if for any $S$ and any specification of how elements of $S$ map into $M$ (\ie a map $S\to M$ of (condensed) sets) there is a unique extension of the map to $\pfree{A}{S}$. Depending on the free complete modules chosen this provides varying flavors of theory. In the solid case the theory is very non-archimedean however in the $p$-liquid case the theory is well suited to \quote{traditional} functional analysis over the real numbers. These theories are however special. As the notion of pre-analytic rings is very general, one has to impose some regularity to obtain a good theory of completeness (for example that full subcategory of complete modules being abelian). This then leads to the notion of \emph{analyticity} which for example implies that the free complete modules $\pfree{A}{S}$ are themselves complete (something that is not a priori clear). For an \emph{analytic ring} (a pre-analytic ring that is analytic) a myriad of good results follow at once, \confer theorem \ref{theorem: properties of the category of complete modules}. This is the content of this subsection.
 
 \begin{definition}[Pre-analytic rings]
 	\label{definition: pre-analytic rings}
@@ -98,7 +95,7 @@ We can observe that derived completeness of an object concentrated in degree $0$
 	
 	Suppose that $X$ is an $\underlying{A}$-module such that $X[0]$ is derived $\preAnaRing{A}$-complete. As $H^0\circ \eRHom_\underlying{A} \cong \eHom_\underlying{A}$ on objects of $\mod{\underlying{A}}$ and since $H^0$ preserves isomorphisms, we obtain that for any $S$ extremally disconnected the induced
 		$$\eHom_\underlying{A}(\pfree{A}{S}, X) \to \eHom_\underlying{A}(\ufree{A}{S}, X)$$
-	is an isomorphism, hence that $X$ is $\preAnaRing{A}$-complete. It is a priori not clear that the converse holds true as well! If $\preAnaRing{A}$ is however analytic (\confer definition \ref{definition: analytic rings}, then it is true a fortiori by theorem \ref{theorem: properties of the category of complete modules}.
+	is an isomorphism, hence that $X$ is $\preAnaRing{A}$-complete. It is a priori not clear that the converse holds true! If $\preAnaRing{A}$ is however analytic (\confer definition \ref{definition: analytic rings}, then it is true a fortiori by theorem \ref{theorem: properties of the category of complete modules}.
 \end{remark}
 
 We can now state the definition for an analytic ring. As just mentioned, one needs to impose the condition that bound to the right complexes of $\preAnaRing{A}$-free modules are $\preAnaRing{A}$-complete. Even more, we will require the analogous morphism of condensed abelian groups $\eRHom_\underlying{A}$ to be an isomorphism. This will allow us to control the internal $\intHom_\underlying{A}$'s of $\preAnaRing{A}$-complete modules later on in theorem \ref{theorem: properties of the category of complete modules}.
@@ -136,11 +133,11 @@ Now to define a map of analytic rings $\preAnaRing{A} \to \preAnaRing{B}$ one ha
 	
 	Suppose that $\preAnaRing{A}$ and $\preAnaRing{B}$ are analytic rings and that $(\phi, \epsilon)\colon \preAnaRing{A}\to \preAnaRing{B}$ is a map of pre-analytic rings. If either $\underlying{A}$ is discrete or $\scalarRestriction{\phi}\pfree{B}{\ast}$ is $\preAnaRing{A}$-complete, then $\phi\colon \underlying{A}\to\underlying{B}$ is a map of analytic rings $\preAnaRing{A}\to\preAnaRing{B}$.
 \end{proposition}
-\begin{proof}
+\begin{shortproof}
 	This is weakened version of \cite[Prop. 7.14]{condenseddotpdf} keeping in mind \cite[Rem. 7.15]{condenseddotpdf}.
-\end{proof}
+\end{shortproof}
 
-We can now state the main result of this section: The category of $\preAnaRing{A}$-complete modules is an extremely well-behaved subcategory of $\mod{\underlying{A}}$. For this consider
+We can now state the main result of this section: For any analytic ring $\preAnaRing{A}$ the category of $\preAnaRing{A}$-complete modules is an extremely well-behaved subcategory of $\mod{\underlying{A}}$.
 \begin{theorem}[The category of complete $\preAnaRing{A}$-modules]
 	\label{theorem: properties of the category of complete modules} 
 	
@@ -159,7 +156,7 @@ We can now state the main result of this section: The category of $\preAnaRing{A
 			\item
 			$C^\bullet$ is derived $\preAnaRing{A}$-complete, that is for all extremally disconnected $S$ the induced map
 				$$\eRHom_{\underlying A}(\pfree A S, C^\bullet) \to \eRHom_{\underlying A}(\ufree A S, C^\bullet)$$
-			in $\derived{\Ab}$ is an isomorphism. In this case, also the $\intRHom_{\underlying{A}}$s agree.
+			in $\derived{\Ab}$ is an isomorphism. In this case, also the $\eRHom_{\underlying{A}}$s in $\derived{\condensedAb}$ agree.
 			
 			\item
 			For all $n\in\Z$ the $\underlying A$-module $H^n(C^\bullet)$ is $\preAnaRing{A}$-complete.
@@ -170,11 +167,11 @@ We can now state the main result of this section: The category of $\preAnaRing{A
 	\end{enumerate}
 \end{theorem}
 \begin{proof}
-Most of this follows from lemma \ref{lemma: THE LEMMA} -- once we have proven it in the next section. What remains is that the $\intRHom_\underlying{A}$s agree and that $\derived{\completeMod{\preAnaRing{A}}}$ is symmetric monoidal in case of a commutative $\underlying{A}$.
+Most of this follows from lemma \ref{lemma: THE LEMMA} -- once we have proven it in the next section. What remains is that the $\eRHom_\underlying{A}$s in $\derived{\condensedAb}$ agree and that $\derived{\completeMod{\preAnaRing{A}}}$ is symmetric monoidal in case of a commutative $\underlying{A}$.
 
 So suppose that $X^\bullet \in \derived{\completeMod{\preAnaRing{A}}}$. As $\pfree{A}{S}$ is enriched compact we find that $\intRHom_\underlying{A}(\pfree{A}{S}, -)$ commutes with sequential (homotopy) colimits by lemma \ref{lemma: enriched compact objects preserve sequential homotopy colimits}. Thus by writing the complex $X^\bullet$ as a colimit of its truncations $\sTruncation{\le n}X^\bullet$ we can assume it is concentrated in non-positive degrees. Then $X^\bullet$ admits a left resolution by a complex $C^\bullet$ of $\preAnaRing{A}$-free modules that is concentrated in non-positive degrees too. By definition of analyticity of $\preAnaRing{A}$ we thus have
 	$$\eRHom_{\underlying{A}}(\pfree{A}{S}, X^\bullet) \cong \eRHom_\underlying{A}(\pfree{A}{S}, C^\bullet) \isorightarrow \eRHom_\underlying{A}(\ufree{A}{S}, C^\bullet) \cong \eRHom_{\underlying{A}}(\ufree{A}{S}, X^\bullet)$$
-in $\derived{\condensedAb}$. As these are precisely the (complexes of) the underlying condensed abelian groups of the (complexes of) condensed $\underlying{A}$-modules $\intRHom_\underlying{A}$ this proves the claimed isomorphism.
+in $\derived{\condensedAb}$.
 
 
 \begin{todo}
@@ -199,10 +196,12 @@ Now suppose that $\underlying{A}$ is commutative.
 	
 	There is a notational subtlety: For a general analytic ring $\preAnaRing{A}$ the functor $\Dotimes_\preAnaRing{A}$ might not be the left derived functor of $\otimes_\preAnaRing{A}$!
 	
-	Clausen and Scholze state in \cite[Warning 7.6]{condenseddotpdf} that this however holds true in any instance know to them. Furthermore they state that one might equivalently check that for any two extremally disconnected sets $S$ and $T$ the complex of $\underlying{A}$-modules $\pfree{A}{S\times T}\ldef \nerve{\pfree{A}{S_\bullet}}$ (obtained by simplicially resolving the non-extremally disconnected set $S\times T$ by extremally disconnecteds, \ie choosing a simplicial hypercover $S^\bullet$ of $S\times T$ of extremally disconnected sets $S^n$, giving a simplicial $\underlying{A}$-module $\pfree{A}{S^\bullet}$ and attaching to it by the Dold -- Kan correspondence a connective complex $\nerve{\pfree{A}{S^\bullet}}$) is concentrated in degree $0$.
+	Clausen and Scholze state in \cite[Warning 7.6]{condenseddotpdf} that this however holds true in any instance know to them. Furthermore, they state that one might equivalently check that for any two extremally disconnected sets $S$ and $T$ the complex of $\underlying{A}$-modules $\pfree{A}{S\times T}\ldef \nerve{\pfree{A}{S_\bullet}}$ (obtained by simplicially resolving the non-extremally disconnected set $S\times T$ by extremally disconnecteds, \ie choosing a simplicial hypercover $S_\bullet$ of $S\times T$ of extremally disconnected sets $S_n$, giving a simplicial $\underlying{A}$-module $\pfree{A}{S_\bullet}$ and attaching to it by the Dold -- Kan correspondence a connective complex $\nerve{\pfree{A}{S_\bullet}}$) is concentrated in degree $0$.
+	
+	We will see in remark \ref{remark: free completions for profinite sets} that we can -- for all analytic rings introduced in this thesis -- safely ignore the issue and always assume $\Dotimes_\preAnaRing{A}$ to be the left derived functor of $\otimes_\preAnaRing{A}$.
 \end{remark}
 
-Now knowing, that complete modules give rise to extremally well behaved abelian categories, we should also investigate how one can transport complete modules along a map of analytic rings. This is the content of
+Now knowing, that complete modules give rise to extremally well behaved abelian categories, we should also investigate how one can transport complete modules along a map of analytic rings.
 \begin{proposition}[Scalar restriction and extension of complete modules]
 	\label{proposition: scalar restriction and extension of complete modules}
 	
@@ -268,7 +267,7 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 \end{proof}
 
 \begin{remark}[Notational compatibility]
-	Recall that any condensed ring $A$ can be considered as a pre-analytic ring, denoted $A$ as well. This pre-analytic ring $A$ is clearly analytic and any module is automatically complete. Thus the notation $\mod{A}$ for complete modules, as well as the notation $\preAnaRing{A}\otimes_{A} -$ for any analytic ring $A\to \preAnaRing{A}$ over $A$ and $A\otimes_\preAnaRing{A}-$ for any analytic ring $\preAnaRing{A}\to A$ under $A$ are compatible with this identification.
+	Recall that any condensed ring $A$ can be considered as a pre-analytic ring, denoted $A$ as well. This pre-analytic ring $A$ is clearly analytic and any module is automatically complete. Then the notation $\mod{A}$ for complete modules, as well as the notation $\preAnaRing{A}\otimes_{A} -$ for any analytic ring $A\to \preAnaRing{A}$ over $A$ and $A\otimes_\preAnaRing{A}-$ for any analytic ring $\preAnaRing{A}\to A$ under $A$ are compatible with this identification.
 \end{remark}
 
 We can further observe the following.

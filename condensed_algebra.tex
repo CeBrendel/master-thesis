@@ -215,10 +215,11 @@ We will now revisit remark \ref{remark: a shift in perspective}.
 	
 	If we now pass to condensed abelian groups (which do form an abelian category!) and consider the corresponding morphism $\associated{\R^\delta} \to \associated{\R}$ (both spaces are \CGWH and hence well-represented) then it is still not an isomorphism (and surely it shouldn't be, the spaces are not homeomorphic) but(!) we obtain a short exact sequence
 		$$0\to \associated{\R^\delta}\to \associated{\R} \to Q \to 0$$
-	where $Q$ is the sheaf (recall from the proof of theorem \ref{theorem: condensed modules form an abelian category} that limits and colimit can be calculated as presheaves and hence pointwise) given by mapping $S\mapsto \associated{\R}(S)/\associated{\R^\delta}(S)$. Here $\associated{\R}(S)$ is the abelian group of continuous maps $S\to \R$ and $\associated{\R^\delta}(S)$ is the abelian group of locally constant maps $S\to \R$. It follows that $Q$ is non trivial as for example $Q(\stonecech{}) \ne 0$ where $X$ is the discrete space $\prod_\N \{0, \dots, 9\}$ of sequences of digits $0$ to $9$: If $f\colon X \to [0, 1]$ maps a sequence to the corresponding decimal, then this maps extends uniquely to a map $\hat f\colon \stonecech{X} \to [0, 1]\subseteq \R$ from the Stone--\v Cech compactification of $X$. This map is non-zero and certainly not locally constant. However the underlying space $\topologizedUnderlying{Q}$ of $Q$ is trivial, as $\ast$ is a connected topological space! Thus $Q$ \quote{remembers some infinitesimal information about the map $\id_\R$ albeit having a trivial underlying space}.
+	where $Q$ is the sheaf (recall from the proof of theorem \ref{theorem: condensed modules form an abelian category} that limits and colimit can be calculated as presheaves and hence pointwise) given by mapping $S\mapsto \associated{\R}(S)/\associated{\R^\delta}(S)$. Here $\associated{\R}(S)$ is the abelian group of continuous maps $S\to \R$ and $\associated{\R^\delta}(S)$ is the abelian group of locally constant maps $S\to \R$. As $\R^\delta\to \R$ is not a homeomorphism the induced morphism $\associated{\R^\delta} \to \associated{\R}$ is not an isomorphism and hence it is clear that $Q$ is non-trivial. However the underlying space $\topologizedUnderlying{Q}$ of $Q$ is! Thus $Q$ \quote{remembers some infinitesimal information about the map $\id_\R$ albeit having a trivial underlying space}.
 	
-	\begin{todo}
-		% TODO: Proof
-		Argue why $\hat f$ is not locally constant.
-	\end{todo}
+%	\begin{todo}
+%		Argue why $\hat f$ is not locally constant.
+%		
+%		It follows that $Q$ is non trivial as for example $Q(\stonecech{}) \ne 0$ where $X$ is the discrete space $\prod_\N \{0, \dots, 9\}$ of sequences of digits $0$ to $9$: If $f\colon X \to [0, 1]$ maps a sequence to the corresponding decimal, then this maps extends uniquely to a map $\hat f\colon \stonecech{X} \to [0, 1]\subseteq \R$ from the Stone--\v Cech compactification of $X$. This map is non-zero and certainly not locally constant.
+%	\end{todo}
 \end{remark}

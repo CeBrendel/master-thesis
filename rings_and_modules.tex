@@ -82,10 +82,6 @@ Of course ringed spaces can naturally be viewed as ringed sites.
 %		$$\ringedSpaces \to \ringedSites.$$
 \end{remark}
 
-\begin{todo}
-	% TODO: Do we need this?
-	Do we ever need this?
-\end{todo}
 \begin{remark}[Open subspaces of ringed spaces]
 	Let $(X,\struct X)$ be a ringed space and $U\subseteq X$ open. Then $\struct U\ldef \struct X\restriction_U$ is a sheaf of rings on $U$ and hence $(U, \struct U)$ naturally is a ringed space. Even more, there is a natural map of ringed spaces $(i,i^\sharp)\colon (U, \struct U)\to (X, \struct X)$ where $i\colon U\to X$ is the inclusion and $i^\sharp_V \colon \struct X(V)\to (i_\ast\struct U)(V) = \struct X(U\cap V)$ is the restriction map for all $V$ open in $X$.
 \end{remark}
@@ -151,6 +147,20 @@ As one expects, there is a canonical way of turning a presheaf of modules into a
 	The previous lemma \ref{lemma: sheafification of presheaves of modules} applies the small presheaves of modules on the site $\extremallyDisconnectedSets$ for any small sheaf of rings. Indeed this is a direct consequence of the existence of sheafification and its commutation with finite limits.
 \end{remark}
 
+We also find that the category of sheaves of modules are abelian.
+\begin{proposition}[The abelian category of sheaves of modules]
+	\label{proposition: the abelian category of sheaves of modules}
+	
+	Let $(\site C, \structsymbol)$ be an essentially small ringed site. The category $\mod\structsymbol$ of sheaves of $\structsymbol$-modules is an abelian category. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Ab}$ is exact, hence kernels, cokernels and exactness of sequences of sheaves of $\structsymbol$-modules agree with their corresponding notions of abelian sheaves.
+\end{proposition}
+\begin{shortproof}
+	This is \cite[\href{https://stacks.math.columbia.edu/tag/03DA}{Tag 03DA}]{stacks-project}.
+\end{shortproof}
+
+\begin{remark}
+	While proposition \ref{proposition: the abelian category of sheaves of modules} translates to small sheaves as well, it is more instructive to state the corresponding result later on in theorem \ref{theorem: condensed modules form an abelian category} as there is much more to say about such categories. 
+\end{remark}
+
 \begin{lemma}[Tensor products \& internal $\Hom$s]
 	\label{lemma: tensor products and internal Homs}
 	
@@ -182,22 +192,6 @@ The partial adjunctions even enrich to the internal $\Hom$.
 \begin{remark}[Tensor products and internal $\Hom$s of small sheaves]
 	Again, by the usual argument, lemma \ref{lemma: tensor products and internal Homs} and lemma \ref{lemma: enriched tensor-Hom adjunction} translate to small (pre)sheaves of modules on $\extremallyDisconnectedSets$ for any small sheaf of rings. 
 \end{remark}
-
-%\begin{proposition}[The abelian category of sheaves of modules]
-%	\label{proposition: the abelian category of sheaves of modules}
-%	
-%	Let $(\site C, \structsymbol)$ be an essentially small ringed site. The category $\mod\structsymbol$ of sheaves of $\structsymbol$-modules is an abelian category, satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$}, that is, $\mod\structsymbol$ has all colimits, all limits and filtered colimits are exact. The forgetful functor $\mod\structsymbol \to \Sheaves{\site C}{\Ab}$ is exact, hence kernels, cokernels and exactness of sequences of sheaves of $\structsymbol$-modules agree with the corresponding notions of abelian sheaves. Moreover $\mod\structsymbol$ admits a symmetric monoidal tensor product and an internal Hom, given on modules $\sheaf F, \sheaf G \in \mod\structsymbol$ by
-%		$$\sheaf F \otimes_\structsymbol \sheaf G \ldef \sheafification{U\mapsto \sheaf F(U)\otimes_{\structsymbol(U)}\sheaf G(U)},$$
-%	the sheafification of the tensor product $\sheaf F\otimes_{p, \structsymbol} \sheaf G$ of presheaves, and
-%	 	$$\intHom_\structsymbol(\sheaf F, \sheaf G)\ldef \left(U\mapsto \Hom_\structsymbol(\sheaf F\restriction_U, \sheaf G\restriction_U)\right),$$
-%	where $\sheaf F\restriction_U$ and $\sheaf G\restriction_U$ are the induced sheaves on the site $\site{C}/U$.
-%\end{proposition}
-%\begin{proof}
-%	That $\mod\structsymbol$ is abelian and that the forgetful functor is exact is \cite[\href{https://stacks.math.columbia.edu/tag/03DA}{Tag 03DA}]{stacks-project}. That $\structMod{X}$ satisfies \grothendieckaxiom{$3$}, \grothendieckaxiom{$3\ast$} and \grothendieckaxiom{$5$} is \cite[\href{https://stacks.math.columbia.edu/tag/03DB}{Tag 03DB}]{stacks-project}.
-%	The existence of the tensor product and the internal Hom (as well as their properties)
-%	can be found at \cite[\href{https://stacks.math.columbia.edu/tag/03EK}{Tag 03EK}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/04TT}{Tag 04TT}]{stacks-project} respectively.
-%\end{proof}
-
 
 \subsection{Modules under Morphisms}
 \label{subsection: modules under morphisms}
@@ -266,14 +260,7 @@ It will prove useful later on to know that scalar restriction is always exact.
 	Let $\site{C}$ be an essentially small site and $\phi\colon \structsymbol \to \structsymbol'$ be a morphism of rings on $\site{C}$. Then scalar restriction $\scalarRestriction{\phi}\colon \mod{\structsymbol'}\to\mod{\structsymbol}$ is exact.
 \end{lemma}
 \begin{proof}
-	As a right adjoint, $\scalarRestriction{\phi}$ certainly is left exact. 
-	\begin{todo}
-		% TODO: Content
-		This only is for the underlying abelian sheaves (where it is clear). Main effort: Showing that this can be checked for the underlying abelian sheaves!
-		Also: What does exactness mean? Here we dont know that $\mod{\structsymbol}$ is abelian.
-		
-		Right exactness follows from \cite[\href{https://stacks.math.columbia.edu/tag/04DB}{Tag 04DB}]{stacks-project} after observing that the geometric morphism of topoi $\Sheaves{\site{C}}{\Set} \xleftrightarrows{}{} \Sheaves{\site{C}}{\Set}$ induced by $\id_\site{C}\colon \site{C}\to \site{C}$ trivially satisfies the four equivalent conditions. Maybe state that $\mod{\structsymbol}$ is abelian.
-	\end{todo}
+	As a right adjoint, $\scalarRestriction{\phi}$ certainly is left exact. It remains to show that $\scalarRestriction{\phi}$ is right exact. Recall from proposition \ref{proposition: the abelian category of sheaves of modules} that both categories of modules are abelian and that exactness can be verified on the level of abelian sheaves. The claim then follows from \cite[\href{https://stacks.math.columbia.edu/tag/04DB}{Tag 04DB}]{stacks-project} after observing that the geometric morphism of topoi $\Sheaves{\site{C}}{\Set} \xleftrightarrows{}{} \Sheaves{\site{C}}{\Set}$ induced by $\id_\site{C}\colon \site{C}\to \site{C}$ trivially satisfies the four equivalent conditions. 
 \end{proof}
 
 \begin{lemma}[Free sheaves]
