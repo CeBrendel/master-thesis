@@ -117,11 +117,8 @@ When is this functor $X\mapsto \associated{X}$ fully faithful? We can only ever 
  
 	A compactly generated space is also called a \emph{$k$-space}, hence we will denote the full subcategory of $\Top$ of compactly generated spaces by $\kSpaces$. The full subcategory of $\Top$ of $\kappa$-compactly generated spaces is denoted by $\boundedkSpaces{\kappa}$.
 	
-	\begin{todo}
-		% TODO: reference
-		\cite[3.1]{compact-generation}
-		Is there also a reference for $\kappa$-compact generation?
-	\end{todo}
+	For an exposition on compact generation see 
+	\cite[Chap. 3.1]{compact-generation}. The author was however unable to locate a reference that covers $\kappa$-compact generation.
 \end{definition}
 
 \begin{remark}[Alternative characterization of ($\kappa$-)compact generation]
@@ -144,11 +141,7 @@ There is a canonical way to turn any space into a $\kappa$-compactly generated o
 	% This final topology is finer than the original one and the counit of the adjunction is component-wise the identity $\id\colon X^\boundedkificationsymbol{\kappa}\to X$ of the underlying sets. Thus the counit of the adjunction is epic (even monic, so is a bimorphism) and k-ification is faithful.
 \end{lemma}
 \begin{proof}
-	In case of $\kSpaces\to \Top$ this is \cite[Prop. 3.2]{compact-generation}, the case of $\boundedkSpaces{\kappa}\to \Top$ is however analogous.
-	\begin{todo}
-		% TODO: reference/check
-		Is this really analogous? Maybe there is a reference for $\kappa$-compact generation?
-	\end{todo}
+	In case of $\kSpaces\to \Top$ this is \cite[Prop. 3.2]{compact-generation}. For the case of $\boundedkSpaces{\kappa}\to \Top$ the author could not locate a suitable reference -- the reasoning however should be analogous to the first case as $\kappa$ is strong limit.
 \end{proof}
 
 We will now work towards the fact that compactly generated spaces, \ie spaces whose topology is determined by continuous images of compact Hausdorff spaces, are the same as spaces whose topology is determined by continuous images of profinite sets, so \emph{totally disconnected} compact Hausdorff spaces -- this will we shown in proposition \ref{proposition: equivalent characterizations of compact generation}. This class of spaces is then well-represented in condensed sets by proposition \ref{proposition: adjointness and faithfulness}. Both of these facts hinge on the \emph{Stone--\v Cech compactification}.
@@ -286,11 +279,6 @@ We can generalize this construction to any $\kappa$-condensed set.
 	The functor $\boundedCondensedSets{\kappa} \to \Top, T\mapsto \topologizedUnderlying{T}$ is left adjoint to $X\mapsto \associated{X}$ and the counit $\topologizedUnderlying{\associated{X}}\to X$ of the adjunction agrees with the counit $X^\boundedkificationsymbol{\kappa}\to X$ of the adjunction between $\kappa$-compactly generated spaces and all topological spaces. In particular $\topologizedUnderlying{\associated{X}}\cong X^\boundedkificationsymbol{\kappa}$ is the k-ification of $X$.
 \end{proposition}
 \begin{proof}
-	\begin{todo}
-		% TODO: decide
-		Maybe just reference this? Its much more worked out than what Clausen and Scholze did, but it also is amazingly ugly. Also not really interesting.
-	\end{todo}
-	
 	The claim formally reduces to proving the adjunction and observing that the counit is componentwise epic for faithfulness and componentwise an isomorphism for full faithfulness, be the general theory of adjunctions.
 	
 	To this end, consider the natural morphism $\Hom(T, \associated{X}) \to \Hom(\topologizedUnderlying{T}, X)$ given by mapping $g\colon T\to \associated{X}$ to $\topologizedUnderlying{T}\xrightarrow{g_\ast} \topologizedUnderlying{\associated{X}} \xrightarrow{\epsilon_X\ldef\id} X$, where $g_\ast$ is the component of the natural transformation $g$ at the object $\ast\in\boundedProFiniteSets{\kappa}$. We claim that this is an isomorphism.
@@ -434,12 +422,7 @@ To this end, consider the following variant of proposition \ref{proposition: tra
 	where the colimit is $\cofinality{\kappa}$-filtered and runs over all $\kappa$-small extremally disconnected $S$ with a map $\tilde S\to S$. This functor $(-)^\enlargementsymbol{\kappa}{\infty}$ is fully faithful, commutes with all colimits and all $\cofinality{\kappa}$-small limits.
 \end{proposition}
 \begin{proof}
-	Observe that $(-)^\enlargementsymbol{\kappa}{\infty}$ and $(-)\resTo{\kappa}$ are the inverse and direct image of presheaves(!) associated to the map of sites $\extremallyDisconnectedSets\to\boundedExtremallyDisconnectedSets{\kappa}$ induced by the inclusion of the underlying categories. 
-	\begin{todo}
-		% TODO: Finish proof
-		If $\tilde S = \coprod_i S_i$ is a finite disjoint union and $T$ preserves finite disjoint unions, then $T^\enlargementsymbol{\kappa}{\infty}(\tilde S) \cong \prod_i T^\enlargementsymbol{\kappa}{\infty}(S_i)$ -- essentially since $\Hom(\tilde S, S) \cong \prod_i \Hom(S_i, S)$ for any $S$. 
-	\end{todo}
-	Hence for any $T$, its image $T^\enlargementsymbol{\kappa}{\infty}$ satisfies the simplified sheaf conditions from lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets} so already is a sheaf. Thus there is no need to sheafify and the remaining proof is now analogous to the proof of proposition \ref{proposition: transitioning between different cardinals} after observing one does not need to change underlying sites.
+	Observe that $(-)^\enlargementsymbol{\kappa}{\infty}$ and $(-)\resTo{\kappa}$ are the inverse and direct image of presheaves(!) associated to the map of sites $\extremallyDisconnectedSets\to\boundedExtremallyDisconnectedSets{\kappa}$ induced by the inclusion of the underlying categories. As each $\kappa$-condensed set $T$ commutes preserves finite coproducts by the simplified sheaf conditions \ref{lemma: simplified sheaf condition for extremally disconnected sets} we find that also $T^\enlargementsymbol{\kappa}{\infty}$ does. Hence for any $T$, its image $T^\enlargementsymbol{\kappa}{\infty}$ satisfies the same sheaf conditions so already is a sheaf (before sheafification!). Thus there is no need to sheafify and the remaining proof is now analogous to the proof of proposition \ref{proposition: transitioning between different cardinals} after observing one does not need to change underlying sites.
 \end{proof}
 
 \begin{remark}[Transitioning in general]

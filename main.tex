@@ -3,7 +3,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %\documentclass[a4paper, 12pt, egregdoesnotlikesansseriftitles]{scrartcl}
-\documentclass[a4paper, 12pt]{scrartcl}
+%\documentclass[a4paper, 12pt]{scrartcl}
+\documentclass[a4paper, 12pt]{scrreport}
+%\documentclass[a4paper, 12pt]{scrbook}
+
+% customize chapter heading font size, first number is fontsize second number is baselineskip and should be ~1.2 times the font size
+\addtokomafont{chapter}{\fontsize{20}{24}\selectfont}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -146,20 +151,20 @@
 	% INTRODUCTION
 %	\newpage
 %	\include{introduction.tex}
+
+%	% Roadmap
+%	\newpage
+%	\include{roadmap.tex}
 	
 	% TABLE OF CONTENTS
 	\newpage
 	\tableofcontents
 	
 	% Glossary of notation
-	\section*{Symbols \& Notations}
+	\chapter*{Symbols \& Notations}
 	\addcontentsline{toc}{section}{Symbols and Notations}
 	\input{glossary.tex}
 	\cleardoublepage
-
-%	% Roadmap
-%	\newpage
-%	\include{roadmap.tex}
 	
 	\newpage
 	\section*{TODO}
@@ -175,81 +180,74 @@
 			talk more about set theory and ZFC in \ref{section: cardinals}
 			
 			clean up references
+			
+			less $-^\bullet$
 		\end{itemize}
 	\end{todo}
 	
-	Questions:
-	\begin{itemize}
-		\item 
-		Jetziges Layout ok?
-		
-		\item
-		Ich finde keine gute Referenz die $\kappa$-compactly generated einführt. Das aber z. B. $(-)^\boundedkificationsymbol{\kappa}$ existiert, will ich eigentlich nicht zeigen müssen. Ist es ok einfach auf eine Quelle zu verweisen die \quote{normale} compact-generation definiert und dann sowas zu sagen wie \quote{ist analog für den $\kappa$-Fall}? 
-		
-		\item 
-		Der Beweis von Proposition \ref{proposition: adjointness and faithfulness} ist sehr eklig. Zwar ist die Aussage natürlich recht wichtig um $\condensedSets$ zu verstehen, aber vom Beweis hat man als Leser glaub ich nicht viel. Clausen und Scholze machen das auch bei weitem nicht so explizit. Vielleicht einfach referenzieren? Alternativ kann ichs in den Appendix packen, wenn es einen Leser unbedingt interessieren sollte.
-		
-		\item
-		Ist es ok über "sections" und "subsections" zu reden, oder sollte man da eher über "Chapters" reden, wobei man einen Teil eines Chapters als Section bezeichnet?
-		
-		\item
-		Darauf aufgreifend: Doppelseitig wie ein Buch? Lesen sie eigentlich die digitale Version oder schlagen Sie sich mit den Bindungen rum die man nicht richtig falten kann, weil es explizit keine Ringbindungen sein dürfen?
-		
-		\item
-		Sind "lustige" Namen von Lemmata \& co. ok? Beispielsweise sowas wie "enough projectives on steroids".
-		
-		\item 
-		Ich hab ein paar Aussagen die ich einfach nicht bewiesen bekomme, aber trotzdem brauche.
-	\end{itemize}
-	
-	\newpage
-	\section*{Conventions}
+%	\newpage
+	\chapter*{Conventions}
 	\input{conventions.tex}
 
-	\newpage
-	\section{Sites, Sheaves, Topoi \& Condensed Sets}
+%	\newpage
+	\chapter{Sites, Sheaves, Topoi \& Condensed Sets}
 	\label{section: sites, sheaves, topoi and condensed set}
 	\input{sites.tex}
 	\input{condensed.tex}
 	
-	
-	\newpage
-	\section{Rings, Modules \& Condensed Algebra}
+%	\newpage
+	\chapter{Rings, Modules \& Condensed Algebra}
 	\label{section: rings, modules and condensed algebra}
 	\input{rings_and_modules.tex}
 	\input{condensed_algebra.tex}
+	
+%	\newpage
+	\chapter{Cohomology \& Derived Condensed Algebra}
+	\label{section: cohomology and derived condensed algebra}
 	\input{derived_condensed_algebra.tex}
 	
-	
-	\newpage
-	\section{Scheme Theory \& $6$-Functor Formalisms}
+%	\newpage
+	\chapter{Scheme Theory \& $6$-Functor Formalisms}
 	\label{section: scheme theory and $6$-functor formalisms}
 	\input{schemes_and_duality.tex}
 	
-	\newpage
+%	\newpage
+	\chapter{Analytic Rings \& Completeness}
+	\label{section: analytic rings and completeness}
 	\input{analytic_rings.tex}
 	\input{machinery_of_analytic_rings_and_completeness.tex}
 	\input{solid_modules.tex}
 	
-	\newpage
+%	\newpage
+	\chapter{Affine Duality}
+	\label{section: affine duality}
 	\include{local_duality.tex}
 
-	\newpage
+%	\newpage
+	\chapter{Outlook: Globalization}
+	\label{section: globalization}
 	\include{globalization.tex}
 	
 	% APPENDIX
 	\appendix
 	
-	\newpage
+%	\newpage
+	\chapter{Cardinals}
+	\label{section: cardinals}
 	\include{cardinals.tex}
 	
-	\newpage
+%	\newpage
+	\chapter{General Category Theory}
+	\label{Section: General Category Theory}
 	\include{general_category_theory.tex}
 	
-	\newpage
+%	\newpage
+	\chapter{General Topology}
 	\include{general_topology.tex}
 	
-	\newpage
+%	\newpage
+	\chapter{Miscellaneous Derived Things}
+	% TODO: check out https://ncatlab.org/nlab/files/BelmansDuality.pdf
 	\include{derived.tex}
 	
 %	\newpage

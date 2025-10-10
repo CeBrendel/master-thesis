@@ -140,6 +140,8 @@ If $f\colon \Spec B \to \Spec A$ corresponds to $\phi \colon A\to B$, then restr
 	\begin{todo}
 		% TODO: Content
 		qcqs is undefined here
+		
+		What about coherent sheaves?
 	\end{todo}
 	Let $f\colon X\to Y$ be a morphism of ringed spaces. If $\sheaf G \in \qCoh{Y}$, then also $f^\ast \sheaf G \in \qCoh X$. If $f$ is a qcqs morphism of schemes and $\sheaf F\in\qCoh X$, then also $f_\ast\sheaf F \in \qCoh Y$. Hence if $f$ is qcqs morphism of schemes, direct and inverse image restrict to an adjoint pair
 	$$\qCoh X \xleftrightarrows{f^\ast}{f_\ast} \qCoh Y.$$
@@ -180,7 +182,7 @@ Very important to the theory of duality is the notion of a proper morphism.
 \end{definition}
 
 \begin{example}[Interpreting closed immersions]
-	The most basic closed immersion is the case of the morphism of schemes $V(I)\ldef \Spec A/I \to \Spec A$ where $A$ is some ring and $I$ is some ideal of $A$. Every other closed immersion is built from these examples as by \cite[\href{https://stacks.math.columbia.edu/tag/01QO}{Tag 01QO}]{stacks-project} a morphism of schemes $(i, i^\sharp)\colon Z\to X$ is a closed immersion if and only if for each affine open $U=\Spec A \subseteq X$ the scheme $i^{-1}(U)$ over $\Spec A$ is isomorphic to $\Spec A/I \to \Spec A$ for some ideal $I$ of $A$. \Ie if it is \emphquote{locally a vanishing set of some ideal}.
+	The most basic closed immersion is the case of the morphism of schemes $V(I)\ldef \Spec A/I \to \Spec A$ where $A$ is some ring and $I$ is some ideal of $A$. Every other closed immersion is built from these examples as by \cite[\href{https://stacks.math.columbia.edu/tag/01QO}{Tag 01QO}]{stacks-project} a morphism of schemes $(i, i^\sharp)\colon Z\to X$ is a closed immersion if and only if for each affine open $\Spec A\cong U \subseteq X$ the scheme $i^{-1}(U)$ over $\Spec A$ is isomorphic to $\Spec A/I \to \Spec A$ for some ideal $I$ of $A$, \ie $(i, i^\sharp)\colon Z\to X$ is a closed immersion if $Z$ inside $X$ is \emphquote{locally a vanishing set of some ideal}.
 \end{example}
 
 \begin{definition}[Quasi-compactness, {
@@ -285,6 +287,40 @@ Inspired by étale-cohomology one gives a special name to the cohomology of $f_!
 \subsection{Coherent Duality}
 \label{subsection: coherent duality}
 
+One of the ways to formulate coherent duality as follows.
+\begin{theorem}[Coherent Duality, {\cite[Chapter VII, Corollary 3.4 (a) \& (c)]{residues}}]
+	\label{theorem: coherent duality}
+	
+	Let $f\colon X\to Y$ be a proper morphism of finite type between \emph{Noetherian} (locally Noetherian and quasi-compact) schemes of finite Krull dimension admitting a dualizing complex. Then the right adjoint $f^!\colon \derivedPlus{\Coh{Y}} \to \derivedPlus{\Coh{X}}$ of $\RightD f_\ast\colon  \derivedPlus{\Coh{X}} \to \derivedPlus{\Coh{Y}}$ exists and the natural morphism
+		$$\RightD f_\ast \RightD\intHom_{\struct X}^\bullet(F^\bullet, f^! G^\bullet) \to \RightD\intHom_{\struct Y}^\bullet(\RightD f_\ast F^\bullet, G^\bullet)$$
+	is a (quasi)isomorphism for all complexes $F^\bullet \in \derivedMinus{\qCoh{X}}$ and $G^\bullet \in \derivedPlus{\Coh{Y}}$.
+\end{theorem}
+
+\begin{remark}[Existence of a dualizing complexes, {\cite[V \S10, sufficient conditions]{residues}}]
+	When does a dualizing complex exist?
+	\begin{itemize}
+		\item
+		If the scheme $X$ is Gorenstein (\confer \cite[\href{https://stacks.math.columbia.edu/tag/0AWV}{Tag 0AWV}]{stacks-project}) and of finite Krull dimension then $\struct{X}[0]$ is a dualizing complex for $X$. This covers the case of $X$ being Cohen -- Macaulay (\confer \cite[\href{https://stacks.math.columbia.edu/tag/02IN}{Tag 02IN}]{stacks-project}) and of course the case where $X$ is regular and locally Noetherian (the definition of a Gorenstein scheme and of a Cohen -- Macaulay scheme require local Noetherianness).
+		
+		\item
+		If $f\colon X\to Y$ is a morphism of finite type with $Y$ Noetherian then if $Y$ admits a dualizing complex $\canonical_Y^\bullet$ so does $X$. If $f$ is proper with right adjoint $f^!$ then this is $\canonical_X^\bullet \ldef f^!\canonical_Y^\bullet$. This of course covers the case where $Y=\Spec K$ for some field $K$ as $Y$ is regular and (locally) Noetherian.
+	\end{itemize}
+\end{remark}
+
+In this thesis we will restrict to the case where $f\colon X\to \Spec K$ is proper over the field $K$. However, if a full $6$-functor formalism is constructed one can give an analogue of theorem \ref{theorem: coherent duality}. Let us reformulate the theorem in case of such an $f$. Notice that in case that $f$ is of finite type with $X$ quasi-compact the Noetherianness is automatic.
+\begin{corollary}[Coherent duality, a special case]
+	Let $f\colon X\to \Spec K$ be a morphism of finite type such that $X$ is quasi-compact and of finite Krull dimension. Then there is an isomorphism
+		$$\eRHom_\struct{X}(F^\bullet, f^!K)\cong \RightD\Gamma(F^\bullet, X)^\vee$$
+	natural in the complexes $F^\bullet \in \derivedMinus{\qCoh{X}}$
+\end{corollary}
+\begin{proof}
+	First, observe that $f_\ast$ is nothing more than the global sections functor $\Gamma(-, X)$. Furthermore, $\Gamma(-, X) \circ \intHom_\struct{X} = \eHom_\struct{X}$ gives that $\RightD f_\ast\intRHom_\struct{X} \cong \eRHom_\struct{X}$. As $(-)^\vee$ is short for $\eRHom_K(-, K)$ we find that theorem \ref{theorem: coherent duality} implies
+		$$\eRHom_\struct{X}(F^\bullet, f^!K)\cong \RightD\Gamma(F^\bullet, X)^\vee$$
+	for $G^\bullet = K$.
+\end{proof}
+
+This of course includes all quasi-compact varieties (reduced, separated schemes of finite type over a(n algebraically closed) field).
+
 
 %\begin{theorem}[Coherent duality]
 %	
@@ -365,14 +401,6 @@ Using $\Ext^n_\struct{X}(X, Y) = \Hom_\derived{\struct{X}}(X, Y[n])$ and by defi
 
 % TODO: cohen-macaulay schemes, normal bundles, immersions, complete intersections
 
-
-
-
-\begin{theorem}[Coherent Duality, {\cite[Chapter VII, Corollary 3.4 (c)]{residues}}]
-	If $f\colon X\to Y$ is a proper morphism of finite type between Noetherian schemes of finite Krull dimension admitting a dualizing complex, then the natural morphism
-	$$\RightD f_\ast \RightD\intHom_{\struct X}^\bullet(F^\bullet, f^! G^\bullet) \to \RightD\intHom_{\struct Y}^\bullet(\RightD f_\ast F^\bullet, G^\bullet)$$
-	is a (quasi)isomorphism for all complexes $F^\bullet \in D_{qc}^-(X)$ and $G^\bullet \in D_C^+(Y)$.
-\end{theorem}
 
 %\subsection{Basic definitions and Coherent Duality}
 %

@@ -3,6 +3,12 @@
 \subsection{Condensed Algebraic Structures}
 \label{subsection: condensed algebraic structures}
 
+%\begin{todo}
+%	Flatness of $\Z[-]$
+%	
+%	Monoidality of $\Z[-]$
+%\end{todo}
+
 We can now start to investigate how condensed sets synergize with algebraic structures. As already seen for abelian (pre)sheaves and (pre)sheaves of rings, internal groups/rings/\dots in (pre)sheaves of sets precisely correspond to sheaves of groups/rings/\dots on the same site (at least for reasonably well behaved classes of internal objects). This motivates the following definition.
 \begin{definition}[Condensed groups/rings/\dots]
 	\label{definition: condensed groups/rings/...}
@@ -182,16 +188,6 @@ We now have the following major theorem, which characterizes the properties of c
 		$$f\circ h = f\circ \hat h\circ \eta_S=f\circ p \circ i \circ \eta_S = g\circ p \circ i \circ \eta_S = g\circ \hat h\circ \eta_S = g\circ h.$$
 	But as $h\colon \associated{S}\to M$ and $\associated{S}\in\mathcal G'$ were arbitrary, we must have $f=g$ since $\mathcal G'$ is separating for $M$. Hence for any parallel pair $f, g$ with $f\circ p = g\circ p$ we already have $f=g$, so $p$ is an epimorphism.
 \end{proof}
-
-\begin{todo}
-	% TODO: Content
-	
-	$\Z[-]$ is monoidal
-	
-	$\Z[T]$ is flat, ie $\Z[T] \otimes -$ exact, ie enough flat objects -> derived tensor product
-	
-	Observe that this shift in perspective interacts well with the standard theory of modules: If $A$ is an ring and $M$ is an $A$-module, then $\associated{M}$ is a (discrete) condensed $\associated{A}$-module. Embedding exact
-\end{todo}
 
 \begin{remark}[About the Grothendieck-axioms]
 	It is quite unusual for direct products in sheaf categories to be exact. For example \cite[Theorem 1.1]{exactness-direct-products} asserts that for a (divisorial noetherian) scheme $(X, \struct{X})$ the category of (quasi-coherent) sheaves has direct products if and only if $(X, \struct{X})$ is affine. Clausen and Scholze state further, in \cite[Remark 1.11]{condenseddotpdf}, that abelian sheaves on any (essentially small) site form an abelian category satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$4$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$3^\ast$}, but that the category only rarely satisfies \grothendieckaxiom{$4^\ast$} and \grothendieckaxiom{$6$} -- however these two axioms are a direct consequence of the existence of a class of compact projective generators.

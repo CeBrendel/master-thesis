@@ -1,7 +1,4 @@
 
-\section{Cohomology \& Derived Condensed Algebra}
-\label{section: cohomology and derived condensed algebra}
-
 
 \begin{todo}
 	% TODO: Content
@@ -381,7 +378,7 @@ More generally were are also interested in translating enriched adjunctions $F\l
 \newpage
 \subsection{(Commuting with) Homotopy (Co-)Limits}
  
-It is often very convenient to break down an argument about an unbounded complexes to a left or right bounded one. Recall the several notions of truncation of complexes from \cite[\href{https://stacks.math.columbia.edu/tag/0118}{Tag 0118}]{stacks-project}.
+It is often very convenient to break down an argument about an unbounded complex to a left or right bounded one. Recall the several notions of truncation of complexes from \cite[\href{https://stacks.math.columbia.edu/tag/0118}{Tag 0118}]{stacks-project}.
 \begin{lemma}
 	let $\category{A}$ be an abelian category and $C^\bullet \in \complexes{\category{A}}$ any complex.
 	\begin{itemize}
@@ -398,11 +395,9 @@ It is often very convenient to break down an argument about an unbounded complex
 		The stupid truncations $\sTruncation{\ge -n}C^\bullet$ with the natural inclusions $\sTruncation{\ge -n}C^\bullet \to \sTruncation{\ge -m}C^\bullet$ for $n\le m$ for a sequential direct system. If $\category{A}$ has sequential colimits them $\colimit_{n\in \N} \sTruncation{\ge -n} C^\bullet \to C^\bullet$ is an isomorphism.
 	\end{itemize}
 \end{lemma}
-\begin{proof}
-	\begin{todo}
-		% TODO: Proof
-	\end{todo}
-\end{proof}
+\begin{shortproof}
+	Clear since in each fixed degree $n\in \Z$ each diagram is eventually constant.
+\end{shortproof}
 
 Recall the definition of (sequential) homotopy limits from \cite[\href{https://stacks.math.columbia.edu/tag/08TC}{Tag 08TC}]{stacks-project} and of (sequential) homotopy colimits from \cite[\href{https://stacks.math.columbia.edu/tag/090Z}{Tag 090Z}]{stacks-project}.
 \begin{lemma}[Ordinary sequential colimits are homotopy colimits, {\cite[\href{https://stacks.math.columbia.edu/tag/0949}{Tag 0949}]{stacks-project}}]
@@ -436,7 +431,9 @@ For non-sequential diagrams the definition is more inexplicit.
 \end{remark}
 
 We now find that derived $\Hom$s maps (sequential) homotopy colimits to homotopy limits in the first argument, as expected.
-\begin{lemma}
+\begin{lemma}[Right derived Hom \& homotopy colimits in the first argument]
+	\label{lemma: right derived Hom and homotopy colimits in the first argument}
+	
 	Let $\category{A}$ be an abelian category enriched over the monoidal abelian category $\category{V}$. Assume that both categories are \grothendieckaxiom{$5$} and have enough projectives. Let $Y$ be a complex and assume that $\eRHom_\category{A}(-, Y)$ maps direct sums to direct products. For any sequential diagram $n\mapsto X_n$ of complexes the complex $\eRHom_\category{A}(\colimit_{n\in \N} X_n, Y)$ is a homotopy limit of $n\mapsto \eRHom_\category{A}(X_n, Y)$ in $\derived{\category{V}}$. We thus may write
 		$$\eRHom_\category{A}(\colimit_{n\in \N} X_n, Y) \cong \homotopyLimit_{n\in \N} \eRHom_\category{A}(X_n ,Y).$$
 \end{lemma}
@@ -453,6 +450,19 @@ We now find that derived $\Hom$s maps (sequential) homotopy colimits to homotopy
 	Hence $\eRHom_\category{A}(\colimit_{n\in \N} X_n ,Y)$ is a homotopy limit of $n\mapsto \eRHom_\category{A}(X_n, Y)$.
 \end{proof}
 
+\begin{remark}
+	\begin{todo}
+		% TODO: Fletch this out
+	\end{todo}
+	That $\eRHom_\category{A}$ maps direct sums to direct products is often true. Assume for example that $\category{D}$ is enriched over itself (as is the case for a closed symmetric monoidal abelian category $\category{A}$ where $\Dotimes_\category{A}$ and $\intRHom_\category{A}$ exist). Then this compatibility is a direct consequence of closed monoidality. For $X_i$ and $Y$ complexes in $\category{A}$ we obtain that
+	\begin{align*}
+		\Hom(-,\intHom(\bigoplus_i X_i)) &\cong \Hom(-\otimes \bigoplus_i X_i, Y)\\
+		&\cong \Hom(\bigoplus_i X_i, \intHom(-, Y))\\
+		&\cong \prod_i \Hom(X_i, \intHom(-, Y))\\
+		&\cong \prod_i \Hom(-, \intHom(X_i, Y)) \cong \Hom(-, \prod_i \intHom(X_i, Y))
+	\end{align*}
+	as $\Hom$ certainly maps colimits to limits in the first argument. By Yoneda we thus find that $\intHom(\bigoplus_i X_i, Y) \cong \prod_i \intHom(X_i, Y)$ as desired -- although technically one should check that this is the correct comparison map. Similarly, one shows that $\intHom(X, \prod_i Y_i) \cong \prod_i \intHom(X, Y_i)$ as well.
+\end{remark}
 
 The general is not so clear and for now we assume it given.
 \begin{assumption}[Right derived $\Hom$ maps colimits to limits]

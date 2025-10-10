@@ -82,9 +82,9 @@ We can now prove a first result regarding the structure of $A_\blacksquare$-free
 
 Thus these $A_\blacksquare$-free modules are $A$-duals of abelian groups of continuous maps, at least for finitely generated $A$. One can interpret elements of this dual space as a kind of measure.
 \begin{definition}[Pseudo-measures]
-	Let $S$ be a set and $\mathcal{A}$ be a $\cup$-stable, $\cap$-stable and complement-stable system of subsets of $S$ such that $\emptyset\in \mathcal{A}$. Let $M$ be a discrete abelian group. An \emph{$M$-valued pseudo-measure} on $S$ is a function
-		$$\mu\colon \mathcal{A} \to M$$
-	such that $\mu(\emptyset)=0$ and $\mu(A\cup B) = \mu(A) + \mu(B)$ for any two disjoint $A, B\in\mathcal{A}$. Tacitly assuming the system of sets to be fixed we denote by $\measures{S}{M}$ the set of pseudo-measures on $S$.
+	Let $S$ be a set and $\mathcal{A}$ be a $\cup$-stable, $\cap$-stable and complement-stable system of subsets of $S$ such that $\emptyset\in \mathcal{A}$. Let $A$ be a discrete abelian group. An \emph{$A$-valued pseudo-measure} on $S$ is a function
+		$$\mu\colon \mathcal{A} \to A$$
+	such that $\mu(\emptyset)=0$ and $\mu(U\cup V) = \mu(U) + \mu(V)$ for any two disjoint $U, V\in\mathcal{A}$. Tacitly assuming the system of sets to be fixed we denote by $\measures{S}{A}$ the set of pseudo-measures on $S$.
 \end{definition}
 
 If $S$ is profinite one such system of subsets is given by the clopen subsets of $S$. Indeed, $\emptyset$ is clopen, the union and intersection of clopen subsets is clopen and certainly the complement of a clopen set is clopen as well. Furthermore, by identifying a clopen subset with its indicator function we obtain the following characterization.
@@ -98,9 +98,9 @@ If $S$ is profinite one such system of subsets is given by the clopen subsets of
 \begin{proof}
 	If $U\subseteq S$ is clopen then $1_U\colon S\to \Z$ is continuous. Indeed, if $V$ is an (open) subset of $\Z$ then its preimage is either $\emptyset$, the clopen $U$, its complement $S\setminus U$ or the whole space $S$ -- all of which are open in $S$. Certainly also any finite $\Z$-linear combination of such indicator functions is continuous as well.
 	
-	For the converse assume that $f\colon S\to \Z$ is continuous. As $S$ is compact so is its image $f(S)$ and since $\Z$ is discrete so is its subspace $f(S)$. But a discrete space is compact if and only if it is finite hence $f$ takes only finitely many values. Let $n\in f(S)$. Then $\{n\}$ is clopen in $\Z$ (by discreteness of $\Z$) and hence so is the fiber $f^{-1}(\{n\})$. Hence
+	For the converse assume that $f\colon S\to \Z$ is continuous. As $S$ is compact so is its image $f(S)$ and since $\Z$ is discrete so is its subspace $f(S)$. But a discrete space is compact if and only if it is finite hence $f$ takes only finitely many values. Let $n\in f(S)$. Then $\{n\}$ is clopen in $\Z$ (by discreteness of $\Z$) and hence so is the fiber $f^{-1}(\{n\})$. It follows that
 		$$f = \sum_{n\in f(S)} n \cdot 1_{f^{-1}(\{n\})}$$
-	as claimed.
+	such a $\Z$-linear combination as claimed.
 \end{proof}
 
 We can thus characterize duals of such groups $\continuous{S}{\Z}$.

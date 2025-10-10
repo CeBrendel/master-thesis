@@ -143,9 +143,7 @@ With these definitions we are well equipped to state the first main result of th
 	
 	\begin{todo}
 		% TODO
-		In particular we obtain natural isomorphism $\eRHom(\tilde P^\bullet, X)\isorightarrow \eRHom(P^\bullet, X)$ and $\eRHom(\tilde P^\bullet, Y)\isorightarrow \eRHom(P^\bullet, Y)$.
-		
-		Writing $P^\bullet$ as a sequential colimit by bounding below we can reduce to $P$ bounded. Bounded reduces to concentrated in degree $0$. Then direct sum pulls out as product and we reduce further to $P^\bullet = F(G)[0]$ for some $G$.
+		In particular we obtain natural isomorphism $\eRHom(\tilde P^\bullet, X)\isorightarrow \eRHom(P^\bullet, X)$ and $\eRHom(\tilde P^\bullet, Y)\isorightarrow \eRHom(P^\bullet, Y)$. Indeed, by writing $P^\bullet$ and $\tilde P^\bullet$ as a sequential colimits of their truncations $\sTruncation{\ge -n}P^\bullet$ and $\sTruncation{\ge -n}\tilde P^\bullet$ we can reduce this claim to the case that both complexes are bounded by using lemma \ref{lemma: right derived Hom and homotopy colimits in the first argument}. Using the distinguished triangle $\sTruncation{\ge -(n-1)}P^\bullet \to \sTruncation{\ge -n}P^\bullet \to P^{-n}[-n] \to (\cdots)[1]$ for $P^\bullet$ and the analogous one for $\tilde P^\bullet$ the bounded case further reduces to the case that both complexes are concentrated in degree $0$. But then direct sum pulls out as products and we finally reduce to $P^\bullet = G[0]$ and $\tilde P^\bullet = F(G)[0]$ for some $G$ where the isomorphy is clear.
 	\end{todo}
 	
 	Consider the map $i\circ\epsilon \colon P^\bullet\to K \to X$. By the isomorphism of $\eRHom$s for $X$ this map extends to a map $\widehat{i\circ\epsilon}\colon \tilde P^\bullet \to X$ such that the diagram
