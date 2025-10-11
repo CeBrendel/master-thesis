@@ -1,19 +1,11 @@
 
-
-\begin{todo}
-	% TODO: Content
-	Every complex is limit of its truncations
-	
-	RHom commutes with limits in the second argument
-\end{todo}
-
-\subsection*{Introduction: A Writer's Lament}
+\section*{Introduction}
 
 In this section we will try to develop some of the derived theory needed to handle condensed phenomena later on, \eg in the definition of analytic rings in definition \ref{definition: analytic rings}. For the derived theory of sheaves of modules on a scheme (a setting with plenty of injectives), we generically refer to the \cite[The Stacks Project]{stacks-project} which covers all needed formalism extensively.
 
 Why does the author write \emphquote{try to}? In the main reference for the material covered in this thesis -- the lecture notes \cite{condenseddotpdf} -- Clausen and Scholze are quite lenient in their use of derived algebra. They seldomly show that objects (like derived functors) exist and why they satisfy certain properties. While they occasionally give short hints, \eg that one can construct (left) derived tensor products and (right) derived internal $\Hom$s by \quote{[u]sing projective resolutions} \cite[p. 13 (iii)]{condenseddotpdf}, these hints are certainly not comprehensive. It is to note that Clausen and Scholze (in their lectures) seem to mainly work in the language of $\infty$-categories, implicit in the first chapters but explicit in \cite[Lectures IX, X \& XI]{condenseddotpdf} where the derived categories of interest are explicitly considered as \emph{stable $\infty$-categories} (which then allows one to glue them). The author is sure that all claims made by Clausen and Scholze (either implicitly or explicitly) are \quote{obvious enough} when one works (and is used to) $\infty$-categorical language -- this however does not apply to the author. 
 
-As there are (too) many things to say about $\infty$-land for one thesis, the author decided one a more straightforward approach. We will try to introduce all necessary objects and prove their relevant properties on the fly, using more \quote{traditional} theory. This however did not work in all cases! This will be indicated (obviously) at each such place. We will however still use these results later on, even if we do not have a proof! Then with the peace in mind that Clausen and Scholze proved them neither.
+As there are (too) many things to say about $\infty$-land for one thesis, the author decided on a more straightforward approach. We will try to introduce all necessary objects and prove their relevant properties on the fly, using more \quote{traditional} theory. This however did not work in all cases! This will be indicated (obviously) at each such place. We will however still use these results later on, even if we do not have a proof. Then with the peace in mind that Clausen and Scholze can provide a proof in $\infty$-world.
 
 \begin{todo}
 	% TODO: Content
@@ -23,7 +15,7 @@ As there are (too) many things to say about $\infty$-land for one thesis, the au
 The main reason why the author was not able to prove all results is relatively \quote{uniform}. Recall that various categories of condensed objects (in particular condensed modules over some condensed ring) do not have enough injective objects (see remark \ref{remark: not enough injectives}). Instead they have \emph{enough projectives}. However the projectives do not behave as nicely as modules over a ring: Tensor products of projectives do not need to be projective (in fact are almost never, \confer \cite[Prop. 3.7 \& Rem. 3.8]{complexdotpdf}). A sample consequence is that if there is an additional closed(!) symmetric monoidal structure present (as with condensed abelian groups) that these projectives are almost never \emph{internally projective}, \ie the internal $\intHom(P, -)$ of some projective $P$ is almost never exact. This makes \eg proving the existence of enriched (to internal $\intRHom$s) unnecessarily difficult.
 
 
-\subsection{Prerequisites}
+\section{Prerequisites}
 
 We assume the reader familiar with the basic notions and definitions of (bounded -- either to the left, to the right, or in both directions) derived algebra. This includes
 \begin{itemize}
@@ -46,7 +38,8 @@ We assume the reader familiar with the basic notions and definitions of (bounded
 	the definition of \emph{left and right derived functors} as the natural extension of an exact functor between triangulated categories to a localization of its domain (\confer \cite[\href{https://stacks.math.columbia.edu/tag/05S7}{Tag 05S7}]{stacks-project}) and how well chosen left and right resolutions allow to \emph{compute} (\confer \cite[\href{https://stacks.math.columbia.edu/tag/05SX}{Tag 05SX}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/06XN}{Tag 06XN}]{stacks-project}) the values of derived functors, \eg by left or right resolutions of projectives and injectives respectively.
 \end{itemize}
 
-\subsection{$K$-projectivity}
+\section{\texorpdfstring{$K$}{K}-projectivity}
+\label{section: K-projectivity}
 
 In this thesis our main application of the derived theory are of course categories of condensed objects, \eg condensed abelian group or condensed modules over a condensed ring. As already mentioned these usually do not admit enough (or rather any non-zero) injectives (see remark \ref{remark: not enough injectives}). Consequentially, we will restrict our attention to projectives (of which there are plenty since all these categories are generated by compact projectives). It is to note that the main reference for this section, \cite[The Stacks Project]{stacks-project}, works with a very restrictive class of abelian categories, see \cite[\href{https://stacks.math.columbia.edu/tag/09PA}{Tag 09PA}]{stacks-project} -- into which our categories of desire do not fit. As mentioned in the tag, if one wishes to work with a \emph{large} abelian category, one must ensure that the derived category, as a localization of the homotopy category of complexes $\homotopyCategoryOfComplexes{\category{A}}$, is locally small. This will be the content of corollary \ref{corollary: local smallness of the derived category}. Furthermore, in this thesis we will predominantly work with \emph{unbounded} derived categories. While in right bounded case its is enough to work with right bounded projective resolutions, in the unbounded case one has to be more careful. This leads to the notion of \emph{$K$-projectivity}, originally introduced by Spaltenstein in \cite{spaltenstein}. The author wants to thank \href{https://zmao-math.github.io/}{Zhouhang Mao} for introducing him to Spaltenstein's work. We will mainly follow The Stacks Project \cite{stacks-project} and only reference Spaltenstein's \cite{spaltenstein} if necessary.
 \begin{definition}[K-projectivity, {\cite[\href{https://stacks.math.columbia.edu/tag/070H}{Tag 070H}]{stacks-project}}]
@@ -86,10 +79,6 @@ Spaltenstein now gives the following proposition that ensures the existence of \
 \begin{proposition}[Enough projectives on steroids]
 	\label{proposition: enough projectives on steroids}
 	
-	\begin{todo}
-		% TODO: Name?
-		Maybe change the name of the proposition.
-	\end{todo}
 	If $\category{A}$ is an abelian category with enough projectives such that filtered colimits are exact, then every complex in $\category{A}$ admits a left resolution by a $K$-projective complex that is a sequential colimit of bounded to the right, term-wise projective complexes.
 \end{proposition}
 \begin{proof}
@@ -143,7 +132,7 @@ A useful result is the following.
 %\end{proof}
 
 
-\subsection{Derived Tensor Products and Derived $\Hom$s}
+\section[Derived Tensor Products and Derived Homs]{Derived Tensor Products and Derived $\Hom$s}
 
 We will now work towards the definition and existence of left derived tensor products and right derived $\Hom$s. We first start off with introducing the tensor products of complexes.
 \begin{definition}[Tensor products of complexes]
@@ -262,7 +251,7 @@ Denoting by $\eHom_\category{A}$ then enrichment of $\Hom_\category{A}$ to abeli
 
 \newpage
 
-\subsection{Deriving Adjunctions}
+\section{Deriving Adjunctions}
 
 In this section we will study when adjunctions are stable under derivation, in particular enriched adjunctions. If there is no enrichment we have the following general result.
 \begin{lemma}[Adjunctions are stable under derivation, {\cite[\href{https://stacks.math.columbia.edu/tag/09T5}{Tag 09T5}]{stacks-project}}]
@@ -361,26 +350,23 @@ More generally were are also interested in translating enriched adjunctions $F\l
 %%	natural in the complexes $L^\bullet$, $M^\bullet$ and $N^\bullet$.
 %%\end{assumption}
 
-
-\begin{lemma}[Derived adjunctions are enriched]
-	\label{lemma: derived adjunctions are enriched}
+While the previous results cover many cases of interest, occasionally we need the following more general assumption.
+\begin{assumption}[Derived adjunctions are enriched]
+	\label{assumption: derived adjunctions are enriched}
 	
-	\begin{todo}
-		% TODO
-		Wrong, remove?
-	\end{todo}
-	
-	Let $\category{A}$ and $\category{B}$ be closed symmetric monoidal abelian categories with arbitrary direct products and enough projectives. If $F\colon \derived{\category{A}} \to \derived{\category{B}}$ is left adjoint to $G\colon \derived{\category{B}}\to\derived{\category{A}}$ then there are isomorphisms
-	$$\intRHom_\category{B}(F(X^\bullet), Y^\bullet) \cong \intRHom_\category{A}(X^\bullet, G(Y^\bullet))$$
+	Let $\category{A}$ and $\category{B}$ be abelian categories enriched over the monoidal abelian category $\category{V}$. Assume that for each of the three categories the associated derived category is locally small. If $F\colon \derived{\category{A}} \to \derived{\category{B}}$ if left adjoint to $G\colon \derived{\category{B}}\to\derived{\category{A}}$ then in $\derived{\category{V}}$ there are isomorphisms
+		$$\eRHom_\category{B}(F(X^\bullet), Y^\bullet) \cong \eRHom_\category{A}(X^\bullet, G(Y^\bullet))$$
 	natural in the complexes $X^\bullet \in \derived{\category{A}}$ and $Y^\bullet \in \derived{\category{B}}$ providing a natural enrichment of the adjunction.
-\end{lemma}
+\end{assumption}
 
 \newpage
-\subsection{(Commuting with) Homotopy (Co-)Limits}
+\section{(Commuting with) Homotopy (Co-)Limits}
  
 It is often very convenient to break down an argument about an unbounded complex to a left or right bounded one. Recall the several notions of truncation of complexes from \cite[\href{https://stacks.math.columbia.edu/tag/0118}{Tag 0118}]{stacks-project}.
-\begin{lemma}
-	let $\category{A}$ be an abelian category and $C^\bullet \in \complexes{\category{A}}$ any complex.
+\begin{lemma}[A complex as a (co)limit of its truncations]
+	\label{lemma: a complex as a (co)limit of its truncations}
+	
+	Let $\category{A}$ be an abelian category and $C^\bullet \in \complexes{\category{A}}$ any complex.
 	\begin{itemize}
 		\item
 		The stupid truncations $\sTruncation{\le n}C^\bullet$ with the natural projections $\sTruncation{\le m} \to \sTruncation{\le n}$ for $n\le m$ form a sequential inverse system. If $\category{A}$ has sequential limits then $C^\bullet \to \limit_{n\in \N} \sTruncation{\le n} C^\bullet$ is an isomorphism.
@@ -405,6 +391,12 @@ Recall the definition of (sequential) homotopy limits from \cite[\href{https://s
 	
 	Let $\category{A}$ be an abelian category such that sequential colimits exist and are exact (for example if $\category{A}$ is  \grothendieckaxiom{$5$}). For any sequential diagram $n\mapsto X_n^\bullet$ of complexes in $\category{A}$ the colimit of complexes $\colimit_{n\in \N} X_n^\bullet$ is a homotopy colimit of $n\mapsto X_n^\bullet$ in $\derived{\category{A}}$.
 \end{lemma}
+This implies that any of the colimits in lemma \ref{lemma: a complex as a (co)limit of its truncations} is actually a homotopy colimit. What about the limits? 
+\begin{lemma}
+	Let $\category{A}$ be a \grothendieckaxiom{$5$} abelian category with enough projectives and $C^\bullet$ any complex.
+\end{lemma}
+This follows by \cite[\href{https://stacks.math.columbia.edu/tag/0H72}{Tag 0H72}]{stacks-project} essentially since all limits are eventually constant
+
 
 For non-sequential diagrams the definition is more inexplicit.
 \begin{definition}[Homotopy limits and colimits]
@@ -439,22 +431,42 @@ We now find that derived $\Hom$s maps (sequential) homotopy colimits to homotopy
 \end{lemma}
 \begin{proof}
 	Since $\colimit_{n\in \N} X_n$ is a homotopy colimit of $n\mapsto X_n$ there is a distinguished triangle
-		$$\bigoplus_{n\in \N} X_n\to \bigoplus_{n\in \N}\to \colimit_{n\in \N} X_n \to \bigoplus_{n\in \N} X_n[1].$$
+		$$\bigoplus_{n\in \N} X_n\to \bigoplus_{n\in \N} X_n\to \colimit_{n\in \N} X_n \to \bigoplus_{n\in \N} X_n[1].$$
 	Application of $\eRHom_\category{A}(-, Y)$ yields that
 		$$\eRHom_\category{A}(\colimit_{n\in \N} X_n, Y) \to \eRHom_\category{A}(\bigoplus_{n\in \N} X_n, Y)\to \eRHom_\category{A}(\bigoplus_{n\in \N} X_n, Y)\to (...)[1]$$
 	is a distinguished triangle as well. As $\eRHom_\category{A}(-, Y)$ maps direct sums to products we obtain a morphism of distinguished triangles
 	$$\begin{tikzcd}[column sep=1em, scale cd=0.9]
-		\eRHom_\category{A}(\colimit_{n\in \N} X_n, Y) \ar[r]\ar[d] &\eRHom_\category{A}(\bigoplus_{n\in \N} X_n, Y) \ar[r]\ar[d] &\eRHom_\category{A}(\bigoplus_{n\in \N} X_n, Y) \ar[r]\ar[d, equal] &(...)[1]\\
+		\eRHom_\category{A}(\colimit_{n\in \N} X_n, Y) \ar[r]\ar[d, equal] &\eRHom_\category{A}(\bigoplus_{n\in \N} X_n, Y) \ar[r]\ar[d] &\eRHom_\category{A}(\bigoplus_{n\in \N} X_n, Y) \ar[r]\ar[d] &(...)[1]\\
 		\eRHom_\category{A}(\colimit_{n\in \N} X_n, Y) \ar[r] & \prod_{n\in \N} \eRHom_\category{A}(X_n, Y) \ar[r] &\prod_{n\in \N} \eRHom_\category{A}(X_n, Y) \ar[r] &(...)[1].
 	\end{tikzcd}$$
 	Hence $\eRHom_\category{A}(\colimit_{n\in \N} X_n ,Y)$ is a homotopy limit of $n\mapsto \eRHom_\category{A}(X_n, Y)$.
 \end{proof}
 
-\begin{remark}
-	\begin{todo}
-		% TODO: Fletch this out
-	\end{todo}
-	That $\eRHom_\category{A}$ maps direct sums to direct products is often true. Assume for example that $\category{D}$ is enriched over itself (as is the case for a closed symmetric monoidal abelian category $\category{A}$ where $\Dotimes_\category{A}$ and $\intRHom_\category{A}$ exist). Then this compatibility is a direct consequence of closed monoidality. For $X_i$ and $Y$ complexes in $\category{A}$ we obtain that
+Completely analogous is of course the commutation with homotopy limits in the second argument.
+\begin{lemma}[Right derived Hom \& homotopy limits in the second argument]
+	\label{lemma: right derived Hom and homotopy limits in the second argument}
+	
+	Let $\category{A}$ be an abelian category enriched over the monoidal abelian category $\category{V}$. Assume that both categories are \grothendieckaxiom{$5$} and have enough projectives. Let $X$ be a complex and assume that $\eRHom_\category{A}(X, -)$ commutes with direct products. For any sequential diagram $n\mapsto Y_n$ of complexes we find that
+		$$\eRHom_\category{A}(X, \homotopyLimit_{n\in \N} Y_n) \cong \homotopyLimit_{n\in \N} \eRHom_\category{A}(X, Y_n)$$
+	in $\derived{\category{V}}$.
+\end{lemma}
+\begin{proof}
+	Since $\homotopyLimit_{n\in \N} Y_n$ is a homotopy limit of $n\mapsto Y_n$ there is a distinguished triangle
+		$$\homotopyLimit_{n\in \N} Y_n\to \prod_{n\in \N} Y_n\to  \prod_{n\in \N} Y_n \to (\cdots)[1].$$
+	Application of $\eRHom_\category{A}(X, -)$ yields that
+		$$\eRHom_\category{A}(X, \homotopyLimit_{n\in \N} Y_n) \to \eRHom_\category{A}(X, \prod_{n\in\N} Y_n)\to \eRHom_\category{A}(X, \prod_{n\in \N} Y_n)\to (...)[1]$$
+	is a distinguished triangle as well. As $\eRHom_\category{A}(X, -)$ maps products to products we obtain a morphism of distinguished triangles
+	$$\begin{tikzcd}[column sep=1em, scale cd=0.9]
+		\eRHom_\category{A}(X, \homotopyLimit_{n\in \N} Y_n) \ar[r]\ar[d, equal] &\eRHom_\category{A}(X, \prod_{n\in \N} Y_n) \ar[r]\ar[d] &\eRHom_\category{A}(X, \prod_{n\in \N} Y_n) \ar[r]\ar[d] &(...)[1]\\
+		\eRHom_\category{A}(X, \homotopyLimit_{n\in \N} Y_n) \ar[r] & \prod_{n\in \N} \eRHom_\category{A}(X, Y_n) \ar[r] &\prod_{n\in \N} \eRHom_\category{A}(X, Y_n) \ar[r] &(...)[1]
+	\end{tikzcd}$$
+	implying that $\eRHom_\category{A}(X, \homotopyLimit_{n\in \N} Y_n)$ is a homotopy limit of $n\mapsto \eRHom_\category{A}(X, Y_n)$.
+\end{proof}
+
+\begin{remark}[Compatibility of enriched $\Hom$s with direct sums and products]
+	\label{remark: compatibility of enriched Homs with direct sums and products}
+	
+	That $\eRHom_\category{A}$ maps direct sums to direct products is often true. Assume for example that the category $\category{D}$ is closed symmetric monoidal (as is the case for a closed symmetric monoidal abelian category $\category{A}$ where $\Dotimes_\category{A}$ and $\intRHom_\category{A}$ exist and are (partially) adjoint, \confer \ref{lemma: deriving a closed monoidal structure}). Then for $X_i$ and $Y$ in $\category{D}$ we obtain that
 	\begin{align*}
 		\Hom(-,\intHom(\bigoplus_i X_i)) &\cong \Hom(-\otimes \bigoplus_i X_i, Y)\\
 		&\cong \Hom(\bigoplus_i X_i, \intHom(-, Y))\\
@@ -466,31 +478,19 @@ We now find that derived $\Hom$s maps (sequential) homotopy colimits to homotopy
 
 The general is not so clear and for now we assume it given.
 \begin{assumption}[Right derived $\Hom$ maps colimits to limits]
-	\label{lemma: right derived Hom maps colimits to limits}
-	
-	\begin{todo}
-		% TODO: Check/Make
-		This is very important for a lot of theorems... fletch out what assumptions this needs and how to prove it.
-	\end{todo}
+	\label{assumption: right derived Hom maps colimits to limits}
 	
 	Let $\category{A}$ be an abelian category enriched over the monoidal abelian category $\category{V}$ such that both categories are \grothendieckaxiom{$5$} with enough projectives. Suppose that $i\mapsto X_i^\bullet$ is a filtered system of complexes, then the natural morphism
 	$$\eRHom_\category{A}(\colimit_i X_i^\bullet, Y^\bullet) \to \homotopyLimit_i \eRHom_\category{A}(X_i^\bullet, Y^\bullet)$$
 	in $\derived{\category{V}}$ is an isomorphism.
 \end{assumption}
-\begin{proof}
-	$\eRHom$ maps homotopy colimits to homotopy limits? Grothendieck iso? Composition of Hom with colimit gives composition of derived Hom with derived colimit. Since Hom commutes with colimits then the other way around works too
-\end{proof}
+%\begin{proof}
+%	$\eRHom$ maps homotopy colimits to homotopy limits? Grothendieck iso? Composition of Hom with colimit gives composition of derived Hom with derived colimit. Since Hom commutes with colimits then the other way around works too
+%\end{proof}
 
 
 \newpage
-\subsection{Derived Compactness}
-
-
-\begin{todo}
-	% TODO: Content
-	Compact projectives and more generally bounded complexes of projectives are compact. Also introduce perfect complexes.
-\end{todo}
-
+\section{Derived Compactness}
 
 We will need slight reformulations of compactness and generation when dealing with triangulated categories. Recall that a triangulated category that has all direct sums already has all (homotopy) colimits, this can be found in \cite[\href{https://stacks.math.columbia.edu/tag/0A5K}{Tag 0A5K}]{stacks-project}. The reformulation of compactness for triangulated categories will only talk about direct sums. 
 \begin{definition}[(Derived) compactness, {\cite[\href{https://stacks.math.columbia.edu/tag/07LS}{Tag 07LS}]{stacks-project}}]
@@ -499,6 +499,14 @@ We will need slight reformulations of compactness and generation when dealing wi
 	$$\bigoplus\nolimits_{i\in I} \Hom_\category{D}(K, X_i) \to \Hom_\category{D}(K, \bigoplus\nolimits_{i\in I} X_i)$$
 	is an isomorphism.
 \end{definition}
+
+\begin{example}[Bounded complexes of compact projectives are derived compact]
+	\label{example: bounded complexes of compact projectives are derived compact}
+	
+	Let $\category{A}$ be an \grothendieckaxiom{$5$} abelian category generated by compact projectives. Observe that for any compact projective $P$ of $\category{A}$ the complex $P[0]$ is $K$-projective so that for every complex $X$ we find by lemma \ref{lemma: morphism out of a K-projective complex} that
+		$$\Hom_\homotopyCategoryOfComplexes{\category{A}}(P[0], X)\cong \Hom_\derived{\category{A}}(P, X).$$
+	But as $P$ is compact this directly implies that $\Hom_\derived{\category{A}}(P[0], -)$ commutes with arbitrary direct sums as we can verify this in the homotopy category of complexes. Hence for each compact projective $P$ the complex $P[0]$ is derived compact. Furthermore, using an induction on the length (the difference between the largest degree after which there is no entry and the smallest degree before which there is no entry), one easily checks that this implies that any \emph{bounded} complex $P^\bullet$ of which each term is compact projective is derived projective as well.
+\end{example}
 
 While in general, contrary to notion of compactness introduced in definition \ref{definition: regular projectivity and compactness}, we might not commute with all filtered (homotopy) colimits (at least it is not known to the author if it holds true), we still can be sure that we commute with sequential colimits.
 \begin{lemma}[Commutation with sequential colimits]
@@ -534,7 +542,7 @@ In case that the triangulated category in question is the derived category of an
 \begin{definition}[Enriched compactness]
 	\label{definition: enriched compactness}
 	
-	Let $\category{A}$ be an abelian category enriched over the monoidal abelian category $\category{V}$. Assume that both categories are \grothendieckaxiom{$5$} and have enough projectives. An object $K \in \derived{\category{A}}$ is called \emph{enriched (derived) compact} if for all direct sums $\bigoplus_{i\in I} X_i$ in $\derived{\category{A}}$ the natural morphism
+	Let $\category{A}$ be an abelian category enriched over the monoidal abelian category $\category{V}$. Assume that both categories are \grothendieckaxiom{$5$} and have enough projectives. An object $K \in \derived{\category{A}}$ is called \emph{($\category{V}$-)enriched (derived) compact} if for all direct sums $\bigoplus_{i\in I} X_i$ in $\derived{\category{A}}$ the natural morphism
 		$$\bigoplus_{i\in I} \eRHom_\category{A}(K, X_i) \to \eRHom_\category{A}(K, \bigoplus_{i\in I} X_i)$$
 	in $\derived{\category{V}}$ is an isomorphism.
 \end{definition}
@@ -566,53 +574,45 @@ For enriched compacts we can now show commutation with sequential homotopy colim
 
 \newpage
 
-\subsection{Adjoints in compactly generated triangulated categories}
+\section{Compact Generation \& Adjoints}
 
-\begin{todo}
-	% TODO
-	Introduce compactly generated triangulated categories and say that every objects is a direct summand of a direct sum of compacts.
+If a triangulated category is \emph{generated} by derived compact objects then many useful consequences follow. One of these consequences is a very powerful adjoint functor theorem based on Brown representability, originally due to Neeman in \cite{neeman}. Neeman uses this theorem to study Grothendieck duality, essentially providing a proof of the theorem using methods from homotopy theory. We state a slight variation of the adjoint functor theorem in \ref{theorem: an adjoint functor theorem via brown representability} that can be found in \cite[\href{https://stacks.math.columbia.edu/tag/0A8E}{Tag 0A8E}]{stacks-project}. Furthermore, we have to assume that the theorem translates the the case where the triangulated category in question is generated by a large(!) class of objects. This is assumption(!) \ref{assumption: another adjoint functor theorem}. 
+
+As in the condensed setting we are often dealing with a large class of compacts we have to be careful in the definition of a compactly generated triangulated category. The standard definition assumes a small collection of generators $(G_i)_{i\in I}$ and requires that the single object $\bigoplus_{i\in I} G_i$ generates the category. The right generalization to a proper class of generators seems to be the analogue of definition \ref{definition: generation}. In the language of \cite[\href{https://stacks.math.columbia.edu/tag/09SI}{Tag 09SI}]{stacks-project} we make the following definition.
+\begin{definition}[Compactly generated triangulated categories]
+	\label{definition: compactly generated triangulated categories}
 	
-	Also move this away from here.
-\end{todo}
+	Let $\category{D}$ be a triangulated category. A class of $\mathcal G$ of objects of $\category{D}$ is called \emph{generating} if for every object $X\in\category{D}$ there is a small $\mathcal{G'}\subseteq \mathcal G$ such that $X$ is contained in $\langle \mathcal{G'}\rangle$ -- the \emph{smallest strictly full, saturated, triangulated subcategory} of $\category{D}$ containing $\mathcal{G'}$. The triangulated category $\category{D}$ is called \emph{compactly generated} if it admits a class of derived compact generators. We call $\category{D}$ \emph{classically compactly generated} if it can be generated by a small class of derived compact objects.
+\end{definition}
 
-We will need an adjoint functor theorem to ensure the existence of $f^!$ as an adjoint of $f_!$. The adjoint functor theorem we will use is due to Neeman \cite[Thm. 4.1]{neeman} and is a direct consequence of Brown's representability theorem. We state a slight variation that can be found in \cite[\href{https://stacks.math.columbia.edu/tag/0A8E}{Tag 0A8E}]{stacks-project}.
-
-\begin{lemma}[Brown representability {\cite[\href{https://stacks.math.columbia.edu/tag/0A8F}{Tag 0A8F}]{stacks-project}}]
-	\label{lemma: brown representability}
+Now having defined compactly generated triangulated categories we can state Brown representability. As already hinted at by the name, this result ensures that certain functors out of the triangulated category in question are representable. This is used in the proof of the adjoint functor theorem to ensure that for each given object one can construct the value of the adjoint functor at that object -- the object being provided by Brown representability. 
+\begin{proposition}[Brown representability {\cite[\href{https://stacks.math.columbia.edu/tag/0A8F}{Tag 0A8F}]{stacks-project}}]
+	\label{proposition: brown representability}
 	
-	Let $\category{D}$ be a triangulated category with all direct sums that is generated by small collection of compact projectives. Let $H\colon \category{D}\to \Ab$ be a contravariant functor which transforms direct sums into products. Then $H$ is representable.
-\end{lemma}
+	Let $\category{D}$ be classically compactly generated triangulated category admitting arbitrary direct sums. Let $H\colon \category{D}\to \Ab$ be a contravariant functor which transforms direct sums into products. Then $H$ is representable.
+\end{proposition}
 
 This now gives the desired adjoint functor theorem.
-\begin{proposition}[An Adjoint Functor Theorem via Brown representability]
+\begin{theorem}[An Adjoint Functor Theorem via Brown representability]
+	\label{theorem: an adjoint functor theorem via brown representability}
 	
-	Let $\category{D}$ be a triangulated category with all direct sums that is generated by a small collection of compact projectives. If $F\colon \category D \to \category D'$ is an exact functor of triangulated categories which preserves direct sums, then $F$ has a right adjoint.
-\end{proposition}
+	Let $\category{D}$ be a classically compactly generated triangulated category admitting arbitrary direct sums. If $F\colon \category D \to \category D'$ is an exact functor of triangulated categories which preserves direct sums, then $F$ has a right adjoint.
+\end{theorem}
 \begin{proofsketch}[This is {\cite[\href{https://stacks.math.columbia.edu/tag/0A8G}{Tag 0A8G}]{stacks-project}}]
-	\begin{todo}
-		% TODO
-		Need a version that allows for a class of generators!
-	\end{todo}
 	
-	Let $Y$ be any object of $\category{D}'$ and consider the contravariant functor $\category{D}\to \Ab, X\mapsto \Hom_{\category{D'}}(F(X), Y)$. This functor is cohomological as $F$ is exact and transforms directs sums into products (as $F$ preserves direct sums). Hence Brown representability \ref{lemma: brown representability} guarantees that this functor is representable, \ie that there exists some object $R(Y)\in\category{D}$ such that $\Hom_\category{D}(-, R(Y)) \cong \Hom_{\category{D'}}(F(-), Y)$. These objects $R(Y)$ then assemble into a functor $R\colon \category{D'}\to \category{D}$.
+	Let $Y$ be any object of $\category{D}'$ and consider the contravariant functor $\category{D}\to \Ab, X\mapsto \Hom_{\category{D'}}(F(X), Y)$. This functor is cohomological as $F$ is exact and transforms directs sums into products (as $F$ preserves direct sums). Hence Brown representability \ref{proposition: brown representability} guarantees that this functor is representable, \ie that there exists some object $R(Y)\in\category{D}$ such that $\Hom_\category{D}(-, R(Y)) \cong \Hom_{\category{D'}}(F(-), Y)$. These objects $R(Y)$ then assemble into a functor $R\colon \category{D'}\to \category{D}$.
 \end{proofsketch}
 
-
-We will need a generalization of this adjoint functor theorem to triangulated categories which are generated by a proper class of compacts. The author is not aware of such a generalization in the literature. In their notes, Clausen and Scholze ignore this issue and simply state that \quote{[b]y definition $f_!$ commutes with all direct sums (...) [t]his implies formally that $f_!$ admits a right adjoint $f^!$}, \confer \cite[p. 57]{condenseddotpdf}. This certainly implies that they have some version of the above adjoint functor theorem in mind. The author was not able to prove such a generalization but he provides some of his thoughts nonetheless.
+The question now is: When does this theorem extend to non-classically compactly generated triangulated categories. Neither is the author aware of such a generalization in the literature nor was he able to prove one. In their notes, Clausen and Scholze always use an(!) adjoint functor theorem \quote{implicitly} when they for example state that \quote{[b]y definition $f_!$ commutes with all direct sums (...) [t]his implies formally that $f_!$ admits a right adjoint $f^!$} at \cite[p. 57]{condenseddotpdf} -- this certainly implies that they have this (or a very similar) adjoint functor theorem in mind.
 \begin{assumption}[Another adjoint functor theorem]
-	\label{corollary: another adjoint functor theorem}
+	\label{assumption: another adjoint functor theorem}
 
-	\begin{todo}
-		% TODO: Content
-		Rewrite proof to be more digestible.
-	\end{todo}
-	
-	Let $\category{D}$ be a triangulated category with all direct sums that is generated by a possibly large collection of compact projectives. If $F\colon \category D \to \category D'$ is an exact functor of triangulated categories which preserves direct sums, then $F$ has a right adjoint functor.
+	Let $\category{D}$ be a compactly generated triangulated category admitting arbitrary direct sums. If $F\colon \category D \to \category D'$ is an exact functor of triangulated categories which preserves direct sums, then $F$ has a right adjoint functor.
 \end{assumption}
 \begin{proofsketch}
 	\begin{todo}
 		% TODO
-		This is ew.
+		This is ew. Make better or remove
 	\end{todo}
 	Denote the class of compact generators of $\category{D}$ by $\mathcal G$. Suppose that $Y$ is any object of $\category{D}'$ and define again the contravariant functor $H \ldef \mleft(X\mapsto \Hom_{\category{D}'}(F(X), Y))\mright)$. Now if $\mathcal G' \subseteq \mathcal G$ is small, denote by $\langle \mathcal G'\rangle$ the smallest full triangulated subcategory of $\category{D}$ with all direct sums, generated by $\mathcal G'$. Then $\langle \mathcal G'\rangle$ is generated by a small set of compacts and $H\vert_{\langle \mathcal G'\rangle}$ still satisfies the conditions for Brown representability, hence is representable. We obtain an object $R_{\langle \mathcal G'\rangle}(Y)\in\category{D}'$ and a natural isomorphism
 	$$\eta_{\langle \mathcal G'\rangle}\colon \Hom_{\category{D'}}(-, R_{\langle \mathcal G'\rangle}(Y))\Rightarrow H\vert_{\langle \mathcal G'\rangle}$$
@@ -631,7 +631,7 @@ We will need a generalization of this adjoint functor theorem to triangulated ca
 	which hopefully is an isomorphism.
 \end{proofsketch}
 
-One obtains even more regularity that allows to translate properties between the adjoints.
+If one has a pair of functors between two compactly generated triangulated categories, one can say even more. 
 \begin{proposition}[{\cite[Thm. 5.1]{neeman}}]
 	\label{proposition: preserves compact iff right adjoint preserves coproducts}
 	
@@ -644,16 +644,18 @@ One obtains even more regularity that allows to translate properties between the
 
 
 This implies in particular the following criterion for enriched compactness.
-\begin{corollary}
+\begin{corollary}[A sufficient condition for enriched compactness]
+	\label{corollary: a sufficient condition for enriched compactness}
+	
 	Let $\category{A}$ be an closed monoidal abelian category that is \grothendieckaxiom{$5$} and is generated by compact projectives. Let $K \in \derived{\category{A}}$ be derived compact. If $-\Dotimes_\category{A} K$ preserves compactness then $K$ is enriched compact. This is in particular the case if inside of $\category{A}$ the tensor product of any two compact objects is again compact.
 \end{corollary}
 \begin{proof}
-	Observe that $\derived{\category{A}}$ is compactly generated. Since the right adjoint of $-\Dotimes_\category{A} K$ is $\eRHom_\category{A}(K, -)$ it follows that the right adjoint preserves direct sums (so $K$ is enriched compact) if and only if the left adjoint preserves compactness.
+	Observe that $\derived{\category{A}}$ is compactly generated. Since the right adjoint of $-\Dotimes_\category{A} K$ is $\intRHom_\category{A}(K, -)$ by lemma \ref{lemma: deriving a closed monoidal structure} it follows that the right adjoint preserves direct sums (so $K$ is enriched compact) if and only if the left adjoint preserves compactness. For the final claim observe that as $\derived{\category{A}}$ is generated by the compact projectives of $\category{A}$ it is enough to check the preservation of compactness by $-\Dotimes_\category{A} K$ on these generators since the tensor product commutes with arbitrary direct sums (and hence homotopy colimits) and as we can replace $K$ by a complex of such generators.
 \end{proof}
 
 
 \newpage
-\subsection{A Detour on Cohomology of Topological Spaces}
+\section{A Detour on Cohomology of Topological Spaces}
 
 A sample consequence of the power of derived condensed algebra is that one can recover the sheaf cohomology of any compact Hausdorff space (and hence by extension of any space that is reasonably glued from such compacta). First we need a general definition of cohomology of an object in a (pre)topos.
 \begin{definition}[Cohomology internal to a pretopos \& condensed cohomology]

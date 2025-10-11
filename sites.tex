@@ -1,9 +1,9 @@
 
 
-As mentioned before, condensed sets will be modeled by sheaves on the site $\proFiniteSets$ of profinite sets. To understand what this means we will introduce the basics of the very general theory of sites and sheaves in subsection \ref{subsection: sites and sheaves}. This will lead us to investigate general categories of sheaves, so-called \emph{Grothendieck topoi}, in subsection \ref{subsection: topoi}. A generalization of topoi, called \emph{(infinitary) pretopoi}, are introduced in \ref{subsection: pretopoi}. Afterwards, in subsection \ref{subsection: condensed sets}, we will start to develop the theory of condensed sets and how they relate to traditional topological spaces.
+As mentioned before, condensed sets will be modeled by sheaves on the site $\proFiniteSets$ of profinite sets. To understand what this means we will introduce the basics of the very general theory of sites and sheaves in subsection \ref{section: sites and sheaves}. This will lead us to investigate general categories of sheaves, so-called \emph{Grothendieck topoi}, in subsection \ref{section: topoi}. A generalization of topoi, called \emph{(infinitary) pretopoi}, are introduced in \ref{section: pretopoi}. Afterwards, in subsection \ref{section: condensed sets}, we will start to develop the theory of condensed sets and how they relate to traditional topological spaces.
 
-\subsection{Sites \& Sheaves}
-\label{subsection: sites and sheaves}
+\section{Sites \& Sheaves}
+\label{section: sites and sheaves}
 
 A site is a generalization of the notion of open sets and their covers in a topological space. A site provides the minimal amount of data needed to construct a theory of sheaves. Open sets and their inclusions are modeled by a category, while covers of objects are specified as extra datum.
 
@@ -141,7 +141,7 @@ As we are used to, there exists a well behaved notion of turning a presheaf of s
 \begin{remark}[Complications of sheafification in a general setting]
 	We will see more general versions of definition \ref{definition: sheafification} later on. One is often interested in sheaves with values in some category $\category D$ that is not $\Set$. This in general turns out to be somewhat problematic and one needs to impose some conditions on the category $\category D$. A sufficient (but rather technical, hence we will not untangle them) set of conditions on $\category D$ asks, that $\category D$ is bicomplete, that in $\category D$ small filtered colimits are exact and that $\category D$ satisfies the so-called \emph{IPC-property}.
 	
-	We will not need that kind of generality as we will only consider (pre)sheaves of sets, abelian groups and rings. It is not very hard to see that presheaves of abelian groups/rings are equivalent to abelian/ring objects internal to the category of presheaves of sets. Since sheafification preserves finite limits one naturally obtains the structure of an abelian group/ring on the sheafification of the underlying presheaf. We will repeat this argument once we introduce abelian sheaves in section \ref{section: rings, modules and condensed algebra}.
+	We will not need that kind of generality as we will only consider (pre)sheaves of sets, abelian groups and rings. It is not very hard to see that presheaves of abelian groups/rings are equivalent to abelian/ring objects internal to the category of presheaves of sets. Since sheafification preserves finite limits one naturally obtains the structure of an abelian group/ring on the sheafification of the underlying presheaf. We will repeat this argument once we introduce abelian sheaves in section \ref{chapter: rings, modules and condensed algebra}.
 \end{remark}
 
 We should now ask ourselves how to relate different sites, in particular how to relate sheaves thereon. We once again turn to topological spaces for our defining motivation. If $f\colon X \to Y$ is a map of topological spaces, then by taking preimages under $f$ we obtain a functor $f^{-1}\colon \open Y \to \open X$ mapping unions to unions and covers to covers. As we are dealing with the sites associated to $X$ and $Y$, we only have access to open sets, not elements thereof, so this map $f^{-1}$ alone should determine a map of sites. However sites should be considered as generalized spaces, the functor $f^{-1}$ points in the wrong direction, as we ideally would like any continuous map $f\colon X\to Y$ to have a corresponding map of sites $\open X\to \open Y$ in the same direction. One solves this problem rather pragmatically by declaring a map of sites $f\colon \site{C}\to\site{D}$ to be a functor $f^\top\colon\site{D}\to \site{C}$ in the other direction, satisfying some additional properties. Certainly $f^\top$ should preserve covers. Now in the case of topological spaces, $f^{-1}$ maps intersection to intersections and more generally limits in $\open{Y}$ to limits in $\open{X}$. We will require the same of $f^\top$ if(!) $\site{D}$ is finitely complete. If $\site{D}$ does not admit all finite limits, then one has to be more careful.
@@ -194,8 +194,8 @@ In the special case where one site is a full sub-site of the other (\confer rema
 \end{remark}
 
 
-\subsection{Topoi}
-\label{subsection: topoi}
+\section{Topoi}
+\label{section: topoi}
 
 We will now study the properties of sheaf categories of small sites.
 \begin{definition}[Grothendieck Topoi, {\cite[Definition C2.2.9]{elephant2}}]
@@ -205,7 +205,7 @@ We will now study the properties of sheaf categories of small sites.
 \begin{remark}[Being a topos is a property]
 	\label{remark: giraud's theorem}
 	
-	In \ref{theorem: girauds axioms} we will see a theorem due to Giraud that characterizes a topos $\category T$ by certain axioms internal to the category $\category T$. Hence \emph{being a topos} is a property of a given category, not extra structure. One of these axioms (or rather a relaxation thereof) will play an important role in the theory of condensed mathematics. The axiom states: $\category T$ admits a generating set. We will introduce the notion of generation in \ref{subsection: generation} and use it to provided the mentioned relaxation in \ref{subsection: pretopoi}.
+	In \ref{theorem: girauds axioms} we will see a theorem due to Giraud that characterizes a topos $\category T$ by certain axioms internal to the category $\category T$. Hence \emph{being a topos} is a property of a given category, not extra structure. One of these axioms (or rather a relaxation thereof) will play an important role in the theory of condensed mathematics. The axiom states: $\category T$ admits a generating set. We will introduce the notion of generation in \ref{section: generation} and use it to provided the mentioned relaxation in \ref{section: pretopoi}.
 \end{remark}
 
 We will now define a suitable notion of morphism between topoi. Recall that for any map of sites $f\colon \site C\to\site D$ there is an adjoint pair $f^{-1}\ladj f_\ast$ between the associated topoi. We mimic such pairs and their properties when defining morphisms of topoi.
@@ -250,14 +250,14 @@ This lets us introduce some handy terminology. If the underlying category of a s
 \end{remark}
 
 
-\subsection{Generation}
-\label{subsection: generation}
+\section{Generation}
+\label{section: generation}
 
 As mentioned in remark \ref{remark: giraud's theorem}, we will need to study the notion of generation. When defining condensed sets, we will need to work with sheaves on a large site. On such a site however, it is dangerous to consider the full category of sheaves, since there is no guarantee that it is locally small: For two given sheaves, morphisms between them are natural transformations -- these are collections of morphisms (the components of the transformation) indexed by the objects of the site in question! This is a priori a large amount of data! Indeed the full category of sheaves on a large site in general is not topos!
 
 If one imposes certain regularity on the two sheaves, then one can biject the morphisms between any two regular sheaves to a set. Hence the full subcategory of such regular sheaves turns out to be locally small a posteriori. Condensed sets indeed will be defined as regular sheaves on a large site! This regularity is what we will call \emph{smallness}, see definition \ref{definition: small (pre)sheaves}.
 
-The question now remains: What are the properties of this new category of \emph{regular/small} sheaves? It turns out that for the category of condensed sets the answer is rather satisfactory! It satisfies all but one of Giraud's axioms: It does not admit a set of generators, but instead one obtains only a proper class of them! Such a category will be called a \emph{pretopos} -- we will introduce pretopoi in \ref{subsection: pretopoi}. 
+The question now remains: What are the properties of this new category of \emph{regular/small} sheaves? It turns out that for the category of condensed sets the answer is rather satisfactory! It satisfies all but one of Giraud's axioms: It does not admit a set of generators, but instead one obtains only a proper class of them! Such a category will be called a \emph{pretopos} -- we will introduce pretopoi in \ref{section: pretopoi}. 
 
 Let us now work towards the notion of generation. A natural starting point is the theory of stalks. Recall that for any point $x$ of a topological space $X$, one obtains the stalk functor $(-)_x\colon \Sheaves{X}\Set\to \Set$. Let us model this in the setting of topoi. The inclusion $\ast \to X$ of the point induces a morphism of sites $i\colon\open{\ast} \to \open{X}$ which in turn induces a morphism of topoi $$\Set \iso \Sheaves{\ast}{\Set} \xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{X}{\Set}.$$
 Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ recovers the stalk of $\sheaf F$ at $x$. Such a geometric morphism will be called a \emph{point} of the topos. Recall that a morphism $f\colon \sheaf F\to\sheaf F'$ is an isomorphism if and only if $f_x\colon \sheaf F_x\to\sheaf F'_x$ is an isomorphism for all points $x\in X$. While in a general topos this will not be true, it is still instructive to consider points and stalks for a general topos nonetheless.
@@ -335,8 +335,8 @@ In case the category in question carries more structure, definition \ref{definit
 \end{proof}
 
 
-\subsection{Pretopoi}
-\label{subsection: pretopoi}
+\section{Pretopoi}
+\label{section: pretopoi}
 
 In this section we will provide the definition of pretopoi, where \emph{being a pretopoi} is a certain relaxation to \emph{being a topos}. As previously mentioned this relaxation hinges on a theorem of Giraud, stated in theorem \ref{theorem: girauds axioms}, which characterizes a topos by properties internal to the category in question. 
 
@@ -457,7 +457,7 @@ This theorem now allows us to define what a \emph{pretopos} should be. As previo
 		$$\category T \xleftrightarrows{f^{-1}}{f_\ast} \category T'.$$
 \end{definition}
 
-\subsection{Regular Projectivity \& Compactness}
+\section{Regular Projectivity \& Compactness}
 
 The category of condensed sets will be a pretopos, so admits a class of generators. This class of generators can be chosen to consist of very well-behaved objects. In this subsection we will introduce the terminology that formalizes what this is supposed to mean.
 \begin{definition}[Reflexive coequalizers]

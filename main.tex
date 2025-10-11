@@ -8,7 +8,7 @@
 %\documentclass[a4paper, 12pt]{scrbook}
 
 % customize chapter heading font size, first number is fontsize second number is baselineskip and should be ~1.2 times the font size
-\addtokomafont{chapter}{\fontsize{20}{24}\selectfont}
+\addtokomafont{chapter}{\fontsize{20.74}{24}\selectfont}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -167,7 +167,7 @@
 	\cleardoublepage
 	
 	\newpage
-	\section*{TODO}
+	\chapter*{TODO}
 	\begin{todo}
 		% TODO
 		\begin{itemize}
@@ -177,7 +177,7 @@
 			\item 
 			Read through everything once and see what terms or concepts are undefined. Then find suitable references
 						
-			talk more about set theory and ZFC in \ref{section: cardinals}
+			talk more about set theory and ZFC in \ref{chapter: cardinals}
 			
 			clean up references
 			
@@ -191,64 +191,64 @@
 
 %	\newpage
 	\chapter{Sites, Sheaves, Topoi \& Condensed Sets}
-	\label{section: sites, sheaves, topoi and condensed set}
+	\label{chapter: sites, sheaves, topoi and condensed set}
 	\input{sites.tex}
 	\input{condensed.tex}
 	
 %	\newpage
 	\chapter{Rings, Modules \& Condensed Algebra}
-	\label{section: rings, modules and condensed algebra}
+	\label{chapter: rings, modules and condensed algebra}
 	\input{rings_and_modules.tex}
 	\input{condensed_algebra.tex}
 	
 %	\newpage
 	\chapter{Cohomology \& Derived Condensed Algebra}
-	\label{section: cohomology and derived condensed algebra}
+	\label{chapter: cohomology and derived condensed algebra}
 	\input{derived_condensed_algebra.tex}
 	
 %	\newpage
-	\chapter{Scheme Theory \& $6$-Functor Formalisms}
-	\label{section: scheme theory and $6$-functor formalisms}
+	\chapter{Scheme Theory \& \texorpdfstring{$6$}{6}-Functor Formalisms}
+	\label{chapter: scheme theory and $6$-functor formalisms}
 	\input{schemes_and_duality.tex}
 	
 %	\newpage
 	\chapter{Analytic Rings \& Completeness}
-	\label{section: analytic rings and completeness}
+	\label{chapter: analytic rings and completeness}
 	\input{analytic_rings.tex}
 	\input{machinery_of_analytic_rings_and_completeness.tex}
 	\input{solid_modules.tex}
 	
 %	\newpage
 	\chapter{Affine Duality}
-	\label{section: affine duality}
-	\include{local_duality.tex}
+	\label{chapter: affine duality}
+	\input{local_duality.tex}
 
 %	\newpage
 	\chapter{Outlook: Globalization}
-	\label{section: globalization}
-	\include{globalization.tex}
+	\label{chapter: globalization}
+	\input{globalization.tex}
 	
 	% APPENDIX
 	\appendix
 	
 %	\newpage
 	\chapter{Cardinals}
-	\label{section: cardinals}
-	\include{cardinals.tex}
+	\label{chapter: cardinals}
+	\input{cardinals.tex}
 	
 %	\newpage
 	\chapter{General Category Theory}
 	\label{Section: General Category Theory}
-	\include{general_category_theory.tex}
+	\input{general_category_theory.tex}
 	
 %	\newpage
 	\chapter{General Topology}
-	\include{general_topology.tex}
+	\input{general_topology.tex}
 	
 %	\newpage
 	\chapter{Miscellaneous Derived Things}
 	% TODO: check out https://ncatlab.org/nlab/files/BelmansDuality.pdf
-	\include{derived.tex}
+	\input{derived.tex}
 	
 %	\newpage
 %	\include{quasi_categories.tex}

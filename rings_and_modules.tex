@@ -1,5 +1,5 @@
 
-Having now introduced condensed sets -- the foundational object of condensed mathematics -- we can start to build algebra on top of them. For this we will first discuss the general theory of abelian sheaves, sheaves of rings and sheaves of modules over such rings in \ref{subsection: rings, ringed spaces and ringed sites} and \ref{subsection: modules under morphisms}. Then afterwards we will start to build the theory of condensed algebra in \ref{subsection: condensed algebraic structures}. We will study the surrounding derived theory in \ref{subsection: cohomology and derived condensed algebra}.
+Having now introduced condensed sets -- the foundational object of condensed mathematics -- we can start to build algebra on top of them. For this we will first discuss the general theory of abelian sheaves, sheaves of rings and sheaves of modules over such rings in \ref{section: rings, ringed spaces and ringed sites} and \ref{section: modules under morphisms}. Then afterwards we will start to build the theory of condensed algebra in \ref{section: condensed algebraic structures}. We will study the surrounding derived theory in chapter \ref{chapter: cohomology and derived condensed algebra}.
 
 To construct a good theory of sheaves of modules one usually has to restrict to essentially small sites, as sheafification is a fundamental part of the theory and is only guaranteed to exists in that case. However almost all results stated solely for essentially small sites hold more generally. As long as one restricts attention to a suitable subcategory of presheaves (and the corresponding category of sheaves with such underlying presheaves) such that sheafification (as the adjoint to the forgetful functor) is defined and commutes with all limits, then virtually all of the desired results hold. This is then readily satisfied by small presheaves $\smallPresheaves{\extremallyDisconnectedSets}{\Set}$ and their corresponding sheaves $\condensedSets = \smallSheaves{\extremallyDisconnectedSets}{\Set}$, where the forgetful functor admits such a left adjoint by lemma \ref{lemma: sheafification of small presheaves}. For each claim about essentially small sites, we will give a short remark about the translation to small sheaves on $\extremallyDisconnectedSets$ -- this setting is of course our main application as we wish to \emph{algebra} with condensed sets. An important stepping stone are \emph{abelian (pre)sheaves}. Recall that there are two common ways of defining them.
 \begin{definition}[Abelian (pre)sheaves]
@@ -38,8 +38,8 @@ Of course sheafification of sheaves of sets translates to the abelian setting.
 	Proposition \ref{proposition: abelian sheaves form an abelian category} applies verbatim to small abelian sheaves on the site $\extremallyDisconnectedSets$. Indeed  \cite[\href{https://stacks.math.columbia.edu/tag/03A3}{Tag 03A3}]{stacks-project} used in the proof of proposition \ref{proposition: abelian sheaves form an abelian category} applies as $\smallPresheaves{\extremallyDisconnectedSets}{\Ab}$ is abelian (all $\smallPresheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\Ab}$ are abelian and the transition functors between different cardinal-cutoffs preserve the relevant structure by remark \ref{remark: transitioning in general}) and sheafification $\sheafification{-}\colon \smallPresheaves{\extremallyDisconnectedSets}{\Ab}\to \smallSheaves{\extremallyDisconnectedSets}{\Set}$ exists and is exact by remark \ref{remark: sheafification of small abelian presheaves}. Hence $\smallSheaves{\extremallyDisconnectedSets}{\Ab}$ is abelian as well.
 \end{remark}
 
-\subsection{Rings, Ringed Spaces \& Ringed Sites}
-\label{subsection: rings, ringed spaces and ringed sites}
+\section{Rings, Ringed Spaces \& Ringed Sites}
+\label{section: rings, ringed spaces and ringed sites}
 
 Recall the notion of ringed sites, the best-known instances of which probably being schemes.
 \begin{definition}[Ringed spaces, {
@@ -87,8 +87,8 @@ Of course ringed spaces can naturally be viewed as ringed sites.
 \end{remark}
 
 
-\subsection{(Pre)sheaves of Modules}
-\label{subsection: (pre)sheaves of modules}
+\section{(Pre)sheaves of Modules}
+\label{section: (pre)sheaves of modules}
 
 \begin{definition}[(Pre)sheaves of modules, {
 	\cite[\href{https://stacks.math.columbia.edu/tag/03CV}{Tag 03CV}]{stacks-project}
@@ -193,8 +193,8 @@ The partial adjunctions even enrich to the internal $\Hom$.
 	Again, by the usual argument, lemma \ref{lemma: tensor products and internal Homs} and lemma \ref{lemma: enriched tensor-Hom adjunction} translate to small (pre)sheaves of modules on $\extremallyDisconnectedSets$ for any small sheaf of rings. 
 \end{remark}
 
-\subsection{Modules under Morphisms}
-\label{subsection: modules under morphisms}
+\section{Modules under Morphisms}
+\label{section: modules under morphisms}
 
 \begin{lemma}[Direct and inverse images of (pre)sheaves of modules]
 	\label{lemma: direct and inverse images of (pre)sheaves of modules}
