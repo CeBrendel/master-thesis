@@ -85,3 +85,12 @@ qs
 qcqs
 quasi-separatedness
 reinvestigate
+Sheafification
+cokernels
+pushforward
+adjointness
+divisorial
+Noetherian
+injectives
+MathOverflow
+bifunctor

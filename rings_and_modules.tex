@@ -1,7 +1,12 @@
 
-Having now introduced condensed sets -- the foundational object of condensed mathematics -- we can start to build algebra on top of them. For this we will first discuss the general theory of abelian sheaves, sheaves of rings and sheaves of modules over such rings in \ref{section: rings, ringed spaces and ringed sites} and \ref{section: modules under morphisms}. Then afterwards we will start to build the theory of condensed algebra in \ref{section: condensed algebraic structures}. We will study the surrounding derived theory in chapter \ref{chapter: cohomology and derived condensed algebra}.
+Having now introduced condensed sets -- the foundational object of condensed mathematics -- we can start to build algebra on top of them. For this we will first discuss the general theory of abelian sheaves, sheaves of rings and sheaves of modules over such rings in sections \ref{section: abelian sheaves}, \ref{section: rings, ringed spaces and ringed sites} and \ref{section: modules under morphisms}. Then afterwards, we will start to build the theory of condensed algebra in section \ref{section: condensed algebraic structures}. We will study the surrounding derived theory in chapter \ref{chapter: cohomology and derived condensed algebra}.
 
-To construct a good theory of sheaves of modules one usually has to restrict to essentially small sites, as sheafification is a fundamental part of the theory and is only guaranteed to exists in that case. However almost all results stated solely for essentially small sites hold more generally. As long as one restricts attention to a suitable subcategory of presheaves (and the corresponding category of sheaves with such underlying presheaves) such that sheafification (as the adjoint to the forgetful functor) is defined and commutes with all limits, then virtually all of the desired results hold. This is then readily satisfied by small presheaves $\smallPresheaves{\extremallyDisconnectedSets}{\Set}$ and their corresponding sheaves $\condensedSets = \smallSheaves{\extremallyDisconnectedSets}{\Set}$, where the forgetful functor admits such a left adjoint by lemma \ref{lemma: sheafification of small presheaves}. For each claim about essentially small sites, we will give a short remark about the translation to small sheaves on $\extremallyDisconnectedSets$ -- this setting is of course our main application as we wish to \emph{algebra} with condensed sets. An important stepping stone are \emph{abelian (pre)sheaves}. Recall that there are two common ways of defining them.
+To construct a good theory of sheaves of modules one usually has to restrict to essentially small sites, as sheafification is a fundamental part of the theory and is only guaranteed to exist in that case. However almost all results stated solely for essentially small sites hold more generally. As long as one restricts attention to a suitable subcategory of presheaves (and the corresponding category of sheaves with such underlying presheaves) such that sheafification (as the adjoint to the forgetful functor) is defined and commutes with all limits, then virtually all the desired results hold. This is then readily satisfied by small presheaves $\smallPresheaves{\extremallyDisconnectedSets}{\Set}$ and their corresponding sheaves $\condensedSets = \smallSheaves{\extremallyDisconnectedSets}{\Set}$, where the forgetful functor admits such a left adjoint by lemma \ref{lemma: sheafification of small presheaves}. For each claim about essentially small sites, we will give a short remark about the translation to small sheaves on $\extremallyDisconnectedSets$ -- this setting is of course our main application as we wish to \emph{algebra} with condensed sets.
+
+\section{Abelian Sheaves}
+\label{section: abelian sheaves}
+
+An important stepping stone are \emph{abelian (pre)sheaves}. Recall that there are two common ways of defining them.
 \begin{definition}[Abelian (pre)sheaves]
 	Let $\site{C}$ be a site. An \emph{abelian presheaf} (resp. \emph{abelian sheaf}) on $\site{C}$ is an abelian group objects internal to the category $\Presheaves{\site{C}}{\Set}$ (resp. $\Sheaves{\site{C}}{\Set}$). Equivalently, an \emph{abelian (pre)sheaf} is a (pre)sheaf of abelian groups on $\site{C}$.
 	
@@ -29,13 +34,12 @@ Of course sheafification of sheaves of sets translates to the abelian setting.
 	
 	Let $\site{C}$ be an essentially small site. The category $\Sheaves{\site{C}}{\Ab}$ of abelian sheaves is abelian.
 \end{proposition}
-\begin{shortproof}
+\begin{proof}
 	This is a direct application \cite[\href{https://stacks.math.columbia.edu/tag/03A3}{Tag 03A3}]{stacks-project} after observing that sheafification of abelian presheaves commutes with finite limits by lemma \ref{lemma: sheafification of abelian presheaves}.
-\end{shortproof}
-
+\end{proof}
 
 \begin{remark}[Small abelian sheaves form an abelian category]
-	Proposition \ref{proposition: abelian sheaves form an abelian category} applies verbatim to small abelian sheaves on the site $\extremallyDisconnectedSets$. Indeed  \cite[\href{https://stacks.math.columbia.edu/tag/03A3}{Tag 03A3}]{stacks-project} used in the proof of proposition \ref{proposition: abelian sheaves form an abelian category} applies as $\smallPresheaves{\extremallyDisconnectedSets}{\Ab}$ is abelian (all $\smallPresheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\Ab}$ are abelian and the transition functors between different cardinal-cutoffs preserve the relevant structure by remark \ref{remark: transitioning in general}) and sheafification $\sheafification{-}\colon \smallPresheaves{\extremallyDisconnectedSets}{\Ab}\to \smallSheaves{\extremallyDisconnectedSets}{\Set}$ exists and is exact by remark \ref{remark: sheafification of small abelian presheaves}. Hence $\smallSheaves{\extremallyDisconnectedSets}{\Ab}$ is abelian as well.
+	Proposition \ref{proposition: abelian sheaves form an abelian category} applies verbatim to small abelian sheaves on the site $\extremallyDisconnectedSets$. Indeed, \cite[\href{https://stacks.math.columbia.edu/tag/03A3}{Tag 03A3}]{stacks-project} used in the proof of proposition \ref{proposition: abelian sheaves form an abelian category} applies as $\smallPresheaves{\extremallyDisconnectedSets}{\Ab}$ is abelian (all $\smallPresheaves{\boundedExtremallyDisconnectedSets{\kappa}}{\Ab}$ are abelian and the transition functors between different cardinal-cutoffs preserve the relevant structure by remark \ref{remark: transitioning in general}) and sheafification $\sheafification{-}\colon \smallPresheaves{\extremallyDisconnectedSets}{\Ab}\to \smallSheaves{\extremallyDisconnectedSets}{\Set}$ exists and is exact by remark \ref{remark: sheafification of small abelian presheaves}. Hence $\smallSheaves{\extremallyDisconnectedSets}{\Ab}$ is abelian as well.
 \end{remark}
 
 \section{Rings, Ringed Spaces \& Ringed Sites}
@@ -53,7 +57,7 @@ Recall the notion of ringed sites, the best-known instances of which probably be
 %	We denote by $\ringedSpaces$ and $\locallyRingedSpaces$ the categories of ringed and locally ringed spaces respectively.
 \end{definition}
 
-There is a straightforward generalization (once one is comfortable with replacing spaces by sites), that will prove useful when discussing condensed rings and modules over such a ring. Instead of considering sheaves on spaces, we simply generalize to sheaves on sites. First one needs a notion of sheaf of rings.
+There is a straightforward generalization (once one is comfortable replacing spaces by sites), that will prove useful when discussing condensed rings and modules over such a ring. Instead of considering sheaves on spaces, we simply generalize to sheaves on sites. First one needs a notion of sheaf of rings.
 \begin{definition}[Sheaves of rings]
 	Let $\site{C}$ be a site. A \emph{sheaf of rings} or simply a \emph{ring} on $\site{C}$ is a (commutative unitary) ring object internal to the category $\Sheaves{\site{C}}{\Ab}$. Equivalently, a \emph{sheaf of rings} is a sheaf of (commutative unitary) rings on $\site{C}$.
 	
@@ -77,7 +81,7 @@ With this we can provide the needed generalization of ringed spaces.
 
 Of course ringed spaces can naturally be viewed as ringed sites.
 \begin{remark}[Ringed spaces as ringed sites]
-	Any ringed space $(X,\struct X)$ induces a ringed site $(\open{X}, \struct X)$. Similarly for any morphism of ringed spaces $(f,f^\sharp)\colon (X,\struct X)\to(Y,\struct Y)$, the continuous map $f\colon X\to Y$ induces a morphism of sites $\open X\to\open Y$ and $f_\ast$ (as known from the theory of sheaves on a topological space) agrees with the direct image associated to this morphism. Hence this morphism of sites together with the map $f^\sharp$ constitutes a morphism of ringed sites $(\open X, \struct X) \to (\open Y, \struct Y)$.
+	Any ringed space $(X,\struct X)$ induces a ringed site $(\open{X}, \struct X)$. Similarly, for any morphism of ringed spaces $(f,f^\sharp)\colon (X,\struct X)\to(Y,\struct Y)$, the continuous map $f\colon X\to Y$ induces a morphism of sites $\open X\to\open Y$ and $f_\ast$ (as known from the theory of sheaves on a topological space) agrees with the direct image associated to this morphism. Hence, this morphism of sites together with the map $f^\sharp$ constitutes a morphism of ringed sites $(\open X, \struct X) \to (\open Y, \struct Y)$.
 %	We obtain a faithful functor
 %		$$\ringedSpaces \to \ringedSites.$$
 \end{remark}
@@ -98,16 +102,16 @@ Of course ringed spaces can naturally be viewed as ringed sites.
 	
 	Let $(\site C, \structsymbol)$ be a ringed site. A \emph{presheaf of $\structsymbol$-modules} $\sheaf F$ is a module object over the sheaf of rings $\structsymbol$, internal to the category $\Presheaves{\site C}{\Ab}$. A \emph{sheaf of $\structsymbol$-modules} is a presheaf of $\structsymbol$-modules whose underlying presheaf is a sheaf.
 	
-	A \emph{morphism of presheaves of $\structsymbol$-modules} $\sheaf F\to\sheaf G$ is a morphism of the corresponding module objects internal to $\Presheaves{\site C}{\Ab}$. A \emph{morphism of sheaves of $\structsymbol$-modules} is a morphism of the the corresponding presheaves of $\structsymbol$-modules.
+	A \emph{morphism of presheaves of $\structsymbol$-modules} $\sheaf F\to\sheaf G$ is a morphism of the corresponding module objects internal to $\Presheaves{\site C}{\Ab}$. A \emph{morphism of sheaves of $\structsymbol$-modules} is a morphism of the corresponding presheaves of $\structsymbol$-modules.
 	
 	We denote by $\pMod{\structsymbol}$ and $\mod\structsymbol$ the categories of presheaves and sheaves of $\structsymbol$-modules respectively. Sets of morphisms in $\pMod\structsymbol$ and $\mod\structsymbol$ are denoted by $\Hom_\structsymbol$.
 \end{definition}
 
-As definition \ref{definition: (pre)sheaves of modules} is quite abstract, it make sense to try to gain a more explicit understanding of (pre)sheaves of modules and their morphisms. We will do so by inspecting them on the level of sections.
+As definition \ref{definition: (pre)sheaves of modules} is quite abstract, it makes sense to try to gain a more explicit understanding of (pre)sheaves of modules and their morphisms. We will do so by inspecting them on the level of sections.
 \begin{remark}[(Pre)sheaves of modules, more explicit]
-	The condition in definition \ref{definition: (pre)sheaves of modules} for a sheaf $\sheaf{F}$ to be a (pre)sheaf of $\structsymbol$-modules can be given more explicitly. Indeed we require, that for any $U \in \site C$ the sections $\sheaf F(U)$ carry the structure of an $\structsymbol(U)$-module and for any morphism $V\subseteq U$ the restriction $\sheaf F(U)\to \sheaf F(V)$ is $\structsymbol(U)$-linear where $\sheaf F(V)$ is considered as an $\structsymbol(U)$-module via restriction along the morphism $\structsymbol(U)\to\structsymbol(V)$. Concretely, for any section $s\in \sheaf F(U)$ and any $r\in \structsymbol(U)$ we require $(r\cdot s)\restriction_V = r\restriction_V \cdot s\restriction_V$.
+	The condition in definition \ref{definition: (pre)sheaves of modules} for a sheaf $\sheaf{F}$ to be a (pre)sheaf of $\structsymbol$-modules can be given more explicitly. Indeed, we require, that for any $U \in \site C$ the sections $\sheaf F(U)$ carry the structure of an $\structsymbol(U)$-module and for any morphism $V\subseteq U$ the restriction $\sheaf F(U)\to \sheaf F(V)$ is $\structsymbol(U)$-linear where $\sheaf F(V)$ is considered as an $\structsymbol(U)$-module via restriction along the morphism $\structsymbol(U)\to\structsymbol(V)$. Concretely, for any section $s\in \sheaf F(U)$ and any $r\in \structsymbol(U)$ we require $(r\cdot s)\restriction_V = r\restriction_V \cdot s\restriction_V$.
 	
-	Similarly the condition on being a morphism of (pre)sheaves of $\structsymbol$-modules can be rephrased as follows: An additive morphism $f\colon \sheaf F\to \sheaf G$ between (pre)sheaves of $\structsymbol$-modules is a morphism of (pre)sheaves of $\structsymbol$-modules if
+	Similarly, the condition on being a morphism of (pre)sheaves of $\structsymbol$-modules can be rephrased as follows: An additive morphism $f\colon \sheaf F\to \sheaf G$ between (pre)sheaves of $\structsymbol$-modules is a morphism of (pre)sheaves of $\structsymbol$-modules if
 	\begin{center}
 		\begin{tikzcd}
 			\structsymbol \times \sheaf F &\sheaf F\\
@@ -136,7 +140,7 @@ As one expects, there is a canonical way of turning a presheaf of modules into a
 			\ar[from=2-1, to=2-2]
 		\end{tikzcd}
 	\end{center}
-	commutes. Additionally if $\sheaf G$ is a sheaf of $\structsymbol$-modules, then any morphism $\sheaf F\to\sheaf G$ of presheaves of $\structsymbol$-modules factors uniquely as $\sheaf F\to \sheaf F^\sheafificationsymbol\to\sheaf G$ where $\sheaf F^\sheafificationsymbol \to \sheaf G$ is a morphism of sheaves of $\structsymbol$-modules. Hence sheafification of abelian sheaves gives rise to an adjunction
+	commutes. Additionally, if $\sheaf G$ is a sheaf of $\structsymbol$-modules, then any morphism $\sheaf F\to\sheaf G$ of presheaves of $\structsymbol$-modules factors uniquely as $\sheaf F\to \sheaf F^\sheafificationsymbol\to\sheaf G$ where $\sheaf F^\sheafificationsymbol \to \sheaf G$ is a morphism of sheaves of $\structsymbol$-modules. Hence sheafification of abelian sheaves gives rise to an adjunction
 		$$\mod\structsymbol \xleftrightarrows{\sheafification{-}}{} \pMod\structsymbol.$$
 \end{lemma}
 \begin{proof}
@@ -144,7 +148,7 @@ As one expects, there is a canonical way of turning a presheaf of modules into a
 \end{proof}
 
 \begin{remark}[Sheafification of small presheaves of modules]
-	The previous lemma \ref{lemma: sheafification of presheaves of modules} applies the small presheaves of modules on the site $\extremallyDisconnectedSets$ for any small sheaf of rings. Indeed this is a direct consequence of the existence of sheafification and its commutation with finite limits.
+	The previous lemma \ref{lemma: sheafification of presheaves of modules} applies the small presheaves of modules on the site $\extremallyDisconnectedSets$ for any small sheaf of rings. Indeed, this is a direct consequence of the existence of sheafification and its commutation with finite limits.
 \end{remark}
 
 We also find that the category of sheaves of modules are abelian.
@@ -199,7 +203,7 @@ The partial adjunctions even enrich to the internal $\Hom$.
 \begin{lemma}[Direct and inverse images of (pre)sheaves of modules]
 	\label{lemma: direct and inverse images of (pre)sheaves of modules}
 	
-	Let $f\colon \site C\to\site C'$ be a morphism of essentially small sites and let $\structsymbol$ and $\structsymbol'$ be sheaves of rings on $\site C$ and $\site C'$ respectively. Let $\sheaf F$ be a (pre)sheaf of $\structsymbol$-modules. There is an natural map $f_\ast\structsymbol \times f_\ast \sheaf F\to f_\ast\sheaf F$ that turns $f_\ast\sheaf F$ into a (pre)sheaf of $f_\ast\structsymbol$-modules. Similarly for any (pre)sheaf $\sheaf G$ of $\structsymbol'$-modules there is a natural map $f^{-1}\structsymbol' \times f^{-1}\sheaf G\to f^{-1}\sheaf G$ which turns $f^{-1}\sheaf G$ into a (pre)sheaf of $f^{-1}\structsymbol'$-modules. Both constructions are functorial, that is we obtain functors
+	Let $f\colon \site C\to\site C'$ be a morphism of essentially small sites and let $\structsymbol$ and $\structsymbol'$ be sheaves of rings on $\site C$ and $\site C'$ respectively. Let $\sheaf F$ be a (pre)sheaf of $\structsymbol$-modules. There is a natural morphism $f_\ast\structsymbol \times f_\ast \sheaf F\to f_\ast\sheaf F$ that turns $f_\ast\sheaf F$ into a (pre)sheaf of $f_\ast\structsymbol$-modules. Similarly, for any (pre)sheaf $\sheaf G$ of $\structsymbol'$-modules there is a natural morphism $f^{-1}\structsymbol' \times f^{-1}\sheaf G\to f^{-1}\sheaf G$ which turns $f^{-1}\sheaf G$ into a (pre)sheaf of $f^{-1}\structsymbol'$-modules. Both constructions are functorial, that is we obtain functors
 		$$\maybePMod\structsymbol \to \maybePMod{f_\ast\structsymbol}$$
 	and
 		$$\maybePMod{\structsymbol'}\to\maybePMod{f^{-1}\structsymbol'}.$$
@@ -211,7 +215,7 @@ The partial adjunctions even enrich to the internal $\Hom$.
 \begin{remark}[Direct and inverse images of (pre)sheaves of modules]
 	\label{remark: direct and inverse images of (pre)sheaves of modules}
 	
-	One has to be careful when translating lemma \ref{lemma: direct and inverse images of (pre)sheaves of modules} to small sheaves. First, it is necessary to distinguish the cases of morphisms of sites $\extremallyDisconnectedSets\to\site{C'}$ and $\site{C} \to \extremallyDisconnectedSets$ and even endomorphisms $\extremallyDisconnectedSets \to \extremallyDisconnectedSets$ (essentially by virtue that we defined smallness only for the site $\extremallyDisconnectedSets$, not in general). Secondly, it is not clear the the usual definitions of $f_\ast$ and $f^{-1}$ simply translate. In an exchange with \href{https://home.sandiego.edu/~shulman/}{Professor Mike Schulman}, he mentioned that in general (contrary to what one might initially expect) a morphism of sites always induces a inverse image $f^{-1}$ of small sheaves (small in the sense of his paper \cite{shulman2012exactcompletionssmallsheaves}, \confer remarks \ref{remark: shulman's small sheaves and independence of the defining site} and \ref{remark: conflicting terminology}), but what fails is the existence of the direct image! The author is however not aware of any reference of this fact, as the literature on small sheaves (again, in the sense of Shulman) is rather thin. He could not locate the result in \eg \cite{shulman2012exactcompletionssmallsheaves}.
+	One has to be careful when translating lemma \ref{lemma: direct and inverse images of (pre)sheaves of modules} to small sheaves. First, it is necessary to distinguish the cases of morphisms of sites $\extremallyDisconnectedSets\to\site{C'}$ and $\site{C} \to \extremallyDisconnectedSets$ and even endomorphisms $\extremallyDisconnectedSets \to \extremallyDisconnectedSets$ (essentially by virtue that we defined smallness only for the site $\extremallyDisconnectedSets$, not in general). Secondly, it is not clear the usual definitions of $f_\ast$ and $f^{-1}$ simply translate. In an exchange with \href{https://home.sandiego.edu/~shulman/}{Professor Mike Schulman}, he mentioned that in general (contrary to what one might initially expect) a morphism of sites always induces an inverse image $f^{-1}$ of small sheaves (small in the sense of his paper \cite{shulman2012exactcompletionssmallsheaves}, \confer remarks \ref{remark: shulman's small sheaves and independence of the defining site} and \ref{remark: conflicting terminology}), but what fails is the existence of the direct image! The author is however not aware of any reference of this fact, as the literature on small sheaves (again, in the sense of Shulman) is rather thin. He could not locate the result in \eg \cite{shulman2012exactcompletionssmallsheaves}.
 	
 	Either way, in this thesis we will only need the very special case with $f^\top = \id_\extremallyDisconnectedSets$ being the identity. In this case of course $f_\ast$ and $f^{-1}$ are simply the identity and the result follows. This will prove useful in defining scalar restriction and extension of modules on $\extremallyDisconnectedSets$ later on.
 \end{remark}

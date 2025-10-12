@@ -9,28 +9,28 @@
 %	Monoidality of $\Z[-]$
 %\end{todo}
 
-We can now start to investigate how condensed sets synergize with algebraic structures. As already seen for abelian (pre)sheaves and (pre)sheaves of rings, internal groups/rings/\dots in (pre)sheaves of sets precisely correspond to sheaves of groups/rings/\dots on the same site (at least for reasonably well behaved classes of internal objects). This motivates the following definition.
+We can now start to investigate how condensed sets synergize with algebraic structures. As already seen for abelian (pre)sheaves and (pre)sheaves of rings, we find that internal groups/rings/\dots in (pre)sheaves of sets precisely correspond to sheaves of groups/rings/\dots on the same site (at least for reasonably well-behaved classes of internal objects). This motivates the following definition.
 \begin{definition}[Condensed groups/rings/\dots]
 	\label{definition: condensed groups/rings/...}
 	
-	For $\category C$ the category of groups/rings/\dots, the category of \emph{condensed groups/rings/\dots} $\condensed{\category C}$ is the category of internal group/ring/\dots objects of $\condensedSets$ where the morphism are those of the underlying condensed sets, that are compatible with the internal structures.
+	For $\category C$ the category of groups/rings/\dots, the category of \emph{condensed groups/rings/\dots} $\condensed{\category C}$ is the category of internal group/ring/\dots objects of $\condensedSets$ where the morphisms are those of the underlying condensed sets, that are compatible with the internal structures.
 	
 	Equivalently this is the full subcategory of the sheaf category $\Sheaves{\extremallyDisconnectedSets}{\category C}$ consisting of those sheaves $T\colon \extremallyDisconnectedSets^\op\to \category C$ for which there is some uncountable strong limit cardinal $\kappa$, such that at $T$ the component of the counit $( T\resTo{\kappa})^\enlargementsymbol{\kappa}{\infty}\to T$ is an isomorphism.
 \end{definition}
 
 \begin{definition}[Associated condensed groups/rings/\dots]	
 	
-	Let $X$ be a topological group/ring/\dots, \ie an internal group/ring/\dots in the category $\Top$, whose underlying topological space is $\tOne$. Then $\associated X$ is a condensed set by theorem \ref{theorem: some correspondences} and inherits the structure of an internal group/ring/\dots in $\condensedSets$, as the functor $X\mapsto \associated{X}$ has a left adjoint, hence commutes with all limits (and internal objects are most commonly given by certain maps from limits). Indeed for any extremally disconnected $S$ the set of sections $\associated{X}(S) = \Hom_\Top(S, X)$ is the set of continuous functions $S\to X$, which inherits the structure of a group/ring/\dots from $X$ by pointwise addition/multiplication/\dots of functions. Akin to the topological case, if no confusion is possible, we will simply write $X$ for its condensed analogue $\associated{X}$.
+	Let $X$ be a topological group/ring/\dots, \ie an internal group/ring/\dots in the category $\Top$, whose underlying topological space is $\tOne$. Then $\associated X$ is a condensed set by theorem \ref{theorem: some correspondences} and inherits the structure of an internal group/ring/\dots in $\condensedSets$, as the functor $X\mapsto \associated{X}$ has a left adjoint, hence commutes with all limits (and internal objects are most commonly given by certain maps from limits). Indeed, for any extremally disconnected $S$ the set of sections $\associated{X}(S) = \Hom_\Top(S, X)$ is the set of continuous functions $S\to X$, which inherits the structure of a group/ring/\dots from $X$ by pointwise addition/multiplication/\dots of functions. Akin to the topological case, if no confusion is possible, we will simply write $X$ for its condensed analogue $\associated{X}$.
 \end{definition}
 
 We obtain the following special case.
 \begin{definition}[Discrete objects]
-	If $X$ is a group/ring/\dots, then $X$ viewed as a discrete space is naturally a $\tOne$-topological group/ring/\dots. Thus the associated condensed set $\associated{X}$ to this discrete space is naturally a condensed group/ring/\dots. Any condensed group/ring/\dots isomorphic to such a condensed object will be called \emph{discrete}.
+	If $X$ is a group/ring/\dots, then $X$ viewed as a discrete space is naturally a $\tOne$-topological group/ring/\dots. Thus, the associated condensed set $\associated{X}$ to this discrete space is naturally a condensed group/ring/\dots. Any condensed group/ring/\dots isomorphic to such a condensed object will be called \emph{discrete}.
 \end{definition}
 
-We are now well equipped to work with condensed rings and modules thereof.
+We are now well-equipped to work with condensed rings and modules thereof.
 \begin{remark}[Condensed rings and modules]
-	We obtain from definition \ref{definition: condensed groups/rings/...} the notion of \emph{condensed rings} -- these are precisely sheaves of rings on the site $\extremallyDisconnectedSets$. Given such a condensed ring $A$ we then obtain the ringed site $(\extremallyDisconnectedSets, A)$ and the corresponding notion of sheaves of $A$-modules. From now on out we shall call them \emph{(condensed) $A$-modules}. With our efforts from subsections \ref{section: rings, ringed spaces and ringed sites}, \ref{section: (pre)sheaves of modules} and \ref{section: modules under morphisms} we thus obtain a well rounded theory of condensed $A$-modules. Recall 
+	We obtain from definition \ref{definition: condensed groups/rings/...} the notion of \emph{condensed rings} -- these are precisely sheaves of rings on the site $\extremallyDisconnectedSets$. Given such a condensed ring $A$ we then obtain the ringed site $(\extremallyDisconnectedSets, A)$ and the corresponding notion of sheaves of $A$-modules. From now on out we shall call them \emph{(condensed) $A$-modules}. With our efforts from subsections \ref{section: rings, ringed spaces and ringed sites}, \ref{section: (pre)sheaves of modules} and \ref{section: modules under morphisms} we thus obtain a well-rounded theory of condensed $A$-modules. Recall 
 	\begin{itemize}
 		\item
 		that there is a sheafification from presheaves of $A$-modules to condensed $A$-modules left adjoint to the forgetful functor,
@@ -44,7 +44,7 @@ We are now well equipped to work with condensed rings and modules thereof.
 		natural in the condensed $A$-modules $L$, $M$ and $N$,
 		
 		\item
-		that for any morphism $\phi\colon A\to A'$ there is a notion of scalar restriction $\scalarRestriction{\phi}$ and scalar extension $\scalarExtension{\phi}$ that are part of an adjunction
+		that for any morphism $\phi\colon A\to A'$ of condensed rings there is a notion of scalar restriction $\scalarRestriction{\phi}$ and scalar extension $\scalarExtension{\phi}$ that are part of an adjunction
 			$$\mod{A'}\xleftrightarrows{\scalarExtension{\phi}}{\scalarRestriction{\phi}}\mod{A}$$
 		where scalar restriction $\scalarRestriction{\phi}$ is exact,
 		
@@ -55,7 +55,7 @@ We are now well equipped to work with condensed rings and modules thereof.
 
 An important special case is the following.
 \begin{definition}[Condensed abelian groups]
-	Observe that condensed abelian groups as per definition \ref{definition: condensed groups/rings/...} are abelian group objects internal to condensed sets, \ie small abelian sheaves. As these are the fundamental building blocks of algebra their category deserves its own name. From now on denote by $\condensedAb$ the category of condensed abelian groups. Observe further that $\condensedAb$ and $\mod{\associated{\Z}}$ are equivalent (in fact isomorphic) and hence that the category $\condensedAb$ enjoys all of the good properties of a category of condensed modules. In particular we will see in theorem \ref{theorem: condensed modules form an abelian category} that it is a abelian category generated by the class of free condensed abelian groups $\free{\associated{\Z}}{S}$ (for $S$ extremally disconnected) which are compact projectives.
+	Observe that condensed abelian groups as per definition \ref{definition: condensed groups/rings/...} are abelian group objects internal to condensed sets, \ie small abelian sheaves. As these are the fundamental building blocks of algebra their category deserves its own name. From now on denote by $\condensedAb$ the category of condensed abelian groups. Observe further that $\condensedAb$ and $\mod{\associated{\Z}}$ are equivalent (in fact isomorphic) and hence that the category $\condensedAb$ enjoys all the good properties of a category of condensed modules. In particular, we will see in theorem \ref{theorem: condensed modules form an abelian category} that it is an abelian category generated by the class of free condensed abelian groups $\free{\associated{\Z}}{S}$ (for $S$ extremally disconnected) which are compact projectives.
 \end{definition}
 
 %We thus obtain from general theory, for example the following
@@ -90,7 +90,7 @@ We can further investigate the internal $\intHom$ and notice that it indeed prov
 \begin{remark}[Internal $\Hom$s are enriched]
 	\label{remark: internal Homs are enriched}
 	
-	Let $A$ be a condensed ring and $S$ extremally disconnected. For any two condensed $A$-modules $M$ and $N$ the $S$-sections of $\intHom_A(M, N)$ can be described using Yoneda's lemma and some adjunctions. Indeed we obtain
+	Let $A$ be a condensed ring and $S$ extremally disconnected. For any two condensed $A$-modules $M$ and $N$ the $S$-sections of $\intHom_A(M, N)$ can be described using Yoneda's lemma and some adjunctions. Indeed, we obtain
 	\begin{align*}
 		\intHom_A(M, N)(S) &\cong \Hom(\associated{S}, \intHom_A(M, N))\\
 		&\cong \Hom_A(\free A {\associated{S}}, \intHom_A(M, N))\\
@@ -101,7 +101,7 @@ We can further investigate the internal $\intHom$ and notice that it indeed prov
 	as $\free A  \ast \cong A$. Thus $\intHom_A$ provides a natural enrichment of $\Hom_A$.
 \end{remark}
 
-A useful result that allows us to understand many $\intHom$s.
+A useful result that allows us to understand many $\intHom$s is given by the following lemma.
 \begin{lemma}[Internal $\Hom$ -- but explicit]
 	\label{lemma: internal hom -- but explicit}
 	
@@ -120,7 +120,7 @@ A useful result that allows us to understand many $\intHom$s.
 \end{remark}
 
 \begin{notation}[Simplifying notation]
-	Akin to writing $T$ for the the condensed set $\associated{T}$ associated to some topological space or topological abelian group, due to lemma \ref{lemma: internal hom -- but explicit} we are in many cases justified in simply writing $\intHom_A(M, N)$ instead of $\intHom_{\associated{A}}(\associated{M}, \associated{N})$ or $\associated{\intHom_A(M, N)}$ when no confusion is possible.
+	Akin to writing $T$ for the condensed set $\associated{T}$ associated to some topological space or topological abelian group, due to lemma \ref{lemma: internal hom -- but explicit} we are in many cases justified in simply writing $\intHom_A(M, N)$ instead of $\intHom_{\associated{A}}(\associated{M}, \associated{N})$ or $\associated{\intHom_A(M, N)}$ when no confusion is possible.
 \end{notation}
 
 %\begin{lemma}[Change of rings]
@@ -164,11 +164,11 @@ We now have the following major theorem, which characterizes the properties of c
 	
 	Observe that in $\Ab$ any finite product is already a direct sum, so a coproduct. Let $i\mapsto T_i$ be a diagram of condensed set of shape $I$ and denote by $T = \colimit_{\preSheavesSymbol, i} T_i$ the colimit of $i\mapsto T_i$ considered as a diagram of presheaves. Then for any finite disjoint union $S \ldef \coprod_{j\in J} S_j$, the natural map $T(\coprod_{j\in J} S_j) \to \prod_{j\in J} T(S_j)$ is precisely the map
 		$$(\colimit\nolimits_{\preSheavesSymbol, i} T_i)\left(\coprod\nolimits_{j\in J} S_j\right) \isorightarrow \colimit_i \bigoplus_{j\in J} T_i(S_j) \isorightarrow \bigoplus_{j\in J} \colimit_i T_i(S_j)=\prod_{j\in J} (\colimit\nolimits_{\preSheavesSymbol, i} T_i)(S_j)$$
-	which is an isomorphism since each $T_i$ satisfies the simplified sheaf condition from lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets} and colimits commute with coproducts. In particular $T$ already satisfies the same simplified sheaf condition so is already a colimit of $i\mapsto T_i$ of sheaves. That is to say both limits and colimits in $\condensedAb$ are calculated pointwise. Hence all of the axioms follow at once from the corresponding statements in $\Ab$.
+	which is an isomorphism since each $T_i$ satisfies the simplified sheaf condition from lemma \ref{lemma: simplified sheaf condition for extremally disconnected sets} and colimits commute with coproducts. In particular $T$ already satisfies the same simplified sheaf condition so is already a colimit of $i\mapsto T_i$ of sheaves. That is to say both limits and colimits in $\condensedAb$ are calculated pointwise. Hence, all of the axioms follow at once from the corresponding statements in $\Ab$.
 	
-	Thus it remains to show that the free modules $\free{A}{S}$ for extremally disconnected sets $S$ form a collection of compact projective generators of $\mod{A}$. By adjointness and the Yoneda lemma we obtain the isomorphism
-		$$\Hom_A(\free{A}{S}, M)\cong \Hom(S, M) \cong M(S).$$
-	natural in the condensed $A$-module $M$. Thus the functor $\Hom_A(\free{A}{S}, -)$ commutes with a given (co)limit if and only if $\Gamma(-, S)\colon M\mapsto M(S)$ does. But as previously shown, limits and colimit of condensed abelian groups and hence of condensed $A$-modules can be computed pointwise, implying that $\Gamma(-, S)$ and hence $\Hom_A(\free{A}{S}, -)$ commutes with all limits and colimits! Thus the objects $\free{A}{S}$ are compact projective. It remains to show that they generate.
+	Thus, it remains to show that the free modules $\free{A}{S}$ for extremally disconnected sets $S$ form a collection of compact projective generators of $\mod{A}$. By adjointness and the Yoneda lemma we obtain the isomorphism
+		$$\Hom_A(\free{A}{S}, M)\cong \Hom(S, M) \cong M(S)$$
+	natural in the condensed $A$-module $M$. Thus, the functor $\Hom_A(\free{A}{S}, -)$ commutes with a given (co)limit if and only if $\Gamma(S, -)\colon M\mapsto M(S)$ does. But as previously shown, limits and colimit of condensed abelian groups and hence of condensed $A$-modules can be computed pointwise, implying that $\Gamma(S, -)$ and hence $\Hom_A(\free{A}{S}, -)$ commutes with all limits and colimits! Thus, the objects $\free{A}{S}$ are compact projective. It remains to show that they generate.
 	
 	For this, let $M$ be any condensed $A$-module. By theorem \ref{theorem: the pretopos of condensed sets}, associated condensed sets $\associated{S}$ of extremally disconnected sets $S$ generate the pretopos of condensed sets. Choose a separating set $\mathcal G'$ of such associates for the condensed set $M$. Consider the morphism of condensed $A$-modules
 		$$p\colon \hat M\ldef \bigoplus_{\substack{\associated{S}\to M\\\associated{S}\in\mathcal G'}} \free{A}{\associated{S}}\to M$$
@@ -186,11 +186,11 @@ We now have the following major theorem, which characterizes the properties of c
 	\end{tikzcd}$$
 	commutes as well. Overall we thus have
 		$$f\circ h = f\circ \hat h\circ \eta_S=f\circ p \circ i \circ \eta_S = g\circ p \circ i \circ \eta_S = g\circ \hat h\circ \eta_S = g\circ h.$$
-	But as $h\colon \associated{S}\to M$ and $\associated{S}\in\mathcal G'$ were arbitrary, we must have $f=g$ since $\mathcal G'$ is separating for $M$. Hence for any parallel pair $f, g$ with $f\circ p = g\circ p$ we already have $f=g$, so $p$ is an epimorphism.
+	But as $h\colon \associated{S}\to M$ and $\associated{S}\in\mathcal G'$ were arbitrary, we must have $f=g$ since $\mathcal G'$ is separating for $M$. Hence, for any parallel pair $f, g$ with $f\circ p = g\circ p$ we already have $f=g$, so $p$ is an epimorphism.
 \end{proof}
 
 \begin{remark}[About the Grothendieck-axioms]
-	It is quite unusual for direct products in sheaf categories to be exact. For example \cite[Theorem 1.1]{exactness-direct-products} asserts that for a (divisorial noetherian) scheme $(X, \struct{X})$ the category of (quasi-coherent) sheaves has direct products if and only if $(X, \struct{X})$ is affine. Clausen and Scholze state further, in \cite[Remark 1.11]{condenseddotpdf}, that abelian sheaves on any (essentially small) site form an abelian category satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$4$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$3^\ast$}, but that the category only rarely satisfies \grothendieckaxiom{$4^\ast$} and \grothendieckaxiom{$6$} -- however these two axioms are a direct consequence of the existence of a class of compact projective generators.
+	It is quite unusual for direct products in sheaf categories to be exact. For example \cite[Theorem 1.1]{exactness-direct-products} asserts that for a (divisorial Noetherian) scheme $(X, \struct{X})$ the category of (quasi-coherent) sheaves has exact direct products if and only if $(X, \struct{X})$ is affine. Clausen and Scholze state further, in \cite[Remark 1.11]{condenseddotpdf}, that abelian sheaves on any (essentially small) site form an abelian category satisfying \grothendieckaxiom{$3$}, \grothendieckaxiom{$4$}, \grothendieckaxiom{$5$} and \grothendieckaxiom{$3^\ast$}, but that the category only rarely satisfies \grothendieckaxiom{$4^\ast$} and \grothendieckaxiom{$6$} -- however these two axioms are a direct consequence of the existence of a class of compact projective generators.
 \end{remark}
 
 \begin{remark}[Not enough injectives]
@@ -205,13 +205,13 @@ We will now revisit remark \ref{remark: a shift in perspective}.
 \begin{remark}[The relief]
 	\label{remark: the relief}
 	
-	Recall that one motivation for introducing condensed algebra was that \quote{algebra does not play well with topology}. A concrete instance of the phenomenon was that the category $\TopAb$ of topological abelian groups (equivalently the category of abelian group objects of $\Top$) is not abelian. Indeed in $\TopAb$ the continuous homomorphism
+	Recall that one motivation for introducing condensed algebra was that \quote{algebra does not play well with topology}. A concrete instance of the phenomenon was that the category $\TopAb$ of topological abelian groups (equivalently the category of abelian group objects of $\Top$) is not abelian. Indeed, in $\TopAb$ the continuous homomorphism
 		$$\id_\R\colon \R^\delta \to \R$$
 	from the discrete to the metric topology is not an isomorphism, however both its kernel and cokernel are trivial: the respective universal properties are directly verified. For any map $f$ with $f\circ \id = 0$ also $f=0$ and similarly if $g\circ \id = 0$ then $g=0$ -- both maps must factor over the zero-module. Now a morphism not being an isomorphism and yet still having trivial kernel and cokernel is something that is impossible in an abelian category. Conclusion: $\TopAb$ is not abelian.
 	
 	If we now pass to condensed abelian groups (which do form an abelian category!) and consider the corresponding morphism $\associated{\R^\delta} \to \associated{\R}$ (both spaces are \CGWH and hence well-represented) then it is still not an isomorphism (and surely it should not be, the spaces are not homeomorphic) but(!) we obtain a short exact sequence
 		$$0\to \associated{\R^\delta}\to \associated{\R} \to Q \to 0$$
-	where $Q$ is the sheaf (recall from the proof of theorem \ref{theorem: condensed modules form an abelian category} that limits and colimit can be calculated as presheaves and hence pointwise) given by mapping $S\mapsto \associated{\R}(S)/\associated{\R^\delta}(S)$. Here $\associated{\R}(S)$ is the abelian group of continuous maps $S\to \R$ and $\associated{\R^\delta}(S)$ is the abelian group of locally constant maps $S\to \R$. As $\R^\delta\to \R$ is not a homeomorphism the induced morphism $\associated{\R^\delta} \to \associated{\R}$ is not an isomorphism and hence it is clear that $Q$ is non-trivial. However the underlying space $\topologizedUnderlying{Q}$ of $Q$ is! Thus $Q$ \quote{remembers some infinitesimal information about the map $\id_\R$ albeit having a trivial underlying space}.
+	where $Q$ is the sheaf (recall from the proof of theorem \ref{theorem: condensed modules form an abelian category} that limits and colimit can be calculated as presheaves and hence pointwise) given by mapping $S\mapsto \associated{\R}(S)/\associated{\R^\delta}(S)$. Here $\associated{\R}(S)$ is the abelian group of continuous maps $S\to \R$ and $\associated{\R^\delta}(S)$ is the abelian group of locally constant maps $S\to \R$. As $\R^\delta\to \R$ is not a homeomorphism the induced morphism $\associated{\R^\delta} \to \associated{\R}$ is not an isomorphism and hence it is clear that $Q$ is non-trivial. However, the underlying space $\topologizedUnderlying{Q}$ of $Q$ is! Thus, $Q$ \quote{remembers some infinitesimal information about the map $\id_\R$ albeit having a trivial underlying space}.
 	
 %	\begin{todo}
 %		Argue why $\hat f$ is not locally constant.
