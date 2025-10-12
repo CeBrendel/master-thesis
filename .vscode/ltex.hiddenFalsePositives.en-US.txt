@@ -1,0 +1,2 @@
+{"rule":"CAPITALIZATION_NNP_DERIVED","sentence":"^\\QConsider for example the category \\E(?:Dummy|Ina|Jimmy-|Dummy-|Maniquí-|Maniquíes-)[0-9]+\\Q of topological abelian groups which we saw to not be abelian.\\E$"}
+{"rule":"SINGULAR_AGREEMENT_SENT_START","sentence":"^\\QThe problem are spaces that are not \\E(?:Dummy|Ina|Jimmy-|Dummy-|Maniquí-|Maniquíes-)[0-9]+\\Q, i.e. spaces in which there exist non-closed points.\\E$"}
