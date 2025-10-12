@@ -516,19 +516,14 @@ We now have everything necessary to state and prove the main theorem of this the
 	$$j_! j^\ast C \to C\to A_\infty \Dotimes_{(A, R)_\blacksquare} C \to j_!j^\ast C[1]$$
 	where again two of the three legs are $0$ so we find that also $C\cong 0$, \ie $C$ is acyclic as desired.
 	
-	Next, we will verify that $f^!R$ is a left bounded complex of discrete finitely generated $A$-modules.
-	\begin{todo}
-		% TODO: Proof
-		
-		Why is $\intRHom_R(A_\infty, R)\cong 0$. Why is $\intRHom_R(A, R)$ left bounded complex of discrete f.g. modules?
-		
-		By \assumptionPreWord \ref{assumption: derived adjunctions are enriched} the adjunction $f_!\ladj f^!$ is $\condensedAb$-enriched which implies that
+	Next, we will verify that $f^!R$ is a left bounded complex of discrete finitely generated $A$-modules. By \assumptionPreWord \ref{assumption: derived adjunctions are enriched} the adjunction $f_!\ladj f^!$ is $\condensedAb$-enriched which implies that
 		$$\eRHom_R(f_!A, R)\cong \eRHom_A(A, f^!R)$$
-		Thus $f^!R \cong \intRHom_R(f_!A, R)$ as $A$-modules as $\eRHom_R$ is the underlying (complex of) condensed abelian group(s) of $\intRHom_R$ and similarly the right hand side is $\intRHom_A(A, f^!R) \cong f^!R$. Now $f_!A = (A_\infty/A)[-1]$. Using the distinguished triangle $A\to A_\infty \to A_\infty/A \to A[1]$ and that $\intRHom_R(A_\infty, R) \cong 0$ we find that
-			$$f^!R \cong intRHom_R((A_\infty/A)[-1], R) \cong \intRHom_R(A[-1], R) \cong A[1].$$
-		Thus $f^!R \cong A[1]$ is a bounded complex of discrete finitely generated invertible $A$-modules.
-	\end{todo}
-	
+	Thus $f^!R \cong \intRHom_R(f_!A, R)$ as $A$-modules as $\eRHom_R$ is the underlying (complex of) condensed abelian group(s) of $\intRHom_R$ and similarly the right hand side is $\intRHom_A(A, f^!R) \cong f^!R$. Now $f_!A = (A_\infty/A)[-1]$ yields that
+		$$f^!R \cong \intRHom_R((A_\infty/A)[-1], R) \cong \intRHom_R(A_\infty/A, R)[1].$$
+	Now Clausen and Scholze state at the end of \cite[p. 57]{condenseddotpdf} that
+		$$\intRHom_R(A_\infty/A, R)\cong A$$
+	in case that the ring $R$ is $\Z$-finitely generated. The author was not able to verify that claim -- neither for a general $R$ nor in case of finite generation. We thus have to make it an \assumptionPreWord that $\intRHom_R(A_\infty/A, R)\cong A$. Using this one then immediately obtains that $f^!R \cong A[1]$ is a bounded complex of discrete finitely generated invertible $A$-modules.
+		
 	Using previous work it is easy to verify that $f_!$ preserves derived compactness. By lemma \ref{lemma: j lower shriek and compact generators} we have seen that $f_! =\scalarRestriction{\phi}\circ j_!$ preserves the derived compact generators of $\derived{A_\blacksquare}$. As $f_!$ commutes with arbitrary direct sums this is enough to see that $f_!$ preserves derived compactness in general.
 
 	Thus, for the current case it remains to see that $f^!$ is a twist. Let $M\in\derived{R_\blacksquare}$. Using the component of the counit $f_!f^! R \to R$ and the projection formula we obtain a morphism
