@@ -1,6 +1,6 @@
 
 \section*{Introduction}
-As mentioned in the introduction to this thesis, condensed sets will be modeled by sheaves on the site $\proFiniteSets$ of profinite sets. To understand what this means we will introduce the basics of the very general theory of sites and sheaves in section \ref{section: sites and sheaves}. This will lead us to investigate general categories of sheaves, so-called \emph{Grothendieck topoi}, in subsection \ref{section: topoi}. A generalization of topoi, called \emph{(infinitary) pretopoi}, are introduced in \ref{section: pretopoi}. Afterwards, in subsection \ref{section: condensed sets}, we will start to develop the theory of condensed sets and how they relate to traditional topological spaces.
+As mentioned in the introduction to this thesis, condensed sets will be modeled by sheaves on the site $\proFiniteSets$ of profinite sets. To understand what this means we will introduce the basics of the very general theory of sites and sheaves in section \ref{section: sites and sheaves}. This will lead us to investigate general categories of sheaves, so-called \emph{Grothendieck topoi}, in section \ref{section: topoi}. A generalization of topoi, called \emph{(infinitary) pretopoi}, are introduced in \ref{section: pretopoi}. Afterwards, in section \ref{section: condensed sets}, we will start to develop the theory of condensed sets and how they relate to traditional topological spaces.
 
 \section{Sites \& Sheaves}
 \label{section: sites and sheaves}
@@ -25,7 +25,7 @@ Much of this section follows Johnstone's \emph{Sketches of an Elephant, Volume I
 	\end{center}
 	can be completed by a pair of dotted arrows for some $i\in I$.
 	
-	A category equipped with a coverage is called a \emph{site}. A \emph{small site} is a site whose underlying category is small.
+	A category equipped with a coverage is called a \emph{site}. A \emph{(locally) small site} is a site whose underlying category is (locally) small.
 \end{definition}
 
 \begin{remark}[Terminology]
@@ -33,30 +33,28 @@ Much of this section follows Johnstone's \emph{Sketches of an Elephant, Volume I
 \end{remark}
 
 \begin{remark}
-	The existence condition in definition \ref{definition: coverages and sites} essentially asserts that a kind of base change is possible -- for every cover of $U$ and any morphism $g\colon V\to U$, there is a cover of $V$ compatible with $g$. Indeed if $\site C$ admits fiber products such that pullbacks of covers are covers, then this condition is met immediately.
+	The existence condition in definition \ref{definition: coverages and sites} essentially asserts that a kind of base change is possible -- for every cover of $U$ and any morphism $g\colon V\to U$, there is a cover of $V$ compatible with $g$. Indeed, if $\site C$ admits fiber products such that pullbacks of covers are covers, then this condition is met immediately.
 \end{remark}
 
 \begin{example}[Examples of sites]
 	We now give two important (classes of) examples of sites.
 	\begin{enumerate}
 		\item
-		Every topological space $X$ with its associated category $\open X$ of open sets naturally admits the structure of a site. Indeed for every open $U \in \open X$ call a family $(U_i \to U)_{i \in I}$ a cover of $U$ if and only if $U = \bigcup_{i \in I} U_i$. 
+		Every topological space $X$ with its associated category $\open X$ of open sets naturally admits the structure of a site. Indeed, for every open $U \in \open X$ call a family $(U_i \to U)_{i \in I}$ a cover of $U$ if and only if $U = \bigcup_{i \in I} U_i$. 
 		
 		\item	
-		The \emph{(small) Étale site} $\etalesite X$ of a scheme $X$:
-		
-		As a category, $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A cover of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective, \ie the images of the $f_i$ cover $U$.
+		The \emph{(small) étale site} $\etalesite X$ of a scheme $X$: Denote by $\Schemes$ the category of schemes. As a category, $\etalesite X$ is the full subcategory of $\Overcategory \Schemes X$ of étale morphisms over $X$. A cover of such an étale morphism $U\to X$ is a family $(f_i \colon U_i \to U)_{i\in I}$ over $X$ such that each $f_i$ is étale and the $f_i$ are jointly surjective, \ie the images of the $f_i$ cover $U$.
 	\end{enumerate}
 \end{example}
 
-It is often important to consider sub-sites, that is subcategories of the underlying category equipped with the induced coverage.
+It is often important to consider subsites, that is subcategories of the underlying category equipped with the induced coverage.
 \begin{definition}[Sub-sites]
-	Let $\site C$ be a site and $\site C'$ be a subcategory. Declare a family $(U_i\to U)_{i\in I}$ in $\site C'$ to be a cover if it is one in $\site C$. Then $\site C'$ equipped with this coverage is called a \emph{sub-site of $\site C$}. If $\site{C'}$ is a full subcategory, then $\site{C}'$ is called a \emph{full sub-site of $\site{C}$}.
+	Let $\site C$ be a site and $\site C'$ be a subcategory. Declare a family $(U_i\to U)_{i\in I}$ in $\site C'$ to be a cover if it is one in $\site C$. Then $\site C'$ equipped with this coverage is called a \emph{sub-site of $\site C$}. If $\site{C'}$ is a full subcategory, then $\site{C}'$ is called a \emph{full subsite of $\site{C}$}.
 \end{definition}
 
-We can now define presheaves and sheaves on a site. Inspired by the example of a topological space and its category of open sets, a presheaf should map each object of the underlying site (\ie an open set) to an object of a certain category (\eg $\Set$) while morphisms (\ie inclusions of open sets) should be mapped to morphisms in a contravariant manner (\ie to \emph{restrictions} between these associated objects). Hence presheaves should be contravariant functors on the site.
+We can now define presheaves and sheaves on a site. Inspired by the example of a topological space and its category of open sets, a presheaf should map each object of the underlying site (\ie an open set) to an object of a certain category (\eg $\Set$) while morphisms (\ie inclusions of open sets) should be mapped to morphisms in a contravariant manner (\ie to \emph{restrictions} between these associated objects). Hence, presheaves should be contravariant functors on the site.
 \begin{definition}[Presheaves]
-	Consider a site $\site C$ and a category $\category D$. A \emph{$\category D$-valued presheaf on $\site C$} is a functor $\site C^\op \to \category D$. Morphisms of presheaves are natural transformations. Hence the category $\Presheaves{\site C}{\category D}$ of $\category D$-valued presheaves on $\site C$ is simply the functor category $\functorCategory{\site C^\op}{\category D}$.
+	Consider a site $\site C$ and a category $\category D$. A \emph{$\category D$-valued presheaf on $\site C$} is a functor $\site C^\op \to \category D$. Morphisms of presheaves are natural transformations. Hence, the category $\Presheaves{\site C}{\category D}$ of $\category D$-valued presheaves on $\site C$ is simply the functor category $\functorCategory{\site C^\op}{\category D}$.
 \end{definition}
 
 A presheaf of sets is now called a sheaf if it respects covers. In essence if $(U_i\to U)_i$ is a cover then the values of the (pre)sheaf on $U$ should be precisely determined by \emph{compatible} values on each of the $U_i$.
@@ -66,7 +64,7 @@ A presheaf of sets is now called a sheaf if it respects covers. In essence if $(
 	
 	Consider a site $\site C$.
 	
-	Suppose $(f_i\colon U_i\to U)_{i\in I}$ is a cover in $\site C$ and $\sheaf F$ is a presheaf of sets on $\site C$. A family of sections $s_i\in \sheaf F(U_i)$ is called \emph{compatible} if for every pair of maps $U_i \xleftarrow{g} V \xrightarrow{h} U_j$ with $g\circ f_i = h\circ f_j$ in $\site C$ we have $\sheaf F(g)(s_i) = \sheaf F(h)(s_j)$, \ie the restrictions of $s_i$ and $s_j$ to $\sheaf F(V)$ agree.
+	Suppose $(f_i\colon U_i\to U)_{i\in I}$ is a cover in $\site C$ and $\sheaf F$ is a presheaf of sets on $\site C$. A family of sections $s_i\in \sheaf F(U_i)$ is called \emph{compatible} if for every pair of maps $U_i \xleftarrow{g} V \xrightarrow{h} U_j$ with $f_i\circ g = f_j\circ h$ in $\site C$ we have $\sheaf F(g)(s_i) = \sheaf F(h)(s_j)$, \ie the restrictions of $s_i$ and $s_j$ to $\sheaf F(V)$ agree.
 	
 	The presheaf of sets $\sheaf F$ is called a \emph{sheaf} on $\site C$ if for every cover $(f_i\colon U_i\to U)_{i\in I}$ and every family $(s_i)_{i\in I}$ compatible with the cover, there exists a unique $s\in \sheaf F(U)$ such that $\sheaf F(f_i)(s)=s_i$, \ie the family of sections glues to a unique section over $U$. We obtain the full subcategory
 	$$\Sheaves{\site C}{\Set} \subseteq \Presheaves{\site C}{\Set}$$
@@ -111,9 +109,9 @@ If the site admits fiber products (which one should regard as the analogue of th
 \begin{proof}
 	Let $(f_i\colon U_i\to U)_i$ be a cover. Clearly $\prod_{i\in I} \sheaf F(U_i)$ is the set of families of sections $(s_i)_{i\in I}$ where $s_i\in \sheaf F(U_i)$.
 	
-	Suppose such a family $(s_i)_{i\in I}$ is compatible with the cover. Then by definition of compatibility, for all $i,j\in I$ the restrictions of $s_i$ and $s_j$ under the two maps $\sheaf F(U_i)\rightrightarrows \sheaf F(U_i\times_U U_j)$ agree. Hence every compatible family lies in the equalizer.
+	Suppose such a family $(s_i)_{i\in I}$ is compatible with the cover. Then by definition of compatibility, for all $i,j\in I$ the restrictions of $s_i$ and $s_j$ under the two maps $\sheaf F(U_i)\rightrightarrows \sheaf F(U_i\times_U U_j)$ agree. Hence, every compatible family lies in the equalizer.
 	
-	Now suppose we are given a family $(s_i)_{i\in I}$ in this equalizer. We will show that the family is compatible. Suppose that $U_i\xleftarrow g V\xrightarrow h U_j$ is any pair of morphisms with $g\circ f_i=h\circ f_j$. Then by the universal property of the fiber product there is a unique compatible morphism $u\colon V\to U_i\times_U U_j$, such that the diagram
+	Now suppose we are given a family $(s_i)_{i\in I}$ in this equalizer. We will show that the family is compatible. Suppose that $U_i\xleftarrow g V\xrightarrow h U_j$ is any pair of morphisms with $f_i\circ g=f_j\circ h$. Then by the universal property of the fiber product there is a unique compatible morphism $u\colon V\to U_i\times_U U_j$, such that the diagram
 	$$\begin{tikzcd}
 		V\ar[dr, "u"]\ar[drr, bend left=15, "g"]\ar[ddr, bend right=15, "h", swap]&&\\
 			&U_i\times_U U_j \ar[r, "p_i", swap] \ar[d, "p_j"] &U_i\ar[d, "f_i", swap]\\
@@ -123,10 +121,10 @@ If the site admits fiber products (which one should regard as the analogue of th
 		$$\sheaf F(g)(s_i)=(\sheaf F(u)\circ \sheaf F(p_i))(s_i)=(\sheaf F(u)\circ \sheaf F(p_j))(s_j)=\sheaf F(h)(s_j)$$
 	proving compatibility, since $i, j$ were arbitrary.
 	
-	Hence the equalizer is precisely the set of compatible families. The claim now follows immediately. Indeed surjectivity of the induced map to the equalizer ensures that gluing is possible, while injectivity ensures that gluing is unique.
+	Hence, the equalizer is precisely the set of compatible families. The claim now follows immediately. Indeed, surjectivity of the induced map to the equalizer ensures that gluing is possible, while injectivity ensures that gluing is unique.
 \end{proof}
 
-As we are used to, there exists a well behaved notion of turning a presheaf of sets into a sheaf of sets -- this is of course sheafification.
+As we are used to, there exists a canonical way of turning a presheaf of sets into a sheaf of sets -- this is of course sheafification.
 \begin{definition}[Sheafification]
 	\label{definition: sheafification}
 	
@@ -144,7 +142,7 @@ As we are used to, there exists a well behaved notion of turning a presheaf of s
 	We will not need that kind of generality as we will only consider (pre)sheaves of sets, abelian groups and rings. It is not very hard to see that presheaves of abelian groups/rings are equivalent to abelian/ring objects internal to the category of presheaves of sets. Since sheafification preserves finite limits one naturally obtains the structure of an abelian group/ring on the sheafification of the underlying presheaf. We will repeat this argument once we introduce abelian sheaves in chapter \ref{chapter: rings, modules and condensed algebra}.
 \end{remark}
 
-We should now ask ourselves how to relate different sites, in particular how to relate sheaves thereon. We once again turn to topological spaces for our defining motivation. If $f\colon X \to Y$ is a map of topological spaces, then by taking preimages under $f$ we obtain a functor $f^{-1}\colon \open Y \to \open X$ mapping unions to unions and covers to covers. As we are dealing with the sites associated to $X$ and $Y$, we only have access to open sets, not elements thereof, so this map $f^{-1}$ alone should determine a map of sites. However sites should be considered as generalized spaces, the functor $f^{-1}$ points in the wrong direction, as we ideally would like any continuous map $f\colon X\to Y$ to have a corresponding map of sites $\open X\to \open Y$ in the same direction. One solves this problem rather pragmatically by declaring a map of sites $f\colon \site{C}\to\site{D}$ to be a functor $f^\top\colon\site{D}\to \site{C}$ in the other direction, satisfying some additional properties. Certainly $f^\top$ should preserve covers. Now in the case of topological spaces, $f^{-1}$ maps intersection to intersections and more generally limits in $\open{Y}$ to limits in $\open{X}$. We will require the same of $f^\top$ if(!) $\site{D}$ is finitely complete. If $\site{D}$ does not admit all finite limits, then one has to be more careful.
+We should now ask ourselves how to relate different sites, in particular how to relate sheaves thereon. Once again, we turn to topological spaces for our defining motivation. If $f\colon X \to Y$ is a map of topological spaces, then by taking preimages under $f$ we obtain a functor $f^{-1}\colon \open Y \to \open X$ mapping unions to unions and covers to covers. As we are dealing with the sites associated to $X$ and $Y$, we only have access to open sets, not elements thereof, so this map $f^{-1}$ alone should determine a map of sites. However, a site should be considered as a generalized space, so the functor $f^{-1}$ \quote{points in the wrong direction}, as we ideally would like any continuous map $f\colon X\to Y$ to have a corresponding map of sites $\open X\to \open Y$ in the same direction. One solves this problem rather pragmatically by declaring a map of sites $f\colon \site{C}\to\site{D}$ to be a functor $f^\top\colon\site{D}\to \site{C}$ in the other direction, satisfying some additional properties. Certainly $f^\top$ should preserve covers. Now in the case of topological spaces, $f^{-1}$ maps intersection to intersections and more generally limits in $\open{Y}$ to limits in $\open{X}$. We will require the same of $f^\top$ if(!) $\site{D}$ is finitely complete. If $\site{D}$ does not admit all finite limits, then one has to be more careful.
 \begin{definition}[Maps of sites]
 	\label{definition: maps of sites}
 	
@@ -171,7 +169,7 @@ Now having introduced maps of sites we can of course ask to transport sheaves al
 	This is very similar to \cite[Lem. C2.3.3]{elephant2} keeping in mind \cite[Rem. C2.3.7]{elephant2}.
 \end{shortproof}
 
-Similarly one can ask to transport sheaves in the other direction. As with topological spaces, this is initially problematic. If one tries to mimic the definition of the direct image by setting $f^{-1}\sheaf F(U) \coloneqq \sheaf F(f(U))$ one immediately runs into the problem that $f(U)$ might not be open and hence $\sheaf F(f(U))$ is ill-defined. Abstractly the solution comes from simply requesting a functor $f^{-1} \ladj f_\ast$ left adjoint to the direct image. More concretely, one can try to approximate $f(U)$ from above by open sets. For this take open sets $V$ such that $U\subseteq f^{-1}(V)$ (which implies $f(U)\subseteq V\cap \image f \subseteq V$) and glue the values $\sheaf F(V)$ suitably. In the general case this is described by a filtered colimit given by the comma-category of maps $U\to f^\top(V)$.
+Similarly, one can ask to transport sheaves in the other direction. As with topological spaces, this is initially problematic. If one tries to mimic the definition of the direct image by setting $f^{-1}\sheaf F(U) \coloneqq \sheaf F(f(U))$ one immediately runs into the problem that $f(U)$ might not be open and hence $\sheaf F(f(U))$ is ill-defined. Abstractly the solution comes from simply requesting a functor $f^{-1} \ladj f_\ast$ left adjoint to the direct image. More concretely, one can try to approximate $f(U)$ from above by open sets. For this take open sets $V$ such that $U\subseteq f^{-1}(V)$ (which implies $f(U)\subseteq V\cap \image f \subseteq V$) and glue the values $\sheaf F(V)$ suitably. In the general case this is described by a filtered colimit given by the comma-category of maps $U\to f^\top(V)$.
 \begin{proposition}[Inverse images]
 	\label{Proposition: Existence of inverse image}
 	
@@ -185,7 +183,7 @@ Similarly one can ask to transport sheaves in the other direction. As with topol
 	This is very similar to \cite[Cor. C2.3.4]{elephant2} keeping in mind \cite[Rem. C2.3.7]{elephant2}.
 \end{shortproof}
 
-In the special case where one site is a full sub-site of the other (\confer remark \ref{remark: maps of sites in full generality}), the situation is a bit more straightforward. For topological spaces this corresponds to pulling back from a coarser topology to a finer one, along the identity. In this case we cover $f(U)=U$ by open sets $V$ in the coarser topology.
+In the special case where one site is a full subsite of the other (see remark \ref{remark: maps of sites in full generality}), the situation is a bit more straightforward. For topological spaces this corresponds to pulling back from a coarser topology to a finer one, along the identity. In this case we cover $f(U)=U$ by open sets $V$ in the coarser topology.
 \begin{remark}[Inverse images for inclusions]
 	\label{remark: inverse images for inclusions}
 	Suppose $f\colon\site C \to \site C'$ is the map of sites corresponding to a full inclusion $\site C'\subseteq \site C$ of underlying categories. Then the categories $I_U$ considered in proposition \ref{Proposition: Existence of inverse image} drastically simplify and we are justified in writing
@@ -205,30 +203,30 @@ We will now study the properties of sheaf categories of small sites.
 \begin{remark}[Being a topos is a property]
 	\label{remark: giraud's theorem}
 	
-	In \ref{theorem: girauds axioms} we will see a theorem due to Giraud that characterizes a topos $\category T$ by certain axioms internal to the category $\category T$. Hence \emph{being a topos} is a property of a given category, not extra structure. One of these axioms (or rather a relaxation thereof) will play an important role in the theory of condensed mathematics. The axiom states: $\category T$ admits a generating set. We will introduce the notion of generation in \ref{section: generation} and use it to provided the mentioned relaxation in \ref{section: pretopoi}.
+	In \ref{theorem: girauds axioms} we will see a theorem due to Giraud that characterizes a topos $\category T$ by certain axioms internal to the category $\category T$. Hence, \emph{being a topos} is a property of a given category, not extra structure. One of these axioms (or rather a relaxation thereof) will play an important role in the theory of condensed mathematics. The axiom states: $\category T$ admits a generating set. We will introduce the notion of generation in \ref{section: generation} and use it to provide the mentioned relaxation in \ref{section: pretopoi}.
 \end{remark}
 
 We will now define a suitable notion of morphism between topoi. Recall that for any map of sites $f\colon \site C\to\site D$ there is an adjoint pair $f^{-1}\ladj f_\ast$ between the associated topoi. We mimic such pairs and their properties when defining morphisms of topoi.
 \begin{definition}[Morphisms of topoi, {\cite[Definition A4.1.1]{elephant1}}]
 	\label{definition: Morphisms of topoi}
 	
-	A \emph{(geometric) morphism} of topoi $\category T\to \category T'$ is a pair $f^{-1} \ladj f_\ast$ of adjoint functors, such that $f^{-1}\colon \category{T'}\to\category{T}$ commutes with finite limits. In particular isomorphisms of topoi are precisely adjoint equivalences. We will denote such a morphism by
+	A \emph{(geometric) morphism} of topoi $\category T\to \category T'$ is a pair $f^{-1} \ladj f_\ast$ of adjoint functors such that $f^{-1}\colon \category{T'}\to\category{T}$ commutes with finite limits. In particular, isomorphisms of topoi are precisely adjoint equivalences. We will denote such a morphism by
 		$$\category T \xleftrightarrows{f^{-1}}{f_\ast} \category T'.$$
 \end{definition}
 
 \begin{remark}
-	Due to the adjunction $f^{-1} \ladj f_\ast$ in definition \ref{definition: Morphisms of topoi}, we additionally know that $f^{-1}$ and $f_\ast$ commute with all colimits and all limits respectively. Hence in total $f^{-1}$ is cocontinuous and finitely continuous, while $f_\ast$ is continuous.
+	Due to the adjunction $f^{-1} \ladj f_\ast$ in definition \ref{definition: Morphisms of topoi}, we additionally know that $f^{-1}$ and $f_\ast$ commute with all colimits and all limits respectively. Hence, in total $f^{-1}$ is cocontinuous and finitely continuous, while $f_\ast$ is continuous.
 \end{remark}
 
-Now one can ask when a given sub-site gives rise to an equivalent category of sheaves. The analogue for topological spaces are of course bases. Recall that that sheaves on a topological space $X$ are the same as sheaves on a base of $X$ -- this is for example used to construct the structure sheaf of an affine scheme $\Spec A$ from its basis of distinguished opens (where one can explicitly give the sections on $D(f)$ with $f\in A$ as the localization $A_f$). We will restrict out attention to full sub-sites.
-\begin{definition}[Dense sub-site]
-	Let $\site C$ be a site. A sub-site $\site B$ of $\site C$ is said to be \emph{dense}, if it is full and every $U\in \site C$ admits a cover $(f_i\colon U_i\to U)_{i\in I}$ where $U_i\in \site B$.
+Now one can ask when a given subsite gives rise to an equivalent category of sheaves. The analogue for topological spaces are of course bases. Recall that that sheaves on a topological space $X$ are the same as sheaves on a base of $X$ -- this is for example used to construct the structure sheaf of an affine scheme $\Spec A$ from its basis of distinguished opens (where one can explicitly give the sections on $D(f)$ with $f\in A$ as the localization $A_f$). We will restrict out attention to \emph{full subsites}, \ie subsites whose underlying category is full in the underlying category of the larger site.
+\begin{definition}[Dense subsite]
+	Let $\site C$ be a site. A subsite $\site B$ of $\site C$ is said to be \emph{dense}, if it is full and every $U\in \site C$ admits a cover $(f_i\colon U_i\to U)_{i\in I}$ where $U_i\in \site B$ for all $i\in I$.
 \end{definition}
 
 We now obtain the desired result which formalizes the idea, that giving a sheaf is the same as giving a sheaf on a base of that topology.
 \begin{lemma}[Comparison lemma]
 	\label{lemma: comparison lemma}
-	Let $\site B$ be a small dense sub-site of a locally small site $\site C$. The map $\site C\to\site B$ of sites (given by the inclusion of the underlying categories) gives rise to an adjoint equivalence
+	Let $\site B$ be a small dense subsite of a locally small site $\site C$. The map $\site C\to\site B$ of sites (given by the inclusion of the underlying categories) gives rise to an adjoint equivalence
 		$$\Sheaves{\site C}{\Set}\xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{\site B}{\Set}$$
 	of topoi.
 \end{lemma}
@@ -236,7 +234,7 @@ We now obtain the desired result which formalizes the idea, that giving a sheaf 
 	This is \cite[C2.2.3]{elephant2} or alternatively \cite[Thm. 11.8]{shulman2012exactcompletionssmallsheaves} with suitable choice of $\kappa$.
 \end{shortproof}
 
-This lets us introduce some handy terminology. If the underlying category of a site is large but the site has a small dense subsite, we obtain from the comparison lemma \ref{lemma: comparison lemma} that their sheaf categories are equivalent. 
+This lets us introduce some handy terminology. If the underlying category of a site is large, but the site has a small dense subsite, we obtain from the comparison lemma \ref{lemma: comparison lemma} that their sheaf categories are equivalent. 
 \begin{definition}[Essentially small sites]
 	\label{definition: essentially small sites}
 	
@@ -253,9 +251,9 @@ This lets us introduce some handy terminology. If the underlying category of a s
 \section{Generation}
 \label{section: generation}
 
-As mentioned in remark \ref{remark: giraud's theorem}, we will need to study the notion of generation. When defining condensed sets, we will need to work with sheaves on a large site. On such a site however, it is dangerous to consider the full category of sheaves, since there is no guarantee that it is locally small: For two given sheaves, morphisms between them are natural transformations -- these are collections of morphisms (the components of the transformation) indexed by the objects of the site in question! This is a priori a large amount of data! Indeed the full category of sheaves on a large site in general is not topos!
+As mentioned in remark \ref{remark: giraud's theorem}, we will need to study the notion of generation. When defining condensed sets, we will need to work with sheaves on a large site. On such a site however, it is dangerous to consider the full category of sheaves, since there is no guarantee that it is locally small: For two given sheaves, morphisms between them are natural transformations -- these are collections of morphisms (the components of the transformation) indexed by the objects of the site in question! This is a priori a large amount of data! Indeed, the full category of sheaves on a large site in general is neither a topos nor locally small!
 
-If one imposes certain regularity on the two sheaves, then one can biject the morphisms between any two regular sheaves to a set. Hence the full subcategory of such regular sheaves turns out to be locally small a posteriori. Condensed sets indeed will be defined as regular sheaves on a large site! This regularity is what we will call \emph{smallness}, see definition \ref{definition: small (pre)sheaves}.
+If one imposes certain regularity on the two sheaves, then one can biject the morphisms between any two regular sheaves to a set. Hence, the full subcategory of such regular sheaves turns out to be locally small a posteriori. Condensed sets indeed will be defined as regular sheaves on a large site! This regularity is what we will call \emph{smallness}, see definition \ref{definition: small (pre)sheaves}.
 
 The question now remains: What are the properties of this new category of \emph{regular/small} sheaves? It turns out that for the category of condensed sets the answer is rather satisfactory! It satisfies all but one of Giraud's axioms: It does not admit a set of generators, but instead one obtains only a proper class of them! Such a category will be called a \emph{pretopos} -- we will introduce pretopoi in \ref{section: pretopoi}. 
 
@@ -269,19 +267,19 @@ Here $i^{-1}\sheaf F = \sheaf F_x$ for any sheaf $\sheaf F$ recovers the stalk o
 	For $\sheaf F\in \category T$ the object $\sheaf F_x \ldef x^{-1}\sheaf F$ is called the \emph{stalk of $\sheaf F$ at $x$}. The topos $\category T$ is said to \emph{have enough points} if any morphism $f\colon \sheaf F\to \sheaf F'$ in $\category T$ is an isomorphism if and only if the morphism $f_x\ldef x^{-1}f$ of stalks is an isomorphism for each point $x$ of $\category T$.
 \end{definition}
 
-Unfortunately not all topoi have enough points. An example from logic is provided by Sina Hazratpour \href{https://sinhp.github.io/scribbling/22-11-2017-a-topos-without-points}{on his website}. However even if they do, those points might be inexplicit and hard to work with. Furthermore if one leaves the realm of topoi and works with sheaves on a large site instead then it seems (see \cite{pointsPretopoiLargeSite}) that defining \emph{points} as in definition \ref{definition: points in a topos} is no longer appropriate.
+Unfortunately not all topoi have enough points. An example from logic is provided by Sina Hazratpour \href{https://sinhp.github.io/scribbling/22-11-2017-a-topos-without-points}{on his website}. However, even if they do, those points might be inexplicit and hard to work with. Furthermore, if one leaves the realm of topoi and works with sheaves on a large site instead, then it seems (see \cite{pointsPretopoiLargeSite}) that defining \emph{points} as in definition \ref{definition: points in a topos} is no longer appropriate.
 
 We will thus abandon the notion of points and search for a suitable replacement: It turns out that the idea of considering functors that \emph{jointly} give information about the category in question is a fruitful approach on even a general category. For this we will ask for a collection of objects $G$ such that the functors $\Hom(G, -)$ are \emph{jointly faithful}. Such objects are called \emph{generators} or \emph{separators}. Clausen and Scholze make extensive use of generators in \cite{condenseddotpdf}: We will for example see in \ref{proposition: abelian sheaves form an abelian category} that the category of condensed abelian groups is abelian and has enough projectives -- the projectives being generators!
 
-Now for a topos (\ie sheaves of a \emph{small} site) the collection of representable sheaves forms (essentially by Yoneda's lemma) a generating set. In particular one usually ask for a \emph{small} collection of generators. This however is problematic for applications in condensed mathematics (or more generally sheaves of a large site). We will thus need a generalization to possibly non-small collections. Unfortunately, Scholze and Clausen mention no such generalization in \eg \cite{condenseddotpdf} and the author is also not aware of any other standard reference. Instead, the author would like to thank \href{https://zll22.user.srcf.net/profile/}{Zhen Lin Low} for providing such a generalization in \cite{generationZhenLin}.
+Now for a topos (\ie sheaves on a \emph{small} site) the collection of representable sheaves forms (essentially by Yoneda's lemma) a generating set. In particular one usually ask for a \emph{small} collection of generators. This however is problematic for applications in condensed mathematics (or more generally sheaves of a large site). We will thus need a generalization to possibly non-small collections. Unfortunately, Scholze and Clausen mention no such generalization in \eg \cite{condenseddotpdf} and the author is also not aware of any other standard reference. Instead, the author would like to thank \href{https://zll22.user.srcf.net/profile/}{Zhen Lin Low} for providing such a generalization in \cite{generationZhenLin}.
 \begin{definition}[Generation]
 	\label{definition: generation}
 	
-	Let $\category C$ be a category. A class $\mathcal G$ of objects of $\category C$ is called \emph{generating}, if for any object $X\in \category C$ there is a set $\mathcal G'\subseteq \mathcal G$, such that for any parallel pair of morphisms $f,g \colon X\to Y$ in $\category C$ with the property that $f\circ h = g\circ h$ for any map $h\colon G\to X$ from some $G\in\mathcal G'$, we already have $f=g$. Such a set $\mathcal G'$ is called \emph{separating for $X$}.
+	Let $\category C$ be a category. A class $\mathcal G$ of objects of $\category C$ is called \emph{generating}, if for any object $X\in \category C$ there is a small(!) collection (\ie a set) $\mathcal G'\subseteq \mathcal G$, such that for any parallel pair of morphisms $f,g \colon X\to Y$ in $\category C$ with the property that $f\circ h = g\circ h$ for any map $h\colon G\to X$ from some $G\in\mathcal G'$, we already have $f=g$. Such a set $\mathcal G'$ is called \emph{separating for $X$}.
 \end{definition}
 
 \begin{remark}
-	Suppose that $\category C$ is a category and $\mathcal G$ a generating class of $\category C$. Much like stalks, this generating class can make statements about a morphism $f\colon X\to Y$ being an isomorphism. Indeed suppose we have a candidate morphism $g\colon Y\to X$ that we suspect is an inverse of $f$. This can be reformulated as asking the two questions $\id_X \overset{?}= g\circ f$ and $\id_Y\overset ? = f\circ g$, which can be answered using the generating class $\mathcal G$. Indeed by checking $(\id_X)_\ast\overset ? = (g\circ f)_\ast \colon \Hom(G, X)\to \Hom(G, X)$ and $(\id_Y)\overset ? = (f\circ g)_\ast\colon \Hom(G, Y)\to\Hom(G, Y)$ for any $G\in\mathcal G'$ in some suitable separating set $\mathcal G'\subseteq \mathcal G$, we can answer these two questions!
+	Suppose that $\category C$ is a category and $\mathcal G$ a generating class of $\category C$. Much like stalks, this generating class can make statements about a morphism $f\colon X\to Y$ being an isomorphism. Suppose we have a candidate morphism $g\colon Y\to X$ that we suspect is an inverse of $f$. This can be reformulated as asking the two questions $\id_X \overset{?}= g\circ f$ and $\id_Y\overset ? = f\circ g$, which can be answered using the generating class $\mathcal G$. Indeed, by checking $(\id_X)_\ast\overset ? = (g\circ f)_\ast \colon \Hom(G, X)\to \Hom(G, X)$ and $(\id_Y)\overset ? = (f\circ g)_\ast\colon \Hom(G, Y)\to\Hom(G, Y)$ for any $G\in\mathcal G'$ in some suitable separating set $\mathcal G'\subseteq \mathcal G$, we can answer these two questions!
 \end{remark}
 
 In case the category in question carries more structure, definition \ref{definition: generation} can be reformulated in a manner of ways. Of particular importance to us is the case of an abelian category.
@@ -289,7 +287,7 @@ In case the category in question carries more structure, definition \ref{definit
 	\label{lemma: generating classes in abelian categories}
 	
 	% This is from: Compare to https://mathoverflow.net/questions/377324/compact-object-and-compact-generator-in-a-category
-	Let $\category A$ be a abelian category with arbitrary direct sums. Then for a class $\mathcal G$ of objects of $\category A$ the following are all equivalent:
+	Let $\category A$ be an abelian category with arbitrary direct sums. Then for a class $\mathcal G$ of objects of $\category A$ the following are all equivalent:
 	\begin{enumerate}[(i)]
 		\item
 		\label{generating sets in abelian categories: i}
@@ -297,7 +295,7 @@ In case the category in question carries more structure, definition \ref{definit
 		
 		\item
 		\label{generating sets in abelian categories: epi}
-		Every object $X\in\category A$ admits an epimorphism $\bigoplus_{i\in I} G_i \twoheadrightarrow X$ from the small direct sum of a family $(G_i)_{i\in I}$ of objects of $\mathcal G$.
+		Every object $X\in\category A$ admits an epimorphism $\bigoplus_{i\in I} G_i \twoheadrightarrow X$ where $(G_i)_{i\in I}$ is a small(!) family of objects of $\mathcal G$.
 		
 		\item
 		\label{generating sets in abelian categories: presentable}
@@ -306,10 +304,10 @@ In case the category in question carries more structure, definition \ref{definit
 \end{lemma}
 \begin{proof}
 	\ref{generating sets in abelian categories: i} $\Rightarrow$ \ref{generating sets in abelian categories: epi}:\newline
-	Let $\mathcal G'\subseteq \mathcal G$ be a separating set for $X$. Consider the morphism $p\colon \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$. We claim that this is an epimorphism. Indeed if $f,g\colon X\to Y$ is a pair of parallel morphism in $\category A$ for which $f\circ p = g\circ p$, then also $f\circ h = g\circ h$ for any $h\colon G\to X$ with $G\in\mathcal G'$ since $h$ admits a factorization $G\to \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$ by definition of the direct sum. Thus by choice of $\mathcal G'$, we must have $f=g$. Since $f$ and $g$ were arbitrary, $p$ must be epic.
+	Let $\mathcal G'\subseteq \mathcal G$ be a small separating set for $X$. Consider the morphism $p\colon \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$. We claim that this is an epimorphism. Indeed, if $f,g\colon X\to Y$ is a pair of parallel morphism in $\category A$ for which $f\circ p = g\circ p$, then also $f\circ h = g\circ h$ for any $h\colon G\to X$ with $G\in\mathcal G'$ since $h$ admits a factorization $G\to \bigoplus_{\substack{G\to X\\G\in\mathcal G'}} G \to X$ by definition of the direct sum. Thus by choice of $\mathcal G'$, we must have $f=g$. Since $f$ and $g$ were arbitrary, $p$ must be epic.
 	
 	\ref{generating sets in abelian categories: epi} $\Rightarrow$ \ref{generating sets in abelian categories: i}:\newline
-	Let $X$ be any object in $\category A$. Choose an epimorphism $p\colon \bigoplus_{i\in I} G_i \twoheadrightarrow X$ and define $\mathcal G'\ldef \{G_i\setseparator i\in I\}$. We claim that the set $\mathcal G'$ is separating for $X$. For this let $f,g\colon X\to Y$ be a pair of parallel morphisms in $\category A$ such that for any $h\colon G\to X$ with $G\in\mathcal G'$ we have $f\circ h=g\circ h$. Then in particular for $h_i\colon G_i \to \bigoplus_{i\in I} G_i \twoheadrightarrow X$ we have $f\circ h_i = g\circ h_i$ for all $i\in I$, so also $f\circ p = g\circ p$. But $p$ is epic, hence $f=g$.
+	Let $X$ be any object in $\category A$. Choose an epimorphism $p\colon \bigoplus_{i\in I} G_i \twoheadrightarrow X$ and define $\mathcal G'\ldef \{G_i\setseparator i\in I\}$. We claim that the set $\mathcal G'$ is separating for $X$. For this let $f,g\colon X\to Y$ be a pair of parallel morphisms in $\category A$ such that for any $h\colon G\to X$ with $G\in\mathcal G'$ we have $f\circ h=g\circ h$. Then in particular for $i\in I$ with associated $h_i\colon G_i \to \bigoplus_{i\in I} G_i \twoheadrightarrow X$ we have $f\circ h_i = g\circ h_i$, so also $f\circ p = g\circ p$. But $p$ is epic, hence $f=g$.
 	
 	\ref{generating sets in abelian categories: epi} $\Rightarrow$ \ref{generating sets in abelian categories: presentable}:\newline
 	Consider an epimorphism $p\colon \bigoplus_{i\in I} G_i \twoheadrightarrow X$. Pick a similar epimorphism $p'\colon \bigoplus_{j\in J} G_j' \twoheadrightarrow \ker p$ and define $q=i\circ p'$ where $i$ is the inclusion of the kernel. We obtain the commutative diagram
@@ -328,7 +326,7 @@ In case the category in question carries more structure, definition \ref{definit
 		\ar[from=1-3, to=2-3, equal]
 		\ar[from=1-4, to=2-4, dashed]
 	\end{tikzcd}$$
-	with exact rows and induced map $\coKernel q\to X$ by the universal property of $\coKernel q$ since $p \circ q = 0$. Hence by the 5-lemma, this induced map is an isomorphism, \ie $X$ is a cokernel of $q$.
+	with exact rows and induced morphism $\coKernel q\to X$ by the universal property of $\coKernel q$ since $p \circ q = 0$. Hence, by the 5-lemma (with the induced morphism in the center), this induced morphism is an isomorphism, \ie $X$ is a cokernel of $q$.
 	
 	\ref{generating sets in abelian categories: presentable} $\Rightarrow$ \ref{generating sets in abelian categories: epi}:\newline
 	Clear since any coequalizer is just a cokernel.
@@ -345,7 +343,7 @@ We will need a few additional concepts to state Giraud's theorem. These properti
 \begin{definition}[Universally disjoint coproducts]
 	Let $\category T$ be a category with all finite limits and all small colimits.
 	
-	A coproduct $X\ldef \coprod_{i\in I} X_i$ in $\category T$ is called \emph{disjoint}, if the associated morphisms $X_i\to X$ are monomorphisms and for each pair $i\ne j$ in $I$ the fiber product $X_i\times_X X_j$ (the intersection of $X_i$ and $X_j$ inside of $X$) is an initial object in $\category T$ (\ie the intersection is empty). If additionally for every morphism $X'\to X$ the pullbacks of the morphisms $X_i\to X$ induce an isomorphism
+	A coproduct $X\ldef \coprod_{i\in I} X_i$ in $\category T$ is called \emph{disjoint}, if the associated morphisms $X_i\to X$ are monomorphisms and for each pair $i\ne j$ in $I$ the fiber product $X_i\times_X X_j$ (the intersection of $X_i$ and $X_j$ inside $X$) is an initial object in $\category T$ (\ie the intersection is empty). If additionally for every morphism $X'\to X$ the pullbacks of the morphisms $X_i\to X$ induce an isomorphism
 		$$\coprod_{i \in I} (X'\times_X X_i) \to X',$$
 	then the coproduct is called \emph{universally disjoint}.
 \end{definition}
@@ -356,21 +354,21 @@ We will need a few additional concepts to state Giraud's theorem. These properti
 	Let $X$ be an object of $\category T$. A \emph{relation on $X$} is a monomorphism $\iota\colon R\to X\times X$ from some object $R$ of $\category T$. Denote its components by $p_1, p_2\colon R\to X$, so that $\iota=(p_1, p_2)$. Then $\iota$ is called an \emph{equivalence relation}
 	\begin{enumerate}[(i)]
 		\item
-		if the diagonal map $X\to X\times X$ factors over $\iota$, that is $\iota$ is \emph{reflexive},
+		if the diagonal map $X\to X\times X$ factors over $\iota$ (that is $\iota$ is \emph{reflexive}),
 		
 		\item
-		if the morphism $(p_2, p_1)\colon R\to X\times X$ factors over $\iota$, that is $\iota$ is \emph{symmetric},
+		if the morphism $(p_2, p_1)\colon R\to X\times X$ factors over $\iota$ (that is $\iota$ is \emph{symmetric}),
 		
 		\item 
-		and if the morphism $(p_1\circ q_1, p_2\circ q_2)\colon R\times_X R \to X\times X$ factors over $\iota$ as well, where $R\times_X R$, $q_1$ and $q_2$ are given by by the pullback
+		and if the morphism $(p_1\circ q_1, p_2\circ q_2)\colon R\times_X R \to X\times X$ factors over $\iota$ as well, where $R\times_X R$, $q_1$ and $q_2$ are given by the pullback
 			$$\begin{tikzcd}
 				R\times_X R\ar[r, "q_2"]\ar[d, "q_1"] &R \ar[d, "p_1"]\\
-				R \ar[r, "p_2"] &X,
+				R \ar[r, "p_2"] &X
 			\end{tikzcd}$$
-		that is $\iota$ is \emph{transitive}.
+		(that is $\iota$ is \emph{transitive}).
 	\end{enumerate}
-	If $\iota\colon R\to X\times X$ is an equivalence relation its \emph{quotient} is the coequalizer
-	$$R\rightrightarrows X\twoheadrightarrow E/R$$
+	If $\iota\colon R\to X\times X$ is an equivalence relation then its \emph{quotient} is the coequalizer
+		$$R\rightrightarrows X\twoheadrightarrow E/R,$$
 	and it is always an epimorphism.
 \end{definition}
 
@@ -392,7 +390,7 @@ We will need a few additional concepts to state Giraud's theorem. These properti
 		$$\begin{tikzcd}
 			R\ar[r, "p_1", shift left=.25em]\ar[r, "p_2", shift right=.25em, swap] &X \ar[r, "q"] &Q
 		\end{tikzcd}$$
-	is called a \emph{fork}. A fork is said to be \emph{exact} if $q$ is a coequalizer of $p_1$, $p_2$ and $p_1$, $p_2$ form a kernel pair for $q$. If additionally any base change
+	is called a \emph{fork}. A fork is said to be \emph{exact} if $q$ is a coequalizer of $p_1$, $p_2$ and if $p_1$, $p_2$ form a kernel pair for $q$. If additionally any base change
 		$$\begin{tikzcd}
 			R\times_Q Q' \ar[r, shift left=.25em]\ar[r, shift right=.25em] &X\times_Q Q' \ar[r] &Q \times_Q Q'\cong Q'
 		\end{tikzcd}$$
@@ -471,7 +469,7 @@ The category of condensed sets will be a pretopos, so admits a class of generato
 \begin{remark}[Reflexive pairs from reflexive relations]
 	\label{remark: reflexive pairs from reflexive relations}
 	
-	Notice that if $X$ is some object and $\iota\colon R\to X\times X$ is any reflexive relation on $X$ then by definition there is some morphism $X\to R$ providing a factorization of $X\to X\times X$ along $\iota$. This morphism is a common section of the two components $R\to X$ of $\iota$. Hence to every reflexive relation we can naturally associated a reflexive pair. If the relation is even an equivalence relation then the associated quotient is a reflexive coequalizer for this associated reflexive pair.
+	Notice that if $X$ is some object and $\iota\colon R\to X\times X$ is any reflexive relation on $X$ then by definition there is some morphism $X\to R$ providing a factorization of $X\to X\times X$ along $\iota$. This morphism is a common section of the two components $R\to X$ of $\iota$. Hence, to every reflexive relation we can naturally associate a reflexive pair. If the relation is even an equivalence relation then the associated quotient is a reflexive coequalizer for this associated reflexive pair.
 \end{remark}
 
 \begin{definition}[Regular projectivity \& compactness]
@@ -491,7 +489,7 @@ The category of condensed sets will be a pretopos, so admits a class of generato
 \end{definition}
 
 \begin{remark}[Comparison of reflexive projectivity to normal projectivity]
-	The definition of reflexive projectivity in definition \ref{definition: regular projectivity and compactness} is closely related to the usual notion of projectivity and provides a relaxation to it. Instead of requiring the lifting against all epimorphisms, being a reflexive projective requires only the lifting against reflexive epimorphisms, that is morphisms that arise as coequalizers of reflexive pairs! By remark \ref{remark: reflexive pairs from reflexive relations} any quotient of an equivalence relation fits that description. Hence being a reflexive projective allows to lift against gluing maps.
+	The definition of reflexive projectivity in definition \ref{definition: regular projectivity and compactness} is closely related to the usual notion of projectivity and provides a relaxation to it. Instead of requiring the lifting against all epimorphisms, being a reflexive projective requires only the lifting against reflexive epimorphisms, that is morphisms that arise as coequalizers of reflexive pairs! By remark \ref{remark: reflexive pairs from reflexive relations} any quotient of an equivalence relation fits that description. Hence, being a reflexive projective allows to lift against \emph{gluing maps}.
 	
-	If the ambient category is a pretopos, then every epimorphism $q\colon X\to Y$ is already the quotient of the equivalence relation $X\times_Y X\to X\times X$, so is a reflexive epimorphism. Thus in a pretopos reflexive projectivity and projectivity agree! In particular we may simply speak of \emph{projectivity} throughout this thesis.
+	If the ambient category is a pretopos, then every epimorphism $q\colon X\to Y$ is already the quotient of the equivalence relation $X\times_Y X\to X\times X$, so is a reflexive epimorphism. Thus, in a pretopos reflexive projectivity and projectivity agree! In particular, we may simply speak of \emph{projectivity} throughout this thesis.
 \end{remark}
