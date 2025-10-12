@@ -433,17 +433,18 @@ Using the most basic virtual map $\Spec R[T]_\blacksquare \to \Spec (R[T], R)_\b
 
 \section{The Duality}
 
+Recall that there are several notions of \emph{dimension} of a module over a ring. Two of them will prove relevant to us.
 \begin{definition}[Tor-dimension \& projective dimension] 
 	Let $R$ be a discrete ring and $M$ a discrete $R$-module. Call the smallest length of a (possibly infinite) left resolution of $M$ by discrete flat $R$-modules the \emph{Tor-dimension} of $M$. Similarly, call the smallest length of a (possibly infinite) left resolution of $M$ by discrete projective $R$-modules the \emph{projective dimension} of $M$.
 	
 	If $f\colon \Spec A\to \Spec R$ is a morphism of affine schemes then one calls $f$ of finite Tor-dimension respectively of finite projective dimension if the $A$-module $R$ has finite Tor-dimension respectively projective dimension.
 \end{definition}
 
-As any projective resolution of $M$ is also flat, we find that the projective dimension is never greater than the flat dimension. When do they agree?
+As any projective resolution of $M$ is also flat, we find that the projective dimension is never greater than the Tor dimension. When do they agree?
 \begin{lemma}[Agreement of dimensions, {\cite[Prop. 4.1.5]{weibel-homological-algebra}}]
 	\label{lemma: agreement of dimensions}
 	
-	If $R$ is Noetherian and $M$ is a finitely generated discrete $R$-module then the Tor-dimension and the projective dimension of $M$ agree.
+	If the discrete ring $R$ is Noetherian and $M$ is a finitely generated discrete $R$-module then the Tor-dimension and the projective dimension of $M$ agree.
 \end{lemma}
 
 We obtain the following useful result.
@@ -458,10 +459,7 @@ We obtain the following useful result.
 	Since $f$ is finite we know that $A$ is a finitely generated $R$-module. As $f$ is of finite Tor-dimension we thus know by lemma \ref{lemma: agreement of dimensions} that the $R$-module $A$ has finite projective dimension. Choose a bounded left resolution $P^\bullet$ of $A$ by discrete finitely generated projective $R$-modules. Write $P^\bullet$ as a direct summand of a bounded complex $F^\bullet$ of discrete finitely generated free $R$-modules. Then $P^\bullet \otimes_{R_\blacksquare} \free{R_\blacksquare}{S}$ is a direct summand of the complex $F^\bullet \otimes_{R_\blacksquare} \free{R_\blacksquare}{S}$. But in degree $n \in \Z$ there is some $m\in \N$ such that $F^n\cong R^m$ yielding that $F^n \otimes_{R_\blacksquare} \free{R_\blacksquare}{S} \cong \oplus_m \free{R_\blacksquare}{S} \cong \free{R_\blacksquare}{\sqcup_m S}$ and hence that $F^\bullet \otimes_{R_\blacksquare}{S}$ is term-wise compact and hence derived compact. Thus $P^\bullet \otimes_{R_\blacksquare} \free{A_\blacksquare}{S}$ is a direct summand of a derived compact complex hence derived compact itself.
 \end{proof}
 
-\begin{definition}[Complete intersections]
-	A morphism $f\colon \Spec A\to \Spec R$ is said the be a \emph{complete intersection} if there is a regular sequence $(f_1,\dots,f_r)$ in $R$ such that the natural morphism $R/\ideal{f_1,\dots, f_r}\to A$ induced by $R\to A$ is an isomorphism. Indeed, then $f$ is isomorphic (as schemes over $\Spec R$) to the closed immersion of $V(f_1,\dots, f_r) = \Spec R/\ideal{f_1,\dots, f_r}$ into $\Spec R$.
-\end{definition}
-
+We now have everything necessary to state and prove the main theorem of this thesis.
 \begin{theorem}[Exceptional direct and inverse image functors, the affine case]
 	\label{theorem: exceptional direct and inverse image functors, the affine case}
 	
@@ -495,103 +493,70 @@ We obtain the following useful result.
 	
 	Now that $(-)_!$ and $(-)^!$ are compatible with composition we can, analogous to the proof of proposition \ref{proposition: lower shriek for virtual maps}, reduce the remaining claims about $f_!$ and $f^!$ to the case that either $A$ is a free $R$-algebra or that $R\to A$ is surjective (which in particular covers the case of $f$ being a complete intersection). Indeed, since $A$ is of finite type over $R$ we find that $\phi\colon R\to A$ can be factorized as
 		$$R \to R[X_1, \dots, X_n] \twoheadrightarrow A$$
-	for a suitable $n$. Denote the resulting morphisms of schemes by $i\colon \Spec A\to \A_R^n$ and $\pi\colon \A_R^n \to \Spec R$ and abbreviate $R[\underline{X}] \ldef R[X_1,\dots, X_n]$. Clearly $R\to R[\underline{X}]$ is of finite Tor-dimension as the polynomial ring is $R$-free. By \cite[\href{https://stacks.math.columbia.edu/tag/0B66}{Tag 0B66}]{stacks-project} if $R\to A$ is of finite Tor-dimension then so is $R[\underline{X}]\twoheadrightarrow A$. Now assume all claims are true for $i$ and $\pi$, we will show that they are true for $f = \pi\circ i$ as well.
-	
-	projection formula for $f$:\\
-	Using that $A_\blacksquare\Dotimes_{R_\blacksquare} - \cong A_\blacksquare \Dotimes_{R[\underline{X}]_\blacksquare}(R[\underline{X}]_\blacksquare\Dotimes_{R_\blacksquare} -) $ one easily verifies that $f_!\cong\pi_!\circ i_!$ satisfies the projection formula. 
-	
-	$f^!R$ is left bounded discrete finitely generated:\\
-	Now since $\pi$ is of finite Tor-dimension we have that $\pi^! R$ is a bounded complex of finitely generated discrete $R[\underline{X}]$-modules. By assumption \ref{assumption: derived adjunctions are enriched} we obtain that the adjunction $i_!\ladj i^!$ is $\condensedAb$-enriched so that
-		$$\eRHom_{R[\underline{X}]}(i_!A, \pi^!R)\cong \eRHom_A(A, i^!\pi^!R).$$
+	for a suitable $n$. Denote the resulting morphisms of schemes by $i\colon \Spec A\to \A_R^n$ and $\pi\colon \A_R^n \to \Spec R$ and abbreviate $R[\mathbf{X}] \ldef R[X_1,\dots, X_n]$. Clearly $R\to R[\mathbf{X}]$ is of finite Tor-dimension as the polynomial ring is $R$-free. By \cite[\href{https://stacks.math.columbia.edu/tag/0B66}{Tag 0B66}]{stacks-project} if $R\to A$ is of finite Tor-dimension then so is $R[\mathbf{X}]\twoheadrightarrow A$. Now assume all claims are true for $i$ and $\pi$, we will show that they are true for $f = \pi\circ i$ as well. Using that $A_\blacksquare\Dotimes_{R_\blacksquare} - \cong A_\blacksquare \Dotimes_{R[\mathbf{X}]_\blacksquare}(R[\mathbf{X}]_\blacksquare\Dotimes_{R_\blacksquare} -) $ one easily verifies that $f_!\cong\pi_!\circ i_!$ satisfies the projection formula. Now since $\pi$ is of finite Tor-dimension we have that $\pi^! R$ is a bounded complex of finitely generated discrete $R[\mathbf{X}]$-modules. By assumption \ref{assumption: derived adjunctions are enriched} we obtain that the adjunction $i_!\ladj i^!$ is $\condensedAb$-enriched so that
+		$$\eRHom_{R[\mathbf{X}]}(i_!A, \pi^!R)\cong \eRHom_A(A, i^!\pi^!R).$$
 	This yields that
-		$$i^!\pi^!R \cong \eRHom_{R[\underline{X}]}(i_!A, \pi^!R)$$
-	as $A$-modules since $\eRHom_{R[\underline{X}]}(i_!A, \pi^!R)$ naturally carries an $A$-module structure and since $\eRHom_A$ is the underlying (complex of) condensed abelian group(s) of $\intRHom_A$ giving that $\eRHom_A(A, i^!\pi^! R) \cong i^!\pi^!R$ as condensed abelian groups and hence as $A$-modules. As $i$ corresponds to the surjection of rings $R[\underline{X}]\to A$ we know by lemma \ref{lemma: analytic rings associated to finite morphisms} that the associated $j_!\colon A_\blacksquare\to (A, R[\underline{X}])_\blacksquare$ is simply the identity. Hence $i_!$ is nothing more that scalar restriction and hence
-		$$i^!\pi^!R\cong \eRHom_{R[\underline{X}]}(A, \pi^!R).$$
-	Now $A$ is $R[\underline{X}]$-finitely generated so by Noetherianness of $R[\underline{X}]$ we can choose a left resolution of $A$ by discrete finitely generated projective $R[\underline{X}]$-modules. Replacing $A$ by its resolution we find that $\eRHom_{R[\underline{X}]}\cong \eHom_{R[\underline{X}]}^\bullet$ and thus that $i^!\pi^!R$ is a left bounded complex of discrete finitely generated $A$-modules.
-	
-	$f$ fin Tor: $f_!$ and $f^!$ preserves compacts:\\
-	Now assume that $f$ is of finite Tor-dimension. Then so are $i$ and $\pi$ and hence $f_! = \pi_!\circ i_!$ preserves compactness as $f_!$ is the composition of two functors that do so too.
-	
-	$f$ fin Tor: $f^!R$ is bounded:\\
-	Furthermore, we obtain that
-		$$f^!R \cong i^!\pi^! R \cong i^!R[\underline{X}] \Dotimes_{A_\blacksquare} (A_\blacksquare \Dotimes_{R[\underline{X}]_\blacksquare} \pi^!R)$$
-	where both $i^!R[\underline{X}]$ and $\pi^!R$ are bounded complexes of discrete finitely generated modules. In particular the ordinary scalar extension of $\pi^! R$ is already $A_\blacksquare$-complete and so is the underlying $A$-balanced tensor product. Hence in this case
-		$$f^!R\cong i^!R[\underline{X}]\Dotimes_A(A\Dotimes_R \pi^!R)\cong i^!R[\underline{X}]\Dotimes_R \pi^!R$$
-	is certainly a bounded complex of discrete finitely generated $A$-modules as well.
-	
-	$f$ fin Tor: twist:\\
-	Using the above presentation of $f^!R$, the isomorphism $A_\blacksquare\Dotimes_{R_\blacksquare} - \cong A_\blacksquare \Dotimes_{R[\underline{X}]_\blacksquare}(R[\underline{X}]_\blacksquare\Dotimes_{R_\blacksquare} -) $ of scalar extensions, that $A_\blacksquare\Dotimes_{R[\underline{X}]_\blacksquare} -$ is (strong) symmetric monoidal by lemma \ref{lemma: completed scalar extension is monoidal} and the twist representation of both $i^!$ and $\pi^!$ we find that indeed $f^! M \cong (i^!\pi^!R)\Dotimes_{A_\blacksquare} (A_\blacksquare\Dotimes_{R_\blacksquare} M)$ for any $M\in\derived{R_\blacksquare}$. 
+		$$i^!\pi^!R \cong \eRHom_{R[\mathbf{X}]}(i_!A, \pi^!R)$$
+	as $A$-modules since $\eRHom_{R[\mathbf{X}]}(i_!A, \pi^!R)$ naturally carries an $A$-module structure and since $\eRHom_A$ is the underlying (complex of) condensed abelian group(s) of $\intRHom_A$ giving that $\eRHom_A(A, i^!\pi^! R) \cong i^!\pi^!R$ as condensed abelian groups and hence as $A$-modules. As $i$ corresponds to the surjection of rings $R[\mathbf{X}]\to A$ we know by lemma \ref{lemma: analytic rings associated to finite morphisms} that the associated $j_!\colon A_\blacksquare\to (A, R[\mathbf{X}])_\blacksquare$ is simply the identity. Hence $i_!$ is nothing more that scalar restriction and hence
+		$$i^!\pi^!R\cong \eRHom_{R[\mathbf{X}]}(A, \pi^!R).$$
+	Now $A$ is $R[\mathbf{X}]$-finitely generated so by Noetherianness of $R[\mathbf{X}]$ we can choose a left resolution of $A$ by discrete finitely generated projective $R[\mathbf{X}]$-modules. Replacing $A$ by its resolution we find that $\eRHom_{R[\mathbf{X}]}\cong \eHom_{R[\mathbf{X}]}^\bullet$ and thus that $i^!\pi^!R$ is a left bounded complex of discrete finitely generated $A$-modules. Now assume that $f$ is of finite Tor-dimension. Then so are $i$ and $\pi$ and hence $f_! = \pi_!\circ i_!$ preserves compactness as $f_!$ is the composition of two functors that do so too. Furthermore, as $i$ is of finite Tor-dimension we know that $i^!$ is a twist and hence we obtain that
+		$$f^!R \cong i^!\pi^! R \cong i^!R[\mathbf{X}] \Dotimes_{A_\blacksquare} (A_\blacksquare \Dotimes_{R[\mathbf{X}]_\blacksquare} \pi^!R)$$
+	where both $i^!R[\mathbf{X}]$ and $\pi^!R$ are bounded complexes of discrete finitely generated modules. In particular, the ordinary scalar extension of $\pi^! R$ is already $A_\blacksquare$-complete and so is the underlying $A$-balanced tensor product. Hence in this case
+		$$f^!R\cong i^!R[\mathbf{X}]\Dotimes_A(A\Dotimes_R \pi^!R)\cong i^!R[\mathbf{X}]\Dotimes_R \pi^!R$$
+	is certainly a bounded complex of discrete finitely generated $A$-modules as well. It remains to see that $f^!$ is a twist.	Using the above presentation of $f^!R$, the isomorphism $A_\blacksquare\Dotimes_{R_\blacksquare} - \cong A_\blacksquare \Dotimes_{R[\mathbf{X}]_\blacksquare}(R[\mathbf{X}]_\blacksquare\Dotimes_{R_\blacksquare} -) $ of scalar extensions, that $A_\blacksquare\Dotimes_{R[\mathbf{X}]_\blacksquare} -$ is (strong) symmetric monoidal by lemma \ref{lemma: completed scalar extension is monoidal} and the twist representation of both $i^!$ and $\pi^!$ we find after a lengthy calculation that indeed $f^! M \cong (i^!\pi^!R)\Dotimes_{A_\blacksquare} (A_\blacksquare\Dotimes_{R_\blacksquare} M)$ for any $M\in\derived{R_\blacksquare}$. 
 	
 	This shows that we indeed can reduce.
 	
 	\textbf{The case of $A=R[X_1, \dots, X_n]$:}\\
-	The case where $A=R[X_1,\dots, X_n]$ is a free $R$-algebra in $n\ge 2$ variables can further be reduced to the case that $A=R'[X]$ with $R'=R[X_1,\dots, X_{n-1}]$.
-	\begin{todo}
-		% TODO: Check
-		
-		By lemma \ref{lemma: j lower shriek and compact generators} we have seen that $f_! =\scalarRestriction{\phi}\circ j_!$ preserves the derived compact generators of $\derived{A_\blacksquare}$. As $f_!$ commutes with arbitrary direct sums this is enough to see that $f_!$ preserves derived compactness in general.
-	\end{todo}
+	The case where $A=R[X_1,\dots, X_n]$ is a free $R$-algebra in $n\ge 2$ variables can further be reduced to the case where $n=1$ by replacing $R$ with $R=[X_1,\dots,X_{n-1}]$. Thus assume that $A=R[T]$ is a polynomial algebra in one variable.
 	
+	We will first verify the projection formula. Let $M\in \derived{R_\blacksquare}$ and $N\in\derived{A_\blacksquare}$. For proving the projection formula in this case of $A=R[T]$, Clausen and Scholze claim on \cite[p.57]{condenseddotpdf} that \quote{it is enough to prove the finer assertion}
+	$$j_!(N\Dotimes_{A_\blacksquare} (A_\blacksquare\Dotimes_{R_\blacksquare} M)) \cong j_!N\Dotimes_{(A, R)_\blacksquare} j_\ast(A_\blacksquare \Dotimes_{R_\blacksquare} M).$$
+	The author was not able to show the projection formula from the finer assertion. We thus have to make this an \assumptionPreWord. Denote by $C$ the cone of the natural morphism. We will show it to be acyclic, proving that the morphism is actually an isomorphism. Using that $j^\ast$ is (strong) symmetric monoidal by lemma \ref{lemma: completed scalar extension is monoidal} and that $j^\ast j_! \isorightarrow \id$ and $j^\ast j_\ast\isorightarrow \id$ by full faithfulness of $j_!$ and $j_\ast$ a short calculation yields that $j^\ast C \cong 0$. Furthermore, by lemma \ref{lemma: the left adjoint of completed scalar extension} $j_!$ is twisting by $j_! A$. But as shown in the proof of the same lemma we have $A_\infty\Dotimes_{(A, R)_\blacksquare} j_! A \cong 0$. Tensoring the defining distinguished triangle of $C$ we find that the images of the two objects in question are tensor products involving $A_\infty\Dotimes_{(A, R)_\blacksquare} j_! A \cong 0$ hence must be $0$ too. But if two out of three objects in a distinguished triangle are $0$ so must be the third and hence we find that $A_\infty\Dotimes_{(A, R)_\blacksquare} C \cong 0$ as well. Recall that $j_! j^\ast C \cong j_!A\Dotimes_{(A, R)_\blacksquare} C$ and that we have a distinguished triangle $A\to A_\infty \to A_\infty/A \to A[1]$ with $j_!A \cong (A_\infty/A)[-1]$. This gives a distinguished triangle
+	$$j_! j^\ast C \to C\to A_\infty \Dotimes_{(A, R)_\blacksquare} C \to j_!j^\ast C[1]$$
+	where again two of the three legs are $0$ so we find that also $C\cong 0$, \ie $C$ is acyclic as desired.
+	
+	Next, we will verify that $f^!R$ is a left bounded complex of discrete finitely generated $A$-modules.
 	\begin{todo}
 		% TODO: Proof
-		
-		Let $M\in \derived{R_\blacksquare}$ and $N\in\derived{A_\blacksquare}$. For proving the projection formula in this case of $A=R[T]$, Clausen and Scholze claim on \cite[p.57]{condenseddotpdf} that \quote{it is enough to prove the finer assertion}
-			$$j_!(N\Dotimes_{A_\blacksquare} (A_\blacksquare\Dotimes_{R_\blacksquare} M)) \cong j_!N\Dotimes_{(A, R)_\blacksquare} j_\ast(A_\blacksquare \Dotimes_{R_\blacksquare} M).$$
-		The author was not able to show the projection formula from the finer assertion. We thus have to make this an \assumptionPreWord. Denote by $C$ the cone of the natural morphism. We will show it to be acyclic, proving that the morphism is actually an isomorphism. Using that $j^\ast$ is (strong) symmetric monoidal by lemma \ref{lemma: completed scalar extension is monoidal} and that $j^\ast j_! \isorightarrow \id$ and $j^\ast j_\ast\isorightarrow \id$ by full faithfulness of $j_!$ and $j_\ast$ a short calculation yields that $j^\ast C \cong 0$. Furthermore, by lemma \ref{lemma: the left adjoint of completed scalar extension} $j_!$ is twisting by $j_! A$. But as shown in the proof of the same lemma we have $A_\infty\Dotimes_{(A, R)_\blacksquare} j_! A \cong 0$. Tensoring the defining distinguished triangle of $C$ we find that the images of the two objects in question are tensor products involving $A_\infty\Dotimes_{(A, R)_\blacksquare} j_! A \cong 0$ hence must be $0$ too. But if two out of three objects in a distinguished triangle are $0$ so must be the third and hence we find that $A_\infty\Dotimes_{(A, R)_\blacksquare} C \cong 0$ as well. Recall that $j_! j^\ast C \cong j_!A\Dotimes_{(A, R)_\blacksquare} C$ and that we have a distinguished triangle $A\to A_\infty \to A_\infty/A \to A[1]$ with $j_!A \cong (A_\infty/A)[-1]$. This gives a distinguished triangle
-			$$j_! j^\ast C \to C\to A_\infty \Dotimes_{(A, R)_\blacksquare} C \to j_!j^\ast C[1]$$
-		where again two of the three legs are $0$ so we find that also $C\cong 0$, \ie $C$ is acyclic as desired.
-	\end{todo}
-	
-
-	\begin{todo}
-		% TODO: Proof
-		Show that $f_!R$ is discrete and bounded to the left complex of f.g. $A$-modules.
 		
 		Why is $\intRHom_R(A_\infty, R)\cong 0$. Why is $\intRHom_R(A, R)$ left bounded complex of discrete f.g. modules?
 		
-		
-		
 		By \assumptionPreWord \ref{assumption: derived adjunctions are enriched} the adjunction $f_!\ladj f^!$ is $\condensedAb$-enriched which implies that
-			$$\eRHom_R(f_!A, R)\cong \eRHom_A(A, f^!R)$$
+		$$\eRHom_R(f_!A, R)\cong \eRHom_A(A, f^!R)$$
 		Thus $f^!R \cong \intRHom_R(f_!A, R)$ as $A$-modules as $\eRHom_R$ is the underlying (complex of) condensed abelian group(s) of $\intRHom_R$ and similarly the right hand side is $\intRHom_A(A, f^!R) \cong f^!R$. Now $f_!A = (A_\infty/A)[-1]$. Using the distinguished triangle $A\to A_\infty \to A_\infty/A \to A[1]$ and that $\intRHom_R(A_\infty, R) \cong 0$ we find that
-			$$\intRHom_R((A_\infty/A)[-1], R) \cong \intRHom_R(A[-1], R) \cong A[1].$$
+			$$f^!R \cong intRHom_R((A_\infty/A)[-1], R) \cong \intRHom_R(A[-1], R) \cong A[1].$$
 		Thus $f^!R \cong A[1]$ is a bounded complex of discrete finitely generated invertible $A$-modules.
 	\end{todo}
-	\begin{todo}
-		% TODO:
-		$f^!M =$ twist of $M$.
-		
-		Let $M\in\derived{R_\blacksquare}$. Using the component of the counit $f_!f^! R \to R$ and the projection formula we obtain a morphism
-			$$f_!(f!R \Dotimes_{A_\blacksquare} (A_\blacksquare\Dotimes_{R_\blacksquare} M))\cong f!f^! R\Dotimes_{R_\blacksquare} M \to R\Dotimes_{R_\blacksquare} M \cong M.$$
-		Under the adjunction $f_!\ladj f^!$ this morphism corresponds to a morphism
-			$$f^!R\Dotimes_{A_\blacksquare}(A_\blacksquare\Dotimes_{R_\blacksquare} M) \to f^!M.$$
-		If this is an isomorphism for every $M$ then we have shown that $f^!$ is indeed a twist. Now as both sides commute with arbitrary direct sums it is enough to show that this morphism is an isomorphism on generators $\free{R_\blacksquare}{S}$ for $S$ extremally disconnected. Now the left side is
-			$$A[1]\Dotimes_{A_\blacksquare} \free{A_\blacksquare}{S} \cong \free{A_\blacksquare}{S}[1]$$
-		as $f^!R \cong A[1]$ and $A_\blacksquare\Dotimes_{R_\blacksquare} \free{R_\blacksquare}{S}\cong \free{A_\blacksquare}{S}$.
-	\end{todo}
+	
+	Using previous work it is easy to verify that $f_!$ preserves derived compactness. By lemma \ref{lemma: j lower shriek and compact generators} we have seen that $f_! =\scalarRestriction{\phi}\circ j_!$ preserves the derived compact generators of $\derived{A_\blacksquare}$. As $f_!$ commutes with arbitrary direct sums this is enough to see that $f_!$ preserves derived compactness in general.
+
+	Thus, for the current case it remains to see that $f^!$ is a twist. Let $M\in\derived{R_\blacksquare}$. Using the component of the counit $f_!f^! R \to R$ and the projection formula we obtain a morphism
+		$$f_!(f!R \Dotimes_{A_\blacksquare} (A_\blacksquare\Dotimes_{R_\blacksquare} M))\cong f!f^! R\Dotimes_{R_\blacksquare} M \to R\Dotimes_{R_\blacksquare} M \cong M.$$
+	Under the adjunction $f_!\ladj f^!$ this morphism corresponds to a morphism
+		$$f^!R\Dotimes_{A_\blacksquare}(A_\blacksquare\Dotimes_{R_\blacksquare} M) \to f^!M.$$
+	If this is an isomorphism for every $M$ then we have shown that $f^!$ is indeed a twist. Now as both sides commute with arbitrary direct sums it is enough to show that this morphism is an isomorphism on generators $\free{R_\blacksquare}{S}$ for $S$ extremally disconnected. Now the left side is
+		$$A[1]\Dotimes_{A_\blacksquare} \free{A_\blacksquare}{S} \cong \free{A_\blacksquare}{S}[1]$$
+	as $f^!R \cong A[1]$ and $A_\blacksquare\Dotimes_{R_\blacksquare} \free{R_\blacksquare}{S}\cong \free{A_\blacksquare}{S}$. The author is unable to proceed from here. In \cite[p. 58]{condenseddotpdf} Clausen now continue by using Specker's theorem by writing $\free{R_\blacksquare}{S}\cong \prod_I R$ for some set $I$ -- this in not possible here since $R$ is not necessarily $\Z$-finitely generated. Then indeed $f^!\free{R_\blacksquare}{S} \cong \prod_I f^!R \cong \prod_I A[1] \cong \free{A_\blacksquare}{S}$ as $f^!$ was shown to commute with direct products. The author is not able to reproduce that $f^!\free{R_\blacksquare}{S} \cong \free{A_\blacksquare}{S}[1]$ in case that $R$ is not $\Z$-finitely generated. We thus have to make the \assumptionPreWord that $f^!\free{R_\blacksquare}{S} \cong \free{A_\blacksquare}{S}[1]$ for any extremally disconnected $S$ in case that $R$ is not $\Z$-finitely generated.
 	
 	\textbf{The case of a surjection $R\twoheadrightarrow A$:}\\
 	If $R\to A$ is surjective then $\id_A\colon (A, R)_\blacksquare\to A_\blacksquare$ is an isomorphism by lemma \ref{lemma: analytic rings associated to finite morphisms}, hence $j_!$ is simply the identity and the projection formula easily follows.
 	
 	Now by assumption \ref{assumption: derived adjunctions are enriched} we find that the adjunction $f_!\ladj f^!$ is $\condensedAb$-enriched yielding that
 		$$\eRHom_R(\scalarRestriction{\phi}A, R) \cong \eRHom_A(A, f^!R).$$
-	Thus $f^!R \cong \intRHom_R(A, R)$ as $A$-modules as $\eRHom_R$ is the underlying (complex of) condensed abelian group(s) of $\intRHom_R$ and similarly the right hand side is $\intRHom_A(A, f^!R)\cong f^!R$. Thus, by replacing $A$ with a left resolution of discrete finitely generated projective $R$-modules we find that the underlying (complex of) $R$-module(s) of $f^!R$ is bounded to the left and consists of discrete finitely generated modules. The same is then true for the $A$-module $f^!R$ as well. If $f$ is of finite Tor-dimension then by \ref{lemma: agreement of dimensions} we can even choose thus resolution to be bounded, yielding that $f^!R$ is bounded too.
-	\begin{todo}
-		% TODO: Check
-		Boundedness stuff is weird...
-	\end{todo}
+	Thus $f^!R \cong \intRHom_R(A, R)$ as $A$-modules as $\eRHom_R$ is the underlying (complex of) condensed abelian group(s) of $\intRHom_R$ and similarly the right hand side is $\intRHom_A(A, f^!R)\cong f^!R$. Thus, by replacing $A$ with a left resolution of discrete finitely generated projective $R$-modules we find that the underlying (complex of) $R$-module(s) of $f^!R$ is bounded to the left and consists of discrete finitely generated modules. The same is then true for the $A$-module $f^!R$ as well.
 	
-	Now $j_!$ is just the identity and scalar restriction $\scalarRestriction{\phi}$ preserves compactness by lemma \ref{lemma: scalar restriction preserves compactness for finite Tor-dimension} if $f$ is of finite Tor-dimension. Hence in that case $f_!=\scalarRestriction{\phi}\circ j_!$ preserves compactness as well.
+	Now assume that $f$ is of finite Tor-dimension. Then by \ref{lemma: agreement of dimensions} we can even choose thus resolution of $A$ to be bounded, yielding that $f^!R$ is bounded too. As scalar restriction $\scalarRestriction{\phi}$ preserves compactness by lemma \ref{lemma: scalar restriction preserves compactness for finite Tor-dimension} we find that $f_!=\scalarRestriction{\phi}\circ j_!$ preserves compactness as well since again, $j_!$ is trivial.
 	
-	\begin{todo}
-		% TODO: Proof
-		Twist
-	\end{todo}
+	Thus for this case it remains to show that $f^!$ is a twist. As in the previous case where $A$ was a free $R$-algebra, the existence of the morphism
+		$$f^!R\Dotimes_{A_\blacksquare}(A_\blacksquare\Dotimes_{R_\blacksquare} M) \to f^!M$$
+	natural in $M\in \derived{R_\blacksquare}$ follows from the projection formula and the adjunction $f_!\ladj f^!$. The remaining argument analogous to that case as well. In particular, we also have to make the \assumptionPreWord that $f^!\free{R_\blacksquare}{S}\cong \free{A_\blacksquare}{S}[1]$ for any extremally disconnected $S$ here too. If $R$ is $\Z$-finitely generated then this is true.
 	
+	\textbf{The case of a complete intersection:}\\
 	$f$ complete intersection:\\
 	Now suppose that $R\to A$ is a even a complete intersection so that $A \cong R/\ideal{f_1,\dots, f_r}$ where $s=(f_1,\dots,f_r)$ is a regular sequence in $R$. Then by \cite[Cor. 4.5.5]{weibel-homological-algebra} the \emph{Koszul complex}
 		$$K(s) = \mleft(0\to \exterior^r R^r \to \cdots \to \exterior^1 R \to \exterior^0 R^r \to 0\mright)$$
-	(with $\exterior^0R^r$ in degree $0$) is an $R$-free left resolution of $A \cong R/\ideal{f_1,\dots, f_r}$. It follows that
+	(with $\exterior^0R^r$ in degree $0$) is an $R$-free left resolution of $A \cong R/\ideal{f_1,\dots, f_r}$. Since $R\to A$ is surjective we already have calculated that $f^R\cong \intRHom_R(A, R)$. It follows that
 		$$f^!R \cong \intRHom_R(A, R) \cong \intRHom_R(K(s), R) \cong K(s)[-r]\cong A[-r]$$
 	is an invertible $A$-module.
 \end{proof}
