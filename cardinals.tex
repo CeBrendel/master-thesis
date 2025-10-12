@@ -1,7 +1,6 @@
 
-% TODO: Citations,
-% TODO: Introduction,
-% TODO: Embelishments
+\section*{Introduction}
+In this chapter of the appendix we will cover some of the formalities regarding set-theory and cardinal arithmetic. The reader should notice that all results covered in this chapter (in particular the construction \ref{construction: Beth-numbers and existence of strong limit cardinals}) are well-placed within $\categoryname{ZFC}$. In particular, the approach of Clausen and Scholze chosen to approximate sheaves on a large sites by approximating this large site from below using \quote{cutoff-cardinals} is well-placed too and provides a good alternative to usual approaches like working with Grothendieck universes -- which usually require additional axioms to be assumed on top of $\categoryname{ZFC}$. We are lenient in the uses of \emph{classes} as these are only used to group objects for ease of comprehension and no result stated fundamentally depends on the existence of classes as objects on their own right.
 
 \begin{convention}
 	We will use the \emph{Von Neumann cardinal assignment}. That is we choose for each class of equicardinal sets a specific representative, namely the smallest (recall the the class of all ordinals is well-ordered) ordinal in this equivalence class. Denoting by $\Ordinals$ the class of all ordinals, we thus define for any set $S$
@@ -22,7 +21,7 @@
 		$$2^\kappa \ldef \vert \powerset \kappa\vert.$$
 	More generally for cardinals $\mu$ and $\lambda$ define
 		$$\mu^\lambda \ldef \vert \{f\colon \lambda \to \mu\}\vert$$
-	to be the cardinality of the set of all function $\lambda\to \mu$.
+	to be the cardinality of the set of all functions $\lambda\to \mu$.
 \end{definition}
 
 \begin{definition}[Weak \& strong limit cardinals]
@@ -37,7 +36,7 @@
 		$$\beth_{\alpha^+} \ldef 2^{\beth_\alpha}$$
 	and finally for $\alpha$ a limit ordinal
 		$$\beth_\alpha \ldef \bigcup_{\alpha' < \alpha} \beth_{\alpha'}.$$
-	Denoting by $\omega$ the order-type of $\N$, we obtain for each ordinal $\alpha$ then an uncountable large strong limit cardinal
+	Denoting by $\omega$ the order-type of $\N$, we obtain for each ordinal $\alpha$ an uncountable large strong limit cardinal
 		$$\beth_{\omega + \alpha} = \beth_{\alpha + \omega} = \bigcup_{n < \omega} \beth_{\alpha + n},$$
 	in particular we can construct arbitrarily large uncountable strong limit cardinals.
 \end{construction}
@@ -53,11 +52,15 @@
 \end{remark}
 
 \begin{lemma}
-	\begin{todo}
-		% TODO
-		$\cofinality{\beth_{\alpha + \omega}} \ge \N$, \ie for any $\kappa$ ever used, its cofinality is at least $\N$.
-	\end{todo}
+	For any infinite cardinal $\kappa$ its cofinality $\cofinality{\kappa}$ is infinite as well.
 \end{lemma}
+\begin{proof}
+	Suppose for a contradiction that $\cofinality{\kappa} = n \in \N$ is finite. Then by definition $\boundedSet{\kappa}$ is not $n$-complete. Hence there are $n$ cardinals $\kappa_1,\dots,\kappa_n$ smaller than $\kappa$ with
+		$$\sup\{\kappa_1,\cdots,\kappa_n\} \ge \kappa.$$
+	But the supremum of finitely many cardinals is just their maximum. Thus
+		$$\sup\{\kappa_1,\dots,\kappa_n\} < \kappa$$
+	in contradiction to the previous inequality.
+\end{proof}
 
 \begin{definition}[Regular and singular cardinals]
 	A cardinal $\kappa$ is called \emph{regular} if $\cofinality{\kappa} = \kappa$. Hence $\kappa$ is regular if and only if the category $\boundedSet \kappa$ is $\lambda$-complete for all $\lambda < \kappa$. If $\kappa$ is not regular it is called \emph{singular}.

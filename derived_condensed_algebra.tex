@@ -7,13 +7,7 @@ Why does the author write \emphquote{try to}? In the main reference for the mate
 
 As there are (too) many things to say about $\infty$-land for one thesis, the author decided on a more straightforward approach. We will try to introduce all necessary objects and prove their relevant properties on the fly, using more \quote{traditional} theory. This however did not work in all cases! This will be indicated (obviously) at each such place. We will however still use these results later on, even if we do not have a proof. Then with the peace in mind that Clausen and Scholze can provide a proof in $\infty$-world.
 
-\begin{todo}
-	% TODO: Content
-	Talk about the exception of commuting with arbitrary colimits in the first argument!
-\end{todo}
-
-The main reason why the author was not able to prove all results is relatively \quote{uniform}. Recall that various categories of condensed objects (in particular condensed modules over some condensed ring) do not have enough injective objects (see remark \ref{remark: not enough injectives}). Instead they have \emph{enough projectives}. However the projectives do not behave as nicely as modules over a ring: Tensor products of projectives do not need to be projective (in fact are almost never, \confer \cite[Prop. 3.7 \& Rem. 3.8]{complexdotpdf}). A sample consequence is that if there is an additional closed(!) symmetric monoidal structure present (as with condensed abelian groups) that these projectives are almost never \emph{internally projective}, \ie the internal $\intHom(P, -)$ of some projective $P$ is almost never exact. This makes \eg proving the existence of enriched (to internal $\intRHom$s) unnecessarily difficult.
-
+%The main reason why the author was not able to prove all results is relatively \quote{uniform}. Recall that various categories of condensed objects (in particular condensed modules over some condensed ring) do not have enough injective objects (see remark \ref{remark: not enough injectives}). Instead they have \emph{enough projectives}. However the projectives do not behave as nicely as modules over a ring: Tensor products of projectives do not need to be projective (in fact are almost never, \confer \cite[Prop. 3.7 \& Rem. 3.8]{complexdotpdf}). A sample consequence is that if there is an additional closed(!) symmetric monoidal structure present (as with condensed abelian groups) that these projectives are almost never \emph{internally projective}, \ie the internal $\intHom(P, -)$ of some projective $P$ is almost never exact. This makes \eg proving the existence of enriched (to internal $\intRHom$s) unnecessarily difficult.
 
 \section{Prerequisites}
 
@@ -87,10 +81,6 @@ Spaltenstein now gives the following proposition that ensures the existence of \
 	Now since filtered colimits are exact, theorem \cite[Thm. 3.4]{spaltenstein} and its corollary \cite[Cor. 3.5]{spaltenstein} assert that every complex of $\category{A}$ admits a left $\mathfrak P^\rightarrow$-resolution of the desired form and that any such complex is $K$-projective.
 \end{proof}
 
-\begin{todo}
-	% TODO: Remove
-	Haven't used it
-\end{todo}
 A useful result is the following.
 \begin{lemma}[Preservation of $K$-projectivity, {\cite[\href{https://stacks.math.columbia.edu/tag/08BJ}{Tag 08BJ}]{stacks-project}}]
 	\label{lemma: preservation of K-projectivity}
@@ -195,11 +185,7 @@ In a similar fashion we obtain the definition of right derived $\Hom$s.
 	$$X\otimes_\category{A}^\bullet Y[0] \cong X\otimes_\category{A} Y[0]\text{ and }\eHom_\category{A}^\bullet(X, Y[0])\cong \eHom_\category{A}(X, Y[0])$$
 	agree with the natural extensions of the functors $-\otimes_\category{A} Y$ and $\eHom_\category{A}(-, Y)$ to functors $\homotopyCategoryOfComplexes{\category{A}}\to\homotopyCategoryOfComplexes{\category{A}}$ and $\homotopyCategoryOfComplexes{\category{A}}^\op \to \homotopyCategoryOfComplexes{\category{B}}$. So in this case $- \Dotimes_\category{A} Y$ and $\RightD\eHom_\category{A}(-, Y)$ really are the derived functors expected from the notation. Because of this and since we are not really interested in $\otimes_{\category{A}}^\bullet$ and $\eHom_\category{A}^\bullet$ themselves, we simply drop the $\bullet$.
 	
-	% TODO: Fill reference
-	\begin{todo}
-		% TODO: Can we show this?
-		To understand why we we fix the second argument instead of the first, we refer to \ref{...} later on. There we will see that in many circumstances for any complex $X$ the functors $X\Dotimes_\category{A} -$ and $\RightD\eHom_\category{A}(X, -)$ are indeed also the derived functors of $X\otimes_{\category{A}}^\bullet -$ respectively $\eHom_\category{A}^\bullet(X, -)$, yielding that the choice really did not matter.
-	\end{todo}
+	To understand why we we fix the second argument instead of the first, we should recall the case of modules over a discrete ring $R$. The resulting category $\mod{R}$ has both enough projectives and enough injectives. Then one might as well fix the first argument and resolve the second one by a \emph{(K-)injective} complex: Using a simple dimension shifting argument one shows by hand that the two notions agree and hence that either choice of argument yields isomorphic functors. As a consequence for either choice of argument the constructed derived functor must be also the derived functor of the other argument. An argument like this is not possible in a condensed world as there are simply not enough injectives. The author was unable to provide an alternative proof so we must make this an \assumptionPreWord.
 \end{remark}
 
 %\begin{remark}[Some enrichments]
@@ -231,11 +217,6 @@ Similarly, we obtain the existence of right derived $\Hom$s.
 Denoting by $\eHom_\category{A}$ then enrichment of $\Hom_\category{A}$ to abelian groups, we see that $\eRHom_\category{A}$ actually enriches $\eHom_\derived{\category{A}}$. In particular in the derived category, to each $\Hom$-set there is a corresponding complex of abelian groups.
 \begin{lemma}[$\eRHom$ enriches $\Hom$-sets in the derived category]
 	\label{lemma: eRHom enriches Hom-sets in the derived category}
-	
-	\begin{todo}
-		% TODO: content
-		What about other derived Homs? Eg $\intRHom$ Do we have $H^0\intHom_\category{A}^\bullet = \intHom_\homotopyCategoryOfComplexes{\category{A}}$?
-	\end{todo}
 	
 	Let $\category{A}$ be an abelian category that admits all direct products, has enough projectives and such that filtered colimits are exact. Then $\eRHom_\category{A}\colon \derived{\category{A}}^\op \times\derived{\category{A}}\to\derived{\Ab}$ exists by corollary \ref{corollary: existence of right derived Homs}, and there is a natural isomorphism
 	$$H^0\eRHom_\category{A} \cong \eHom_\derived{\category{A}},$$
@@ -318,7 +299,7 @@ More generally were are also interested in translating enriched adjunctions $F\l
 %\end{lemma}
 %\begin{proofsketch}
 %	\begin{todo}
-%		% TODO: Content
+%		Content
 %		Need to argue that special direct limits of $K$-flats are again $K$-flat. This is \cite[Prop. 2.8]{spaltenstein}
 %	\end{todo}
 %	Choose $K$-projective left resolutions $P_X$ of $X$ resp. $P_Y$ of $Y$ that both are sequential colimits of systems of complexes $(P_{X, n})_{n\ge 1}$ resp. $(P_{Y,n})_{n\ge -1}$ where for each $n\ge -1$ the complexes $P_{X, n}$ resp. $P_{Y, n}$ are term-wise projective and flat. Now by definition we have $X\Dotimes_\category{A} Y = P_X\otimes_\category{A}^\bullet Y$. Now since all $P_{X,n}$ consist of flat objects, each such complex and hence their colimit are \emph{$K$-flat} that is for each acyclic complex $A$ the complex $P_X\otimes_\category{A}^\bullet A$ is acyclic as well. This implies that $P_X\otimes_\category{A}^\bullet -$ preserves quasi-isomorphisms. Indeed if $s\colon Y\to Y'$ is an quasi-isomorphism then its cone $C$ is acyclic. We then have a distinguished triangle
@@ -411,7 +392,7 @@ For non-sequential diagrams the definition is more inexplicit.
 
 %\begin{assumption}
 %	\begin{todo}
-%		% TODO: Do we need this?
+%		Do we need this?
 %	\end{todo}
 %	Suppose that $\category{A}$ is an abelian category enriched over the monoidal abelian category $\category{V}$ such that both category are \grothendieckaxiom{$5$} and have enough projectives. If $n\mapsto Y_n$ is any sequential diagram of complexes then the morphism
 %	$$\eRHom_A(X, \homotopyLimit_{n\in \N} Y_n) \to \homotopyLimit_{n\in \N} \eRHom_A(X, Y_n)$$
@@ -616,7 +597,7 @@ The question now is: When does this theorem extend to non-classically compactly 
 	\end{todo}
 	Denote the class of compact generators of $\category{D}$ by $\mathcal G$. Suppose that $Y$ is any object of $\category{D}'$ and define again the contravariant functor $H \ldef \mleft(X\mapsto \Hom_{\category{D}'}(F(X), Y))\mright)$. Now if $\mathcal G' \subseteq \mathcal G$ is small, denote by $\langle \mathcal G'\rangle$ the smallest full triangulated subcategory of $\category{D}$ with all direct sums, generated by $\mathcal G'$. Then $\langle \mathcal G'\rangle$ is generated by a small set of compacts and $H\vert_{\langle \mathcal G'\rangle}$ still satisfies the conditions for Brown representability, hence is representable. We obtain an object $R_{\langle \mathcal G'\rangle}(Y)\in\category{D}'$ and a natural isomorphism
 	$$\eta_{\langle \mathcal G'\rangle}\colon \Hom_{\category{D'}}(-, R_{\langle \mathcal G'\rangle}(Y))\Rightarrow H\vert_{\langle \mathcal G'\rangle}$$
-	which by Yoneda's lemma corresponds to an element $e_{\langle\mathcal G'\rangle}\in H(R_{\langle\mathcal G'\rangle}(Y))$. For any second $\mathcal G'\subseteq \mathcal G'' \subseteq \mathcal G$ small, we obtain similarly
+	which by Yoneda's lemma corresponds to an element $e_{\langle\mathcal G'\rangle}\in H(R_{\langle\mathcal G'\rangle}(Y))$ which in turns corresponds to a full natural transformation $\Hom_\category{D'}(-, R_{\langle \mathcal G'\rangle}(Y))\Rightarrow H$, again by Yoneda's lemma. This however is not necessarily a natural isomorphism. For any second $\mathcal G'\subseteq \mathcal G'' \subseteq \mathcal G$ small, we obtain similarly
 	$$\eta_{\langle \mathcal G''\rangle}\colon \Hom_{\category{D'}}(-, R_{\langle \mathcal G''\rangle}(Y))\Rightarrow H\vert_{\langle \mathcal G''\rangle}.$$
 	Restricting this second natural isomorphism to $\langle\mathcal G'\rangle$ we obtain a natural isomorphism
 	$$\Hom_{\category{D}'}(-, R_{\langle\mathcal G'\rangle}(Y))\resTo{\langle\mathcal G'\rangle}\xRightarrow{\eta_{\langle\mathcal G'\rangle}} H\resTo{\langle\mathcal G'\rangle} \xRightarrow{\eta_{\langle\mathcal G''\rangle}^{-1}\resTo{\langle\mathcal G'\rangle}} \Hom_\category{D'}(-, R_{\langle\mathcal G''\rangle}(Y))\resTo{\langle\mathcal G'\rangle}.$$
@@ -688,7 +669,7 @@ We then have the claimed isomorphism of cohomological theories.
 %	\end{center}
 %	where $\alpha_\ast\sheaf F$ is the sheaf mapping $U\in \open{S}$ to $\sheaf F(U\to S)$ and $\Gamma_\text{cond}(S, \sheaf F)=\Gamma(S\to S,\sheaf F)$. Notice how $\alpha_\ast$ is part of a geometric morphism $(\alpha_\ast, \alpha^{-1})$ induced by inclusion of categories $\open{S}\to\CHaus/S$, hence is left-exact. As global sections, also $\Gamma_\text{cond}(S, -)$ and $\Gamma(S, -)$ are left exact. Hence we can form right derived functors and there is a natural morphism
 %	$$\RightD \Gamma_\text{cond}(S, -) \longrightarrow \RightD \Gamma(S, -) \circ \RightD \alpha_\ast$$
-%	% TODO: This argument is wrong. Stacks assumes enough injectives. We have none.
+%	This argument is wrong. Stacks assumes enough injectives. We have none.
 %	by the general theory surrounding the Grothendieck spectral sequence \cite[\href{https://stacks.math.columbia.edu/tag/015L}{Tag 015L}]{stacks-project}.	Since $\alpha^{-1}\ladj \alpha_\ast$ is an adjunction between abelian categories, where the left adjoint is exact, the right adjoint preserves injective objects, by \cite[\href{https://stacks.math.columbia.edu/tag/015Z}{Tag 015Z}]{stacks-project}. In particular $\alpha_\ast$ sends injective sheaves to injective (hence $\Gamma(S, -)$-acyclic) sheaves and the above morphism is a natural isomorphism, again by the general theory.
 %	
 %	Now both $\Sheaves{\CHaus/S}{\Ab}$ and $\Sheaves S \Ab$ admit a constant sheaf $\Z$ by means of the assignments $\Z(X\to S)\ldef\Hom_\Top(X, \Z)$ and $\Z(U)\ldef\Hom_\Top(U, \Z)$ respectively. By definition $\RightD \Gamma(S, \Z)$ gives rise to sheaf cohomology $H_\text{sheaf}^\bullet(S, \Z)$, while $\RightD\Gamma_\text{cond}(S, \Z)$ (is quasi-isomorphic to the complex that) gives rise to the condensed cohomology $H^\bullet_\text{cond}(\associated{S}, \associated{\Z})$ by virtue of the natural isomorphisms
@@ -716,7 +697,7 @@ We then have the claimed isomorphism of cohomological theories.
 
 %\begin{lemma}
 %	\begin{todo}
-%		% TODO: Proof
+%		Proof
 %		Difficult! Also: We only need this if we reaaaally want $\intRHom$ and $\Dotimes$ to be derived functors with the first argument fixed. If we ignore that, then we are good to go?
 %	\end{todo}
 %	Let $\preAnaRing{A}$ be analytic. The category $\mod{\preAnaRing{A}}$ is closed symmetric monoidal with internal $\Hom$ given by $\intHom_\underlying{A}$. Furthermore the compact projective generators $\pfree{A}{S}$  of $\mod{\preAnaRing{A}}$ are internally projective.

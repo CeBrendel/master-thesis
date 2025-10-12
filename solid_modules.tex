@@ -702,16 +702,9 @@ An essentially purely formal consequence of the previous lemma \ref{lemma: Ainft
 \begin{proof}
 	Using the quasi-isomorphism of $A$-modules from lemma \ref{lemma: resolution for Ainfty, f.g. case}, we obtain that the complex $\eRHom_A(A_\infty, A)$ is quasi-isomorphic to the complex
 	$$0\to \eRHom_R(\series{R}{U}, A) \xrightarrow{UT-1} \eRHom_R(\series{R}{U}, A)\to 0$$
-	as $A\otimes_R \series{R}{U} \cong A\Dotimes_R \series{R}{U}$ by $R$-flatness of $A$ and since the $\condensedAb$-enriched adjunction of scalar extension and restriction is derivable by lemma \ref{lemma: enriched adjunctions are stable under derivation}.
-	\begin{todo}
-		Clausen and Scholze now claim at \cite[p. 55, Observation 8.8]{condenseddotpdf} that this complex is quasi-isomorphic to the complex
-			$$0\to A[U^{-1}]/A \xrightarrow{UT-1} A[U^{-1}]/A\to 0,$$
-		the author was however not able to verify this.
-%		$\intRHom_R(\series{R}{U}, A)\cong A[U^{-1}]/A$ and the map $UT-1$ between $\series{R}{U}$ corresponds to map $A[U^{-1}]/A \xrightarrow{UT-1} A[U^{-1}]/A$
-	\end{todo}
-	Now this complex is acyclic since left multiplication by $UT-1$ is injective and the cokernel is $(A[U^{-1}]/A)/\ideal{UT-1}\cong A[T]/A\cong 0$ implying that $UT-1$ is surjective as well. So if we take the alternative representation as given we find that $\eRHom_R(A_\infty, A) \cong 0$ and thus
-		$$\eRHom_R(A_\infty, A)\cong 0$$
-	as well.
+	as $A\otimes_R \series{R}{U} \cong A\Dotimes_R \series{R}{U}$ by $R$-flatness of $A$ and since the $\condensedAb$-enriched adjunction of scalar extension and restriction is derivable by lemma \ref{lemma: enriched adjunctions are stable under derivation}. Clausen and Scholze now claim in \cite[Observation 8.8, p.55]{condenseddotpdf} that this complex is quasi-isomorphic to the complex
+		$$0\to A[U^{-1}]/A \xrightarrow{UT-1} A[U^{-1}]/A\to 0,$$
+	the author was however not able to verify this. We thus have to make this an \assumptionPreWord. Now this complex is acyclic since left multiplication by $UT-1$ is injective and the cokernel is $(A[U^{-1}]/A)/\ideal{UT-1}\cong A[T]/A\cong 0$ implying that $UT-1$ is surjective as well. So if we take the alternative representation as given we find that $\eRHom_R(A_\infty, A) \cong 0$ as claimed.
 	
 	Suppose that $C^\bullet = C[0]$ is concentrated in degree $0$ where $C = \bigoplus_{i\in I} \free{A_\blacksquare}{S_i}$ is $A_\blacksquare$-free. By Specker's theorem \ref{theorem: specker's theorem} there are sets $J_i$ for $i\in I$ such that $\free{A_\blacksquare}{S_i} \cong \prod_{J_i} A$. By lemma \ref{lemma: resolution for Ainfty, f.g. case} we find that $A_\infty$ is a derived compact object of $\derived{(A, R)_\blacksquare}$ so that by lemma \ref{lemma: solid derived compacts are enriched compact} it is also $\condensedAb$-enriched compact. As $\eRHom_A(A_\infty, -)$ additionally commutes with direct products as a consequence of remark \ref{remark: compatibility of enriched Homs with direct sums and products} we obtain that
 		$$\eRHom_A(A_\infty, C^\bullet) \cong \bigoplus_{i\in I} \prod_{J_i} \eRHom_A(A_\infty, A)\cong 0$$
@@ -750,13 +743,7 @@ An essentially purely formal consequence of the previous lemma \ref{lemma: Ainft
 		$$0\to A\otimes_R \prod_I R\to A\otimes_R \prod_I \series{R}{T^{-1}} \to A\otimes_R \prod_I T^{-1}\series{R}{T^{-1}} \to 0$$
 	as $A=R[T]$ is $R$-flat. Observe that as $A$-modules, we have $A_\infty = \laurent{R}{T^{-1}} \cong \series{R}{T^{-1}}[T] \cong A \otimes_R \series{R}{T^{-1}}$ so that
 		$$A_\infty \otimes_{\series{R}{T^{-1}}} \prod_I \series{R}{T^{-1}}\cong A\otimes_R \series{R}{T^{-1}}\otimes_{\series{R}{T^{-1}}} \prod_I \series{R}{T^{-1}}\cong A\otimes_R \prod_I \series{R}{T^{-1}},$$
-	allowing us to replace the central term of the previous short exact sequence by an $A_\infty$-module.	Observe further that $A_\infty/A \cong T^{-1}\series R {T^{-1}}$.
-	
-	\begin{todo}
-		% TODO: Check
-		Do I believe that $9$-lemma?
-	\end{todo}
-	We obtain the following commutative diagram of condensed $A$-modules
+	allowing us to replace the central term of the previous short exact sequence by an $A_\infty$-module.	Observe further that $A_\infty/A \cong T^{-1}\series R {T^{-1}}$. We obtain the following commutative diagram of condensed $A$-modules
 	$$\begin{tikzcd}
 		&0\ar[d] &0\ar[d] &0\ar[d]\\
 		0\ar[r] &A\otimes_R \prod_I R \ar[r]\ar[d] &\prod_I A\ar[r]\ar[d] &C \ar[r]\ar[d] &0\\

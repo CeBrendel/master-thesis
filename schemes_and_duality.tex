@@ -1,9 +1,4 @@
 
-
-% TODO: Traditional Poincare Duality via dual solids
-% TODO: Applications: 1. Duality of numbers (dimensions of the cohomology groups, maybe Hodge numbers), 2. finiteness of cohomology 3. top-degrre cohomology of connected spaces is well behaved (often 1-dimensional, choosing a generator gives a "fundamental class"/"orientation")
-
-
 \section*{Introduction}
 Before delving into the theory of analytic rings and their associated notion of \emph{completeness} in section \ref{chapter: analytic rings and completeness}, we will in this section first recall the needed geometric foundations. In subsection \ref{section: schemes} we will recall the definition of spectra and schemes as ringed spaces that are locally such spectra. In subsection \ref{section: (quasi-)coherentness} we recall the notions of quasi-coherentness and coherentness of sheaves of modules. Subsection \ref{section: properness} recalls the notion of proper morphism between schemes as these are fundamental to duality. Then \ref{section: yoga} is concerned with introducing the basics of so-called \emph{$6$-functor formalisms} and their implications for duality in subsection \ref{section: coherent duality}.
 
@@ -18,7 +13,7 @@ Recall the definition of affine spectra -- the basic building blocks of schemes.
 	\label{definition: affine spectra}
 	
 	Let $R$ be a commutative unitary ring. The \emph{(affine) spectrum of $R$} is the (locally) ringed space with underlying set $\Spec(R)$, the set of prime ideals of $R$. We endow this set with the Zariski topology, \ie closed sets are precisely those of the form
-		$$V(I) \ldef \{P \in \Spec R \setseparator \forall f\in I\colon f\in P\}$$
+	$$V(I) \ldef \{P \in \Spec R \setseparator \forall f\in I\colon f\in P\}$$
 	for some $I\subseteq R$. For each $f\in R$ call $D(f)\ldef \Spec R\setminus V(f)$ \emph{distinguished open}. These sets $D(f)$ form a basis of the Zariski topology, and the assignment $D(f)\mapsto R_f$ where $R_f$ is the localization of $R$ at $f$, forms a sheaf of rings on this basis. Hence there is a sheaf of rings on $\Spec R$ denoted $\struct {\Spec R}$ extending this sheaf on the basis, \ie such that there is a natural isomorphism
 	$$R_f \to \struct {\Spec R}(D(f))$$
 	for any $f\in R$.
@@ -113,7 +108,7 @@ If the scheme in question is even affine, we obtain an even stronger statement. 
 	\label{remark: quasi-coherent sheaves of affine schemes}
 	
 	If $X=\Spec R$ is affine, then 
-		$$\mod{R} \xleftrightarrows{\Gamma(-, X)}{\associatedSheaf{(-)}} \qCoh{\struct{X}}$$
+	$$\mod{R} \xleftrightarrows{\Gamma(-, X)}{\associatedSheaf{(-)}} \qCoh{\struct{X}}$$
 	is an equivalence of categories.
 \end{remark}
 
@@ -154,14 +149,6 @@ As mentioned before, if one imposes some regularity, then coherentness is nothin
 \section{Properness}
 \label{section: properness}
 
-\begin{todo}
-	% TODO: Content, references
-	
-	References
-	
-	Interpretation
-\end{todo}
-
 Very important to the theory of duality is the notion of a proper morphism.
 
 \begin{definition}[Closed immersions, {
@@ -185,15 +172,10 @@ Very important to the theory of duality is the notion of a proper morphism.
 \end{example}
 
 \begin{definition}[Quasi-compactness, {
-	\cite[\href{https://stacks.math.columbia.edu/tag/01K3}{Tag 01K3}]{stacks-project} \& \cite[\href{https://stacks.math.columbia.edu/tag/005A}{Tag 005A}]{stacks-project}}]
+		\cite[\href{https://stacks.math.columbia.edu/tag/01K3}{Tag 01K3}]{stacks-project} \& \cite[\href{https://stacks.math.columbia.edu/tag/005A}{Tag 005A}]{stacks-project}}]
 	
 	A morphism of schemes $f\colon X\to Y$ is said to be \emph{quasi-compact}, if the (set-theoretic) preimage $f^{-1}(V)$ of any compact open $V\subseteq Y$ is itself compact.
 \end{definition}
-
-\begin{todo}
-	% TODO: Content
-	Explain that quasi-separatedness is about completeness of fibers.
-\end{todo}
 
 \begin{definition}[(Quasi-)separatedness, {
 		\cite[\href{https://stacks.math.columbia.edu/tag/01KK}{Tag 01KK}]{stacks-project}}]
@@ -213,7 +195,7 @@ Very important to the theory of duality is the notion of a proper morphism.
 \end{definition}
 
 \begin{definition}[Properness, {
-	\cite[\href{https://stacks.math.columbia.edu/tag/01W1}{Tag 01W1}]{stacks-project}}]
+		\cite[\href{https://stacks.math.columbia.edu/tag/01W1}{Tag 01W1}]{stacks-project}}]
 	
 	A morphism $f\colon X\to Y$ of schemes is called \emph{proper} if it is separated, universally closed and of finite type.
 \end{definition}
@@ -236,12 +218,8 @@ Proper morphisms of schemes are both quasi-separated (by definition) and quasi-c
 \begin{lemma}[Direct and inverse images of quasi-coherent sheaves]
 	\label{lemma: direct and inverse images of quasi-coherent sheaves}
 	
-	\begin{todo}
-		% TODO: Content
-		What about coherent sheaves?
-	\end{todo}
 	Let $f\colon X\to Y$ be a morphism of ringed spaces. If $\sheaf G \in \qCoh{Y}$, then also $f^\ast \sheaf G \in \qCoh X$. If $f$ is a qcqs morphism of schemes and $\sheaf F\in\qCoh X$, then also $f_\ast\sheaf F \in \qCoh Y$. Hence if $f$ is qcqs morphism of schemes, direct and inverse image restrict to an adjoint pair
-		$$\qCoh X \xleftrightarrows{f^\ast}{f_\ast} \qCoh Y.$$
+	$$\qCoh X \xleftrightarrows{f^\ast}{f_\ast} \qCoh Y.$$
 \end{lemma}
 \begin{proof}
 	For inverse images this is \cite[\href{https://stacks.math.columbia.edu/tag/01BG}{Tag 01BG}]{stacks-project}, for direct images this is \cite[\href{https://stacks.math.columbia.edu/tag/01LC}{Tag 01LC}]{stacks-project}.
@@ -286,21 +264,20 @@ These are the derived functors of the usual direct and inverse image $f_\ast$ an
 	its left-adjoint $f^!\colon \derived{Y} \to \derived{X}$, the \emph{exceptional inverse image}.
 \end{enumerate}
 These $6$ classes of functors now are subjected to several constraints and compatibilities they ought to satisfy. One such constraint is that one requires that $f_!$ agrees with $f_\ast$ in case $f$ is proper. Another example is the \emph{projection formula}: If $f\colon X\to Y$ is proper then for all $\sheaf F\in\derived{X}$ and $\sheaf G\in\derived{Y}$ there is a natural isomorphism
-	$$f_\ast\sheaf F\otimes_\struct{Y} \sheaf G \to f_\ast(A\otimes_{\struct{X}} f^\ast \sheaf G)$$
+$$f_\ast\sheaf F\otimes_\struct{Y} \sheaf G \to f_\ast(A\otimes_{\struct{X}} f^\ast \sheaf G)$$
 in $\derived{Y}$.
 
 Classically there area few choices. If one wants to restrict to (quasi-)coherent sheaves then one needs to be restrictive in the definition of $C$ to ensure that for any morphism $f$ in $C$ the two functors $f_\ast$ and $f^\ast$ are well defined, see lemma \ref{lemma: direct and inverse images of quasi-coherent sheaves}. Further, to find a large class $E$ usually requires some thought, as it is hard to construct an appropriate functor $f_!$. In case of sheaves on the étale site of a scheme, one obtains such a functor $f_!$ as the \emph{direct image with compact support}, \confer \cite[\href{https://stacks.math.columbia.edu/tag/0F4W}{Tag 0F4W}]{stacks-project}. In general it is not so clear how to make a good choice of $f_!$ (and hence of $f^!$).
 
 For us this issue will be resolved using condensed mathematics. Clausen and Scholze introduce in \cite{condenseddotpdf} for every schemes $X$ a category $\derived{\struct{X,\blacksquare}}$ and for a large class of morphisms an exceptional direct image $f_!$. In the affine case of $X=\Spec A$ this category $\derived{\struct{X, \blacksquare}}$ will be the derived category $\derived{A_\blacksquare}$ of so-called \emph{$A_\blacksquare$-complete} condensed $A$-modules (\confer sections \ref{chapter: analytic rings and completeness}) while the $f_!$ will be defined for any $f\colon \Spec A\to \Spec R$ where $R$ is Noetherian and $f$ is of finite Tor-dimension (\confer section \ref{chapter: affine duality}). These definitions make critical use of condensed mathematics and provide a new approach to constructing a good derived theory of schemes.
 
-\begin{todo}
-	% TODO
-	More on $\compactlySupportedCohomology$
-	
-	Update the conditions for the existence of $f_!$.
-\end{todo}
-
-Inspired by étale-cohomology one gives a special name to the cohomology of $f_!$. If $f\colon X\to \Spec K$ is a scheme over the field $K$ such that $f_!$ is defined then one also writes $\RightD\compactlySupportedGlobalSections(-, X) \ldef f_!$ and calls (either the total functor or its cohomology groups $\compactlySupportedCohomology^n(X, -)\ldef \RightD^n\compactlySupportedGlobalSections(-, X)=H^n\circ f_!$) the \emph{compactly supported cohomology of $X$}. If $f$ is proper then $f_!=\RightD f_\ast$ and compactly supported cohomology agrees with ordinary cohomology.
+%\begin{todo}
+%	More on $\compactlySupportedCohomology$
+%	
+%	Update the conditions for the existence of $f_!$.
+%\end{todo}
+%
+%Inspired by étale-cohomology one gives a special name to the cohomology of $f_!$. If $f\colon X\to \Spec K$ is a scheme over the field $K$ such that $f_!$ is defined then one also writes $\RightD\compactlySupportedGlobalSections(-, X) \ldef f_!$ and calls (either the total functor or its cohomology groups $\compactlySupportedCohomology^n(X, -)\ldef \RightD^n\compactlySupportedGlobalSections(-, X)=H^n\circ f_!$) the \emph{compactly supported cohomology of $X$}. If $f$ is proper then $f_!=\RightD f_\ast$ and compactly supported cohomology agrees with ordinary cohomology.
 
 
 \section{Coherent Duality}
@@ -311,7 +288,7 @@ One of the ways to formulate coherent duality as follows.
 	\label{theorem: coherent duality}
 	
 	Let $f\colon X\to Y$ be a proper morphism of finite type between \emph{Noetherian} (locally Noetherian and quasi-compact) schemes of finite Krull dimension admitting a dualizing complex. Then the right adjoint $f^!\colon \derivedPlus{\Coh{Y}} \to \derivedPlus{\Coh{X}}$ of $\RightD f_\ast\colon  \derivedPlus{\Coh{X}} \to \derivedPlus{\Coh{Y}}$ exists and the natural morphism
-		$$\RightD f_\ast \RightD\intHom_{\struct X}^\bullet(F^\bullet, f^! G^\bullet) \to \RightD\intHom_{\struct Y}^\bullet(\RightD f_\ast F^\bullet, G^\bullet)$$
+	$$\RightD f_\ast \RightD\intHom_{\struct X}^\bullet(F^\bullet, f^! G^\bullet) \to \RightD\intHom_{\struct Y}^\bullet(\RightD f_\ast F^\bullet, G^\bullet)$$
 	is a (quasi)isomorphism for all complexes $F^\bullet \in \derivedMinus{\qCoh{X}}$ and $G^\bullet \in \derivedPlus{\Coh{Y}}$.
 \end{theorem}
 
@@ -319,105 +296,112 @@ One of the ways to formulate coherent duality as follows.
 	When does a dualizing complex exist?
 	\begin{itemize}
 		\item
-		If the scheme $X$ is Gorenstein (\confer \cite[\href{https://stacks.math.columbia.edu/tag/0AWV}{Tag 0AWV}]{stacks-project}) and of finite Krull dimension then $\struct{X}[0]$ is a dualizing complex for $X$. This covers the case of $X$ being Cohen -- Macaulay (\confer \cite[\href{https://stacks.math.columbia.edu/tag/02IN}{Tag 02IN}]{stacks-project}) and of course the case where $X$ is regular and locally Noetherian (the definition of a Gorenstein scheme and of a Cohen -- Macaulay scheme require local Noetherianness).
+		If the scheme $X$ is Gorenstein (\confer \cite[\href{https://stacks.math.columbia.edu/tag/0AWV}{Tag 0AWV}]{stacks-project}) and of finite Krull dimension then $\struct{X}[0]$ is a dualizing complex for $X$. This covers the case of $X$ being Cohen--Macaulay (\confer \cite[\href{https://stacks.math.columbia.edu/tag/02IN}{Tag 02IN}]{stacks-project}) and of course the case where $X$ is regular and locally Noetherian (the definition of a Gorenstein scheme and of a Cohen--Macaulay scheme require local Noetherianness).
 		
 		\item
 		If $f\colon X\to Y$ is a morphism of finite type with $Y$ Noetherian then if $Y$ admits a dualizing complex $\canonical_Y^\bullet$ so does $X$. If $f$ is proper with right adjoint $f^!$ then this is $\canonical_X^\bullet \ldef f^!\canonical_Y^\bullet$. This of course covers the case where $Y=\Spec K$ for some field $K$ as $Y$ is regular and (locally) Noetherian.
 	\end{itemize}
 \end{remark}
 
-In this thesis we will restrict to the case where $f\colon X\to \Spec K$ is proper over the field $K$ so let us reformulate the theorem in case of such an $f$. Furthermore, we will only investigate the adjunction $\RightD f_\ast \ladj f^!$ of theorem \ref{theorem: coherent duality} as this is enough to imply \eg Serre duality \ref{theorem: serre duality}. In general, it seems that if one has constructed a full $6$-functor formalism then one obtains a result analogous to the full theorem \ref{theorem: coherent duality} -- however the author is not fully confident in that claim.
-
-Notice that if $f$ is of finite type with $X$ quasi-compact the Noetherianness is automatic.
+In the case where $f\colon X\to \Spec K$ is proper over the field $K$ this can be simplified a bit. Notice that if $f$ is of finite type with $X$ quasi-compact the Noetherianness is automatic.
 \begin{corollary}[Coherent duality, a special case]
+	\label{corollary: coherent duality, a special case}
+	
 	Let $f\colon X\to \Spec K$ be a morphism of finite type such that $X$ is quasi-compact and of finite Krull dimension. Denote by $(-)^\vee$ the $K$-dual. Then in $\derived{K}$ there is an isomorphism
-		$$\eRHom_\struct{X}(F^\bullet, f^!K)\cong \RightD\Gamma(F^\bullet, X)^\vee$$
-		$$\eHom_\derived{\struct{X}}(F^\bullet, f^!K) \cong \eHom_\derived{\struct{X}}(\struct{X}, F^\bullet)^\vee$$
+	$$\eRHom_\struct{X}(F^\bullet, f^!K)\cong \RightD\Gamma(F^\bullet, X)^\vee$$
+	%		$$\eHom_\derived{\struct{X}}(F^\bullet, f^!K) \cong \eHom_\derived{\struct{X}}(\struct{X}, F^\bullet)^\vee$$
 	natural in the complexes $F^\bullet \in \derivedMinus{\qCoh{X}}$.
 \end{corollary}
 \begin{proof}
 	First, observe that $f_\ast$ is nothing more than the global sections functor $\Gamma(-, X)\cong \eHom_\struct{X}(\struct{X}, -)$. Furthermore, $\Gamma(-, X) \circ \intHom_\struct{X} = \eHom_\struct{X}$ gives that $\RightD f_\ast\intRHom_\struct{X} \cong \eRHom_\struct{X}$. As $(-)^\vee$ is short for $\eRHom_K(-, K)$ we find that theorem \ref{theorem: coherent duality} implies
-		$$\eRHom_\struct{X}(F^\bullet, f^!K)\cong \RightD\Gamma(F^\bullet, X)^\vee$$
+	$$\eRHom_\struct{X}(F^\bullet, f^!K)\cong \RightD\Gamma(F^\bullet, X)^\vee$$
 	for $G^\bullet = K$.
 \end{proof}
-
-This of course includes all quasi-compact varieties (reduced, separated schemes of finite type over a(n algebraically closed) field).
-
-
-%\begin{theorem}[Coherent duality]
-%	
-%	\begin{todo}
-%		% TODO: Reference
-%	\end{todo}
-%	If $X\to\Spec K$ is proper and of finite type over some field $K$, then there is an object $\canonical_X^\bullet \in D^\flat(\Coh X)$ called the \emph{dualizing complex} such that for any $E^\bullet \in D^\flat(\Coh X)$ there is a natural isomorphism
-%		$$\eStructRHom{X}(E^\bullet, \canonical_X^\bullet)\iso \eStructRHom{X}(\struct X, E^\bullet)^\dual$$
-%	in $\derived{K}$.
-%\end{theorem}
-
-Using $\Ext^n_\struct{X}(X, Y) = \Hom_\derived{\struct{X}}(X, Y[n])$ and by defining $\canonical_{X/K} \ldef \canonical_{X/K}^\bullet[n]$ one immediately obtains the following corollary.
-\begin{corollary}
-	If $X\to \Spec K$ is proper and of finite type over some field $K$ then the is a sheaf $\canonical_{X/K}$ such that
-		$$\Ext_{\struct X}^k(\sheaf F, \canonical_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
-	for all $k\in \Z$, where $\sheaf F$ is some locally free sheaf of finite rank. In fact one obtains such natural isomorphisms for any \emph{coherent} sheaf $\sheaf F$. One can also relax the smoothness assumption somewhat, this leads to theorem \ref{theorem: Serre duality for Cohen-Macaualay schemes}.
-\end{corollary}
+This of course includes all quasi-compact \emph{varieties} (reduced, separated schemes of finite type over a(n algebraically closed) field).
 
 
-\begin{theorem}[Serre Duality for Cohen-Macaulay schemes]
-	\label{theorem: Serre duality for Cohen-Macaualay schemes}
-	If $X$ is a proper Cohen-Macaulay scheme over some field $K$ of relative dimension $n$, then there exists a coherent sheaf $\canonical_X$ such that there are natural isomorphisms
-	$$\Ext_{\struct X}^k(\sheaf F, \canonical_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
-	for all $k\in \Z$, natural in the coherent sheaf $\sheaf F$. If $i\colon X\to Y$ is a closed immersion into some smooth scheme $Y$ proper over $K$ such that $X$ is of codimension $r$ in $Y$, then $\canonical_X = i^\ast\intExt_{\struct Y}^r(i_\ast\struct X, \canonical_Y)$. If additionally $X$ is a complete intersection then $\canonical_X = \canonical_Y\restriction_X \structTensor{X} \exterior^r N_{X/Y}$ where $N_{X/Y}$ is the normal bundle of $X$ in $Y$, a locally free $\struct X$-module of rank $r$.
-\end{theorem}
-
-\begin{lemma}
-	\label{lemma: sheaf hom for vector bundles}
-	Let $X$ be a scheme. If $\sheaf L$ is locally free of finite rank and $\sheaf G$ is any sheaf of $\struct X$-modules, then
-	$$\intHom_{\struct X}(\sheaf L, \sheaf G) \iso \sheaf L^\dual \structTensor{X} \sheaf G.$$
-	If $X$ is a scheme over $\Spec K$ for some field $K$, then this isomorphism is $K$-linear.
-\end{lemma}
-\begin{proof}
-	This can be calculated locally.
-\end{proof}
-
-
-\begin{corollary}
-	\label{corollary: Ext of vector bundle}
-	In the setting of lemma \ref{lemma: sheaf hom for vector bundles} we obtain that
-	$$\Ext^\bullet_{\struct X} (\sheaf L, -) \ldef \eStructRHom{X}(\sheaf L, -) \iso \RightD \Gamma(X, \sheaf L^\dual \structTensor{X} -) \rdef H^\bullet(X, \sheaf L^\dual \structTensor{X} -)$$
-	in $\derived{\structMod{X}}$. If $X$ is a scheme over $\Spec K$ for some field $K$ then this is an isomorphism in $\derived{\mod K}$ as well.
-\end{corollary}
-\begin{proof}
-	% TODO: Mod(X, O_X) has enough injectives: \cite[\href{https://stacks.math.columbia.edu/tag/01DH}{Tag 01DH}]{stacks-project}
+\begin{remark}
+	\label{remark: upper shriek of structure sheaf is concentrated}
 	
-	% TODO: Check K-linearity
-	We have
-	\begin{align*}
-		\eStructHom{X}(\sheaf L, -)&\iso \eStructHom{X}(\sheaf L\structTensor{X} \struct X, -)\\
-		&\iso \eStructHom{X}(\struct X, \intHom_{\struct X}(\sheaf L, -))\\
-		& \iso \eStructHom{X}(\struct X, \sheaf L^\dual\structTensor{X} -)\\
-		&\iso \Gamma(X, \sheaf L^\dual \structTensor{X} -).
-	\end{align*}
-	hence also
-	$$\eStructRHom{X}(\sheaf L, -) \iso \RightD\Gamma(X, \sheaf L^\dual\structTensor{X} -).$$
+	Suppose we are again in the setting of theorem \ref{theorem: coherent duality} and recall the definition of a Cohen--Macaulay morphism of schemes from \cite[\href{https://stacks.math.columbia.edu/tag/045Q}{Tag 045Q}]{stacks-project}.	In case that $f\colon X\to \Spec Y$ is Cohen--Macaulay (this includes the case where $f$ is smooth) such that all fibers have the same dimension $d\in\N$ we find that $f^!\struct{Y}$ is a coherent sheaf concentrated in degree $d$ by \cite[Chapter VII, \S4]{residues}.
+\end{remark}
+
+One immediately obtains the following corollary of coherent duality. This is the version of Serre duality presented in \cite[Thm. 7.6]{algebraic-geometry} for projective schemes.
+\begin{corollary}[Serre duality for Cohen--Macaulay schemes]
+	\label{corollary: serre duality for cohen--macaulay schemes}
+	
+	If $X\to \Spec K$ is a finite type proper Cohen--Macaulay scheme over some field $K$ of pure dimension $n\in \N$ then there is a coherent sheaf $\canonical_{X/K}$ such that for all $k\in \Z$ there is an isomorphism
+		$$\Ext_{\struct X}^k(\sheaf F, \canonical_{X/K}) \iso H^{n-k}(X, \sheaf F)^\dual$$
+natural in the coherent sheaf $\sheaf F$.
+\end{corollary}
+\begin{proof}
+Observe that by remark \ref{remark: upper shriek of structure sheaf is concentrated} the complex $f^!K$ is an coherent sheaf concentrated in degree $n$. Denote by $\canonical_{X/K}$ this sheaf such that $f^!K = \canonical_{X/K}[n]$. By corollary \ref{corollary: coherent duality, a special case} we find that
+$$\eRHom_\struct{X}(\sheaf F, \canonical_{X/K}[n]) \cong \RightD\Gamma(\sheaf F, X)^\vee$$
+and application of $H^{k-n}=H^k\circ (-)[-n]$ yields that
+$$H^k\eRHom_\struct{X}(\sheaf{F}, \canonical_{X/K}) \cong (H^{n-k}\RightD\Gamma(\sheaf F, X))^\vee$$
+since $\eRHom_\struct{X}$ is compatible with shifts and since $(-)^\vee$ is exact however reverses the complexes. Thus
+$$\Ext^k_\struct{X}(\sheaf F, \canonical_{X/K})\cong H^{n-k}(X, \sheaf{F})^\vee.$$
 \end{proof}
 
+%\begin{theorem}[Serre Duality for Cohen-Macaulay schemes]
+%	\label{theorem: Serre duality for Cohen-Macaualay schemes}
+%	If $X$ is a proper Cohen-Macaulay scheme over some field $K$ of relative dimension $n$, then there exists a coherent sheaf $\canonical_X$ such that there are natural isomorphisms
+%	$$\Ext_{\struct X}^k(\sheaf F, \canonical_X) \iso H^{n-k}(X, \sheaf F)^\dual$$
+%	for all $k\in \Z$, natural in the coherent sheaf $\sheaf F$. If $i\colon X\to Y$ is a closed immersion into some smooth scheme $Y$ proper over $K$ such that $X$ is of codimension $r$ in $Y$, then $\canonical_X = i^\ast\intExt_{\struct Y}^r(i_\ast\struct X, \canonical_Y)$. If additionally $X$ is a complete intersection then $\canonical_X = \canonical_Y\restriction_X \structTensor{X} \exterior^r N_{X/Y}$ where $N_{X/Y}$ is the normal bundle of $X$ in $Y$, a locally free $\struct X$-module of rank $r$.
+%\end{theorem}
+In case that the coherent sheaf $\sheaf F$ in corollary \ref{corollary: serre duality for cohen--macaulay schemes} is locally free, one rephrase the obtained isomorphism in more familiar terms. For this we need the following characterization of internal $\Hom$s out of a locally free sheaf.
+\begin{lemma}
+\label{lemma: sheaf hom for vector bundles}
 
-\begin{theorem}[Serre Duality]
-	\label{theorem: serre duality}
-	Let $X\to \Spec K$ be a proper, smooth variety over a field $K$ of (relative) dimension $n$. Denote by $\canonical_X\ldef \exterior^n T^\ast X$ the sheaf of $n$-forms on $X$. Then for any locally free sheaf $\sheaf F$ of finite rank we obtain
-	$$H^k(X, \sheaf F) \iso H^{n-k}(X, \sheaf F^\dual \structTensor{X} \canonical_X)^\dual$$
-	for all $k\in \Z$.
-\end{theorem}
+Let $X$ be a scheme. If $\sheaf L$ is locally free of finite rank and $\sheaf G$ is any sheaf of $\struct X$-modules, then
+$$\intHom_{\struct X}(\sheaf L, \sheaf G) \iso \sheaf L^\dual \structTensor{X} \sheaf G.$$
+If $X$ is a scheme over $\Spec K$ for some field $K$, then this isomorphism is $K$-linear.
+\end{lemma}
+\begin{shortproof}
+This can be calculated locally where it is clear due to freeness.
+\end{shortproof}
 
+\begin{corollary}
+\label{corollary: ext of vector bundle}
 
-% TODO: cohen-macaulay schemes, normal bundles, immersions, complete intersections
+In the setting of the previous lemma \ref{lemma: sheaf hom for vector bundles} we obtain that
+$$\Ext^\bullet_{\struct X} (\sheaf L, -) \ldef \eStructRHom{X}(\sheaf L, -) \iso \RightD \Gamma(X, \sheaf L^\dual \structTensor{X} -) \rdef H^\bullet(X, \sheaf L^\dual \structTensor{X} -)$$
+as functors $\derived{\struct{X}}\to\derived{\Ab}$. If $X$ is a scheme over $\Spec K$ for some field $K$ then this is an isomorphism in $\derived{K}$ as well.
+\end{corollary}
+\begin{proof}
+We have
+\begin{align*}
+	\eStructHom{X}(\sheaf L, -)&\iso \eStructHom{X}(\sheaf L\structTensor{X} \struct X, -)\\
+	&\iso \eStructHom{X}(\struct X, \intHom_{\struct X}(\sheaf L, -))\\
+	& \iso \eStructHom{X}(\struct X, \sheaf L^\dual\structTensor{X} -)\\
+	&\iso \Gamma(X, \sheaf L^\dual \structTensor{X} -).
+\end{align*}
+If $X$ is a scheme over $\Spec K$ then $\mod{\struct{X}}$ is $K$-enriched and these isomorphism are all of $K$-modules. It follows that the derived functors
+$$\eStructRHom{X}(\sheaf L, -) \iso \RightD\Gamma(X, \sheaf L^\dual\structTensor{X} -)$$
+agree as well as $\sheaf{L}^\vee\otimes_\struct{X}-$ is exact.
+\end{proof}
+
+We now can reformulate Serre duality.
+\begin{corollary}[Serre Duality]
+\label{theorem: serre duality}
+
+	If $X\to \Spec K$ is a finite type proper Cohen--Macaulay scheme over some field $K$ of pure dimension $n\in \N$ then there is a coherent sheaf $\canonical_{X/K}$ such that for all $k\in \Z$ there is an isomorphism
+	$$H^k(X, \sheaf F) \cong H^{n-k}(X, \sheaf F^\vee \otimes_{\struct{X}} \canonical_{X/K})^\dual$$
+	natural in the locally free sheaf $\sheaf F$ of finite rank.
+	%	Let $X\to \Spec K$ be a proper, smooth variety over a field $K$ of (relative) dimension $n$. Denote by $\canonical_X\ldef \exterior^n T^\ast X$ the sheaf of $n$-forms on $X$. Then for any locally free sheaf $\sheaf F$ of finite rank we obtain
+	%	$$H^k(X, \sheaf F) \iso H^{n-k}(X, \sheaf F^\dual \structTensor{X} \canonical_X)^\dual$$
+	%	for all $k\in \Z$.
+\end{corollary}
+\begin{proof}
+	This follows by noticing that $\Ext^k_{\struct{X}}(\sheaf F, \canonical_{X/K})\cong H^k(X, \sheaf F^\vee \otimes_{\struct{X}} \canonical_{X/K})$, by applying the (self-inverse) $(-)^\vee$ and replacing $k$ by $n-k$.
+\end{proof}
 
 
 %\section{Basic definitions and Coherent Duality}
 %
 %\begin{definition}[Support of a section, {
 %		\cite[\href{https://stacks.math.columbia.edu/tag/01AT}{Tag 01AT}]{stacks-project}}]
-%	% TODO: define this for any ringed space?
+%define this for any ringed space?
 %	Let $X$ be a scheme and $\sheaf F$ a sheaf of $\struct X$-modules. If $U$ is an open set of $X$ and $s\in\sheaf F(U)$ is a section, then the \emph{support of $s$} is the set $\support{s}\ldef \{x\in U \setseparator 0\ne s_x\in\sheaf F_x\}$ of points of $U$ where the stalk of $s$ does not vanish. By \cite[\href{https://stacks.math.columbia.edu/tag/01AU}{Tag 01AU}]{stacks-project}, the support $\support s$ is closed in $U$.
 %\end{definition}
 %
@@ -438,8 +422,6 @@ Using $\Ext^n_\struct{X}(X, Y) = \Hom_\derived{\struct{X}}(X, Y[n])$ and by defi
 %\begin{remark}
 %	If $f\colon X\to Y$ is (separated, of finite type and) proper, then every section is of proper support and thus $f_\ast = f_!$. In particular $\compactlySupportedGlobalSections(X, -)=\Gamma(X, -)$ and the comparison map $\compactlySupportedCohomology^\bullet(x, -) \to H^\bullet(X, -)$ is an isomorphism.
 %\end{remark}
-
-
 
 %\begin{remark}
 %	Let $f\colon X=\Spec A\to S=\Spec R$ be a morphism of affine, finite type $\Z$-schemes. Define $H_!^\bullet(X, -) \ldef H^\bullet f_!$. Theorem \ref{theorem: existience of upper shriek for affines} asserts, that $f_!$ preserves compact objects. A discrete compact object of $D(A_\blacksquare)$

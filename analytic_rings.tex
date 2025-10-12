@@ -164,22 +164,14 @@ We can now state the main result of this section: For any analytic ring $\preAna
 	\end{enumerate}
 \end{theorem}
 \begin{proof}
-Most of this follows from lemma \ref{lemma: THE LEMMA} -- once we have proven it in the next section. What remains is that the $\eRHom_\underlying{A}$s in $\derived{\condensedAb}$ agree and that $\derived{\completeMod{\preAnaRing{A}}}$ is symmetric monoidal in case of a commutative $\underlying{A}$.
-
-So suppose that $X^\bullet \in \derived{\completeMod{\preAnaRing{A}}}$. As $\pfree{A}{S}$ is $\condensedAb$-enriched compact we find that $\eRHom_\underlying{A}(\pfree{A}{S}, -)$ commutes with sequential (homotopy) colimits by lemma \ref{lemma: enriched compact objects preserve sequential homotopy colimits}. Thus by writing the complex $X^\bullet$ as a colimit of its truncations $\sTruncation{\le n}X^\bullet$ we can assume it is concentrated in non-positive degrees. Then $X^\bullet$ admits a left resolution by a complex $C^\bullet$ of $\preAnaRing{A}$-free modules that is concentrated in non-positive degrees too. By definition of analyticity of $\preAnaRing{A}$ we thus have
-	$$\eRHom_{\underlying{A}}(\pfree{A}{S}, X^\bullet) \cong \eRHom_\underlying{A}(\pfree{A}{S}, C^\bullet) \isorightarrow \eRHom_\underlying{A}(\ufree{A}{S}, C^\bullet) \cong \eRHom_{\underlying{A}}(\ufree{A}{S}, X^\bullet)$$
-in $\derived{\condensedAb}$.
-
-
-\begin{todo}
-	% TODO
+	Most of this follows from lemma \ref{lemma: THE LEMMA} -- once we have proven it in the next section. What remains is that the $\eRHom_\underlying{A}$s in $\derived{\condensedAb}$ agree and that $\derived{\completeMod{\preAnaRing{A}}}$ is symmetric monoidal in case of a commutative $\underlying{A}$.
 	
-	Need to argue that $\intRHom_\underlying{A}(\pfree{A}{S}, -)$ commutes with arbitrary direct sums, \ie that $\pfree{A}{S}$ is enriched compact. This follows from $-\Dotimes_\preAnaRing{A} \pfree{A}{S}$ preserving compacts: If l.adj. preserves compactness then r.adj. preserves direct sums. Attention: This only works solid stuff...
+	So suppose that $X^\bullet \in \derived{\completeMod{\preAnaRing{A}}}$.
+	Clausen and Scholze argue in the proof of \cite[Prop. 7.5, p.46]{condenseddotpdf} that the claim reduces to the case where $X^\bullet$ is bounded to the right. The author is not sure how they argue this, as he sees no reason why in general $\pfree{A}{S}$ should be $\condensedAb$-enriched compact (which would ensure the commutation with the homotopy colimit $\colimit_{n\in \N} \cTruncation{\le n}X^\bullet$) or why $\eRHom_\underlying{A}$ should commute with limits (which would ensure the commutation with the limit $\limit_{n\in \N} \sTruncation{\le n}X^\bullet$) -- only commutation with homotopy limits seems ensured. We thus have to make it an \assumptionPreWord that we can reduce to the case that $X^\bullet$ is bounded to the right. As $\eRHom_A$ is compatible with shifts we can further assume that $X^\bullet$ is concentrated in non-positive degrees. Then $X^\bullet$ admits a left resolution by a complex $C^\bullet$ of $\preAnaRing{A}$-free modules that is concentrated in non-positive degrees too. By definition of analyticity of $\preAnaRing{A}$ we then have
+		$$\eRHom_{\underlying{A}}(\pfree{A}{S}, X^\bullet) \cong \eRHom_\underlying{A}(\pfree{A}{S}, C^\bullet) \isorightarrow \eRHom_\underlying{A}(\ufree{A}{S}, C^\bullet) \cong \eRHom_{\underlying{A}}(\ufree{A}{S}, X^\bullet)$$
+	in $\derived{\condensedAb}$ which shows the claim.
 	
-	Need to argue the tensor stuff.
-
-\end{todo}
-Now suppose that $\underlying{A}$ is commutative.
+	It remains to argue the existence of the monoidal structure on $\derived{\completeMod{\preAnaRing{A}}}$ for which the derived completion is (strong) symmetric monoidal in case that $\underlying{A}$ is commutative. For this we will simply reference the proof given by Clausen and Scholze for \cite[Prop. 7.5]{condenseddotpdf}.
 \end{proof}
 
 \begin{notation}
