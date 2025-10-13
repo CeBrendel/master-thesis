@@ -47,9 +47,9 @@ Much of this section follows Johnstone's \emph{Sketches of an Elephant, Volume I
 	\end{enumerate}
 \end{example}
 
-It is often important to consider subsites, that is subcategories of the underlying category equipped with the induced coverage.
+It is often important to consider sub-sites, that is subcategories of the underlying category equipped with the induced coverage.
 \begin{definition}[Sub-sites]
-	Let $\site C$ be a site and $\site C'$ be a subcategory. Declare a family $(U_i\to U)_{i\in I}$ in $\site C'$ to be a cover if it is one in $\site C$. Then $\site C'$ equipped with this coverage is called a \emph{sub-site of $\site C$}. If $\site{C'}$ is a full subcategory, then $\site{C}'$ is called a \emph{full subsite of $\site{C}$}.
+	Let $\site C$ be a site and $\site C'$ be a subcategory. Declare a family $(U_i\to U)_{i\in I}$ in $\site C'$ to be a cover if it is one in $\site C$. Then $\site C'$ equipped with this coverage is called a \emph{sub-site of $\site C$}. If $\site{C'}$ is a full subcategory, then $\site{C}'$ is called a \emph{full sub-site of $\site{C}$}.
 \end{definition}
 
 We can now define presheaves and sheaves on a site. Inspired by the example of a topological space and its category of open sets, a presheaf should map each object of the underlying site (\ie an open set) to an object of a certain category (\eg $\Set$) while morphisms (\ie inclusions of open sets) should be mapped to morphisms in a contravariant manner (\ie to \emph{restrictions} between these associated objects). Hence, presheaves should be contravariant functors on the site.
@@ -183,7 +183,7 @@ Similarly, one can ask to transport sheaves in the other direction. As with topo
 	This is very similar to \cite[Cor. C2.3.4]{elephant2} keeping in mind \cite[Rem. C2.3.7]{elephant2}.
 \end{shortproof}
 
-In the special case where one site is a full subsite of the other (see remark \ref{remark: maps of sites in full generality}), the situation is a bit more straightforward. For topological spaces this corresponds to pulling back from a coarser topology to a finer one, along the identity. In this case we cover $f(U)=U$ by open sets $V$ in the coarser topology.
+In the special case where one site is a full sub-site of the other (see remark \ref{remark: maps of sites in full generality}), the situation is a bit more straightforward. For topological spaces this corresponds to pulling back from a coarser topology to a finer one, along the identity. In this case we cover $f(U)=U$ by open sets $V$ in the coarser topology.
 \begin{remark}[Inverse images for inclusions]
 	\label{remark: inverse images for inclusions}
 	Suppose $f\colon\site C \to \site C'$ is the map of sites corresponding to a full inclusion $\site C'\subseteq \site C$ of underlying categories. Then the categories $I_U$ considered in proposition \ref{Proposition: Existence of inverse image} drastically simplify and we are justified in writing
@@ -218,15 +218,15 @@ We will now define a suitable notion of morphism between topoi. Recall that for 
 	Due to the adjunction $f^{-1} \ladj f_\ast$ in definition \ref{definition: Morphisms of topoi}, we additionally know that $f^{-1}$ and $f_\ast$ commute with all colimits and all limits respectively. Hence, in total $f^{-1}$ is cocontinuous and finitely continuous, while $f_\ast$ is continuous.
 \end{remark}
 
-Now one can ask when a given subsite gives rise to an equivalent category of sheaves. The analogue for topological spaces are of course bases. Recall that that sheaves on a topological space $X$ are the same as sheaves on a base of $X$ -- this is for example used to construct the structure sheaf of an affine scheme $\Spec A$ from its basis of distinguished opens (where one can explicitly give the sections on $D(f)$ with $f\in A$ as the localization $A_f$). We will restrict out attention to \emph{full subsites}, \ie subsites whose underlying category is full in the underlying category of the larger site.
-\begin{definition}[Dense subsite]
-	Let $\site C$ be a site. A subsite $\site B$ of $\site C$ is said to be \emph{dense}, if it is full and every $U\in \site C$ admits a cover $(f_i\colon U_i\to U)_{i\in I}$ where $U_i\in \site B$ for all $i\in I$.
+Now one can ask when a given sub-site gives rise to an equivalent category of sheaves. The analogue for topological spaces are of course bases. Recall that that sheaves on a topological space $X$ are the same as sheaves on a base of $X$ -- this is for example used to construct the structure sheaf of an affine scheme $\Spec A$ from its basis of distinguished opens (where one can explicitly give the sections on $D(f)$ with $f\in A$ as the localization $A_f$). We will restrict out attention to \emph{full sub-sites}, \ie sub-sites whose underlying category is full in the underlying category of the larger site.
+\begin{definition}[Dense sub-site]
+	Let $\site C$ be a site. A sub-site $\site B$ of $\site C$ is said to be \emph{dense}, if it is full and every $U\in \site C$ admits a cover $(f_i\colon U_i\to U)_{i\in I}$ where $U_i\in \site B$ for all $i\in I$.
 \end{definition}
 
 We now obtain the desired result which formalizes the idea, that giving a sheaf is the same as giving a sheaf on a base of that topology.
 \begin{lemma}[Comparison lemma]
 	\label{lemma: comparison lemma}
-	Let $\site B$ be a small dense subsite of a locally small site $\site C$. The map $\site C\to\site B$ of sites (given by the inclusion of the underlying categories) gives rise to an adjoint equivalence
+	Let $\site B$ be a small dense sub-site of a locally small site $\site C$. The map $\site C\to\site B$ of sites (given by the inclusion of the underlying categories) gives rise to an adjoint equivalence
 		$$\Sheaves{\site C}{\Set}\xleftrightarrows{i^{-1}}{i_\ast} \Sheaves{\site B}{\Set}$$
 	of topoi.
 \end{lemma}
@@ -234,17 +234,17 @@ We now obtain the desired result which formalizes the idea, that giving a sheaf 
 	This is \cite[C2.2.3]{elephant2} or alternatively \cite[Thm. 11.8]{shulman2012exactcompletionssmallsheaves} with suitable choice of $\kappa$.
 \end{shortproof}
 
-This lets us introduce some handy terminology. If the underlying category of a site is large, but the site has a small dense subsite, we obtain from the comparison lemma \ref{lemma: comparison lemma} that their sheaf categories are equivalent. 
+This lets us introduce some handy terminology. If the underlying category of a site is large, but the site has a small dense sub-site, we obtain from the comparison lemma \ref{lemma: comparison lemma} that their sheaf categories are equivalent. 
 \begin{definition}[Essentially small sites]
 	\label{definition: essentially small sites}
 	
-	A locally small site $\site C$ is called \emph{essentially small} if it admits a small dense subsite.
+	A locally small site $\site C$ is called \emph{essentially small} if it admits a small dense sub-site.
 \end{definition}
 
 \begin{remark}[Terminological clash]
 	Notice that there is some clash of terminology when talking about essentially small sites. When referring to an essentially small $\site C$, we might (contrary to the previous definition in definition \ref{definition: essentially small sites}) interpret this as saying that the underlying category of $\site C$ is essentially small (\ie its isomorphism classes are in bijection with a set). Indeed, some authors define an essentially small site to be a site whose underlying category is essentially small.
 	
-	Clearly, if the underlying category is essentially small, one can obtain a dense subsite of $\site C$ by considering a skeleton of the underlying category with induced covers. This is then a small dense subsite, so the site $\site C$ is essentially small. It is however not clear to the author that the converse holds true as well. To him there seems to be no reason that admitting a small dense subsite tells anything about the isomorphism classes of the underlying category.
+	Clearly, if the underlying category is essentially small, one can obtain a dense sub-site of $\site C$ by considering a skeleton of the underlying category with induced covers. This is then a small dense sub-site, so the site $\site C$ is essentially small. It is however not clear to the author that the converse holds true as well. To him there seems to be no reason that admitting a small dense sub-site tells anything about the isomorphism classes of the underlying category.
 \end{remark}
 
 
@@ -457,7 +457,7 @@ This theorem now allows us to define what a \emph{pretopos} should be. As previo
 
 \section{Regular Projectivity \& Compactness}
 
-The category of condensed sets will be a pretopos, so admits a class of generators. This class of generators can be chosen to consist of very well-behaved objects. In this subsection we will introduce the terminology that formalizes what this is supposed to mean.
+The category of condensed sets will be a pretopos, so admits a class of generators. This class of generators can be chosen to consist of very well-behaved objects. In this section we will introduce the terminology that formalizes what this is supposed to mean.
 \begin{definition}[Reflexive coequalizers]
 	A \emph{reflexive pair} in a category $\category T$ is a diagram of the form
 		$$\begin{tikzcd}
