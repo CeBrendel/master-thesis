@@ -1,6 +1,6 @@
 
 \section*{Introduction}
-Before delving into the theory of analytic rings and their associated notion of \emph{completeness} in chapter \ref{chapter: analytic rings and completeness}, we will in this section first recall the needed geometric foundations. In subsection \ref{section: schemes} we will recall the definition of spectra and schemes as ringed spaces that are locally such spectra. In subsection \ref{section: (quasi-)coherentness} we recall the notions of quasi-coherentness and coherentness of sheaves of modules. Subsection \ref{section: properness} recalls the notion of proper morphism between schemes as these are fundamental to duality. Then \ref{section: yoga} is concerned with introducing the basics of so-called \emph{$6$-functor formalisms} and their implications for duality in subsection \ref{section: coherent duality}.
+Before delving into the theory of analytic rings and their associated notion of \emph{completeness} in chapter \ref{chapter: analytic rings and completeness}, we will in this chapter first recall the needed geometric foundations. In section \ref{section: schemes} we will recall the definition of spectra and schemes as ringed spaces that are locally such spectra. In section \ref{section: (quasi-)coherentness} we recall the notions of quasi-coherentness and coherentness of sheaves of modules. Section \ref{section: properness} recalls the notion of proper morphism between schemes as these are fundamental to duality. Then \ref{section: yoga} is concerned with introducing the basics of so-called \emph{$6$-functor formalisms} and their implications for duality in section \ref{section: coherent duality}.
 
 \section{Schemes}
 \label{section: schemes}
@@ -14,7 +14,7 @@ Recall the definition of affine spectra -- the basic building blocks of schemes.
 	
 	Let $R$ be a commutative unitary ring. The \emph{(affine) spectrum of $R$} is the (locally) ringed space with underlying set $\Spec(R)$, the set of prime ideals of $R$. We endow this set with the Zariski topology, \ie closed sets are precisely those of the form
 	$$V(I) \ldef \{P \in \Spec R \setseparator \forall f\in I\colon f\in P\}$$
-	for some $I\subseteq R$. For each $f\in R$ call $D(f)\ldef \Spec R\setminus V(f)$ \emph{distinguished open}. These sets $D(f)$ form a basis of the Zariski topology, and the assignment $D(f)\mapsto R_f$ where $R_f$ is the localization of $R$ at $f$, forms a sheaf of rings on this basis. Hence there is a sheaf of rings on $\Spec R$ denoted $\struct {\Spec R}$ extending this sheaf on the basis, \ie such that there is a natural isomorphism
+	for some $I\subseteq R$. For each $f\in R$ call $D(f)\ldef \Spec R\setminus V(f)$ \emph{distinguished open}. These sets $D(f)$ form a basis of the Zariski topology, and the assignment $D(f)\mapsto R_f$ where $R_f$ is the localization of $R$ at $f$, forms a sheaf of rings on this basis. Hence, there is a sheaf of rings on $\Spec R$ denoted $\struct {\Spec R}$ extending this sheaf on the basis, \ie such that there is a natural isomorphism
 	$$R_f \to \struct {\Spec R}(D(f))$$
 	for any $f\in R$.
 \end{definition}
@@ -31,11 +31,11 @@ Recall the definition of affine spectra -- the basic building blocks of schemes.
 %	This answers both questions immediately, notice however that the ambient space of values obtained by evaluating at $P$, namely $\quot{R/P}$ varies with each point $P\in X$! This already hints at the fact these $f\in R$ should only be thought of a functions, but themselves are somehow something \emph{more}. For example such an $f$ might not even be determined by its values -- indeed for the affine spectrum $\Spec K[x]/(x^2)$ the global function $\overline x$ vanishes at every point, is however not the the same as the global function $\overline 0$ (simply by the fact that $\overline 0 \ne \overline x$ in the ring $K[x]/(x^2)$)! So some caution is needed. Nevertheless one can talk about the vanishing locus $\{X\in P\setseparator \forall f\in I\colon f(P)=0\}$ for any collection $I\subseteq R$ of functions. Since $f(P)=0$ if and only if $f\in P$ this recovers precisely the notion $V(I)$ from definition \ref{definition: affine spectra}.
 %\end{remark}
 
-For convenience we define an affine scheme to be any locally ringed space that is isomorphic (as a locally ringed space) to an affine spectrum.
+For convenience, we define an affine scheme to be any locally ringed space that is isomorphic (as a locally ringed space) to an affine spectrum.
 \begin{definition}[Affine schemes, {
 		\cite[\href{https://stacks.math.columbia.edu/tag/01HW}{Tag 01HW}]{stacks-project}}]
 	
-	A \emph{affine scheme} is a locally ringed space $(X, \struct X)$ isomorphic to an affine spectrum as a locally ringed space.
+	An \emph{affine scheme} is a locally ringed space $(X, \struct X)$ isomorphic to an affine spectrum as a locally ringed space.
 \end{definition}
 
 \begin{definition}[Schemes and their morphisms, {
@@ -44,7 +44,7 @@ For convenience we define an affine scheme to be any locally ringed space that i
 	A \emph{scheme} is a locally ringed space $(X, \struct X)$ in which every point admits an open neighborhood $U$ such that $(U, \struct U)$ is an affine scheme. A morphism of schemes is a morphism of locally ringed spaces.
 \end{definition}
 
-One usually is only interested in morphisms of schemes whose fibers are not infinite-dimensional.
+One is usually only interested in morphisms of schemes whose fibers are not infinite-dimensional.
 \begin{definition}[Being locally of finite type]
 	\label{definition: being locally of finite type}
 	
@@ -52,7 +52,7 @@ One usually is only interested in morphisms of schemes whose fibers are not infi
 \end{definition}
 
 \begin{remark}[Interpreting being locally of finite type]
-	In the setting of definition \ref{definition: being locally of finite type} if we write $A \cong R[X_1,\dots, X_n]/I$ for some ideal $I$ then we obtain that $U\cong \Spec A \cong \Spec R[X_1,\dots, X_n]/I \rdef V(I)$ is a closed subscheme of of the affine space $\A_R^n$ over the space $\Spec R$. \Ie if $f\colon X\to Y$ is locally of finite type then it locally can be realized as a finite dimensional subscheme of affine space over (a part of) the base.
+	In the setting of definition \ref{definition: being locally of finite type} if we write $A \cong R[X_1,\dots, X_n]/I$ for some ideal $I$ then we obtain that $U\cong \Spec A \cong \Spec R[X_1,\dots, X_n]/I \rdef V(I)$ is a closed subscheme of the affine space $\A_R^n$ over the space $\Spec R$. \Ie if $f\colon X\to Y$ is locally of finite type then it locally can be realized as a finite dimensional subscheme of affine space over (a part of) the base.
 \end{remark}
 
 There is an even stronger condition that essentially requires the fibers to be finite.
@@ -63,7 +63,7 @@ There is an even stronger condition that essentially requires the fibers to be f
 \end{definition}
 
 \begin{remark}[Interpreting finiteness]
-	In the setting of definition \ref{definition: being locally finite} we find that since $R\to A$ is finite that by \cite[\href{https://stacks.math.columbia.edu/tag/05DR}{Tag 05DR}]{stacks-project} the fibers of $f\colon U\cong \Spec A\to \Spec R=V$ are finite, as desired. Thus $f\colon X\to Y$ is best imagined as a branched cover of $Y$ (or rather of its image inside $Y$ -- the inclusion of a closed subset is for example finite as well but many fibers are empty).
+	In the setting of definition \ref{definition: being locally finite} we find that since $R\to A$ is finite that by \cite[\href{https://stacks.math.columbia.edu/tag/05DR}{Tag 05DR}]{stacks-project} the fibers of $f\colon U\cong \Spec A\to \Spec R=V$ are finite, as desired. Thus, $f\colon X\to Y$ is best imagined as a branched cover of $Y$ (or rather of its image inside $Y$ -- the inclusion of a closed subset is for example finite as well, but many fibers are empty).
 \end{remark}
 
 A very well-behaved (for these we will obtain boundedness of the dualizing complex, see theorem \ref{theorem: exceptional direct and inverse image functors, the affine case}) class of (affine) schemes is given by \emph{complete intersections}.
@@ -75,7 +75,7 @@ A very well-behaved (for these we will obtain boundedness of the dualizing compl
 \section{(Quasi-)coherentness}
 \label{section: (quasi-)coherentness}
 
-Next we will introduce the notions of quasi-coherent and coherent sheaves on some scheme $X$. These should essentially corresponds to sheaves of modules which locally look like modules respectively finitely generated modules. While this is not true in general (at least in the case of coherence) it is still a good way to think about them.
+Next we will introduce the notions of quasi-coherent and coherent sheaves on some scheme $X$. These essentially should correspond to sheaves of modules which locally look like modules respectively finitely generated modules. While this is not true in general (at least in the case of coherence) it is still a good way to think about them.
 
 \begin{definition}[Quasi-coherent sheaves, {
 		\cite[\href{https://stacks.math.columbia.edu/tag/01BE}{Tag 01BE}]{stacks-project}}]
@@ -96,7 +96,7 @@ Next we will introduce the notions of quasi-coherent and coherent sheaves on som
 \end{definition}
 
 \begin{definition}[Fundamental systems of neighborhoods]
-	Let $X$ be a topological space and $x\in X$. A collection $\mathcal N\subseteq \mathcal N_x$ of neighborhoods of $x$ is called a \emph{fundamental system of neighborhoods of $x$} or \emph{neighborhood basis of $x$}, if for every neighborhood $N$ of $x$ there exists some neighborhood $N' \in \mathcal N$ with $N'\subseteq N$. Hence if we define the partial order $\le$ by $N \le N' \Leftrightarrow N'\subseteq N$, then $\mathcal N$ is a fundamental system of neighborhoods for $x$ if and only if $\mathcal N$ is cofinal in $\mathcal N_x$.
+	Let $X$ be a topological space and $x\in X$. A collection $\mathcal N\subseteq \mathcal N_x$ of neighborhoods of $x$ is called a \emph{fundamental system of neighborhoods of $x$} or \emph{neighborhood basis of $x$}, if for every neighborhood $N$ of $x$ there exists some neighborhood $N' \in \mathcal N$ with $N'\subseteq N$. Hence, if we define the partial order $\le$ by $N \le N' \Leftrightarrow N'\subseteq N$, then $\mathcal N$ is a fundamental system of neighborhoods for $x$ if and only if $\mathcal N$ is cofinal in $\mathcal N_x$.
 \end{definition}
 
 \begin{lemma}[Quasi-coherent sheaves are locally associated modules, {\cite[\href{https://stacks.math.columbia.edu/tag/01BK}{Tag 01BK}]{stacks-project}}]
@@ -114,7 +114,7 @@ If the scheme in question is even affine, we obtain an even stronger statement. 
 	\label{remark: quasi-coherent sheaves of affine schemes}
 	
 	If $X=\Spec R$ is affine, then 
-	$$\mod{R} \xleftrightarrows{\Gamma(-, X)}{\associatedSheaf{(-)}} \qCoh{\struct{X}}$$
+	$$\mod{R} \xleftrightarrows{\Gamma(X, -)}{\associatedSheaf{(-)}} \qCoh{\struct{X}}$$
 	is an equivalence of categories.
 \end{remark}
 
@@ -124,19 +124,19 @@ Thus, just like schemes are glued from affine schemes, quasi-coherent sheaves (o
 	
 	Let $(X, \struct X)$ be a ringed space. A sheaf $\sheaf F$ of $\struct X$-modules  is called \emph{of finite type} if for every $x\in X$ there is an open neighborhood $x\in U\subseteq X$ and a surjection
 	$$\struct U^{\oplus n} \to \sheaf F\restriction_U$$
-	for some $n\in \N$, \ie if $\sheaf F$ is locally generated by finitely many section.
+	for some $n\in \N$, \ie if $\sheaf F$ is locally generated by finitely many sections.
 \end{definition}
 
 Being \emph{coherent} is now given by requiring certain local maps to have finite type kernel. This is a priori stronger than requiring the sheaf to be locally of finite presentation as one needs many kernels to be of finite type. We will see in lemma \ref{lemma: coherentness vs being locally of finite presentation} that for a wide class of examples \emph{being coherent} and \emph{being locally of finite presentation} agree.
 \begin{definition}[Coherent sheaves of modules, {
 		\cite[\href{https://stacks.math.columbia.edu/tag/01BV}{Tag 01BV}]{stacks-project}}]
 	
-	Let $(X, \struct X)$ be a ringed space. A sheaf of $\struct X$-modules $\sheaf F$ is called \emph{coherent} if it is of finite type and for any open $U\subseteq X$ and any finite collection $s_1,\dots,s_n\in \sheaf F(U)$ the kernel of the corresponding map $\struct U^{\oplus n} \to \sheaf F\restriction_U$ is of finite type. The full subcategory of coherent sheaves of $\struct X$-modules is denoted $\Coh X$.
+	Let $(X, \struct X)$ be a ringed space. A sheaf of $\struct X$-modules $\sheaf F$ is called \emph{coherent} if it is of finite type and for any open $U\subseteq X$ and any finite collection $s_1,\dots,s_n\in \sheaf F(U)$ the kernel of the corresponding morphism $\struct U^{\oplus n} \to \sheaf F\restriction_U$ is of finite type. The full subcategory of coherent sheaves of $\struct X$-modules is denoted $\Coh X$.
 \end{definition}
 
 A direct consequence is that any coherent sheaf is already quasi-coherent.
 \begin{remark}[Coherent sheaves are quasi-coherent]
-	Any coherent sheaf $\sheaf F$ on a locally ringed space $(X, \struct X)$ is locally of finite presentation and hence quasi-coherent. Indeed, since $\sheaf F$ is of finite type, choose for each $x\in X$ an open neighborhood $U$ and a surjection $\pi\colon\struct U^{\oplus n} \to \sheaf F\restriction_U$. By coherentness its kernel must be of finite type and thus itself admit a surjection $\struct V^{\oplus m} \to \kernel(\pi)\restriction_V$ for some $x\in V\subseteq U$. Hence we obtain a local presentation
+	Any coherent sheaf $\sheaf F$ on a locally ringed space $(X, \struct X)$ is locally of finite presentation and hence quasi-coherent. Indeed, since $\sheaf F$ is of finite type, choose for each $x\in X$ an open neighborhood $U$ and a surjection $\pi\colon\struct U^{\oplus n} \to \sheaf F\restriction_U$. By coherentness its kernel must be of finite type and thus itself admit a surjection $\struct V^{\oplus m} \to \kernel(\pi)\restriction_V$ for some $x\in V\subseteq U$. Hence, we obtain a local presentation
 	$$\struct V^{\oplus m} \to \struct V^{\oplus n} \to \sheaf F\restriction_V\to 0$$
 	showing that $\sheaf F$ is quasi-coherent.
 \end{remark}
@@ -149,7 +149,7 @@ As mentioned before, if one imposes some regularity, then coherentness is nothin
 \end{lemma}
 
 \begin{remark}[For which schemes $X$ is $\struct X$ coherent?]
-	The question now is: To which schemes $X$ does lemma \ref{lemma: coherentness vs being locally of finite presentation} apply? \Ie for which schemes $X$ is the structure sheaf $\struct{X}$ is coherent. This is certainly true for any scheme that is locally Noetherian, \confer \cite[\href{https://stacks.math.columbia.edu/tag/01XZ}{Tag 01XZ}]{stacks-project}. This covers many examples of interest and certainly all varieties over fields. In general there is the notion of a coherent ring in the affine case (a ring $R$ whose associated module $\struct{\Spec R}$ is coherent, equivalently that all its finitely generated ideals are finitely presented).
+	The question now is: To which schemes $X$ does lemma \ref{lemma: coherentness vs being locally of finite presentation} apply? \Ie for which schemes $X$ is the structure sheaf $\struct{X}$ coherent. This is certainly true for any scheme that is locally Noetherian, \confer \cite[\href{https://stacks.math.columbia.edu/tag/01XZ}{Tag 01XZ}]{stacks-project}. This covers many examples of interest and certainly all varieties over fields. In general there is the notion of a coherent ring in the affine case (a ring $R$ whose associated module $\struct{\Spec R}$ is coherent, equivalently that all its finitely generated ideals are finitely presented).
 \end{remark}
 
 \section{Properness}
@@ -189,7 +189,7 @@ Very important to the theory of duality is the notion of a proper morphism.
 \end{definition}
 
 \begin{remark}
-	Imposing quasi-separatedness ensures that geometrically pathological cases like the affine line with doubled origin $(\A_K^1\sqcup \A_K^1)/(\A_K^1\setminus\{0\}) \to \Spec K$ is excluded from consideration. Including such examples would be an obstruction to developing a good local theory as in non-(quasi-)separated spaces weird local artifacts occur: The two origins are distinct yet there are no two \quote{essentially} disjoint closed subsets separating these two points. In an ordinary variety (over a algebraically closed field) one would expect for any two given distinct points to find two (up to a codimension $1$ subvariety) disjoint curves, one passing through the first point one passing through the second one. This is not the case in the affine line with doubled origin. Even worse, there are two ways to complete the inclusion of the smooth locally closed subvariety $\A_K^1\setminus\{0\}$ to a closed smooth subvariety. We essentially use \quote{uniqueness of limits}. 
+	Imposing quasi-separatedness ensures that geometrically pathological cases like the affine line with doubled origin $(\A_K^1\sqcup \A_K^1)/(\A_K^1\setminus\{0\}) \to \Spec K$ is excluded from consideration. Including such examples would be an obstruction to developing a good local theory as in non-(quasi-)separated spaces weird local artifacts occur: The two origins are distinct, yet there are no two \quote{essentially} disjoint closed subsets separating these two points. In an ordinary variety (over an algebraically closed field) one would expect for any two given distinct points to find two (up to a codimension $1$ subvariety) disjoint curves, one passing through the first point one passing through the second one. This is not the case in the affine line with doubled origin. Even worse, there are two ways to complete the inclusion of the smooth locally closed subvariety $\A_K^1\setminus\{0\}$ to a closed smooth subvariety. We essentially loose \quote{uniqueness of limits}. 
 \end{remark}
 
 %\begin{example}
@@ -213,9 +213,9 @@ Very important to the theory of duality is the notion of a proper morphism.
 		\Spec K \ar[r]\ar[d] &X\ar[d]\\
 		\Spec A\ar[r]\ar[ur, dotted] &Y
 	\end{tikzcd}$$
-	there is a unique dotted arrow making the diagram commutative. Observe that $\Spec K$ is the generic point of $\Spec A$ and that $\Spec A\to Y$ can be imagined as a parameterized (by the one-dimensional space $\Spec A$) smooth curve in $Y$. Each such solid diagram then essentially provides a lift of the generic point (so of \quote{almost all} of the curve) to $X$. The existence and uniqueness of the dotted arrow then assert that the missing points in the lifted curve can be uniquely imputed to obtain a lift of the curve in $Y$ to a smooth curve in $X$. So properness is a kind of \emph{(relative) completeness} for schemes.
+	there is a unique dotted arrow making the diagram commute. Observe that $\Spec K$ is the generic point of $\Spec A$ and that $\Spec A\to Y$ can be imagined as a parameterized (by the one-dimensional space $\Spec A$) smooth curve in $Y$. Each such solid diagram then essentially provides a lift of the generic point (so of \quote{almost all} of the curve) to $X$. The existence and uniqueness of the dotted arrow then assert that the missing points in the lifted curve can be uniquely imputed to obtain a lift of the curve in $Y$ to a smooth curve in $X$. So properness is a kind of \emph{(relative) completeness} for schemes.
 	
-	This for example is clear in case of a closed immersion $X\hookrightarrow Y$: If \quote{almost all} of a curve $S\subseteq Y$ already lies in $X$ then so does the whole curve: $X$ is closed in $Y$ so already contains all its limiting points. Properness only gets properly interesting in cases where the underlying map is surjective. \Eg the projection $\A_\C^2\to \A_\C^1$ to the first component fails to be proper: Denote by $x$ and $y$ the coordinate functions of the coordinate ring of $\A^2_\C$. The \quote{almost} lift of the curve $\A^1_\C\to \A^1_\C, t\mapsto t$ to the curve $\A^1_\C \to \A^2_\C, t\mapsto (t, 1/t)$ with image in $V(xy - 1)$ already fails to lift. This of course is the starting point for the cherished projective spaces.
+	This for example is clear in case of a closed immersion $X\hookrightarrow Y$: If \quote{almost all} of a curve $S\subseteq Y$ already lies in $X$ then so does the whole curve: $X$ is closed in $Y$ so already contains all its limiting points. Properness only gets properly interesting in cases where the underlying map is surjective. \Eg the projection $\A_\C^2\to \A_\C^1$ to the first component fails to be proper: Denote by $x$ and $y$ the coordinate functions of the coordinate ring of $\A^2_\C$. The \quote{almost} lift of the curve $\A^1_\C\to \A^1_\C, t\mapsto t$ to the curve $\A^1_\C \to \A^2_\C, t\mapsto (t, 1/t)$ with image in $V(xy - 1)$ already fails to lift. This of course is the starting point for the cherished concept of a projective space.
 \end{example}
 
 
@@ -224,7 +224,7 @@ Proper morphisms of schemes are both quasi-separated (by definition) and quasi-c
 \begin{lemma}[Direct and inverse images of quasi-coherent sheaves]
 	\label{lemma: direct and inverse images of quasi-coherent sheaves}
 	
-	Let $f\colon X\to Y$ be a morphism of ringed spaces. If $\sheaf G \in \qCoh{Y}$, then also $f^\ast \sheaf G \in \qCoh X$. If $f$ is a qcqs morphism of schemes and $\sheaf F\in\qCoh X$, then also $f_\ast\sheaf F \in \qCoh Y$. Hence if $f$ is qcqs morphism of schemes, direct and inverse image restrict to an adjoint pair
+	Let $f\colon X\to Y$ be a morphism of ringed spaces. If $\sheaf G \in \qCoh{Y}$, then also $f^\ast \sheaf G \in \qCoh X$. If $f$ is a qcqs morphism of schemes and $\sheaf F\in\qCoh X$, then also $f_\ast\sheaf F \in \qCoh Y$. Hence, if $f$ is qcqs morphism of schemes, direct and inverse image restrict to an adjoint pair
 	$$\qCoh X \xleftrightarrows{f^\ast}{f_\ast} \qCoh Y.$$
 \end{lemma}
 \begin{proof}
@@ -239,13 +239,13 @@ Proper morphisms of schemes are both quasi-separated (by definition) and quasi-c
 \section{Yoga}
 \label{section: yoga}
 
-The natural starting point for coherent duality (and many related duality theories) is the idea of a \emph{$6$-functor formalism}. In general a $6$-functor formalism ascribes to each object of a category of geometric objects $C$ (be it schemes or some category of locally compact topological spaces) a category (best thought of as a derived category of sheaves) and then relates them by $6$ classes of functors -- two of which (the \emphquote{exceptional} ones) are only defined on a pre-specified subclass $E$ of morphisms of $C$. Manipulating these $6$-functors is also called \emph{the yoga of $6$-functors}.
+The natural starting point for coherent duality (and many related duality theories) is the idea of a \emph{$6$-functor formalism}. In general, a $6$-functor formalism ascribes to each object of a category of geometric objects $C$ (be it schemes or some category of locally compact topological spaces) a category (best thought of as a derived category of sheaves) and then relates them by $6$ classes of functors -- two of which (the \emphquote{exceptional} ones) are only defined on a pre-specified subclass $E$ of morphisms of $C$. Manipulating these $6$-functors is also called \emph{the yoga of $6$-functors}.
 
-There is a rich theory surrounding this very general formalism -- this is for example covered in Scholze's notes \cite{sixfunctors} -- but we are only interested in one specific application (namely coherent duality). Thus let us not introduce the general theory and instead consider by hand what this formalism should be in our case.
+There is a rich theory surrounding this very general formalism -- this is for example covered in Scholze's notes \cite{sixfunctors} -- but we are only interested in one specific application (namely coherent duality). Thus, let us not introduce the general theory and instead consider by hand what this formalism should be in our case.
 
 %Indeed tensor products and sheaf-$\Hom$s of coherent sheaves are again coherent by \cite[\href{https://stacks.math.columbia.edu/tag/01CE}{Tag 01CE}]{stacks-project} and \cite[\href{https://stacks.math.columbia.edu/tag/01CQ}{Tag 01CQ}]{stacks-project} respectively, so the two functors restrict to coherent sheaves.
 
-For us, the the category of geometric objects is of course a subcategory $X$ of $\Schemes$, the category of schemes. Classically one attaches to each scheme $X$ a derived category $\derived{X}$ of sheaves of $\struct X$-modules, \eg coherent or quasi-coherent sheaves. Let us postpone the discussion of the appropriate $E$ for now and let us specify instead the $6$ classes of functors. The first $2$ classes are given by
+For us, the category of geometric objects is of course a subcategory $X$ of $\Schemes$, the category of schemes. Classically one attaches to each scheme $X$ a derived category $\derived{X}$ of sheaves of $\struct X$-modules, \eg coherent or quasi-coherent sheaves. Let us postpone the discussion of the appropriate $E$ for now and let us specify instead the $6$ classes of functors. The first $2$ classes are given by
 \begin{enumerate}
 	\item
 	the (derived) tensor products $-\otimes^\LeftD_{\struct X} -$
@@ -267,15 +267,15 @@ These are the derived functors of the usual direct and inverse image $f_\ast$ an
 	\emph{exceptional direct image} $f_!\colon \derived{X} \to \derived{Y}$ and
 	
 	\item[6.]
-	its left-adjoint $f^!\colon \derived{Y} \to \derived{X}$, the \emph{exceptional inverse image}.
+	its right-adjoint $f^!\colon \derived{Y} \to \derived{X}$, the \emph{exceptional inverse image}.
 \end{enumerate}
 These $6$ classes of functors now are subjected to several constraints and compatibilities they ought to satisfy. One such constraint is that one requires that $f_!$ agrees with $f_\ast$ in case $f$ is proper. Another example is the \emph{projection formula}: If $f\colon X\to Y$ is proper then for all $\sheaf F\in\derived{X}$ and $\sheaf G\in\derived{Y}$ there is a natural isomorphism
 $$f_\ast\sheaf F\otimes_\struct{Y} \sheaf G \to f_\ast(A\otimes_{\struct{X}} f^\ast \sheaf G)$$
 in $\derived{Y}$.
 
-Classically there area few choices. If one wants to restrict to (quasi-)coherent sheaves then one needs to be restrictive in the definition of $C$ to ensure that for any morphism $f$ in $C$ the two functors $f_\ast$ and $f^\ast$ are well defined, see lemma \ref{lemma: direct and inverse images of quasi-coherent sheaves}. Further, to find a large class $E$ usually requires some thought, as it is hard to construct an appropriate functor $f_!$. In case of sheaves on the étale site of a scheme, one obtains such a functor $f_!$ as the \emph{direct image with compact support}, \confer \cite[\href{https://stacks.math.columbia.edu/tag/0F4W}{Tag 0F4W}]{stacks-project}. In general it is not so clear how to make a good choice of $f_!$ (and hence of $f^!$).
+Classically there area few choices. If one wants to restrict to (quasi-)coherent sheaves then one needs to be restrictive in the definition of $C$ to ensure that for any morphism $f$ in $C$ the two functors $f_\ast$ and $f^\ast$ are well-defined, see lemma \ref{lemma: direct and inverse images of quasi-coherent sheaves}. Further, to find a large class $E$ usually requires some thought, as it is hard to construct an appropriate functor $f_!$. In case of sheaves on the étale site of a scheme, one obtains such a functor $f_!$ as the \emph{direct image with compact support}, see \cite[\href{https://stacks.math.columbia.edu/tag/0F4W}{Tag 0F4W}]{stacks-project}. In general, it is not so clear how to make a good choice of $f_!$ (and hence of $f^!$).
 
-For us this issue will be resolved using condensed mathematics. Clausen and Scholze introduce in \cite{condenseddotpdf} for every schemes $X$ a category $\derived{\struct{X,\blacksquare}}$ and for a large class of morphisms an exceptional direct image $f_!$. In the affine case of $X=\Spec A$ this category $\derived{\struct{X, \blacksquare}}$ will be the derived category $\derived{A_\blacksquare}$ of so-called \emph{$A_\blacksquare$-complete} condensed $A$-modules (\confer chapter \ref{chapter: analytic rings and completeness}) while the $f_!$ will be defined for any $f\colon \Spec A\to \Spec R$ where $R$ is Noetherian and $f$ is of finite Tor-dimension (\confer chapter \ref{chapter: affine duality}). These definitions make critical use of condensed mathematics and provide a new approach to constructing a good derived theory of schemes.
+For us this issue will be resolved using condensed mathematics. Clausen and Scholze introduce in \cite{condenseddotpdf} for every schemes $X$ a category $\derived{\struct{X,\blacksquare}}$ and for a large class of morphisms an exceptional direct image $f_!$. In the affine case of $X=\Spec A$ this category $\derived{\struct{X, \blacksquare}}$ will be the derived category $\derived{A_\blacksquare}$ of so-called \emph{$A_\blacksquare$-complete} condensed $A$-modules (see chapter \ref{chapter: analytic rings and completeness}) while the $f_!$ will be defined for any $f\colon \Spec A\to \Spec R$ where $R$ is Noetherian and $f$ is of finite Tor-dimension (see chapter \ref{chapter: affine duality}). These definitions make critical use of condensed mathematics and provide a new approach to constructing a good derived theory of schemes.
 
 %\begin{todo}
 %	More on $\compactlySupportedCohomology$
@@ -302,7 +302,7 @@ One of the ways to formulate coherent duality as follows.
 	When does a dualizing complex exist?
 	\begin{itemize}
 		\item
-		If the scheme $X$ is Gorenstein (\confer \cite[\href{https://stacks.math.columbia.edu/tag/0AWV}{Tag 0AWV}]{stacks-project}) and of finite Krull dimension then $\struct{X}[0]$ is a dualizing complex for $X$. This covers the case of $X$ being Cohen--Macaulay (\confer \cite[\href{https://stacks.math.columbia.edu/tag/02IN}{Tag 02IN}]{stacks-project}) and of course the case where $X$ is regular and locally Noetherian (the definition of a Gorenstein scheme and of a Cohen--Macaulay scheme require local Noetherianness).
+		If the scheme $X$ is Gorenstein (see \cite[\href{https://stacks.math.columbia.edu/tag/0AWV}{Tag 0AWV}]{stacks-project}) and of finite Krull dimension then $\struct{X}[0]$ is a dualizing complex for $X$. This covers the case of $X$ being Cohen--Macaulay (see \cite[\href{https://stacks.math.columbia.edu/tag/02IN}{Tag 02IN}]{stacks-project}) and of course the case where $X$ is regular and locally Noetherian (the definition of a Gorenstein scheme and of a Cohen--Macaulay scheme require local Noetherianness).
 		
 		\item
 		If $f\colon X\to Y$ is a morphism of finite type with $Y$ Noetherian then if $Y$ admits a dualizing complex $\canonical_Y^\bullet$ so does $X$. If $f$ is proper with right adjoint $f^!$ then this is $\canonical_X^\bullet \ldef f^!\canonical_Y^\bullet$. This of course covers the case where $Y=\Spec K$ for some field $K$ as $Y$ is regular and (locally) Noetherian.
@@ -319,7 +319,7 @@ In the case where $f\colon X\to \Spec K$ is proper over the field $K$ this can b
 	natural in the complexes $F^\bullet \in \derivedMinus{\qCoh{X}}$.
 \end{corollary}
 \begin{proof}
-	First, observe that $f_\ast$ is nothing more than the global sections functor $\Gamma(-, X)\cong \eHom_\struct{X}(\struct{X}, -)$. Furthermore, $\Gamma(-, X) \circ \intHom_\struct{X} = \eHom_\struct{X}$ gives that $\RightD f_\ast\intRHom_\struct{X} \cong \eRHom_\struct{X}$. As $(-)^\vee$ is short for $\eRHom_K(-, K)$ we find that theorem \ref{theorem: coherent duality} implies
+	First, observe that $f_\ast$ is nothing more than the global sections functor $\Gamma(X, -)\cong \eHom_\struct{X}(\struct{X}, -)$. Furthermore, $\Gamma(X, -) \circ \intHom_\struct{X} = \eHom_\struct{X}$ gives that $\RightD f_\ast\intRHom_\struct{X} \cong \eRHom_\struct{X}$. As $(-)^\vee$ is short for $\eRHom_K(-, K)$ we find that theorem \ref{theorem: coherent duality} implies
 	$$\eRHom_\struct{X}(F^\bullet, f^!K)\cong \RightD\Gamma(F^\bullet, X)^\vee$$
 	for $G^\bullet = K$.
 \end{proof}
@@ -332,7 +332,7 @@ This of course includes all quasi-compact \emph{varieties} (reduced, separated s
 	Suppose we are again in the setting of theorem \ref{theorem: coherent duality} and recall the definition of a Cohen--Macaulay morphism of schemes from \cite[\href{https://stacks.math.columbia.edu/tag/045Q}{Tag 045Q}]{stacks-project}.	In case that $f\colon X\to \Spec Y$ is Cohen--Macaulay (this includes the case where $f$ is smooth) such that all fibers have the same dimension $d\in\N$ we find that $f^!\struct{Y}$ is a coherent sheaf concentrated in degree $d$ by \cite[Chapter VII, \S4]{residues}.
 \end{remark}
 
-One immediately obtains the following corollary of coherent duality. This is the version of Serre duality presented in \cite[Thm. 7.6]{algebraic-geometry} for projective schemes.
+One immediately obtains the following corollary of coherent duality. This is the version of Serre duality presented in \cite[Chap. III, Thm. 7.6]{algebraic-geometry} for projective schemes.
 \begin{corollary}[Serre duality for Cohen--Macaulay schemes]
 	\label{corollary: serre duality for cohen--macaulay schemes}
 	
@@ -341,11 +341,11 @@ One immediately obtains the following corollary of coherent duality. This is the
 natural in the coherent sheaf $\sheaf F$.
 \end{corollary}
 \begin{proof}
-Observe that by remark \ref{remark: upper shriek of structure sheaf is concentrated} the complex $f^!K$ is an coherent sheaf concentrated in degree $n$. Denote by $\canonical_{X/K}$ this sheaf such that $f^!K = \canonical_{X/K}[n]$. By corollary \ref{corollary: coherent duality, a special case} we find that
+Observe that by remark \ref{remark: upper shriek of structure sheaf is concentrated} the complex $f^!K$ is a coherent sheaf concentrated in degree $n$. Denote by $\canonical_{X/K}$ this sheaf such that $f^!K = \canonical_{X/K}[n]$. By corollary \ref{corollary: coherent duality, a special case} we find that
 $$\eRHom_\struct{X}(\sheaf F, \canonical_{X/K}[n]) \cong \RightD\Gamma(\sheaf F, X)^\vee$$
 and application of $H^{k-n}=H^k\circ (-)[-n]$ yields that
 $$H^k\eRHom_\struct{X}(\sheaf{F}, \canonical_{X/K}) \cong (H^{n-k}\RightD\Gamma(\sheaf F, X))^\vee$$
-since $\eRHom_\struct{X}$ is compatible with shifts and since $(-)^\vee$ is exact however reverses the complexes. Thus
+since $\eRHom_\struct{X}$ is compatible with shifts and since $(-)^\vee$ is exact, however reverses the complexes. Thus,
 $$\Ext^k_\struct{X}(\sheaf F, \canonical_{X/K})\cong H^{n-k}(X, \sheaf{F})^\vee.$$
 \end{proof}
 
@@ -382,12 +382,12 @@ We have
 	& \iso \eStructHom{X}(\struct X, \sheaf L^\dual\structTensor{X} -)\\
 	&\iso \Gamma(X, \sheaf L^\dual \structTensor{X} -).
 \end{align*}
-If $X$ is a scheme over $\Spec K$ then $\mod{\struct{X}}$ is $K$-enriched and these isomorphism are all of $K$-modules. It follows that the derived functors
+If $X$ is a scheme over $\Spec K$ then $\mod{\struct{X}}$ is $K$-enriched and these isomorphisms are all of $K$-modules. It follows that the derived functors
 $$\eStructRHom{X}(\sheaf L, -) \iso \RightD\Gamma(X, \sheaf L^\dual\structTensor{X} -)$$
 agree as well as $\sheaf{L}^\vee\otimes_\struct{X}-$ is exact.
 \end{proof}
 
-We now can reformulate Serre duality.
+We now can reformulate Serre duality in its classical form.
 \begin{corollary}[Serre Duality]
 \label{theorem: serre duality}
 

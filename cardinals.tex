@@ -1,13 +1,13 @@
 
 \section*{Introduction}
-In this chapter of the appendix we will cover some of the formalities regarding set-theory and cardinal arithmetic. The reader should notice that all results covered in this chapter (in particular the construction \ref{construction: Beth-numbers and existence of strong limit cardinals}) are well-placed within $\categoryname{ZFC}$. In particular, the approach of Clausen and Scholze chosen to approximate sheaves on a large sites by approximating this large site from below using \quote{cutoff-cardinals} is well-placed too and provides a good alternative to usual approaches like working with Grothendieck universes -- which usually require additional axioms to be assumed on top of $\categoryname{ZFC}$. We are lenient in the uses of \emph{classes} as these are only used to group objects for ease of comprehension and no result stated fundamentally depends on the existence of classes as objects on their own right.
+In this chapter of the appendix we will cover some of the formalities regarding set-theory and cardinal arithmetic. The reader should notice that all results covered in this chapter (in particular the construction \ref{construction: Beth-numbers and existence of strong limit cardinals}) are well-placed within $\categoryname{ZFC}$. In particular, the approach chosen by Clausen and Scholze to approximate sheaves on a large site by approximating this large site from below using \quote{cutoff-cardinals} is well-placed too and provides a good alternative to usual approaches like working with Grothendieck universes -- which usually require additional axioms to be assumed on top of $\categoryname{ZFC}$. We are lenient in the uses of \emph{classes} as these are only used to group objects for ease of comprehension, and no result stated fundamentally depends on the existence of classes as objects on their own right.
 
 \begin{convention}
-	We will use the \emph{Von Neumann cardinal assignment}. That is we choose for each class of equicardinal sets a specific representative, namely the smallest (recall the the class of all ordinals is well-ordered) ordinal in this equivalence class. Denoting by $\Ordinals$ the class of all ordinals, we thus define for any set $S$
+	We will use the \emph{Von Neumann cardinal assignment}. That is, we choose for each class of equicardinal sets a specific representative, namely the smallest (recall the class of all ordinals is well-ordered) ordinal in this equivalence class. Denoting by $\Ordinals$ the class of all ordinals, we thus define for any set $S$
 		$$\vert S\vert \ldef \inf\{\alpha \in \Ordinals \setseparator \alpha \sim S\}$$
-	where $S\sim S'$ if and only if there exists a bijection between $S$ and $S'$. We define the class of cardinal numbers to be the class of these representatives. Hence
+	where $S\sim S'$ if and only if there exists a bijection between $S$ and $S'$. We define the class of cardinal numbers to be the class of these representatives. Hence,
 		$$\Cardinals \ldef \{\vert S\vert \setseparator S \in \Set \}.$$
-	In particular every cardinal is an ordinal and the class $\Cardinals$ of cardinals is well ordered itself.
+	In particular every cardinal is an ordinal and the class $\Cardinals$ of cardinals is well-ordered itself.
 \end{convention}
 
 \begin{definition}[Cardinal arithmetic]
@@ -17,7 +17,7 @@ In this chapter of the appendix we will cover some of the formalities regarding 
 		$$\kappa + \kappa' \ldef \vert \kappa \sqcup \kappa' \vert$$
 	where $\sqcup$ denotes the coproduct in $\Set$, as well as
 		$$\kappa \cdot \kappa' \ldef \vert \kappa \times \kappa'\vert.$$
-	For the cardinality of the powerset write
+	The cardinality of the powerset is denoted
 		$$2^\kappa \ldef \vert \powerset \kappa\vert.$$
 	More generally for cardinals $\mu$ and $\lambda$ define
 		$$\mu^\lambda \ldef \vert \{f\colon \lambda \to \mu\}\vert$$
@@ -48,32 +48,32 @@ In this chapter of the appendix we will cover some of the formalities regarding 
 \begin{remark}[An upper bound]
 	\label{remark: upper bound of cofinality}
 	
-	Let $\kappa$ be a cardinal. Then $\kappa$ is a colimit of a diagram of size $\kappa$ ($\kappa$ is in bijection with the disjoint union of its elements.) Thus as $\kappa$ is not $\kappa$-small, the category $\boundedSet \kappa$ is not $\kappa$-cocomplete. Hence $\cofinality{\kappa} \le \kappa$.
+	Let $\kappa$ be a cardinal. Then $\kappa$ is a colimit of a diagram of size $\kappa$ ($\kappa$ is in bijection with the disjoint union of its elements.) Thus, as $\kappa$ is not $\kappa$-small, the category $\boundedSet \kappa$ is not $\kappa$-cocomplete. Hence, $\cofinality{\kappa} \le \kappa$.
 \end{remark}
 
 \begin{lemma}
 	For any infinite cardinal $\kappa$ its cofinality $\cofinality{\kappa}$ is infinite as well.
 \end{lemma}
 \begin{proof}
-	Suppose for a contradiction that $\cofinality{\kappa} = n \in \N$ is finite. Then by definition $\boundedSet{\kappa}$ is not $n$-complete. Hence there are $n$ cardinals $\kappa_1,\dots,\kappa_n$ smaller than $\kappa$ with
+	Suppose for a contradiction that $\cofinality{\kappa} = n \in \N$ is finite. Then by definition $\boundedSet{\kappa}$ is not $n$-complete. Hence, there are $n$ cardinals $\kappa_1,\dots,\kappa_n$ smaller than $\kappa$ with
 		$$\sup\{\kappa_1,\cdots,\kappa_n\} \ge \kappa.$$
-	But the supremum of finitely many cardinals is just their maximum. Thus
+	But the supremum of finitely many cardinals is just their maximum. Thus,
 		$$\sup\{\kappa_1,\dots,\kappa_n\} < \kappa$$
 	in contradiction to the previous inequality.
 \end{proof}
 
 \begin{definition}[Regular and singular cardinals]
-	A cardinal $\kappa$ is called \emph{regular} if $\cofinality{\kappa} = \kappa$. Hence $\kappa$ is regular if and only if the category $\boundedSet \kappa$ is $\lambda$-complete for all $\lambda < \kappa$. If $\kappa$ is not regular it is called \emph{singular}.
+	A cardinal $\kappa$ is called \emph{regular} if $\cofinality{\kappa} = \kappa$. Hence, $\kappa$ is regular if and only if the category $\boundedSet \kappa$ is $\lambda$-complete for all $\lambda < \kappa$. If $\kappa$ is not regular it is called \emph{singular}.
 \end{definition}
 
 \begin{example}[Regular and singular cardinals]
-	Certainly the category $\set$ of finite sets is closed under finite colimits. Hence $\N$ is regular. To construct a singular cardinal is more work. Construct the $\aleph$-sequence by defining recursively
+	Certainly the category $\set$ of finite sets is closed under finite colimits. Hence, $\N$ is regular. To construct a singular cardinal is more work. Construct the $\aleph$-sequence by defining recursively
 		$$\aleph_0\ldef\N$$
 	then
 		$$\aleph_{\alpha^+} \ldef \inf\{\kappa \in \Cardinals\setseparator\kappa > \aleph_\alpha\}$$
-	for every ordinal $\alpha$, recalling that cardinals are well ordered and finally
+	for every ordinal $\alpha$, recalling that cardinals are well-ordered and finally
 		$$\aleph_\alpha \ldef \bigcup_{\lambda < \alpha}\aleph_\lambda$$
-	for a limit ordinal $\alpha$. Then $\aleph_\omega$ is the union of the sequence $(\aleph_n)_{n\in\N}$ (which is the colimit of the diagram $n \to \aleph_n$ with $\N$ as a poset category). Hence $\boundedSet{\aleph_\omega}$ is not even $\N$-cocomplete. In particular $\cofinality{\aleph_\omega}\le \N \ll \aleph_\omega$ and thus $\aleph_\omega$ is singular.
+	for a limit ordinal $\alpha$. Then $\aleph_\omega$ is the union of the sequence $(\aleph_n)_{n\in\N}$ (which is the colimit of the diagram $n \to \aleph_n$ with $\N$ as a poset category). Hence, $\boundedSet{\aleph_\omega}$ is not even $\N$-cocomplete. In particular $\cofinality{\aleph_\omega}\le \N \ll \aleph_\omega$ and thus $\aleph_\omega$ is singular.
 \end{example}
 
 %\begin{lemma}[Cofinalities are regular]

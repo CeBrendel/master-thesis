@@ -1,11 +1,11 @@
 
 
-In the spirit of subsection \ref{section: yoga} we will work towards constructing a $6$-functor formalism suitable to imply coherent duality. Contrary to the classical approach we will not associated to a scheme $X$ the derived category of (quasi-)coherent $\struct{X}$-modules but instead enlarge this category considerably. We will -- in case of an affine $X=\Spec A$ -- associated to $X$ the derived category $\derived{A_\blacksquare}$ of modules \emph{complete} over the \emph{analytic ring} $A_\blacksquare$. Defining the notion of (pre-)analytic rings the associated notion of completeness is the content of this chapter. The specific (pre-)analytic rings $A_\blacksquare$ will be introduced in subsection \ref{section: the pre-analytic rings Ablack and (A,R)black}, their analyticity will be shown in subsections \ref{section: analyticity of Ablack and (A, R)black} and \ref{section: an analogue of hilbert's basis theorem}.
+In the spirit of section \ref{section: yoga} we will work towards constructing a $6$-functor formalism suitable to imply coherent duality. Contrary to the classical approach we will not associate to a scheme $X$ the derived category of (quasi-)coherent $\struct{X}$-modules but instead enlarge this category considerably. We will -- in case of an affine $X=\Spec A$ -- associate to $X$ the derived category $\derived{A_\blacksquare}$ of modules \emph{complete} over the \emph{analytic ring} $A_\blacksquare$. Defining the notion of (pre-)analytic rings the associated notion of completeness is the content of this chapter. The specific (pre-)analytic rings $A_\blacksquare$ will be introduced in section \ref{section: the pre-analytic rings Ablack and (A,R)black}, their analyticity will be shown in sections \ref{section: analyticity of Ablack and (A, R)black} and \ref{section: an analogue of hilbert's basis theorem}.
 
 \section{Pre-analytic \& analytic rings}
 \label{section: pre-analytic and analytic rings}
 
-What is a (pre)-analytic ring supposed to be? During their investigation of condensed mathematics, Clausen and Scholze noticed that there is a reoccurring theme: Inside a category of condensed modules one finds a certain subclass of \quote{nice} objects one deems \quote{complete}. This covers for example the case of so-called \emph{solid} modules (the ones we will study in this thesis) but also various categories of analytically interesting modules like $p$-liquid vector spaces inside condensed $\R$-modules (which we will neither define nor investigate). A common theme is that one has the following data: Certain \emph{free complete} modules $\pfree{A}{S}$ associated to any extremally (or even profinite) set $S$ and for any such $S$ a natural morphism $S\to \pfree{A}{S}$ of (condensed) sets. This is what one call a \emph{pre-analytic ring}. Any module $M$ in question is then said to be \emph{complete} if for any $S$ and any specification of how elements of $S$ map into $M$ (\ie a map $S\to M$ of (condensed) sets) there is a unique extension of the map to $\pfree{A}{S}$. Depending on the free complete modules chosen this provides varying flavors of theory. In the solid case the theory is very non-archimedean however in the $p$-liquid case the theory is well suited to \quote{traditional} functional analysis over the real numbers. These theories are however special. As the notion of pre-analytic rings is very general, one has to impose some regularity to obtain a good theory of completeness (for example that full subcategory of complete modules being abelian). This then leads to the notion of \emph{analyticity} which for example implies that the free complete modules $\pfree{A}{S}$ are themselves complete (something that is not a priori clear). For an \emph{analytic ring} (a pre-analytic ring that is analytic) a myriad of good results follow at once, \confer theorem \ref{theorem: properties of the category of complete modules}. This is the content of this subsection.
+What is a (pre)-analytic ring supposed to be? During their investigation of condensed mathematics, Clausen and Scholze noticed that there is a reoccurring theme: Inside a category of condensed modules one finds a certain subclass of \quote{nice} objects one deems \quote{complete}. This covers for example the case of so-called \emph{solid} modules (the ones we will study in this thesis) but also various categories of analytically interesting modules like $p$-liquid vector spaces inside condensed $\R$-modules (which we will neither define nor investigate). A common theme is that one has the following data: Certain \emph{free complete} modules $\pfree{A}{S}$ associated to any extremally (or even profinite) set $S$ and for any such $S$ a natural morphism $S\to \pfree{A}{S}$ of (condensed) sets. This is what one call a \emph{pre-analytic ring}. Any module $M$ in question is then said to be \emph{complete} if for any $S$ and any specification of how elements of $S$ map into $M$ (\ie a map $S\to M$ of (condensed) sets) there is a unique extension of the map to $\pfree{A}{S}$. Depending on the free complete modules chosen this provides varying flavors of theory. In the solid case the theory is very non-archimedean, however in the $p$-liquid case the theory is well suited to \quote{traditional} functional analysis over the real numbers. As the notion of pre-analytic rings is very general, one has to impose some regularity to obtain a good theory of completeness (for example that the full subcategory of complete modules being abelian). This then leads to the notion of \emph{analyticity}, which for example implies that the free complete modules $\pfree{A}{S}$ are themselves complete (something that is not a priori clear). For an \emph{analytic ring} (a pre-analytic ring that is analytic) a myriad of good results follow at once, \confer theorem \ref{theorem: properties of the category of complete modules}. This is the content of this section.
 
 \begin{definition}[Pre-analytic rings]
 	\label{definition: pre-analytic rings}
@@ -35,7 +35,7 @@ What is a (pre)-analytic ring supposed to be? During their investigation of cond
 		The pre-analytic ring $\Z_\blacksquare$ with underlying ring $\Z$ and free completion $S=\limit_i S_i\mapsto \free{\Z_\blacksquare}{S}\ldef \limit_i \free{\Z}{S_i}$ along with the natural map $S\to \free{\Z_\blacksquare}{S}$ induced by the cone $S_i\to \free{\Z}{S_i}$.
 		
 		\item
-		More general we will define for any discrete $\Z$-algebra $A$ the pre-analytic ring $A_\blacksquare$ with underlying ring $A$ in subsection \ref{section: the pre-analytic rings Ablack and (A,R)black}. For any $R$-algebra $A$ we will also define a relative version $(A, R)_\blacksquare$.
+		More general we will define for any discrete ring $A$ the pre-analytic ring $A_\blacksquare$ with underlying ring $A$ in subsection \ref{section: the pre-analytic rings Ablack and (A,R)black}. For any discrete $R$-algebra $A$ we will also define a relative version $(A, R)_\blacksquare$.
 	\end{itemize}
 \end{example}
 
@@ -93,7 +93,7 @@ We can observe that derived completeness of an object concentrated in degree $0$
 	
 	Suppose that $X$ is an $\underlying{A}$-module such that $X[0]$ is derived $\preAnaRing{A}$-complete. As $H^0\circ \eRHom_\underlying{A} \cong \eHom_\underlying{A}$ on objects of $\mod{\underlying{A}}$ and since $H^0$ preserves isomorphisms, we obtain that for any $S$ extremally disconnected the induced
 		$$\eHom_\underlying{A}(\pfree{A}{S}, X) \to \eHom_\underlying{A}(\ufree{A}{S}, X)$$
-	is an isomorphism, hence that $X$ is $\preAnaRing{A}$-complete. It is a priori not clear that the converse holds true! If $\preAnaRing{A}$ is however analytic (\confer definition \ref{definition: analytic rings}, then it is true a fortiori by theorem \ref{theorem: properties of the category of complete modules}.
+	is an isomorphism, hence that $X$ is $\preAnaRing{A}$-complete. It is a priori not clear that the converse holds true! If $\preAnaRing{A}$ is however analytic (see definition \ref{definition: analytic rings}, then it is true a fortiori by theorem \ref{theorem: properties of the category of complete modules}.
 \end{remark}
 
 We can now state the definition for an analytic ring. As just mentioned, one needs to impose the condition that bound to the right complexes of $\preAnaRing{A}$-free modules are $\preAnaRing{A}$-complete. Even more, we will require the analogous morphism of condensed abelian groups $\eRHom_\underlying{A}$ to be an isomorphism. This will allow us to control the internal $\intHom_\underlying{A}$'s of $\preAnaRing{A}$-complete modules later on in theorem \ref{theorem: properties of the category of complete modules}.
@@ -108,10 +108,10 @@ We can now state the definition for an analytic ring. As just mentioned, one nee
 \end{definition}
 
 \begin{remark}[Free completions are complete]
-	If $\preAnaRing{A}$ is analytic and $S$ is extremally disconnected then $\pfree{A}{S}$ is $\preAnaRing{A}$-complete. Indeed the complex $C^\bullet=\pfree{A}{S}[0]$ is derived $\preAnaRing{A}$-complete and the claim follows by remark \ref{remark: derived completeness implies ordinary completeness}.
+	If $\preAnaRing{A}$ is analytic and $S$ is extremally disconnected then $\pfree{A}{S}$ is $\preAnaRing{A}$-complete. Indeed, the complex $C^\bullet=\pfree{A}{S}[0]$ is derived $\preAnaRing{A}$-complete and the claim follows by remark \ref{remark: derived completeness implies ordinary completeness}.
 \end{remark}
 
-As per usual we need a good notion of map between analytic rings. Such a map should not(!) simply be a map of the underlying pre-analytic rings.
+As per usual, we need a good notion of map between analytic rings. Such a map should not(!) simply be a map of the underlying pre-analytic rings.
 \begin{definition}[Maps of analytic rings]
 	\label{definition: maps of analytic rings}
 	
@@ -122,7 +122,7 @@ The following remark shows how any map of analytic rings induces a map of pre-an
 \begin{remark}[Maps of analytic rings induce maps of pre-analytic rings]
 	\label{remark: maps of analytic rings induce maps of pre-analytic rings}
 	
-	In the setting of definition \ref{definition: maps of analytic rings}, since $\scalarRestriction{\phi}\pfree B S$ is $\preAnaRing{A}$-complete, the map of condensed sets $\associated S\to \scalarRestriction{\phi}\pfree B S$ factors through $\associated S\to \pfree A S$ via a unique map $\pfree A S \to \scalarRestriction{\phi} \pfree B S$. Hence a map of analytic rings induces a corresponding map of pre-analytic rings.
+	In the setting of definition \ref{definition: maps of analytic rings}, since $\scalarRestriction{\phi}\pfree B S$ is $\preAnaRing{A}$-complete, the map of condensed sets $\associated S\to \scalarRestriction{\phi}\pfree B S$ factors through $\associated S\to \pfree A S$ via a unique map $\pfree A S \to \scalarRestriction{\phi} \pfree B S$. Hence, a map of analytic rings induces a corresponding map of pre-analytic rings.
 \end{remark}
 
 Now to define a map of analytic rings $\preAnaRing{A} \to \preAnaRing{B}$ one has to give a map of underlying rings $\phi\colon \underlying{A}\to\underlying{B}$ and ensure that for any extremally disconnected $S$ the scalar restriction $\scalarRestriction{\phi}\pfree{B}{S}$ is $\preAnaRing{A}$-complete -- this is potentially quite inconvenient. In practice however it is often good enough to specify a map of pre-analytic rings instead.
@@ -132,7 +132,7 @@ Now to define a map of analytic rings $\preAnaRing{A} \to \preAnaRing{B}$ one ha
 	Suppose that $\preAnaRing{A}$ and $\preAnaRing{B}$ are analytic rings and that $(\phi, \epsilon)\colon \preAnaRing{A}\to \preAnaRing{B}$ is a map of pre-analytic rings. If either $\underlying{A}$ is discrete or $\scalarRestriction{\phi}\pfree{B}{\ast}$ is $\preAnaRing{A}$-complete, then $\phi\colon \underlying{A}\to\underlying{B}$ is a map of analytic rings $\preAnaRing{A}\to\preAnaRing{B}$.
 \end{proposition}
 \begin{shortproof}
-	This is weakened version of \cite[Prop. 7.14]{condenseddotpdf} keeping in mind \cite[Rem. 7.15]{condenseddotpdf}.
+	This is weakened version of \cite[Prop. 7.14]{condenseddotpdf}, keeping in mind \cite[Rem. 7.15]{condenseddotpdf}.
 \end{shortproof}
 
 We can now state the main result of this section: For any analytic ring $\preAnaRing{A}$ the category of $\preAnaRing{A}$-complete modules is an extremely well-behaved subcategory of $\mod{\underlying{A}}$.
@@ -144,7 +144,7 @@ We can now state the main result of this section: For any analytic ring $\preAna
 		\item
 		The category $\pCompleteMod{A}$ of complete $\preAnaRing{A}$-modules is an abelian category stable under all limits, colimits and extensions in $\mod{\underlying{A}}$. The objects $\pfree A S$ for $S$ extremally disconnected form a (proper) class of compact projective generators of $\pCompleteMod{A}$. The inclusion $\pCompleteMod{A} \to \mod{\underlying{A}}$ admits a left adjoint
 			$$\completion{-}{\preAnaRing{A}}\ldef \completionAsTensor{\preAnaRing{A}}{\underlying{A}}{-}\colon\mod{\underlying{A}} \to \pCompleteMod{A}$$
-		which is the unique colimit preserving extension of the functor $\ufree A S \mapsto \pfree A S$ defined on the image of $\ufree{A}{-}\colon \extremallyDisconnectedSets\to \mod{\underlying{A}}$ and is called the \emph{$\preAnaRing{A}$-completion} or simply \emph{completion}. If $\underlying{A}$ is commutative, there is a unique symmetric monoidal tensor product $\otimes_\preAnaRing{A}$ on $\pCompleteMod{A}$ for which the completion $\completion{-}{\preAnaRing{A}}$ is (strong) symmetric monoidal. Furthermore $\pPresentableMod{A}=\pCompleteMod{A}$, that is $\preAnaRing{A}$-presentability and  $\preAnaRing{A}$-completeness agree.
+		which is the unique colimit preserving extension of the functor $\ufree A S \mapsto \pfree A S$ defined on the image of $\ufree{A}{-}\colon \extremallyDisconnectedSets\to \mod{\underlying{A}}$ and is called the \emph{$\preAnaRing{A}$-completion} or simply \emph{completion}. If $\underlying{A}$ is commutative, there is a unique symmetric monoidal tensor product $\otimes_\preAnaRing{A}$ on $\pCompleteMod{A}$ for which the completion $\completion{-}{\preAnaRing{A}}$ is (strong) symmetric monoidal. Furthermore, $\pPresentableMod{A}=\pCompleteMod{A}$, that is $\preAnaRing{A}$-presentability and  $\preAnaRing{A}$-completeness agree.
 		
 		\item
 		The functor
@@ -159,7 +159,7 @@ We can now state the main result of this section: For any analytic ring $\preAna
 			\item
 			For all $n\in\Z$ the $\underlying A$-module $H^n(C^\bullet)$ is $\preAnaRing{A}$-complete.
 		\end{itemize}
-		Furthermore the inclusion $\derived{\pCompleteMod{A}} \to \derived{\mod{\underlying{A}}}$ admits a left adjoint
+		Furthermore, the inclusion $\derived{\pCompleteMod{A}} \to \derived{\mod{\underlying{A}}}$ admits a left adjoint
 			$$\derivedCompletion{-}{\preAnaRing{A}}\ldef \derivedCompletionAsTensor{\preAnaRing{A}}{\underlying{A}}{-}\colon \derived{\mod{\underlying{A}}}\to\derived{\pCompleteMod{A}}$$
 		which is the left-derived functor of $\completion{-}{\preAnaRing{A}} = \completionAsTensor{\preAnaRing{A}}{\underlying{A}}{-}$. If $\underlying{A}$ is commutative, then $\derived{\pCompleteMod{A}}$ admits a unique symmetric monoidal tensor product $\Dotimes_\preAnaRing{A}$ for which $\derivedCompletion{-}{\preAnaRing{A}}$ is (strong) symmetric monoidal.
 	\end{enumerate}
@@ -191,7 +191,7 @@ We can now state the main result of this section: For any analytic ring $\preAna
 	We will see in remark \ref{remark: free completions for profinite sets} that we can -- for all analytic rings introduced in this thesis -- safely ignore the issue and always assume $\Dotimes_\preAnaRing{A}$ to be the left derived functor of $\otimes_\preAnaRing{A}$.
 \end{remark}
 
-Now knowing, that complete modules give rise to extremally well behaved abelian categories, we should also investigate how one can transport complete modules along a map of analytic rings.
+Now knowing, that complete modules give rise to extremally well-behaved abelian categories, we should also investigate how one can transport complete modules along a map of analytic rings.
 \begin{proposition}[Scalar restriction and extension of complete modules]
 	\label{proposition: scalar restriction and extension of complete modules}
 	
@@ -223,27 +223,27 @@ Now knowing, that complete modules give rise to extremally well behaved abelian 
 	Denote by $i_\preAnaRing{A}\colon \mod{\preAnaRing{A}}\to\mod{\underlying{A}}$ and $i_\preAnaRing{B}\colon \mod{\preAnaRing{B}}\to\mod{\underlying{B}}$ the exact inclusions.
 	\begin{enumerate}
 		\item
-		By definition of maps of analytic rings, for any extremally disconnected $S$, the scalar restriction $\scalarRestriction{\phi}\pfree{B}{S}$ is $\preAnaRing{A}$-complete. As scalar restriction commutes with arbitrary colimits and $\mod{\preAnaRing{B}}$ is generated, under colimits, by such $\pfree{B}{S}$, we obtain that scalar restriction restricts to a functor $\mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Hence we obtain the commutative square
+		By definition of maps of analytic rings, for any extremally disconnected $S$, the scalar restriction $\scalarRestriction{\phi}\pfree{B}{S}$ is $\preAnaRing{A}$-complete. As scalar restriction commutes with arbitrary colimits and $\mod{\preAnaRing{B}}$ is generated, under colimits, by such $\pfree{B}{S}$, we obtain that scalar restriction restricts to a functor $\mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Hence, we obtain the commutative square
 		$$\begin{tikzcd}
 			\mod{\preAnaRing{B}} \ar[r, "\scalarRestriction{\phi}", swap]\ar[d, "i_\preAnaRing{B}"] &\mod{\preAnaRing{A}}\ar[d, "i_\preAnaRing{A}", swap]\\
 			\mod{\underlying{B}}\ar[r, "\scalarRestriction{\phi}"]&\mod{\underlying{A}}.
 		\end{tikzcd}$$
 		Observe that the inclusions $i_\preAnaRing{A}$ and $i_\preAnaRing{B}$ as well as the scalar restriction $\scalarRestriction{\phi}\colon \mod{\underlying{B}}\to \mod{\underlying{A}}$ admit left adjoints given by the completions $\completion{-}{\preAnaRing{A}}$ and $\completion{-}{\preAnaRing{B}}$ as well as scalar extension $\scalarExtension{\phi}\colon \mod{\underlying{A}}\to\mod{\underlying{B}}$. Define the functor
 			$$\completedScalarExtension{\phi}{\preAnaRing{B}}\colon \mod{\preAnaRing{A}}\to\mod{\preAnaRing{B}}$$
-		as the composition $M\mapsto \completion{\scalarExtension{\phi} i_\preAnaRing{A}M}{\preAnaRing{B}}$. Observe that for any $\preAnaRing{A}$-complete module $M$ and any $\preAnaRing{B}$-complete module $N$ we have a natural isomorphism
+		as the composition $M\mapsto \completion{\scalarExtension{\phi} i_\preAnaRing{A}M}{\preAnaRing{B}}$. Observe, that for any $\preAnaRing{A}$-complete module $M$ and any $\preAnaRing{B}$-complete module $N$ we have a natural isomorphism
 			$$\Hom(\completedScalarExtension{\phi}{\preAnaRing{B}}M, N) \cong \Hom(i_\preAnaRing{A}M, \scalarRestriction{\phi}i_\preAnaRing{B} N) = \Hom(i_\preAnaRing{A}M, i_\preAnaRing{A}\scalarRestriction{\phi} N) \cong \Hom(M, \scalarRestriction{\phi} N)$$
-		by adjointness, by commutativity of the above square and by full faithfulness of $i_\preAnaRing{A}$. In particular, $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is the unique (up to unique isomorphism) left adjoint of $\scalarRestriction{\phi}\colon \mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Thus all functors in the above commutative square admit a left adjoint and the induced diagram
+		by adjointness, by commutativity of the above square and by full faithfulness of $i_\preAnaRing{A}$. In particular, $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is the unique (up to unique isomorphism) left adjoint of $\scalarRestriction{\phi}\colon \mod{\preAnaRing{B}}\to\mod{\preAnaRing{A}}$. Thus, all functors in the above commutative square admit a left adjoint and the induced diagram
 		$$\begin{tikzcd}
 			\mod{\preAnaRing{B}} &\mod{\preAnaRing{A}}\ar[l, "\completedScalarExtension{\phi}{\preAnaRing{B}}", swap]\\
 			\mod{\underlying{B}}\ar[ur, Rightarrow, "\sim" {sloped, near start}]\ar[u, "{\completion{-}{\preAnaRing{B}} = \preAnaRing{B}\otimes_\underlying{B} -}"] &\mod{\underlying{A}}\ar[l, "\scalarExtension{\phi}"]\ar[u, "{\completion{-}{\preAnaRing{A}} = \preAnaRing{A}\otimes_\underlying{A} -}", swap].
 		\end{tikzcd}$$
-		of left adjoints must commute up to unique isomorphism as well, as the composition of two left adjoints is a left adjoint of the composition of the original functors. In particular
+		of left adjoints must commute up to unique isomorphism as well, as the composition of two left adjoints is a left adjoint of the composition of the original functors. In particular,
 			$$\completedScalarExtension{\phi}{\preAnaRing{B}}\pfree{A}{S} \cong  \completedScalarExtension{\phi}{\preAnaRing{B}}\completion{\ufree{A}{S}}{\preAnaRing{A}} \cong \completion{\scalarExtension{\phi}\ufree{A}{S}}{\preAnaRing{B}} = \completionAsTensor{\preAnaRing{B}}{\underlying{B}}{\underlying{B}\otimes_\underlying{A}\ufree{A}{S}} \cong \completionAsTensor{\preAnaRing{B}}{\underlying{B}}{\ufree{B}{S}} \cong \pfree{B}{S}$$
 		so $\completedScalarExtension{\phi}{\preAnaRing{B}}$ is the unique colimit preserving extension of $\pfree{A}{S} \mapsto \pfree{B}{S}$ as claimed.
 		
 		\item 
 %		Observe that $i_\preAnaRing{A}$ and $i_\preAnaRing{B}$ are exact, since $\mod{\preAnaRing{A}}$ and $\mod{\preAnaRing{B}}$ are abelian subcategories of $\mod{\underlying{A}}$ and $\mod{\underlying{B}}$ respectively.
-		Scalar restriction $\scalarRestriction{\phi}$ admits both a left adjoint (scalar extension) and a right adjoint (scalar coextension) and hence is exact. Recall that for an analytic ring, a complex in the derived category if complete if and only if all of its cohomology groups are complete. Thus if $C^\bullet\in\derived{\preAnaRing{B}}$ then for each $n\in \Z$ the $\underlying{B}$-module $H^n(C^\bullet)$ is $\preAnaRing{B}$-complete. But as $\scalarRestriction{\phi}$ is exact we obtain that $H^n(\scalarRestriction{\phi}C^\bullet) \cong \scalarRestriction{\phi}H^n(C^\bullet)$ is $\preAnaRing{A}$-complete by the first part and hence $\scalarRestriction{\phi}C^\bullet \in \derived{\preAnaRing{A}}$, that is $\scalarRestriction{\phi}$ restricts to a functor $\derived{\preAnaRing{B}}\to\derived{\preAnaRing{A}}$. The remaining proof is then analogous to the first part.
+		Scalar restriction $\scalarRestriction{\phi}$ is exact. Recall that for an analytic ring, a complex in the derived category is complete if and only if all of its cohomology groups are complete. Thus, if $C^\bullet\in\derived{\preAnaRing{B}}$ then for each $n\in \Z$ the $\underlying{B}$-module $H^n(C^\bullet)$ is $\preAnaRing{B}$-complete. But as $\scalarRestriction{\phi}$ is exact we obtain that $H^n(\scalarRestriction{\phi}C^\bullet) \cong \scalarRestriction{\phi}H^n(C^\bullet)$ is $\preAnaRing{A}$-complete by the first part and hence $\scalarRestriction{\phi}C^\bullet \in \derived{\preAnaRing{A}}$, that is $\scalarRestriction{\phi}$ restricts to a functor $\derived{\preAnaRing{B}}\to\derived{\preAnaRing{A}}$. The remaining proof is then analogous to the first part.
 	\end{enumerate}
 \end{proof}
 
@@ -264,7 +264,7 @@ We can further observe the following.
 \begin{proof}
 	We will prove the claim only for $\completedScalarExtension{\phi}{\preAnaRing{B}}$ as the other case is analogous. Observe first that for any two extremally disconnected $S$ and $T$ we have
 		$$\pfree{A}{S}\otimes_\preAnaRing{A} \pfree{A}{T} \cong \ufree{A}{S}^\completionSymbol{\preAnaRing{A}} \otimes_\preAnaRing{A} \ufree{A}{T}^\completionSymbol{\preAnaRing{A}}\cong\completion{\ufree{A}{S}\otimes_\underlying{A}\ufree{A}{T}}{\preAnaRing{A}} \cong \ufree{A}{S\times T}^\completionSymbol{\preAnaRing{A}}$$
-	as $\completion{-}{\preAnaRing{A}}$ is (strong) monoidal. Similarly $\pfree{B}{S}\otimes_\preAnaRing{B} \pfree{B}{T} \cong \ufree{B}{S\times T}^\completionSymbol{\preAnaRing{B}}$ for $\preAnaRing{B}$. Recall further from the proof of proposition \ref{proposition: scalar restriction and extension of complete modules}, that $\completedScalarExtension{\phi}{\preAnaRing{B}}\circ \completion{-}{\preAnaRing{A}} \cong \completion{-}{\preAnaRing{B}}\circ \scalarExtension{\phi}$. We now obtain
+	as $\completion{-}{\preAnaRing{A}}$ is (strong) monoidal. Similarly, $\pfree{B}{S}\otimes_\preAnaRing{B} \pfree{B}{T} \cong \ufree{B}{S\times T}^\completionSymbol{\preAnaRing{B}}$ for $\preAnaRing{B}$. Recall further, from the proof of proposition \ref{proposition: scalar restriction and extension of complete modules}, that $\completedScalarExtension{\phi}{\preAnaRing{B}}\circ \completion{-}{\preAnaRing{A}} \cong \completion{-}{\preAnaRing{B}}\circ \scalarExtension{\phi}$. We now obtain
 	\begin{align*}
 		\completedScalarExtension{\phi}{\preAnaRing{B}}\mleft(\pfree{A}{S}\otimes_\preAnaRing{A}\pfree{A}{T}\mright)
 		&\cong \completedScalarExtension{\phi}{\preAnaRing{B}} \mleft(\ufree{A}{S\times T}^\completionSymbol{\preAnaRing{A}}\mright)\\
