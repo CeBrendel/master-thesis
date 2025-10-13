@@ -3,16 +3,16 @@
 \section{\texorpdfstring{The pre-analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$}{Solid Rings}}
 \label{section: the pre-analytic rings Ablack and (A,R)black}
 
-In this subsection we will introduce the pre-analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$ and work towards proving their analyticity. On the way we will try to develop an intuition for $\Z_\blacksquare$-completeness. Before defining these pre-analytic rings we however need to make a technical remark that Clausen and Scholze do not address in \cite{condenseddotpdf}.
+In this section we will introduce the pre-analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$ and work towards proving their analyticity. On the way we will try to develop an intuition for $\Z_\blacksquare$-completeness. Before defining these pre-analytic rings we however need to make a technical remark that Clausen and Scholze do not address in \cite{condenseddotpdf}.
 \begin{remark}[Natural decomposition of a profinite set]
 	To define the various free completions we will break down an extremally disconnected set (which we recall is profinite) into finite constituents $S = \limit_i S_i$. To ensure that the resulting completions are functorial, we need to choose such decompositions functorially as well. This can be achieved for any profinite set by inspecting the proof of implication $(2)\Rightarrow (1)$ in \cite[\href{https://stacks.math.columbia.edu/tag/08ZY}{Tag 08ZY}]{stacks-project} and observing that the posited diagram is functorial in $S$. We will however simply write $S=\limit_i S_i$ and assume the mentioned construction tacitly.
 \end{remark}
 
-If $A$ is finitely generated the definition of $A_\blacksquare$ is analogous to $\Z_\blacksquare$ from example \ref{example: examples for pre-analytic rings}, otherwise one has to approximate $A_\blacksquare$ from below using finitely generated subrings. 
+If $A$ is finitely generated, the definition of $A_\blacksquare$ is analogous to $\Z_\blacksquare$ from example \ref{example: examples for pre-analytic rings}, otherwise one has to approximate $A_\blacksquare$ from below, using finitely generated subrings. 
 \begin{definition}[The pre-analytic ring $A_\blacksquare$ for finitely generated $A$]
 	\label{definition: the pre-analytic ring Ablack for finitely generated A}
 	
-	Let $A$ be a finitely generated discrete $\Z$-algebra. The pre-analytic ring $A_\blacksquare$ has underlying ring $A$, free completion $S=\limit_i S_i \mapsto \limit_i \free{A}{S_i}$ and corresponding natural transformation induced by the natural maps $S_i\to \free{A}{S_i}$ for finite $S_i$.
+	Let $A$ be a discrete finitely generated $\Z$-algebra. The pre-analytic ring $A_\blacksquare$ has underlying ring $A$, free completion $S=\limit_i S_i \mapsto \limit_i \free{A}{S_i}$ and corresponding natural transformation induced by the natural maps $S_i\to \free{A}{S_i}$ for finite $S_i$.
 \end{definition}
 
 To define $A_\blacksquare$ in full generality we will need a relative version of the previous definition.
@@ -25,7 +25,7 @@ We can now define $A_\blacksquare$ in full generality.
 	\label{definition: the pre-analytic ring Ablack}
 	
 	Let $A$ be a discrete ring. For any extremally disconnected $S$ define
-		$$\free{A_\blacksquare}{S}\ldef \colimit_{A'\subseteq A} \free{(A, A')_\blacksquare}{S}$$
+		$$\free{A_\blacksquare}{S}\ldef \colimit_{A'\subseteq A} \free{(A, A')_\blacksquare}{S},$$
 	where the colimit is filtered and runs over all finitely generated $\Z$-subalgebras $A'$ of $A$. Now $A_\blacksquare$ is the pre-analytic ring with underlying ring $A$, free completion given by $\free{A_\blacksquare}{-}$ and corresponding natural transformation induced by any of the compatible morphisms $S\to \free{(A, A')_\blacksquare}{S}$.
 \end{definition}
 
@@ -47,43 +47,42 @@ We can now reintroduce the relative ring $(A, R)_\blacksquare$ for a general bas
 \begin{remark}[Free completions for profinite sets]
 	\label{remark: free completions for profinite sets}
 	
-	Observe that for all of the pre-analytic rings introduced in this subsection the free completions can readily we generalized to an arbitrary profinite set $S$. Furthermore, as a consequence of
-	by \cite[Prop. 5.6]{condenseddotpdf} we observe that this generalized definition agrees with the construction mentioned in remark \ref{remark: when is the tensor product the derived tensor product?}. In particular, the complex constructed there is always concentrated in degree $0$ and hence $\Dotimes_\preAnaRing{A}$ really is the left derived functor of $\otimes_\preAnaRing{A}$ for call cases of $\preAnaRing{A}$ relevant to us -- of course only once we know the rings $A_\blacksquare$ and $(A, R)_\blacksquare$ to be analytic.
+	Observe, that for all the pre-analytic rings introduced in this section, the free completions can readily be generalized to an arbitrary profinite set $S$. Furthermore, as a consequence of \cite[Prop. 5.6]{condenseddotpdf} we observe that this generalized definition agrees with the construction mentioned in remark \ref{remark: when is the tensor product the derived tensor product?}. In particular, the complex constructed there is always concentrated in degree $0$ and hence $\Dotimes_\preAnaRing{A}$ really is the left derived functor of $\otimes_\preAnaRing{A}$ for call cases of $\preAnaRing{A}$ relevant to us -- of course only once we know the rings $A_\blacksquare$ and $(A, R)_\blacksquare$ to be analytic.
 \end{remark}
 
 \begin{remark}[Solidness]
 	These (pre-)analytic rings $A_\blacksquare$ play an essential role in much of the algebraic theory of condensed mathematics, so much so, that $A_\blacksquare$-complete modules deserve a special name. A condensed $A$-module is called \emph{$A$-solid} if it is $A_\blacksquare$-complete. A $\Z$-solid condensed abelian group is simply called \emph{solid}. We will use this terminology occasionally as well.
 \end{remark}
 
-Let us now try to work towards an understanding of what \emph{being solid} means for a module. Recall that \emph{solidness} is characterized by existence of certain linear maps from the condensed modules $\free{A_\blacksquare}{S}$ with $S$ extremally disconnected. It is thus a good idea to develop an understanding of these $A_\blacksquare$-free modules themselves. We will try to do so for even for a general profinite set $S$. For this we will need the following
+Let us now try to work towards an understanding of what \emph{being solid} means for a module. Recall that \emph{solidness} is characterized by existence of certain linear maps from the condensed modules $\free{A_\blacksquare}{S}$ with $S$ extremally disconnected. It is thus a good idea to develop an understanding of these $A_\blacksquare$-free modules themselves. We will try to do so for even for a general profinite set $S$.
 \begin{definition}[The abelian group of continuous maps]
 	For any profinite set $S$ and any discrete abelian group $M$ denote by $\continuous{S}{M}$ the discrete topological abelian group given by pointwise addition.
 \end{definition}
 
-We can now prove a first result regarding the structure of $A_\blacksquare$-free abelian groups in
+We can now prove a first result regarding the structure of $A_\blacksquare$-free abelian groups.
 \begin{lemma}[Finitely-free $A_\blacksquare$-complete modules as $A$-duals]
 	\label{lemma: finitely-free A-solid modules as A-duals}
 	
-	Let $A$ be a finitely generated discrete $\Z$-algebra. For any profinite $S$ there is a natural isomorphism
+	Let $A$ be a discrete finitely generated $\Z$-algebra. For any profinite $S$ there is a natural isomorphism
 		$$\free{A_\blacksquare}{S} \cong \associated{\intHom_\Ab(\continuous S \Z, A)}\cong \intHom_\condensedAb(\associated{\continuous{S}{\Z}}, \associated{A})$$
 	of $A$-modules.
 \end{lemma}
 \begin{proof}
-	Write $S\cong \limit_i S_i$ where each $S_i$ is finite and discrete. Then $\continuous{S_i}{\Z}\cong \bigoplus_{S_i} \Z$ is free of finite rank and hence the is a natural isomorphism
+	Write $S\cong \limit_i S_i$ where each $S_i$ is finite and discrete. Then $\continuous{S_i}{\Z}\cong \bigoplus_{S_i} \Z$ is free of finite rank and hence there is a natural isomorphism
 		$$\free {A} {S_i}\cong \intHom_\Ab(\continuous{S_i}{\Z}, A).$$
 	As $\free{A_\blacksquare}{S} \ldef \limit_i \free{A}{S_i}$, we in particular obtain
 		$$\free{A_\blacksquare}{S}\cong \limit_i \associated{\intHom_\Ab(\continuous{S_i}{\Z}, A)}\cong \associated{\intHom_\Ab(\continuous{S}{\Z}, A)}.$$
 	This shows the first isomorphism. As both $\continuous S \Z$ and $A$ are discrete, additive maps $\continuous S \Z\to A$ as abelian groups and as topological abelian groups agree, so the second isomorphism follows as well.
 \end{proof}
 
-Thus these $A_\blacksquare$-free modules are $A$-duals of abelian groups of continuous maps, at least for finitely generated $A$. One can interpret elements of this dual space as a kind of measure.
+Thus, these $A_\blacksquare$-free modules are $A$-duals of abelian groups of continuous maps, at least for finitely generated $A$. One can interpret elements of this dual space as a kind of measure.
 \begin{definition}[Pseudo-measures]
-	Let $S$ be a set and $\mathcal{A}$ be a $\cup$-stable, $\cap$-stable and complement-stable system of subsets of $S$ such that $\emptyset\in \mathcal{A}$. Let $A$ be a discrete abelian group. An \emph{$A$-valued pseudo-measure} on $S$ is a function
-		$$\mu\colon \mathcal{A} \to A$$
-	such that $\mu(\emptyset)=0$ and $\mu(U\cup V) = \mu(U) + \mu(V)$ for any two disjoint $U, V\in\mathcal{A}$. Tacitly assuming the system of sets to be fixed we denote by $\measures{S}{A}$ the set of pseudo-measures on $S$.
+	Let $S$ be a set and $\mathcal{G}$ be a $\cup$-stable, $\cap$-stable and complement-stable system of subsets of $S$ such that $\emptyset\in \mathcal{G}$. Let $A$ be a discrete abelian group. An \emph{$A$-valued pseudo-measure} on $S$ is a function
+		$$\mu\colon \mathcal{G} \to A$$
+	such that $\mu(\emptyset)=0$ and $\mu(U\cup V) = \mu(U) + \mu(V)$ for any two disjoint $U, V\in\mathcal{G}$. Tacitly assuming the system of sets to be fixed, we denote by $\measures{S}{A}$ the set of pseudo-measures on $S$.
 \end{definition}
 
-If $S$ is profinite one such system of subsets is given by the clopen subsets of $S$. Indeed, $\emptyset$ is clopen, the union and intersection of clopen subsets is clopen and certainly the complement of a clopen set is clopen as well. Furthermore, by identifying a clopen subset with its indicator function we obtain the following characterization.
+If $S$ is profinite, one such system of subsets is given by the clopen subsets of $S$. Indeed, $\emptyset$ is clopen, the union and intersection of clopen subsets is clopen and certainly the complement of a clopen set is clopen as well. Furthermore, by identifying a clopen subset with its indicator function we obtain the following characterization.
 \begin{lemma}
 	\label{lemma: indicator functions generate}
 	
@@ -92,28 +91,28 @@ If $S$ is profinite one such system of subsets is given by the clopen subsets of
 	that is any continuous function $S\to \Z$ is a finite $\Z$-linear combination of indicator functions of clopen subsets of $S$.
 \end{lemma}
 \begin{proof}
-	If $U\subseteq S$ is clopen then $1_U\colon S\to \Z$ is continuous. Indeed, if $V$ is an (open) subset of $\Z$ then its preimage is either $\emptyset$, the clopen $U$, its complement $S\setminus U$ or the whole space $S$ -- all of which are open in $S$. Certainly also any finite $\Z$-linear combination of such indicator functions is continuous as well.
+	If $U\subseteq S$ is clopen then $1_U\colon S\to \Z$ is continuous. Indeed, if $V$ is a(n open) subset of $\Z$ then its preimage is either $\emptyset$, the clopen $U$, its complement $S\setminus U$ or the whole space $S$ -- all of which are open in $S$. Certainly, also any finite $\Z$-linear combination of such indicator functions is continuous as well.
 	
 	For the converse assume that $f\colon S\to \Z$ is continuous. As $S$ is compact so is its image $f(S)$ and since $\Z$ is discrete so is its subspace $f(S)$. But a discrete space is compact if and only if it is finite hence $f$ takes only finitely many values. Let $n\in f(S)$. Then $\{n\}$ is clopen in $\Z$ (by discreteness of $\Z$) and hence so is the fiber $f^{-1}(\{n\})$. It follows that
 		$$f = \sum_{n\in f(S)} n \cdot 1_{f^{-1}(\{n\})}$$
-	such a $\Z$-linear combination as claimed.
+	is such a $\Z$-linear combination as claimed.
 \end{proof}
 
 We can thus characterize duals of such groups $\continuous{S}{\Z}$.
 \begin{lemma}[Finitely-free $A_\blacksquare$-modules as spaces of measures]
-	Let $A$ be a finitely generated discrete $\Z$-algebra. For any profinite set $S$ there is a natural isomorphism of $A$-modules
+	Let $A$ be a discrete finitely generated $\Z$-algebra. For any profinite set $S$ there is a natural isomorphism of $A$-modules
 		$$\intHom_\Ab(\continuous S \Z, A) \cong \measures S A$$
 	between the $A$-dual of $\continuous S \Z$ and the $A$-valued pseudo-measures on the system of clopen subsets of $S$. In particular, lemma \ref{lemma: finitely-free A-solid modules as A-duals} yields that
 		$$\free{A_\blacksquare}{S} \cong \associated{\measures S A}$$
-	is the condensed set associated to the space of $A$-valued pseudo-measures on $S$ by.
+	is the condensed set associated to the space of $A$-valued pseudo-measures on $S$.
 \end{lemma}
 \begin{proof}
-	Recall that by the previous lemma \ref{lemma: indicator functions generate} the abelian group $\continuous{S}{\Z}$ is generated by indicator functions $1_U$ of clopen subsets $U$ of $S$. As stated above, the result then follows from identifying these clopen subsets $U$ of $S$ with their indicator functions $1_U$. More precisely, map an $f\colon \continuous S \Z \to A$ to the pseudo-measure $\mu_f\colon U\mapsto f(1_U)$ and map every pseudo-measure $\mu$ to the additive function $f_\mu$ such that $1_U\mapsto \mu(U)$ for every clopen subset $U$ of $S$. Clearly $\mu_{-}$ and $f_{-}$ are additive. Furthermore they satisfy
+	Recall that by the previous lemma \ref{lemma: indicator functions generate} the abelian group $\continuous{S}{\Z}$ is generated by indicator functions $1_U$ of clopen subsets $U$ of $S$. As stated above, the result then follows from identifying these clopen subsets $U$ of $S$ with their indicator functions $1_U$. More precisely, map an $f\colon \continuous S \Z \to A$ to the pseudo-measure $\mu_f\colon U\mapsto f(1_U)$ and map every pseudo-measure $\mu$ to the additive function $f_\mu$ such that $1_U\mapsto \mu(U)$ for every clopen subset $U$ of $S$. Clearly $\mu_{-}$ and $f_{-}$ are additive. Furthermore, they satisfy
 		$$\mu_{f_\mu} = \mu\text{ and }f_{\mu_f}=f$$
 	so are inverse of each other.
 \end{proof}
 
-With this interpretation of $\Z_\blacksquare$-free abelian groups at hand, we can try to understand solidness. For this consider
+With this interpretation of $\Z_\blacksquare$-free abelian groups at hand, we can try to understand solidness.
 \begin{remark}[Interpreting $\Z_\blacksquare$-completeness]
 	\label{remark: interpreting Zblack-completeness}
 	
@@ -122,41 +121,41 @@ With this interpretation of $\Z_\blacksquare$-free abelian groups at hand, we ca
 		S\ar[rr, "f"]\ar[dr] &&M\\
 		&\measures{S}{\Z}\ar[ur, "\hat f", dotted, swap]
 	\end{tikzcd}$$
-	Now if $\mu\in \measures S \Z$ is any pseudo-measure, then we can define $\int f\d \mu\ldef \hat f(\mu)$. Since the map $S\to\measures{S}{\Z}$ corresponds to mapping any $s \in S$ to its corresponding Dirac-pseudo-measure $\delta_s \in \measures{S}{\Z}$ this gives the familiar identity $\int f \d\delta_s = \hat f(\delta_s) = f(s)$. Furthermore, since $f\mapsto \hat f$ is $\Z$ linear we obtain further that $\int (\alpha f + \beta g) \d\mu = \alpha \int f\d\mu + \beta \int g\d\mu$ for all $f, g\colon S\to M$ and integers $\alpha, \beta$. We find that this \emph{integral} really has the expected properties. Thus $\Z_\blacksquare$-completeness of $M$ can be characterized as saying that \emph{any continuous function $S\to M$ is integrable against any $\Z$-valued pseudo-measure on $M$}.
+	Now if $\mu\in \measures S \Z$ is any pseudo-measure, then we can define $\int f\d \mu\ldef \hat f(\mu)$. Since the map $S\to\measures{S}{\Z}$ corresponds to mapping any $s \in S$ to its corresponding Dirac-pseudo-measure $\delta_s \in \measures{S}{\Z}$, this gives the familiar identity $\int f \d\delta_s = \hat f(\delta_s) = f(s)$. Furthermore, since $f\mapsto \hat f$ is $\Z$ linear we obtain further that $\int (\alpha f + \beta g) \d\mu = \alpha \int f\d\mu + \beta \int g\d\mu$ for all $f, g\colon S\to M$ and integers $\alpha, \beta$. We find that this \emph{integral} really has the expected properties. Thus, $\Z_\blacksquare$-completeness of $M$ can be characterized as saying that \emph{any continuous function $S\to M$ is integrable against any $\Z$-valued pseudo-measure on $M$}.
 	
 %	In fact, since the $\Z$-submodule of $\measures{S}{\Z}$ generated by all Dirac-measures is dense in $\measures{S}{\Z}$ (with the weak-$\ast$-topology), it necessarily follows that for any $f\colon S\to M$ and any $\mu\in\measures{S}{\Z}$ the integral $\int f\d\mu$ is in fact the Lebesgue integral (for any $f$ both maps $\mu \mapsto \int f \d\mu$ are continuous and agree on the dense subset spanned by Dirac-measures). Thus $\Z_\blacksquare$-completeness of $M$ can be characterized as saying that \emph{any continuous function $S\to M$ is integrable against any $\Z$-valued measure on $M$}.
 	
-	Let us investigate this integrability in the special case of the profinite set $S = \hat\N=\N\cup\{\infty\}$ that is the one-point-compactification of $\N$. Then a continuous map $f\colon \hat \N\to M$ corresponds precisely to a convergent sequence $(a_n)_{n\in \N}$ in $M$ with limit $a_\infty = f(\infty)$. Denoting by $\continuousZero{\N}{M}$ the null-sequences in $M$, we obtain a decomposition $\continuous {\hat \N} M \cong \continuousZero {\N} M \oplus M$ of abelian groups by mapping $f\mapsto (f\vert_\N-f(\infty), f(\infty))$. This induces a decomposition of pseudo-measures $\measures{\hat\N}{\Z} \cong \measures{\N}{\Z}\oplus \Z$, by means of $\mu\mapsto (\mu\vert_\N, \mu(\infty))$. As $\N$ is a discrete space, any subset is clopen hence the system of clopen subsets of $\N$ agrees with the usual $\sigma$-algebra (both are simply the powerset of $\N$). It is clear that any measure on $\N$ is a pseudo-measure on $\N$ (but not conversely as $\sigma$-additivity is not clear). Now, using the linearity of the integral we see that for any $f\in \continuous{S}{\Z}$ and any $\mu \in \measures{S}{\Z}$ we have
+	Let us investigate this integrability in the special case of the profinite set $S = \hat\N=\N\cup\{\infty\}$, that is the one-point-compactification of $\N$. Then a continuous map $f\colon \hat \N\to M$ corresponds precisely to a convergent sequence $(a_n)_{n\in \N}$ in $M$ with limit $a_\infty = f(\infty)$. Denoting by $\continuousZero{\N}{M}$ the null-sequences in $M$, we obtain a decomposition $\continuous {\hat \N} M \cong \continuousZero {\N} M \oplus M$ of abelian groups by mapping $f\mapsto (f\vert_\N-f(\infty), f(\infty))$. This induces a decomposition of pseudo-measures $\measures{\hat\N}{\Z} \cong \measures{\N}{\Z}\oplus \Z$, by means of $\mu\mapsto (\mu\vert_\N, \mu(\infty))$. As $\N$ is a discrete space, any subset is clopen hence the system of clopen subsets of $\N$ agrees with the usual $\sigma$-algebra (both are simply the powerset of $\N$). It is clear that any measure on $\N$ is a pseudo-measure on $\N$ (but not conversely as $\sigma$-additivity is not clear). Now, using the linearity of the integral we see that for any $f\in \continuous{S}{\Z}$ and any $\mu \in \measures{S}{\Z}$ we have
 		$$\int_{\hat \N} f \d\mu = \int_{\hat \N} f-f(\infty) \d\mu + f(\infty)\mu(\infty).$$
 %	But $(f-f(\infty))(\infty) = 0$, yielding further that $\int_{\hat\N} f-f(\infty)\d\mu = \int_\N f - f(\infty)\d\mu$ and hence that
 %		$$\int_{\hat \N} f \d\mu = \int_\N f-f(\infty)\d\mu + f(\infty)\mu(\infty) = \quote{\sum_{n\in \N} (f(n) - f(\infty))\mu(n)} + f(\infty)\mu(\infty).$$
 	In particular if $f(\infty) = 0$ then there is an element
 		$$\sum_{n\in \N} f(n) \mu(n) \ldef \int_{\hat\N} f\d\mu \in M,$$
-	that is \emph{any null-sequence in $M$ is summable against any $\Z$-valued pseudo-measure $\mu$ on $\hat \N$}. By choosing a pseudo-measure $\mu$ with $\mu(n)=1$ for all $n\in \N$ we see that for any null-sequence $f$ in $M$ the sum $\sum_{n\in \N} f(n)$ ought to exist in $M$ -- it follows that solidness is a \emph{non-archimedean} notion. Indeed, In an archimedean setting this is surely false, \eg in $\R$ one has the standard example of the (partial sums of the) harmonic series which diverge.
+	that is \emph{any null-sequence in $M$ is summable against any $\Z$-valued pseudo-measure $\mu$ on $\hat \N$}. By choosing a pseudo-measure $\mu$ with $\mu(n)=1$ for all $n\in \N$ we see that for any null-sequence $f$ in $M$ the sum $\sum_{n\in \N} f(n)$ ought to exist in $M$ -- it follows that solidness is a \emph{non-archimedean} notion. Indeed, in an archimedean setting, this is surely false. \Eg in $\R$ one has the standard example of the (partial sums of the) harmonic series which diverge.
 \end{remark}
 
-A rather important result on the structure of $\continuous S \Z$, due to Nöbling in \cite{noebling} based on results of Specker in \cite{specker}, is given in the following theorem. We will only sketch the proof (using an argument attributed to Bergman in \cite[Thm. 97.2]{fuchs-infinite-abelian-groups}) -- a formally verified proof can be found in \cite{asgeirsson}.
+A rather important result on the structure of $\continuous S \Z$, due to Nöbling in \cite{noebling}, based on results of Specker in \cite{specker}, is given in the following theorem. We will only sketch the proof (using an argument attributed to Bergman in \cite[Thm. 97.2]{fuchs-infinite-abelian-groups}) -- a formally verified proof can be found in \cite{asgeirsson}.
 \begin{theorem}[Specker's theorem]
 	\label{theorem: specker's theorem}
 	
 	For any profinite set $S$, the discrete abelian group $\continuous{S}{\Z}$ of continuous integer valued functions on $S$ is free with rank at most $2^{\vert S\vert}$.
 	
-	In particular there is some set $I$ with $\vert I\vert\le 2^{\vert S\vert}$ such that for any finitely generated discrete $\Z$-algebra we have an isomorphism of $A$-modules
+	In particular, there is some set $I$ with $\vert I\vert\le 2^{\vert S\vert}$ such that for any discrete finitely generated $\Z$-algebra we have an isomorphism of $A$-modules
 		$$\free{A_\blacksquare}{S} \cong \prod_I \associated{A}.$$
 \end{theorem}
 \begin{proofsketch}
-	Pick a continuous injection $S\to \prod_\lambda \{0, 1\}$ onto a closed subset, where $\lambda$ is suitably large and assumed an ordinal (here one can take $\lambda$ to be equicardinal to the set of clopen subsets of $S$ such that for each clopen subset the corresponding projection to $\{0, 1\}$ is the indicator function on the subset). In particular the elements $\mu \in \lambda$ correspond to ordinals $\mu < \lambda$. For such a $\mu < \lambda$ consider the idempotent $e_\mu \in \continuous S \Z$ given by $S\to\prod_\lambda \{0, 1\}\to \{0, 1\}\subseteq \Z$ induced by the projection onto the $\mu$-th factor. For $r\in \N_0$, order the products $e_{\mu_1}\cdot (\cdots) \cdot e_{\mu_r}$ with $\mu_1 > \dots > \mu_r$ lexicographically. Denote by $E$ the set of such products that cannot be written as a linear combination of smaller such products. We claim that $E$ is a basis of $\continuous{S}{\Z}$. We will proceed by induction on the ordinal $\lambda$. Denote by $\tilde S$ the image of $S$ and for any $\mu <\lambda$ denote by $\tilde S_\mu$ the image of $S$ in $\prod_{\mu'<\mu} \{0, 1\}$ after projecting from $\prod_\lambda \{0, 1\}$. 
+	Pick a continuous injection $S\to \prod_\lambda \{0, 1\}$ onto a closed subset, where $\lambda$ is suitably large and assumed an ordinal (here one can take $\lambda$ to be equicardinal to the set of clopen subsets of $S$ such that for each clopen subset the corresponding projection to $\{0, 1\}$ is the indicator function on the subset). In particular, the elements $\mu \in \lambda$ correspond to ordinals $\mu < \lambda$. For such a $\mu < \lambda$ consider the idempotent $e_\mu \in \continuous S \Z$ given by $S\to\prod_\lambda \{0, 1\}\to \{0, 1\}\subseteq \Z$ induced by the projection onto the $\mu$-th factor. For $r\in \N_0$, order the products $e_{\mu_1}\cdot (\cdots) \cdot e_{\mu_r}$ with $\mu_1 > \dots > \mu_r$ lexicographically. Denote by $E$ the set of such products that cannot be written as a linear combination of smaller such products. We claim that $E$ is a basis of $\continuous{S}{\Z}$. We will proceed by induction on the ordinal $\lambda$. Denote by $\tilde S$ the image of $S$ and for any $\mu <\lambda$ denote by $\tilde S_\mu$ the image of $S$ in $\prod_{\mu'<\mu} \{0, 1\}$ after projecting from $\prod_\lambda \{0, 1\}$. 
 	
 	If $\lambda = 0$ then $S=\{\ast\}$ and the claim is trivial.
 	
 	If $\lambda$ is a limit ordinal, \ie $\lambda = \bigcup_{\mu < \lambda} \mu$, then $\tilde S \cong \colimit_{\mu < \lambda} \tilde S_\mu$ is the union of the $\tilde S_\mu$. Denoting by $E_\mu$ the analogous subsets of $\continuous{\tilde S_\mu}{\Z}$ -- which are bases by induction, we observe that $E \cong \colimit_{\mu < \lambda} E_\mu$ is a basis for $\continuous{\tilde S}{\Z}$.
 	
-	Finally assume that $\lambda = \rho + 1$ is a successor ordinal. Then the above map identifies with the map $S \hookrightarrow \tilde S_\rho \times \{0, 1\}$. Denote by $\tilde S_0$ and $\tilde S_1$ the intersections $\tilde S\cap (\tilde S_\rho \times \{0\})$ and $\tilde S\cap (\tilde S_\rho \times \{1\})$ respectively. As intersections of closed subsets, these are closed. Furthermore we have $\tilde S = \tilde S_0 \cup \tilde S_1$. Denote by $\tilde S'$ the intersection of the images of $\tilde S_0$ and $\tilde S_1$ under the projection $\tilde S_\rho\times\{0, 1\}\to \tilde S_\rho$. We thus have the short exact sequence
+	Finally assume that $\lambda = \rho + 1$ is a successor ordinal. Then the above map identifies with the map $S \hookrightarrow \tilde S_\rho \times \{0, 1\}$. Denote by $\tilde S_0$ and $\tilde S_1$ the intersections $\tilde S\cap (\tilde S_\rho \times \{0\})$ and $\tilde S\cap (\tilde S_\rho \times \{1\})$ respectively. As intersections of closed subsets, these are closed. Furthermore, we have $\tilde S = \tilde S_0 \cup \tilde S_1$. Denote by $\tilde S'$ the intersection of the images of $\tilde S_0$ and $\tilde S_1$ under the projection $\tilde S_\rho\times\{0, 1\}\to \tilde S_\rho$. We thus have the short exact sequence
 		$$0\to \continuous{\tilde S_\rho}\Z\to \continuous {\tilde S} \Z \to \continuous{\tilde S'}{\Z}\to 0$$
 	where the left morphism maps $f\colon \tilde S_\rho\to\Z$ to the continuous function $(s, b)\mapsto f(s)$, and the right morphism maps $g\colon \tilde S\to \Z$ to the difference of restrictions $s\mapsto f(s,0) - f(s, 1)$. Now applying the induction hypothesis for both $\tilde S_\rho$ and $\tilde S'$ (mapping to $\prod_{\mu<\rho} \{0, 1\}$) we see that the basis vectors of $E$ that do not start with $e_\rho$ form a basis of $\continuous{\tilde S_\rho}{\Z}$, while the basis vectors that do start with $e_\rho$ project to a basis of $\continuous{\tilde S'}{\Z}$. So $E$ really is a basis by exactness of the above sequence.
 	
 	For the second claim follows by choosing an isomorphism $\continuous{S}{\Z}\cong \bigoplus_I \Z$ of abelian groups. Then
-		$$\free{A_\blacksquare}S \cong \associated{\intHom_\Ab(\continuous{S}{\Z}, A)} \cong \associated{\intHom_\Ab(\bigoplus\nolimits_I \Z, A)}=\prod_I \associated{A}$$
+		$$\free{A_\blacksquare}S \cong \associated{\intHom_\Ab(\continuous{S}{\Z}, A)} \cong \associated{\intHom_\Ab(\bigoplus\nolimits_I \Z, A)}=\prod_I \associated{A},$$
 	as $\intHom_\Ab(-, A)$ maps direct sums to products and as $X\mapsto\associated{X}$ commutes with them.
 \end{proofsketch}
 
@@ -164,7 +163,7 @@ To get an intuition on how $A_\blacksquare$-completed tensor products behave, we
 \begin{proposition}
 	\label{proposition: tensor products of compacts, f.g. case}
 	
-	Let $A$ be a finitely generated discrete $\Z$-algebra. If $M=\prod_I \associated{A}$ and $N=\prod_J \associated{A}$, then
+	Let $A$ be a discrete finitely generated $\Z$-algebra. If $M=\prod_I \associated{A}$ and $N=\prod_J \associated{A}$, then
 	$$M\Dotimes_{A_\blacksquare} N \cong \prod_{I\times J} \associated{A}.$$
 \end{proposition}
 \begin{shortproof}
@@ -181,10 +180,10 @@ A sample consequence of this proposition is given in
 		\item $\Z_p \Dotimes_{\Z_\blacksquare} \series{\Z}{T} \cong \series{\Z_p}{T}$
 		\item $\series{\Z}{U} \Dotimes_{\Z_\blacksquare} \series{\Z}{T} \cong \series{\Z}{U, T}$
 	\end{itemize}
-	for primes $p\ne \ell$. The precise reasoning is given in \cite[Example 6.4]{condenseddotpdf}. What one should observe is that the (derived) completed tensor product $\Dotimes_{\Z_\blacksquare}$ \quote{seems to ask both factors for what $I$-adic topology they have, and then combines} them. In particular solidness and more generally $A$-solidness for some ring $A$ are non-archimedean in nature (\confer also remark \ref{remark: interpreting Zblack-completeness}). Clausen and Scholze however state, that solidness is very well suited for applications in $p$-adic functional analysis. If one wishes to obtain a good condensed foundation for real or complex functional analysis, one has to put in significantly more work. This is the content of the (now completed, but very subtle) \emph{Liquid Tensor Experiment}, \confer \href{https://xenaproject.wordpress.com/2020/12/05/liquid-tensor-experiment/}{for a short introduction}. 
+	for primes $p\ne \ell$. The precise reasoning is given in \cite[Example 6.4]{condenseddotpdf}. What one should observe is that the (derived) completed tensor product $\Dotimes_{\Z_\blacksquare}$ \quote{seems to ask both factors for what $I$-adic topology they have, and then combines} them. In particular solidness and more generally $A$-solidness for some ring $A$ are non-archimedean in nature (see also remark \ref{remark: interpreting Zblack-completeness}). Clausen and Scholze however state, that solidness is very well suited for applications in $p$-adic functional analysis. If one wishes to obtain a good condensed foundation for real or complex functional analysis, one has to put in significantly more work. This is the content of the (now completed, but very subtle) \emph{Liquid Tensor Experiment}, see \href{https://xenaproject.wordpress.com/2020/12/05/liquid-tensor-experiment/}{for a short introduction}. 
 \end{example}
 
-This allows us to calculate tensor products even in the general case. Recall that in case of an $A$ that is not finitely generated we have $\free{A_\blacksquare}{S} = \colimit_{A'\subseteq A} A\otimes_{A'}\free{A'_\blacksquare}{S}$ for any extremally disconnected $S$. With $I$ as in Specker's theorem \ref{theorem: specker's theorem} we thus obtain that $\free{A_\blacksquare}{S} \cong \colimit_{A'\subseteq A} A\otimes_{A'} \prod_I A'$. First observe that all objects of this form are already compact projective.
+This allows us to calculate tensor products even in the general case. Recall that in case of an $A$ that is not finitely generated we have $\free{A_\blacksquare}{S} = \colimit_{A'\subseteq A} A\otimes_{A'}\free{A'_\blacksquare}{S}$ for any extremally disconnected $S$. With $I$ as in Specker's theorem \ref{theorem: specker's theorem}, we thus obtain that $\free{A_\blacksquare}{S} \cong \colimit_{A'\subseteq A} A\otimes_{A'} \prod_I A'$. First, observe that all objects of this form are already compact projective.
 \begin{lemma}[More compact projectives]
 	\label{lemma: more compact projectives}
 	
@@ -193,7 +192,7 @@ This allows us to calculate tensor products even in the general case. Recall tha
 	is $A_\blacksquare$-complete and a compact projective object of $\mod{A_\blacksquare}$.
 \end{lemma}
 \begin{proof}
-	Choose a large enough extremally disconnected $S$ such that the set $J$ associated to it by Specker's theorem \ref{theorem: specker's theorem} satisfies $\vert I\vert \le \vert J \vert$. Choosing an injection $I \hookrightarrow J$ we find that for all $A'$ the products $\prod_{I} A'$ are retracts of the products $\prod_J A'$ where the retraction is natural. Hence the $A$-module in question is a retract of
+	Choose a large enough extremally disconnected $S$ such that the set $J$ associated to it by Specker's theorem \ref{theorem: specker's theorem} satisfies $\vert I\vert \le \vert J \vert$. Choosing an injection $I \hookrightarrow J$ we find that for all $A'$ the product $\prod_{I} A'$ is a retract of the product $\prod_J A'$ where the retraction is natural. Hence, the $A$-module in question is a retract of
 		$$\colimit_{A'\subseteq A} A\otimes_{A'} \prod_J A'\cong \free{A_\blacksquare}{S}$$
 	which is compact projective. As being $A_\blacksquare$-complete and being compact projective are stable under retracts it follows that $\colimit_{A'\subseteq A} A\otimes_{A'} \prod_I A'$ is $A_\blacksquare$-complete and compact projective as well.
 \end{proof}
@@ -201,16 +200,16 @@ This allows us to calculate tensor products even in the general case. Recall tha
 \begin{corollary}
 	\label{corollary: tensor products of compacts, general case}
 		
-	Let $A$ be a discrete ring such that $A_\blacksquare$ is analytic. If $M = \colimit_{A'\subseteq A} A\otimes_{A'} \prod_I A'$ and $M = \colimit_{A'\subseteq A} A\otimes_{A'} \prod_I A'$ then
+	Let $A$ be a discrete ring such that $A_\blacksquare$ is analytic. If $M = \colimit_{A'\subseteq A} A\otimes_{A'} \prod_I A'$ and $M = \colimit_{A'\subseteq A} A\otimes_{A'} \prod_j A'$ for two sets $I$ and $J$, then
 		$$M\Dotimes_{A_\blacksquare} N \cong M\otimes_{A_\blacksquare} N\cong \colimit_{A'\subseteq A} A\otimes_{A'} \prod_{I\times J} A'.$$
-	In particular by the previous lemma \ref{lemma: more compact projectives} the tensor product $M\otimes_{A_\blacksquare} N$ is compact projective in $\mod{A_\blacksquare}$. Furthermore, $M\Dotimes_{A_\blacksquare} N$ is derived compact in $\derived{A_\blacksquare}$.
+	In particular, by the previous lemma \ref{lemma: more compact projectives} the tensor product $M\otimes_{A_\blacksquare} N$ is compact projective in $\mod{A_\blacksquare}$. Furthermore, $M\Dotimes_{A_\blacksquare} N$ is derived compact in $\derived{A_\blacksquare}$.
 \end{corollary}
 \begin{proof}
-	By this previous lemma we also know $M$ and $N$ to be projective we immediately obtain that
-		$$M\Dotimes_{A_\blacksquare} N \cong M\otimes_{A_\blacksquare} N$$
-	and we do not need to work in the derived setting. Since $A_\blacksquare$ is analytic we know by theorem \ref{theorem: properties of the category of complete modules} that $A_\blacksquare$-completion exists and is strong monoidal yielding that
+	By this previous lemma, we also know $M$ and $N$ to be projective. We immediately obtain that
+		$$M\Dotimes_{A_\blacksquare} N \cong M\otimes_{A_\blacksquare} N,$$
+	and we do not need to work in the derived setting. Since $A_\blacksquare$ is analytic, we know by theorem \ref{theorem: properties of the category of complete modules} that $A_\blacksquare$-completion exists and is strong monoidal, yielding that
 		$$M\otimes_{A_\blacksquare} N \cong \completion{\mleft(\colimit_{A'} A\otimes_{A'} \prod_I A'\mright)\otimes_A \mleft(\colimit_{A''} A\otimes_{A''} \prod_J A''\mright)}{A_\blacksquare}.$$
-	Since colimits commute with arbitrary colimits we find that
+	Since tensor products commute with arbitrary colimits we find that
 	\begin{align*}
 		M\otimes_{A_\blacksquare} N &\cong \completion{\colimit_{A'}\colimit_{A''} \mleft(A\otimes_{A'} \prod_I A'\mright) \otimes_A \mleft(A\otimes_{A''} \prod_J A''\mright)}{A_\blacksquare}\\
 		&\cong \completion{\colimit_{A'}\colimit_{A''} \mleft(\prod_I A'\mright)\otimes_{A'} A \otimes_A A\otimes_{A''} \mleft(\prod_J A''\mright)}{A_\blacksquare}\\
@@ -221,7 +220,7 @@ This allows us to calculate tensor products even in the general case. Recall tha
 		M\otimes_{A_\blacksquare} N &\cong \completion{\colimit_{A'} \mleft(\prod_I A'\mright)\otimes_{A'} A \otimes_{A'} \mleft(\prod_J A'\mright)}{A_\blacksquare}\\
 		&\cong \completion{\colimit_{A'} A\otimes_{A'}\mleft(\prod_I A'\mright)\otimes_{A'}\mleft(\prod_J A'\mright)}{A_\blacksquare}.
 	\end{align*}
-	Now $\completion{-}{A_\blacksquare}$ is a left adjoint so commutes with arbitrary colimits. Furthermore, if we denote by $\phi\colon A'\to A$ the inclusion then $\completion{-}{A_\blacksquare} \circ \scalarExtension{\phi} \cong \completedScalarExtension{\phi}{A_\blacksquare} \circ \completion{-}{A'_\blacksquare}$ as follows from the proof of proposition \ref{proposition: scalar restriction and extension of complete modules}, \ie $A_\blacksquare \otimes_{A} A\otimes_{A'} - \cong A_\blacksquare\otimes_{A'} - \cong A_\blacksquare\otimes_{A'_\blacksquare} A'_\blacksquare\otimes_{A'} -$. Thus
+	Now $\completion{-}{A_\blacksquare}$ is a left adjoint so commutes with arbitrary colimits. Furthermore, if we denote by $\phi\colon A'\to A$ the inclusion then $\completion{-}{A_\blacksquare} \circ \scalarExtension{\phi} \cong \completedScalarExtension{\phi}{A_\blacksquare} \circ \completion{-}{A'_\blacksquare}$ as follows from the proof of proposition \ref{proposition: scalar restriction and extension of complete modules}, \ie $A_\blacksquare \otimes_{A} A\otimes_{A'} - \cong A_\blacksquare\otimes_{A'} - \cong A_\blacksquare\otimes_{A'_\blacksquare} A'_\blacksquare\otimes_{A'} -$. Thus,
 	\begin{align*}
 		M\otimes_{A_\blacksquare} N &\cong \colimit_{A'} A_\blacksquare\otimes_{A'_\blacksquare}\completion{\mleft(\prod_I A'\mright)\otimes_{A'}\mleft(\prod_J A'\mright)}{A'_\blacksquare}\\
 		 &\cong \colimit_{A'} A_\blacksquare\otimes_{A'_\blacksquare}\mleft(\prod_I A'\mright)\otimes_{A'_\blacksquare}\mleft(\prod_J A'\mright).
@@ -233,7 +232,7 @@ This allows us to calculate tensor products even in the general case. Recall tha
 	as this $A$-module is already $A_\blacksquare$-complete by the previous lemma.
 \end{proof}
 
-These previous statements assert that the product of compact objects is still compact. We obtain the following result as a consequence that occasionally proves useful.
+These previous statements assert that the tensor product of compact objects is still compact. We obtain the following result as a consequence that occasionally proves useful.
 \begin{lemma}[Solid derived compacts are enriched compact]
 	\label{lemma: solid derived compacts are enriched compact}
 	
@@ -242,7 +241,7 @@ These previous statements assert that the product of compact objects is still co
 	Similarly, if $R\to A$ is a morphism of discrete rings such that $(A, R)_\blacksquare$ is analytic, then any derived compact of $\derived{(A, R)_\blacksquare}$ is $\condensedAb$-enriched compact.
 \end{lemma}
 \begin{proofsketch}
-	By theorem \ref{theorem: properties of the category of complete modules} we know that if $Y$ is $A_\blacksquare$-complete and $S$ is extremally disconnected then $\eRHom_A(\free{A_\blacksquare}{S}, Y) \cong \eRHom_A(\free{A}{S}, Y)$ in $\derived{\condensedAb}$. This implies that also $\intRHom_A(\free{A_\blacksquare}{S}, Y) \cong \intRHom_A(\free{A}{S}, Y)$ as $\eRHom_A$ is the underlying condensed abelian group of $\intRHom_A$. By applying $H^0$ we thus obtain that $\intHom_A(\free{A_\blacksquare}{S}, Y) \cong \intHom_A(\free{A}{S})$ in $\mod{A}$. Using this we can show that $\mod{A_\blacksquare}$ is actually closed monoidal. Indeed, we find for all $X, Y\in\mod{A_\blacksquare}$ the $A$-module $\intHom_A(X, Y)$ to be $A_\blacksquare$-complete. For this let $S$ be extremally disconnected. Then
+	By theorem \ref{theorem: properties of the category of complete modules} we know that if $Y$ is $A_\blacksquare$-complete and $S$ is extremally disconnected then $\eRHom_A(\free{A_\blacksquare}{S}, Y) \cong \eRHom_A(\free{A}{S}, Y)$ in $\derived{\condensedAb}$. This implies that also $\intRHom_A(\free{A_\blacksquare}{S}, Y) \cong \intRHom_A(\free{A}{S}, Y)$ as $\eRHom_A$ is the underlying condensed abelian group of $\intRHom_A$. By applying $H^0$ we thus obtain that $\intHom_A(\free{A_\blacksquare}{S}, Y) \cong \intHom_A(\free{A}{S})$ in $\mod{A}$. Using this, we can show that $\mod{A_\blacksquare}$ is actually closed monoidal. Indeed, we find for all $X, Y\in\mod{A_\blacksquare}$ the $A$-module $\intHom_A(X, Y)$ to be $A_\blacksquare$-complete. For this let $S$ be extremally disconnected. Then
 	\begin{align*}
 		\Hom(\free{A_\blacksquare}{S}, \intHom_A(X, Y)) &\cong \Hom(X, \intHom_R(\free{A_\blacksquare}{S}, Y))\\
 		& \cong \Hom(X, \intHom_A(\free{A}{S}, Y)) \cong \Hom(\free{A}{S}, \intHom_A(X, Y))
@@ -251,10 +250,10 @@ These previous statements assert that the product of compact objects is still co
 	
 	Now knowing that $\mod{A_\blacksquare}$ is closed monoidal we find by corollary \ref{corollary: a sufficient condition for enriched compactness} that if $-\Dotimes_{A_\blacksquare} K$ preserves compactness then $K$ is $\mod{A_\blacksquare}$-enriched compact. But the tensor products of the derived compact generators of $\derived{A_\blacksquare}$ are again derived compact by corollary \ref{corollary: tensor products of compacts, general case} so this follows. This shows $\mod{A_\blacksquare}$-enriched compactness of $K$. Now as the $\condensedAb$-enrichment is simply given by the underlying condensed abelian groups of the $\mod{A_\blacksquare}$-enrichment it follows that $K$ is also already $\condensedAb$-enriched compact (since direct sums in all categories in question agree).
 	
-	The case of $(A, R)_\blacksquare$ is analogous after one observes that the relevant claim about tensor products of generators being compact again translates.
+	The case of $(A, R)_\blacksquare$ is analogous, after one observes that the relevant claim about tensor products of generators being compact again translates.
 \end{proofsketch}
 
-Having now investigated the rings $(A, R)_\blacksquare$ and $A_\blacksquare$ on their own, we should now set them in relation to each other. The following lemma provides various natural maps between them.
+Having now investigated the rings $(A, R)_\blacksquare$ and $A_\blacksquare$ on their own, we should then set them in relation to each other. The following lemma provides various natural maps between them.
 \begin{lemma}[Some maps of pre-analytic rings]
 	\label{lemma: some maps of pre-analytic rings}
 	
@@ -292,7 +291,7 @@ Having now investigated the rings $(A, R)_\blacksquare$ and $A_\blacksquare$ on 
 		\item
 		Suppose that the $\Z$-algebras $R$ and $A$ are finitely generated. If $S\cong \limit_i S_i$ then the natural maps $\free{R}{S_i} \to \free{A}{S_i}$ induce a natural $R$-linear map $\free{R_\blacksquare}{S} \ldef \limit_i \free{R}{S_i} \to \limit_i \free{A}{S_i} \rdef \free{A_\blacksquare}{S}$, giving the desired $R_\blacksquare\to A_\blacksquare$.
 		
-		Now suppose that $A$ is general, but $R$ is still finitely generated. Then the poset of $\Z$-finitely generated $R$-subalgebras of $A'$ is cofinal in the poset of finitely generated $\Z$-subalgebras of $A$, as any $\Z$-subalgebra $A'$ can be embedded in the still $\Z$-finitely generated $R$-algebra $\Z[A', R]$. Thus the natural morphism of colimits
+		Now suppose that $A$ is general, but $R$ is still finitely generated. Then the poset of $\Z$-finitely generated $R$-subalgebras $A''$ of $A$ is cofinal in the poset of all finitely generated $\Z$-subalgebras of $A$, as any $\Z$-subalgebra $A'$ can be embedded in the still $\Z$-finitely generated $R$-algebra $A''=\Z[A', R]$. Thus, the natural morphism of colimits
 		$$\colimit_{R\to A''\subseteq A} A\otimes_{A''}\free{A''_\blacksquare}{S} \to \colimit_{A'\subseteq A} A\otimes_{A'}\free{A'_\blacksquare}{S}\rdef \free{A_\blacksquare}{S}$$
 		is an isomorphism. Then by the previous paragraph we have compatible $R$-linear maps $\free{R_\blacksquare}{S} \to \free{A''_\blacksquare}{S} \to A\otimes_{A''} \free{A''_\blacksquare}{S}$ that then induce a natural $R$-linear map into the first, hence into the second colimit which is $\free{A_\blacksquare}{S}$, giving the desired $R_\blacksquare \to A_\blacksquare$.
 		
@@ -318,7 +317,7 @@ Having now investigated the rings $(A, R)_\blacksquare$ and $A_\blacksquare$ on 
 \section{Analyticity of \texorpdfstring{$A_\blacksquare$ and $(A, R)_\blacksquare$}{Solid Rings}}
 \label{section: analyticity of Ablack and (A, R)black}
 
-The goal of this chapter is to prove that the pre-analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$ are analytic. The case of $(A, R)_\blacksquare$ follows essentially formally from knowledge of analyticity of $R_\blacksquare$ by lemma \ref{lemma: partial analyticity of (A, R)black}. Thus the main difficulty lies in $A_\blacksquare$ and we will obtain the result by tackling the analyticity of $A_\blacksquare$ for increasingly more general $A$, the most basic instance being $\Z_\blacksquare$. This is the content of
+The goal of this chapter is to prove that the pre-analytic rings $A_\blacksquare$ and $(A, R)_\blacksquare$ are analytic. The case of $(A, R)_\blacksquare$ follows essentially formally from knowledge of analyticity of $R_\blacksquare$ by lemma \ref{lemma: partial analyticity of (A, R)black}. Thus the main difficulty lies in $A_\blacksquare$ and we will obtain the result by tackling the analyticity of $A_\blacksquare$ for increasingly more general $A$, the most basic instance being $\Z_\blacksquare$.
 \begin{theorem}[Analyticity of $\Z_\blacksquare$]
 	\label{theorem: analyticity of Zblack}
 	
@@ -339,17 +338,17 @@ The goal of this chapter is to prove that the pre-analytic rings $A_\blacksquare
 %		finish this
 %	\end{todo}
 %\end{proof}
-While to claim of theorem \ref{theorem: analyticity of Zblack} is very interesting and fundamental to the rest of this thesis (and hence deserves a full proof), the argument given in \cite{condenseddotpdf} by Clausen and Scholze is a rather long and technical calculation and does not strike the author as very informative, hence it will simply be referenced.
+While the claim of theorem \ref{theorem: analyticity of Zblack} is very interesting and fundamental to the rest of this thesis (and hence deserves a full proof), the argument given in \cite{condenseddotpdf} by Clausen and Scholze is a rather long and technical calculation. Hence, it will simply be referenced.
 \begin{shortproof}[of theorem \ref{theorem: analyticity of Zblack}]
 	This is shown in \cite[Lecture VI, pp. 38--41]{condenseddotpdf}
 \end{shortproof}
 
 
-The next level of generality will be analogous to Hilbert's Basis Theorem.
+The next level of generality will be analogous to Hilbert's basis theorem.
 \begin{theorem}[A kind of Hilbert's basis theorem]
 	\label{theorem: a kind of hilbert's basis theorem}
 	
-	If $R$ is a finitely generated discrete $\Z$-algebra such that $R_\blacksquare$ is analytic, then pre-analytic ring $R[T]_\blacksquare$ is analytic as well.
+	If $R$ is a discrete finitely generated $\Z$-algebra such that $R_\blacksquare$ is analytic, then the pre-analytic ring $R[T]_\blacksquare$ is analytic as well.
 \end{theorem}
 The proof of this theorem uses many intermediate results which will be needed again at a later time, hence we will devote to this proof its own subsection \ref{section: an analogue of hilbert's basis theorem}. Assuming the statement proven for now, we immediately obtain the following corollary.
 \begin{corollary}[Analyticity of $A_\blacksquare$ for finitely generated free $\Z$-algebras]
@@ -361,7 +360,7 @@ The proof of this theorem uses many intermediate results which will be needed ag
 	This follows inductively from theorem \ref{theorem: a kind of hilbert's basis theorem} and theorem \ref{theorem: analyticity of Zblack}.
 \end{shortproof}
 
-The next stepping stone will be analyticity of any finitely generated $\Z$-algebra, that is precisely the quotients of the previous rings $\Z[T_1,\dots, T_n]$. The idea is essentially to choose an epimorphism $R\ldef\Z[T_1, \dots, T_n] \twoheadrightarrow A$ and observe that $A_\blacksquare\cong (A, R)_\blacksquare$. Then one obtains analyticity of $A_\blacksquare$ after noticing that analyticity of $(A, R)_\blacksquare$ can always be reduced to $R_\blacksquare$ as shown in lemma \ref{lemma: partial analyticity of (A, R)black}. To prove this reduction, one needs to control the derived scalar extension of (finitely) $R_\blacksquare$-free modules. Clausen and Scholze show this in the case that $A$ and $R$ are both finitely generated $\Z$-algebras in \cite[Intro. Appendix to Lec. VIII]{condenseddotpdf}. In this thesis we will need the generalization where we do not require $R$ or $A$ to be finitely generated.
+The next stepping stone will be analyticity of any finitely generated $\Z$-algebra, that is precisely the quotients of the previous rings $\Z[T_1,\dots, T_n]$. The idea is essentially to choose an epimorphism $R\ldef\Z[T_1, \dots, T_n] \twoheadrightarrow A$ and observe that $A_\blacksquare\cong (A, R)_\blacksquare$. Then one obtains analyticity of $A_\blacksquare$ after noticing that analyticity of $(A, R)_\blacksquare$ can always be reduced to $R_\blacksquare$ as shown in lemma \ref{lemma: partial analyticity of (A, R)black}. To prove this reduction, one needs to control the derived scalar extension of (finitely) $R_\blacksquare$-free modules. Clausen and Scholze show this in the case that $A$ and $R$ are both finitely generated $\Z$-algebras in \cite[Intro. Appendix to Lec. VIII]{condenseddotpdf}. In this thesis, we will need the generalization where we do not require $R$ or $A$ to be finitely generated.
 \begin{lemma}[Derived scalar extension is concentrated in degree $0$]
 	\label{lemma: derived scalar extension is concentrated in degree 0}
 	
@@ -370,7 +369,7 @@ The next stepping stone will be analyticity of any finitely generated $\Z$-algeb
 	in $\derived{\associated{A}}$ is an isomorphism.
 \end{lemma}
 \begin{proof}
-	We we show the analogous claim for the (derived) tensor product with an arbitrary $R$-module $M$ instead of $A$. Observe that an $A$-linear map is an isomorphism if and only if it an isomorphism as an $R$-linear map. We will thus show that the given morphism is an isomorphism of $R$-modules.
+	We show the analogous claim for the (derived) tensor product with an arbitrary $R$-module $M$ instead of $A$. Observe that an $A$-linear map is an isomorphism if and only if it is an isomorphism as an $R$-linear map. We will thus show that the given morphism is an isomorphism of $R$-modules.
 	
 	Assume that $R$ is a finitely generated $\Z$-algebra. Then by Specker's theorem \ref{theorem: specker's theorem} there is a set $I$ for which $\free{R_\blacksquare}{S}\cong \prod_I R$. Now $R$ is Noetherian and thus coherent, so by \cite[\href{https://stacks.math.columbia.edu/tag/05CZ}{Tag 05CZ}]{stacks-project} the product $\prod_I R$ and hence $\free{R_\blacksquare}{S}$ are $R$-flat. In particular the natural morphism
 		$$M\Dotimes_R \free{R_\blacksquare}{S} \to M\otimes_R \free{R_\blacksquare}{S}$$
@@ -478,7 +477,7 @@ The final ingredient for proving analyticity for any finitely generated $\Z$-alg
 	For every finitely generated discrete $\Z$-algebra $A$, the ring $A_\blacksquare$ is analytic.
 \end{theorem}
 \begin{proof}
-	Choose a surjection $R\ldef \Z[T_1, \dots, T_n]\twoheadrightarrow A$. Then $R_\blacksquare$ is analytic by corollary \ref{corollary: analyticity of Ablack for finitely generated free Z-algebras} and hence lemma \ref{lemma: partial analyticity of (A, R)black} gives the analyticity of $(A, R)_\blacksquare$. But lemma \ref{lemma: analytic rings associated to finite morphisms} yields that $A_\blacksquare \cong (A, R)_\blacksquare$ as any surjection of rings is finite (indeed a morphism of rings is surjective if and only if it is finite and epic by \cite[\href{https://stacks.math.columbia.edu/tag/04VT}{Tag 04VT}]{stacks-project}). Hence $A_\blacksquare$ is analytic.
+	Choose a surjection $R\ldef \Z[T_1, \dots, T_n]\twoheadrightarrow A$. Then $R_\blacksquare$ is analytic by corollary \ref{corollary: analyticity of Ablack for finitely generated free Z-algebras} and hence lemma \ref{lemma: partial analyticity of (A, R)black} gives the analyticity of $(A, R)_\blacksquare$. But lemma \ref{lemma: analytic rings associated to finite morphisms} yields that $A_\blacksquare \cong (A, R)_\blacksquare$ as any surjection of rings is finite (indeed a morphism of rings is surjective if and only if it is finite and epic by \cite[\href{https://stacks.math.columbia.edu/tag/04VT}{Tag 04VT}]{stacks-project}). Hence, $A_\blacksquare$ is analytic.
 %	\begin{todo}
 %		check out https://arxiv.org/pdf/2105.12591, Prop.2.11, 3.15, 3.16, 3.17
 %	\end{todo}
@@ -513,21 +512,21 @@ This allows us to prove the final stage, namely that $A_\blacksquare$ is analyti
 	%	since $A'_\blacksquare$ is analytic by assumption, implying that the pre-analytic ring $\scalarExtension{\phi}A'_\blacksquare$ is analytic.
 	
 	
-	Consider the poset $P\ldef \{A''\subseteq A\setseparator A'' \text{ finitely generated}\}$ of such finitely generated subrings of $A$ and its sub-poset $P'\ldef \{A'' \in P\setseparator A'\subseteq A''\}$ of those subrings that contain $A'$. Denote be $i\colon P'\to P$ the inclusion. Observe that $i$ is a final functor. Indeed for any given $A''\in P$ the comma category $(A''/i)=\{ A''' \in P'\setseparator A''\subseteq A'''\} = A''/P'$ is connected: This category is non-empty since the subring $\Z[A' \cup A''] \in P'$ contains $A''$. Furthermore any two $A'''$ and $A''''$ are connected by a zig-zag $A'''\subseteq \Z[A'''\cup A''''] \supseteq A''''$. 
+	Consider the poset $P\ldef \{A''\subseteq A\setseparator A'' \text{ finitely generated}\}$ of such finitely generated subrings of $A$ and its sub-poset $P'\ldef \{A'' \in P\setseparator A'\subseteq A''\}$ of those subrings that contain $A'$. Denote be $i\colon P'\to P$ the inclusion. Observe that $i$ is a final functor. Indeed, for any given $A''\in P$ the comma category $(A''/i)=\{ A''' \in P'\setseparator A''\subseteq A'''\} = A''/P'$ is connected: This category is non-empty since the subring $\Z[A' \cup A''] \in P'$ contains $A''$. Furthermore, any two $A'''$ and $A''''$ are connected by a zig-zag $A'''\subseteq \Z[A'''\cup A''''] \supseteq A''''$. 
 	
 	In particular for any extremally disconnected set $S$ we obtain that the natural morphism of $A$-modules
 	$$\colimit_{A'\subseteq A''\subseteq A} \free{(A, A'')_\blacksquare}{S} \to \colimit_{A''\subseteq A} \free{(A, A'')_\blacksquare}{S} \rdef \free{A_\blacksquare}{S}$$
 	is an isomorphism. 
 	
-	Now for any such $A'\subseteq A''$ both $(A, A')_\blacksquare$ and $(A, A'')_\blacksquare$ are analytic by \ref{corollary: analyticity of (A, R)black for finitely generated R}. Thus by proposition \ref{proposition: maps of analytic rings from maps of pre-analytic rings} the existence of the map of pre-analytic rings $(A, A')_\blacksquare \to (A, A'')_\blacksquare$ from lemma \ref{lemma: some maps of pre-analytic rings} implies that $\id_A$ is a map of analytic rings $(A, A')_\blacksquare \to (A, A'')_\blacksquare$. Thus by proposition \ref{proposition: scalar restriction and extension of complete modules} each $\free{(A, A'')_\blacksquare}{S}$ is already $(A, A')_\blacksquare$-complete, implying that $\free{A_\blacksquare}{S} = \colimit_{A'\subseteq A'' \subseteq A} \free{(A, A'')_\blacksquare}{S}$ as a colimit of $(A, A')_\blacksquare$-complete modules is $(A, A')_\blacksquare$-complete as well. By a similar argumentation we find that the inclusion $A'\subseteq A$ is a map of analytic rings $A'_\blacksquare \to (A, A')_\blacksquare$, further implying that the scalar restriction of $\free{A_\blacksquare}{S}$ to $A'$ is also $A'_\blacksquare$-complete. giving the claim by proposition \ref{proposition: scalar restriction and extension of complete modules}.
+	Now for any such $A'\subseteq A''$ both $(A, A')_\blacksquare$ and $(A, A'')_\blacksquare$ are analytic by \ref{corollary: analyticity of (A, R)black for finitely generated R}. Thus, by proposition \ref{proposition: maps of analytic rings from maps of pre-analytic rings} the existence of the map of pre-analytic rings $(A, A')_\blacksquare \to (A, A'')_\blacksquare$ from lemma \ref{lemma: some maps of pre-analytic rings} implies that $\id_A$ is a map of analytic rings $(A, A')_\blacksquare \to (A, A'')_\blacksquare$. Thus, by proposition \ref{proposition: scalar restriction and extension of complete modules} each $\free{(A, A'')_\blacksquare}{S}$ is already $(A, A')_\blacksquare$-complete, implying that $\free{A_\blacksquare}{S} = \colimit_{A'\subseteq A'' \subseteq A} \free{(A, A'')_\blacksquare}{S}$ as a colimit of $(A, A')_\blacksquare$-complete modules is $(A, A')_\blacksquare$-complete as well. By a similar argumentation we find that the inclusion $A'\subseteq A$ is a map of analytic rings $A'_\blacksquare \to (A, A')_\blacksquare$, further implying that the scalar restriction of $\free{A_\blacksquare}{S}$ to $A'$ is also $A'_\blacksquare$-complete, by proposition \ref{proposition: scalar restriction and extension of complete modules}.
 	
 	Now suppose that $C^\bullet$ is a complex of $A_\blacksquare$-free modules concentrated in non-positive degrees. Then we have just shown that $C^\bullet$ is $(A, A')_\blacksquare$-complete and its scalar restriction to $A'$ is $A'_\blacksquare$-complete for any $A'\in P$. Now for some extremally disconnected $S$ we have
 	\begin{align*}
 		&\eRHom_A(\free{A_\blacksquare}{S}, C^\bullet) \\
-		\cong\,&\eRHom_A(\colimit\nolimits_{\phi\colon A'\subseteq A} \free{(A, A')_\blacksquare}{S}, C^\bullet)\\
+		=\,&\eRHom_A(\colimit\nolimits_{\phi\colon A'\subseteq A} \free{(A, A')_\blacksquare}{S}, C^\bullet)\\
 		\cong\,&\homotopyLimit\nolimits_{\phi\colon A'\subseteq A} \eRHom_A(\free{(A, A')_\blacksquare}{S}, C^\bullet)
 	\end{align*}
-	by \assumptionPreWord \ref{assumption: right derived Hom maps colimits to limits}. By lemma \ref{lemma: derived scalar extension is concentrated in degree 0} the natural map $\LeftD\scalarExtension{\phi}\free{A'_\blacksquare}{S}\to \scalarExtension{\phi}\free{A'_\blacksquare}{S}$ is a quasi-isomorphism. Recall that $\scalarExtension{\phi}\ladj \scalarRestriction{\phi}$ and that $\scalarRestriction{\phi}$ is exact. Hence we obtain from lemma \ref{lemma: enriched adjunctions are stable under derivation} that in $\derived{\condensedAb}$ we have
+	by \assumptionPreWord \ref{assumption: right derived Hom maps colimits to limits}. By lemma \ref{lemma: derived scalar extension is concentrated in degree 0} the natural map $\LeftD\scalarExtension{\phi}\free{A'_\blacksquare}{S}\to \scalarExtension{\phi}\free{A'_\blacksquare}{S}$ is a quasi-isomorphism. Recall that $\scalarExtension{\phi}\ladj \scalarRestriction{\phi}$ and that $\scalarRestriction{\phi}$ is exact. Hence, we obtain from lemma \ref{lemma: enriched adjunctions are stable under derivation} that in $\derived{\condensedAb}$ we have
 	\begin{align*}
 		\eRHom_A(\free{(A, A')_\blacksquare}{S}, C^\bullet)&= \eRHom_A(\scalarExtension{\phi}\free{A'_\blacksquare}{S}, C^\bullet)\\
 		& \cong \eRHom_A(\LeftD\scalarExtension{\phi}\free{A'_\blacksquare}{S}, C^\bullet)\\
@@ -537,7 +536,7 @@ This allows us to prove the final stage, namely that $A_\blacksquare$ is analyti
 	\end{align*}
 	since $\RightD\scalarRestriction{\phi} \cong \scalarRestriction{\phi}$, since $\scalarRestriction{\phi}C^\bullet$ is $A'_\blacksquare$-complete and since $\LeftD\scalarExtension{\phi}\free{A'}{S} = \free{A}{S}$. Applying this to the previous chain of isomorphisms we obtain that
 	$$\eRHom_A(\free{A_\blacksquare}{S}, C^\bullet) \cong \homotopyLimit\nolimits_{\phi\colon A'\subseteq A} \eRHom_A(\free{A}{S}, C^\bullet) \cong \eRHom_A(\free{A}{S}, C^\bullet)$$
-	by another application of \assumptionPreWord \ref{assumption: right derived Hom maps colimits to limits}. Thus $A_\blacksquare$ is analytic as well.
+	by another application of \assumptionPreWord \ref{assumption: right derived Hom maps colimits to limits}. Thus, $A_\blacksquare$ is analytic as well.
 \end{proof}
 
 We finally obtain the relative case in full generality.
